@@ -5,11 +5,7 @@
 **Rotate a molecule. Watch the planets move on their real orbits. Grow a crystal, bend a Möbius strip, and let the digits of π paint a picture.**
 **Seven interactive 3D science modules and seven pieces of generative number art. Free and open source, nothing to install, and they run in any browser.**
 
-[![Open the live site](https://img.shields.io/badge/open%20the%20live%20site-ruhrbin.site%2FScience-38bdf8?style=for-the-badge)](https://ruhrbin.site/Science/)
-[![License: MIT](https://img.shields.io/github/license/RuHRabin/Science?style=for-the-badge)](LICENSE)
-[![Built with three.js](https://img.shields.io/badge/three.js-WebGL-black?style=for-the-badge&logo=three.js)](https://threejs.org/)
-[![Last update](https://img.shields.io/github/last-commit/RuHRabin/Science?style=for-the-badge&label=last%20update)](https://github.com/RuHRabin/Science/commits/main)
-[![Follow @RuHRabin on X](https://img.shields.io/badge/follow-%40RuHRabin-000000?style=for-the-badge&logo=x)](https://x.com/RuHRabin)
+[**Open the live site: ruhrbin.site/Science**](https://ruhrbin.site/Science/) · [MIT License](LICENSE) · Built with [three.js](https://threejs.org/) (WebGL) · [Latest changes](https://github.com/RuHRabin/Science/commits/main) · [Follow @RuHRabin on X](https://x.com/RuHRabin)
 
 [**Explore the site**](https://ruhrbin.site/Science/) · [**Modules**](#the-3d-modules) · [**Number Art**](#number-art-gallery) · [**For teachers**](#for-teachers-and-students) · [**FAQ**](#faq) · [**Contribute**](CONTRIBUTING.md)
 
