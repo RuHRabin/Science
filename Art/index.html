@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Generative art drawn by mathematics: a sunflower grown at the golden angle, the digits of π woven into threads, Ulam's prime spiral, Collatz coral, a harmonograph and the Lorenz butterfly. Change the numbers and watch the pictures change.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script src="../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../style.css"><title>Number Art: Generative Art from π, φ, Primes and Chaos | Science</title></head>
+<body style="--c:var(--artc)">
+<header class="topbar"><div class="theme-picker" data-theme-picker></div></header>
+<main class="page wide">
+<a class="back" href="../">Back to contents</a>
+<h1>Number Art</h1>
+<div class="statement">
+<p>I did not draw any of these. The numbers did.</p>
+<p>Each picture below is a rule and a constant: the digits of π, the golden ratio, the primes, a three-line equation of the weather. Nothing is random and nothing is decorated after the fact. Change a single number and the whole picture answers you. That is the part I love: the beauty was already in the mathematics, waiting for someone to give it ink.</p>
+<p>Every piece follows the colour theme you pick at the top of the page, and the <em>Save</em> button keeps a copy as a PNG.</p>
+</div>
+
+<section class="gallery" aria-label="Artworks">
+
+<figure class="art-card" id="sunflower">
+<canvas data-piece="sunflower" role="img" aria-label="Seeds arranged in spirals at the golden angle, like a sunflower head"></canvas>
+<h3>Golden Sunflower</h3>
+<p class="num">137.50776…° = 360° / φ²</p>
+<p>Fifteen hundred seeds, each one turned by the same angle from the last. At exactly the golden angle they pack without a single wasted gap, and 21 and 34 spiral arms bloom out of nothing. Nudge the angle by a hundredth of a degree and the flower breaks into spokes. A sunflower has been solving this problem for millions of years.</p>
+<p class="maths">Seed <em>k</em> sits at angle <em>k</em> × 137.508° and distance √<em>k</em> from the centre (Vogel's model, 1979). Seeds coloured alike lie on the same spiral.</p>
+<div class="controls">
+<label>Angle <input type="range" data-key="angle" min="136.5" max="138.5" step="0.01" value="137.50776"> <output></output></label>
+<button class="btn" type="button" data-set="angle" data-value="137.50776">Golden</button>
+<button class="btn" type="button" data-set="angle" data-value="137.6">137.6°</button>
+<button class="btn" type="button" data-action="save">Save</button>
+</div>
+</figure>
+
+<figure class="art-card" id="chords">
+<canvas data-piece="chords" role="img" aria-label="Curved threads joining successive digits of a constant around a ring of ten coloured arcs"></canvas>
+<h3>Threads of a Constant</h3>
+<p class="num">the first 1,000 digits, each joined to the next</p>
+<p>Ten arcs, one for each digit. Read π from left to right and every time one digit follows another, pull a thread across the circle between them. A thousand threads later you have a weaving no loom could plan, and it looks perfectly balanced, because as far as anyone can tell every digit and every pair of digits turns up equally often.</p>
+<p class="maths">Whether π is <em>normal</em> (every digit string appearing with equal frequency) is still an open problem. Try e, φ or √2: different numbers, the same mysterious evenness.</p>
+<div class="controls">
+<label>Constant <select data-key="constant"><option value="pi">π</option><option value="e">e</option><option value="phi">φ</option><option value="sqrt2">√2</option></select></label>
+<label>Digits <select data-key="count" data-number><option>300</option><option selected>1000</option><option>2500</option></select></label>
+<button class="btn" type="button" data-action="save">Save</button>
+</div>
+</figure>
+
+<figure class="art-card" id="lorenz">
+<canvas data-piece="lorenz" role="img" aria-label="Two trajectories of the Lorenz attractor tracing butterfly wings, drifting apart over time"></canvas>
+<h3>The Butterfly</h3>
+<p class="num">σ = 10, ρ = 28, β = 8/3</p>
+<p>Two travellers start a millionth of a step apart and follow exactly the same law. For a while they dance as one. Then, without warning, they part ways forever, and each keeps tracing the same pair of wings. Edward Lorenz found this shape in 1963 inside a toy model of the weather, and it is why no forecast reaches beyond about two weeks. Drag to turn it.</p>
+<p class="maths">dx/dt = σ(y − x), dy/dt = x(ρ − z) − y, dz/dt = xy − βz, solved with fourth-order Runge–Kutta. The counter shows how far apart the two travellers are.</p>
+<div class="controls">
+<label>Starting gap 10<sup>−n</sup>, n = <input type="range" data-key="gap" min="2" max="12" step="1" value="6"> <output></output></label>
+<button class="btn" type="button" data-action="redraw">Restart</button>
+<button class="btn" type="button" data-action="save">Save</button>
+</div>
+</figure>
+
+<figure class="art-card" id="walk">
+<canvas data-piece="walk" role="img" aria-label="A winding path made by stepping in the direction given by each digit of a constant"></canvas>
+<h3>A Walk Through π</h3>
+<p class="num">digit <em>d</em> → one step at <em>d</em> × 36°</p>
+<p>Give π a compass with ten directions and let it walk. Six thousand steps later it has drawn a coastline: wandering, clustering, doubling back, never settling. It looks exactly like a random walk, and that is the poetry of it. A number fixed for all eternity, behaving like chance.</p>
+<p class="maths">If the digits behave like random ones, the walk should end about √6000 ≈ 77 steps from where it began. The dots mark the start and the end.</p>
+<div class="controls">
+<label>Constant <select data-key="constant"><option value="pi">π</option><option value="e">e</option><option value="phi">φ</option><option value="sqrt2">√2</option></select></label>
+<button class="btn" type="button" data-action="save">Save</button>
+</div>
+</figure>
+
+<figure class="art-card" id="collatz">
+<canvas data-piece="collatz" role="img" aria-label="Thousands of curling branches, one for each number's Collatz sequence, forming a coral-like shape"></canvas>
+<h3>Collatz Coral</h3>
+<p class="num">n → n/2 if even, 3n + 1 if odd, until 1</p>
+<p>Pick any number. Halve it if it is even, triple it and add one if it is odd, and repeat. Every number anyone has ever tried falls back to 1. Here each journey is a branch, grown backwards out of 1, bending one way for each even step and the other way for each odd one. Thousands of branches, one rule, and something that looks alive.</p>
+<p class="maths">The Collatz conjecture (1937) says every starting number reaches 1. It has been checked far beyond 10<sup>20</sup> but never proved.</p>
+<div class="controls">
+<label>Bend <input type="range" data-key="turn" min="3" max="15" step="0.5" value="8"> <output></output></label>
+<label>Numbers <select data-key="count" data-number><option>1000</option><option selected>3000</option><option>8000</option></select></label>
+<button class="btn" type="button" data-action="save">Save</button>
+</div>
+</figure>
+
+<figure class="art-card" id="harmonograph">
+<canvas data-piece="harmonograph" role="img" aria-label="Looping curves traced by two slowly fading pendulums, a harmonograph drawing"></canvas>
+<h3>Harmonograph</h3>
+<p class="num">two pendulums, frequencies in a simple ratio</p>
+<p>Victorian parlours had a machine for this: two pendulums swinging a pen across paper. When their rhythms stand in a simple ratio, like the notes of a musical fifth, the pen draws a knot that almost closes on itself and then, as friction wins, spirals slowly home. Detune the ratio a little and the knot begins to breathe.</p>
+<p class="maths">x and y are each a sum of two decaying sine waves. A ratio of 2 : 3 is the interval of a perfect fifth; 1 : 2 is an octave.</p>
+<div class="controls">
+<label>Ratio <select data-key="ratio"><option>1:2</option><option selected>2:3</option><option>3:4</option><option>3:5</option><option>4:5</option></select></label>
+<label>Detune <input type="range" data-key="detune" min="0" max="0.05" step="0.002" value="0.01"> <output></output></label>
+<button class="btn" type="button" data-action="save">Save</button>
+</div>
+</figure>
+
+<figure class="art-card" id="ulam">
+<canvas data-piece="ulam" role="img" aria-label="Whole numbers laid out in a square spiral with the primes marked as dots, showing diagonal streaks"></canvas>
+<h3>Ulam's Prime Spiral</h3>
+<p class="num">1, 2, 3, … spiralling outward; primes lit</p>
+<p>In 1963 Stanisław Ulam, bored in a meeting, wrote the numbers in a square spiral and circled the primes. He expected noise. He found diagonal streaks, as if the primes were following roads nobody had built. They are still a little mysterious today. Highlighted in the second colour are the twin primes, pairs like 11 and 13 that sit just two apart.</p>
+<p class="maths">The diagonals are values of quadratic polynomials such as 4n² + 2n + 1, and some quadratics produce primes unusually often. Whether there are infinitely many twin primes is unproved.</p>
+<div class="controls">
+<label>Cell size <input type="range" data-key="cell" min="2" max="12" step="1" value="3"> <output></output></label>
+<button class="btn" type="button" data-action="save">Save</button>
+</div>
+</figure>
+
+</section>
+
+<section class="sources">
+<h2>Sources and further reading</h2>
+<ul>
+<li>H. Vogel, &ldquo;A better way to construct the sunflower head&rdquo;, <em>Mathematical Biosciences</em> 44 (1979).</li>
+<li>E. N. Lorenz, &ldquo;Deterministic Nonperiodic Flow&rdquo;, <em>Journal of the Atmospheric Sciences</em> 20 (1963).</li>
+<li>M. L. Stein, S. M. Ulam and M. B. Wells, &ldquo;A Visual Display of Some Properties of the Distribution of Primes&rdquo;, <em>American Mathematical Monthly</em> 71 (1964).</li>
+<li>J. C. Lagarias, <em>The Ultimate Challenge: The 3x + 1 Problem</em>, American Mathematical Society (2010).</li>
+<li>D. H. Bailey, J. M. Borwein and others on the normality of π: &ldquo;The Quest for Pi&rdquo;, <em>Mathematical Intelligencer</em> 19 (1997).</li>
+<li>The digits of π, e, φ and √2 are computed on this page with exact integer arithmetic (Machin's formula for π, the factorial series for e, Newton's method for square roots).</li>
+</ul>
+</section>
+
+<footer>Part of <a href="../">Science</a>.</footer>
+</main>
+
+<script src="../assets/number-art.js"></script>
+<script>
+(function () {
+  "use strict";
+  if (!window.NumberArt) return;
+  document.querySelectorAll(".art-card").forEach(function (card) {
+    var canvas = card.querySelector("canvas[data-piece]");
+    var art = NumberArt.mount(canvas, canvas.dataset.piece);
+    var fmt = function (key, v) {
+      if (key === "angle") return Number(v).toFixed(2) + "°";
+      if (key === "turn") return v + "°";
+      if (key === "detune") return "+" + Number(v).toFixed(3);
+      return v;
+    };
+    card.querySelectorAll("[data-key]").forEach(function (el) {
+      var key = el.dataset.key, out = el.parentElement.querySelector("output");
+      var read = function () { return el.type === "range" || el.hasAttribute("data-number") ? Number(el.value) : el.value; };
+      if (out) out.textContent = fmt(key, el.value);
+      el.addEventListener(el.type === "range" ? "input" : "change", function () {
+        if (out) out.textContent = fmt(key, el.value);
+        art.set(key, read());
+      });
+    });
+    card.querySelectorAll("[data-set]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var input = card.querySelector('[data-key="' + b.dataset.set + '"]');
+        input.value = b.dataset.value;
+        input.dispatchEvent(new Event("input"));
+      });
+    });
+    card.querySelectorAll("[data-action]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.dataset.action === "save") art.save(card.id);
+        else art.redraw();
+      });
+    });
+  });
+})();
+</script>
+</body></html>

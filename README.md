@@ -39,6 +39,7 @@ Modules are grouped by subject. Each subject folder has its own index page on th
 | **Physics** | [Physics/](https://rabin.ruhrbin.site/Science/Physics/) | Motion, forces, orbits, waves and fields, simulated live |
 | **Chemistry** | [Chemistry/](https://rabin.ruhrbin.site/Science/Chemistry/) | Elements, atoms, molecules and crystal materials in 3D |
 | **Math** | [Math/](https://rabin.ruhrbin.site/Science/Math/) | Shapes, surfaces and functions you can rotate |
+| **Number Art** | [Art/](https://rabin.ruhrbin.site/Science/Art/) | Generative art drawn by π, φ, the primes, the Collatz sequence and the Lorenz attractor |
 
 | Module | Subject | What it shows | Status |
 |---|---|---|---|
@@ -115,7 +116,9 @@ Science/
 ├── style.css                   # Shared style for the contents and subject pages
 ├── 404.html                    # "Page not found" page for GitHub Pages
 ├── assets/
-│   └── favicon.svg             # Site icon
+│   ├── favicon.svg             # Site icon
+│   ├── theme.js                # Theme picker: Auto, Paper, Night, Blueprint, Chalkboard
+│   └── number-art.js           # Generative number art used by the home page and Art/
 ├── templates/
 │   └── module-template.html    # Starter file for a new 3D module
 ├── Physics/
@@ -129,6 +132,8 @@ Science/
 ├── Math/
 │   ├── index.html
 │   └── <module-name>/index.html
+├── Art/
+│   └── index.html              # Number Art gallery
 ├── CONTRIBUTING.md             # How to contribute
 ├── CODE_OF_CONDUCT.md
 ├── LICENSE                     # MIT License
@@ -149,6 +154,7 @@ Conventions:
 - [x] `Physics/`, `Chemistry/` and `Math/` sections
 - [x] Favicon, 404 page and a starter template for new modules
 - [ ] First articles alongside each module
+- [x] Colour themes and a Number Art gallery
 - [ ] Social preview image
 - [ ] Accessibility improvements (screen-reader labels, dialog semantics, reduced-motion support)
 - [ ] Optional offline mode with vendored libraries
