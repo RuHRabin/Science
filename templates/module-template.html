@@ -34,6 +34,8 @@
   .bar h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
   .panel { position: absolute; left: 1rem; bottom: 1rem; width: min(20rem, calc(100% - 2rem)); padding: .9rem 1rem;
            background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(6px); }
+  .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; }
+  .panel:not([open]) { width: auto; }
   .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .5rem 0 .2rem; }
   .panel input[type=range] { width: 100%; accent-color: var(--accent); }
   .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); }
@@ -49,10 +51,11 @@
     <a href="../">&larr; TODO Subject</a>
     <h1>TODO Module name</h1>
   </header>
-  <div class="panel" role="group" aria-label="Controls">
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
     <label for="speed">Speed</label>
     <input id="speed" type="range" min="0" max="2" step="0.1" value="1">
-  </div>
+  </details>
   <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
 </section>
 
@@ -77,6 +80,8 @@
     return;
   }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Start with the controls collapsed on phones so the scene is visible.
+  if (matchMedia("(max-width: 640px)").matches) document.getElementById("panel").open = false;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -104,6 +109,7 @@
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    camera.fov = w < h ? 62 : 50; // widen the view on portrait screens
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(stage);
