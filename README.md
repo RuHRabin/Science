@@ -32,10 +32,18 @@ The project is organised by subject (Physics, Chemistry, Math), and new modules 
 
 ## Modules
 
+Modules are grouped by subject. Each subject folder has its own index page on the live site and a `README.md` that lists its modules.
+
+| Subject | Live index | What it covers |
+|---|---|---|
+| **Physics** | [Physics/](https://rabin.ruhrbin.site/Science/Physics/) | Motion, forces, orbits, waves and fields, simulated live |
+| **Chemistry** | [Chemistry/](https://rabin.ruhrbin.site/Science/Chemistry/) | Elements, atoms, molecules and crystal materials in 3D |
+| **Math** | [Math/](https://rabin.ruhrbin.site/Science/Math/) | Shapes, surfaces and functions you can rotate |
+
 | Module | Subject | What it shows | Status |
 |---|---|---|---|
-| **[Elementum 3D](https://rabin.ruhrbin.site/Science/)** | Chemistry | The periodic table of all 118 elements as an interactive 3D scene, with Table, Sphere and Helix layouts, search, category filters and a Bohr atom model for each element | Live |
-| More 3D objects and materials | Physics · Chemistry · Math | Simulations and visualisations of scientific objects and materials | In progress, added continuously |
+| **[Elementum 3D](https://rabin.ruhrbin.site/Science/Chemistry/periodic-table/)** | Chemistry | The periodic table of all 118 elements as an interactive 3D scene, with Table, Sphere and Helix layouts, search, category filters and a Bohr atom model for each element | Live |
+| More 3D objects and materials | Physics · Chemistry · Math | Simulations and visualisations of scientific objects and materials | Added continuously |
 
 > The table above is updated as each module is released. Watch the repository to follow new additions.
 
@@ -101,29 +109,47 @@ python3 -m http.server 8000
 
 ## Repository Structure
 
-The repository is growing. The target layout is:
-
 ```text
 Science/
-├── index.html        # Book-style index linking to every module and article
-├── Physics/          # Physics simulations and articles
-├── Chemistry/        # Chemistry simulations and articles (e.g. Elementum 3D)
-├── Math/             # Mathematical forms and articles
-├── CONTRIBUTING.md   # How to contribute
+├── index.html                  # Book-style contents page linking to every subject
+├── style.css                   # Shared style for the contents and subject pages
+├── 404.html                    # "Page not found" page for GitHub Pages
+├── assets/
+│   └── favicon.svg             # Site icon
+├── templates/
+│   └── module-template.html    # Starter file for a new 3D module
+├── Physics/
+│   ├── index.html              # Subject page listing its modules
+│   └── <module-name>/index.html
+├── Chemistry/
+│   ├── index.html
+│   └── periodic-table/         # Elementum 3D
+│       ├── index.html
+│       └── llms.txt            # Plain-text summary for AI crawlers
+├── Math/
+│   ├── index.html
+│   └── <module-name>/index.html
+├── CONTRIBUTING.md             # How to contribute
 ├── CODE_OF_CONDUCT.md
-├── LICENSE           # MIT License
+├── LICENSE                     # MIT License
 └── README.md
 ```
 
-Each module is designed to be self-contained and easy to open: a single HTML file where practical, with no build tooling.
+Conventions:
+
+- **One folder per module**, named in lowercase with hyphens (`crystal-lattices`, `solar-system`), inside its subject folder.
+- **One self-contained `index.html` per module**, with the 3D scene at the top and its article underneath. No build step.
+- **Every module is listed** on its subject's `index.html` and the count on the root `index.html` is kept up to date.
+- New modules start from [`templates/module-template.html`](templates/module-template.html).
 
 ## Roadmap
 
 - [x] Elementum 3D, the interactive periodic table
-- [ ] Book-style landing index at the repository root
-- [ ] `Physics/`, `Chemistry/` and `Math/` sections
+- [x] Book-style landing index at the repository root
+- [x] `Physics/`, `Chemistry/` and `Math/` sections
+- [x] Favicon, 404 page and a starter template for new modules
 - [ ] First articles alongside each module
-- [ ] Favicon and social preview image
+- [ ] Social preview image
 - [ ] Accessibility improvements (screen-reader labels, dialog semantics, reduced-motion support)
 - [ ] Optional offline mode with vendored libraries
 - [ ] More 3D scientific objects and materials

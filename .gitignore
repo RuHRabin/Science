@@ -1,0 +1,9 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local tooling (the site itself has no build step)
+node_modules/
