@@ -4,7 +4,7 @@
 
 Elementum 3D shows each element with its atomic number, symbol, name, standard atomic mass, category, group, period, block, electron shells and a Bohr model. The page also contains a plain-text FAQ and a full data table of all 118 elements.
 
-Page: https://rabin.ruhrbin.site/Science/Chemistry/periodic-table/
+Page: https://ruhrbin.site/Science/Chemistry/periodic-table/
 
 ## Key facts
 - 118 elements, atomic numbers 1 (hydrogen) to 118 (oganesson)

@@ -1,0 +1,31 @@
+# Science
+
+> Science is a free, open-source collection of interactive 3D simulations for physics, chemistry and mathematics that runs in a web browser. Each module is a single web page with a 3D scene the reader can rotate and control, followed by a short article that explains the science, lists its sources and states its simplifications. Built with three.js (WebGL). No installation or account needed. MIT License. Created by Rakib Ul Hasan Rabin; content verified by Arbin.
+
+Live site: https://ruhrbin.site/Science/
+Source code: https://github.com/RuHRabin/Science
+
+## Physics
+
+- [Solar System: Kepler orbits in 3D](https://ruhrbin.site/Science/Physics/solar-system/): The eight planets on their real elliptical orbits, positioned by solving Kepler's equation from NASA JPL J2000 orbital elements. Time controls, date jump (1800 to 2200), true or compressed distance scale, and per-planet distance, orbital speed, period and eccentricity.
+- [Wave Interference: a 3D ripple tank](https://ruhrbin.site/Science/Physics/wave-interference/): Two point sources produce circular waves that superpose into an interference pattern. Controls for wavelength, source separation and phase difference, with nodal lines highlighted and counted. Explains path difference and d sin θ = mλ.
+
+## Chemistry
+
+- [Elementum 3D: interactive 3D periodic table](https://ruhrbin.site/Science/Chemistry/periodic-table/): All 118 elements with atomic number, symbol, standard atomic mass (IUPAC), group, period, block, electron shells and a Bohr model. Table, sphere, helix and rings layouts; colour by category, block or stability; search; a quiz mode; deep links such as #Fe.
+- [Molecular Shapes: 3D VSEPR viewer](https://ruhrbin.site/Science/Chemistry/molecules/): Eleven molecules (H2O, NH3, CH4, CO2, BF3, PCl5, SF6, XeF4, C2H4, C2H2, C6H6) built from measured bond lengths and angles (NIST CCCBDB). Ball-and-stick or space-filling, lone pairs, molecular shape, bond angle and dipole moment.
+- [Crystal Lattices: unit cells in 3D](https://ruhrbin.site/Science/Chemistry/crystal-lattices/): Simple cubic, BCC, FCC, HCP, rock salt (NaCl), caesium chloride and diamond. Coordination number, atoms per unit cell, packing efficiency (34% to 74%) and lattice constants.
+
+## Mathematics
+
+- [The Five Platonic Solids](https://ruhrbin.site/Science/Math/platonic-solids/): Tetrahedron, cube, octahedron, dodecahedron and icosahedron, with vertex, edge and face counts computed from the model to verify Euler's formula V − E + F = 2, exploded faces, dual solids and the proof that there are exactly five.
+- [Surfaces: from the torus to the Klein bottle](https://ruhrbin.site/Science/Math/parametric-surfaces/): Sphere, torus, saddle, Möbius strip, Klein bottle and the helicoid–catenoid morph, coloured by Gaussian curvature or by side, with a normal vector walked around to show orientability.
+
+## Number Art
+
+- [Number Art gallery](https://ruhrbin.site/Science/Art/): Seven generative artworks drawn by mathematics: a golden-angle sunflower (137.508° = 360°/φ²), threads joining the digits of π, e, φ or √2, the Lorenz attractor (σ = 10, ρ = 28, β = 8/3), a walk through the digits of π, Collatz coral, a harmonograph and Ulam's prime spiral. Digits are computed exactly in the browser with BigInt arithmetic.
+
+## Optional
+
+- [README](https://github.com/RuHRabin/Science/blob/main/README.md): Full project overview, FAQ and sources.
+- [Contributing guide](https://github.com/RuHRabin/Science/blob/main/CONTRIBUTING.md): How to add a module, accuracy rules and the review process.

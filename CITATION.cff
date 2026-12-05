@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software in teaching, research or writing, please cite it as below."
+type: software
+title: "Science: Interactive 3D Simulations for Physics, Chemistry and Math"
+abstract: >-
+  A free, open-source collection of interactive 3D science simulations
+  for physics, chemistry and mathematics that runs in a web browser.
+  Each module pairs a three.js (WebGL) scene with a short article that
+  cites its sources and states its simplifications. Includes Elementum 3D
+  (an interactive periodic table), Kepler orbits of the Solar System, a
+  wave interference ripple tank, a VSEPR molecular shapes viewer, crystal
+  lattices, the Platonic solids, parametric surfaces and a gallery of
+  generative number art.
+authors:
+  - family-names: "Rabin"
+    given-names: "Rakib Ul Hasan"
+    alias: "RuHRabin"
+    website: "https://ruhrbin.site"
+repository-code: "https://github.com/RuHRabin/Science"
+url: "https://ruhrbin.site/Science/"
+license: MIT
+keywords:
+  - science education
+  - 3D visualization
+  - physics simulation
+  - chemistry
+  - mathematics
+  - periodic table
+  - molecular geometry
+  - crystal lattice
+  - three.js
+  - WebGL
+  - generative art
