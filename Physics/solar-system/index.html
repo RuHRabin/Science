@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solar System in 3D: Kepler Orbits of the Planets | Science</title>
+<meta name="description" content="An interactive 3D model of the Solar System. The eight planets move on their real elliptical orbits, solved with Kepler's equation, and you can speed up time, jump to a date and inspect each planet.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<style>
+  :root {
+    --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
+    --rule: #2c3848; --accent: #8ba6ee;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { position: relative; height: 88svh; min-height: 460px; overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
+         background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .bar > * { pointer-events: auto; }
+  .bar a { text-decoration: none; color: var(--mute); }
+  .bar h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+  .panel { position: absolute; left: 1rem; bottom: 1rem; width: min(20rem, calc(100% - 2rem)); padding: .9rem 1rem;
+           background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(6px); }
+  .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
+  .panel:not([open]) { width: auto; }
+  .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .5rem 0 .2rem; }
+  .panel label.check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; color: var(--ink); }
+  .panel input[type=range] { width: 100%; accent-color: var(--accent); }
+  .panel .row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+  .panel select { width: 100%; }
+  .panel button, .panel input[type=date], .panel select { font: inherit; font-size: .85rem; color: var(--ink); background: #1a2433;
+           border: 1px solid var(--rule); border-radius: 6px; padding: .3rem .6rem; cursor: pointer; }
+  .panel button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+  .date { position: absolute; left: 1rem; top: 2.9rem; font-variant-numeric: tabular-nums; font-size: 1.1rem; pointer-events: none; }
+  .info { position: absolute; right: 1rem; top: 3.5rem; width: min(18rem, calc(100% - 2rem)); padding: .9rem 1rem;
+          background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
+  .info[hidden] { display: none; }
+  .info h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+  .info dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; margin: 0; font-size: .88rem; }
+  .info dt { color: var(--mute); }
+  .info dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .info .close { position: absolute; right: .5rem; top: .4rem; background: none; border: 0; color: var(--mute); font-size: 1.3rem; cursor: pointer; }
+  .info p { font-size: .88rem; color: var(--mute); margin: .6rem 0 0; }
+  .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
+  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
+  .article table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .article th, .article td { border-bottom: 1px solid var(--rule); padding: .35rem .5rem; text-align: right; }
+  .article th:first-child, .article td:first-child { text-align: left; }
+  .scroll { overflow-x: auto; }
+  .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
+  @media (max-width: 640px) { .hint { display: none; } .info { top: auto; bottom: 1rem; } .info:not([hidden]) ~ .panel { display: none; } }
+</style>
+</head>
+<body>
+<section class="stage" id="stage" aria-label="3D model of the Sun and the eight planets moving on their orbits">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Solar System</h1>
+  </header>
+  <aside class="info" id="info" hidden aria-live="polite">
+    <button class="close" id="info-close" aria-label="Close planet details">&times;</button>
+    <h2 id="info-name"></h2>
+    <dl id="info-data"></dl>
+    <p id="info-note"></p>
+  </aside>
+  <div class="date" id="date" aria-live="off"></div>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="speed">Time speed: <span id="speed-out"></span></label>
+    <input id="speed" type="range" min="0" max="7" step="1" value="2">
+    <div class="row">
+      <button id="pause" aria-pressed="false">Pause</button>
+      <button id="today">Today</button>
+      <input id="jump" type="date" aria-label="Jump to date" min="1800-01-01" max="2200-12-31">
+    </div>
+    <label class="check"><input type="checkbox" id="orbits" checked> Show orbits</label>
+    <label class="check"><input type="checkbox" id="labels" checked> Show labels</label>
+    <label class="check"><input type="checkbox" id="linear"> True distance scale</label>
+    <label for="focus">Focus on</label>
+    <select id="focus" aria-label="Focus camera on"></select>
+  </details>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; click a planet &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>The eight planets of the Solar System, each moving around the Sun on its own ellipse. Their positions are calculated from real orbital elements, so the date in the panel shows roughly where each planet really is on that day. Speed up time to watch the inner planets race around while Neptune barely moves.</p>
+
+  <h2>Kepler's three laws</h2>
+  <p><strong>1. Orbits are ellipses</strong> with the Sun at one focus, not at the centre. Most planetary orbits are nearly circles. Mercury's is the most stretched: its distance from the Sun swings between about 46 and 70 million km.</p>
+  <p><strong>2. Equal areas in equal times.</strong> A line from the Sun to a planet sweeps out equal areas in equal times, so a planet moves fastest at perihelion (closest approach) and slowest at aphelion. Follow Mercury at high speed and you can see it speed up near the Sun.</p>
+  <p><strong>3. Period squared is proportional to distance cubed.</strong> For a planet with semi-major axis <em>a</em> in astronomical units, its orbital period in years is <em>T</em> = <em>a</em><sup>1.5</sup>. Jupiter at 5.2 AU takes about 11.9 years; Neptune at 30 AU takes about 165 years.</p>
+
+  <h2>How the positions are computed</h2>
+  <p>For each frame the model takes the planet's mean anomaly <em>M</em>, which grows steadily with time, and solves <strong>Kepler's equation</strong> <em>M</em> = <em>E</em> &minus; <em>e</em>&nbsp;sin&nbsp;<em>E</em> for the eccentric anomaly <em>E</em> with Newton's method. From <em>E</em> it gets the position on the ellipse, then rotates the ellipse into place using the inclination, the longitude of the ascending node and the argument of perihelion.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li><strong>Sizes are exaggerated</strong> by a huge factor. At true scale every planet would be far smaller than a pixel.</li>
+    <li><strong>Distances are compressed</strong> by default (proportional to the square root of the real distance) so that all eight orbits fit on screen. Tick <em>True distance scale</em> to see them in proportion.</li>
+    <li>The orbital elements are fixed at their J2000 values. Planets tug on each other, so real orbits drift slowly. Positions are good to within a few degrees for dates between about 1800 and 2200.</li>
+    <li>Moons, dwarf planets, asteroids and planetary axial tilt are not shown, apart from Saturn's rings.</li>
+  </ul>
+
+  <h2>Orbital data</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Planet</th><th scope="col">Semi-major axis (AU)</th><th scope="col">Eccentricity</th><th scope="col">Inclination (&deg;)</th><th scope="col">Period (years)</th><th scope="col">Mean radius (km)</th></tr></thead>
+    <tbody id="data-table"></tbody>
+  </table></div>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>E. M. Standish, <em>Keplerian Elements for Approximate Positions of the Major Planets</em>, NASA JPL Solar System Dynamics (J2000 elements, valid 1800&ndash;2050).</li>
+    <li>NASA Goddard Space Flight Center, <em>Planetary Fact Sheet</em> (radii and orbital periods).</li>
+    <li>J. Kepler, <em>Astronomia Nova</em> (1609) and <em>Harmonices Mundi</em> (1619), for the three laws.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+(() => {
+  "use strict";
+
+  // J2000 Keplerian elements (Standish, JPL). a in AU, angles in degrees.
+  // L = mean longitude, peri = longitude of perihelion, node = longitude of ascending node.
+  const PLANETS = [
+    { name: "Mercury", a: 0.38710, e: 0.20563, i: 7.005, L: 252.251, peri: 77.457, node: 48.331, T: 0.2408, R: 2440, color: 0xa8a29a,
+      note: "The smallest planet and the closest to the Sun, with the most eccentric orbit." },
+    { name: "Venus", a: 0.72333, e: 0.00677, i: 3.395, L: 181.980, peri: 131.602, node: 76.680, T: 0.6152, R: 6052, color: 0xe8cf94,
+      note: "Its orbit is the most circular of all the planets. A thick CO2 atmosphere makes it the hottest." },
+    { name: "Earth", a: 1.00000, e: 0.01671, i: 0.000, L: 100.464, peri: 102.937, node: 0.000, T: 1.0000, R: 6371, color: 0x4f8fdc,
+      note: "Its orbit defines the reference plane (the ecliptic) and the astronomical unit." },
+    { name: "Mars", a: 1.52368, e: 0.09340, i: 1.850, L: 355.447, peri: 336.041, node: 49.558, T: 1.8809, R: 3390, color: 0xc8643c,
+      note: "Its noticeably eccentric orbit let Kepler discover that orbits are ellipses." },
+    { name: "Jupiter", a: 5.20260, e: 0.04849, i: 1.303, L: 34.396, peri: 14.728, node: 100.464, T: 11.862, R: 69911, color: 0xd2b48c,
+      note: "The largest planet, more than twice as massive as all the others combined." },
+    { name: "Saturn", a: 9.55491, e: 0.05551, i: 2.489, L: 49.954, peri: 92.599, node: 113.666, T: 29.457, R: 58232, color: 0xe3cf9a, ring: true,
+      note: "Its rings are mostly water ice, about 280,000 km across but only tens of metres thick." },
+    { name: "Uranus", a: 19.21845, e: 0.04630, i: 0.773, L: 313.238, peri: 170.954, node: 74.006, T: 84.011, R: 25362, color: 0x9fd8e0,
+      note: "An ice giant tipped on its side, discovered by William Herschel in 1781." },
+    { name: "Neptune", a: 30.11039, e: 0.00899, i: 1.770, L: 304.880, peri: 44.965, node: 131.784, T: 164.79, R: 24622, color: 0x4b70dd,
+      note: "Found in 1846 from Newtonian predictions of its pull on Uranus." },
+  ];
+  const DEG = Math.PI / 180, J2000 = Date.UTC(2000, 0, 1, 12), DAY = 86400000;
+  const SPEEDS = [0, 1, 7, 30, 120, 365, 1500, 6000]; // days per second
+  const speedLabel = d => d === 0 ? "stopped" : d === 1 ? "1 day per second" : d < 365 ? `${d} days per second` : `${(d / 365.25).toFixed(d < 1000 ? 0 : 1)} years per second`;
+
+  // Article table (works even without WebGL).
+  document.getElementById("data-table").innerHTML = PLANETS.map(p =>
+    `<tr><td>${p.name}</td><td>${p.a.toFixed(3)}</td><td>${p.e.toFixed(4)}</td><td>${p.i.toFixed(2)}</td><td>${p.T}</td><td>${p.R.toLocaleString("en")}</td></tr>`).join("");
+
+  const stage = document.getElementById("stage");
+  if (!window.THREE || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const panel = document.getElementById("panel");
+  if (matchMedia("(max-width: 640px)").matches) panel.open = false;
+
+  // Heliocentric ecliptic position in AU, for a date in ms.
+  function position(p, t) {
+    const d = (t - J2000) / DAY;
+    const n = 360 / (p.T * 365.25);                    // mean motion, deg/day
+    const w = (p.peri - p.node) * DEG;                 // argument of perihelion
+    let M = ((p.L - p.peri + n * d) % 360) * DEG;
+    let E = M;
+    for (let k = 0; k < 8; k++) E -= (E - p.e * Math.sin(E) - M) / (1 - p.e * Math.cos(E));
+    const x = p.a * (Math.cos(E) - p.e), y = p.a * Math.sqrt(1 - p.e * p.e) * Math.sin(E);
+    const O = p.node * DEG, I = p.i * DEG;
+    const cw = Math.cos(w), sw = Math.sin(w), cO = Math.cos(O), sO = Math.sin(O), cI = Math.cos(I), sI = Math.sin(I);
+    return {
+      x: (cw * cO - sw * sO * cI) * x + (-sw * cO - cw * sO * cI) * y,
+      y: (cw * sO + sw * cO * cI) * x + (-sw * sO + cw * cO * cI) * y,
+      z: (sw * sI) * x + (cw * sI) * y,
+      r: p.a * (1 - p.e * Math.cos(E)),
+    };
+  }
+
+  let linear = false;
+  const scaleR = r => linear ? r * 12 : Math.sqrt(r) * 9;
+  // Ecliptic (x, y, z) -> three.js (x, z up, -y)
+  const toScene = (q, v) => { const r = Math.hypot(q.x, q.y, q.z), s = scaleR(r) / (r || 1); return v.set(q.x * s, q.z * s, -q.y * s); };
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05080e);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 5000);
+  camera.position.set(0, 38, 62);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.minDistance = 3;
+  controls.maxDistance = 1200;
+
+  // Star field
+  {
+    const n = 2500, pos = new Float32Array(n * 3);
+    for (let k = 0; k < n; k++) {
+      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, r = 1500 + Math.random() * 500, s = Math.sqrt(1 - u * u);
+      pos.set([r * s * Math.cos(th), r * u, r * s * Math.sin(th)], k * 3);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x9aa7bb, size: 2, sizeAttenuation: false })));
+  }
+
+  // Sun
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(2.2, 48, 32), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
+  sun.userData.name = "Sun";
+  scene.add(sun);
+  const glow = (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d"), grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grd.addColorStop(0, "rgba(255,210,120,.9)"); grd.addColorStop(.3, "rgba(255,170,60,.35)"); grd.addColorStop(1, "rgba(255,150,40,0)");
+    g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthWrite: false, blending: THREE.AdditiveBlending }));
+    s.scale.set(12, 12, 1); return s;
+  })();
+  scene.add(glow);
+  scene.add(new THREE.PointLight(0xffffff, 1.4, 0, 0));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+
+  function makeLabel(text) {
+    const c = document.createElement("canvas"), g = c.getContext("2d");
+    c.width = 256; c.height = 64;
+    g.font = "600 30px system-ui, sans-serif"; g.fillStyle = "#e6ebf1"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(text, 128, 32);
+    const tex = new THREE.CanvasTexture(c);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true, sizeAttenuation: false }));
+    s.scale.set(0.12, 0.03, 1);
+    s.center.set(0.5, -0.6);
+    s.renderOrder = 10;
+    return s;
+  }
+
+  const orbitMat = new THREE.LineBasicMaterial({ color: 0x3a4a63, transparent: true, opacity: 0.8 });
+  const pickables = [sun];
+  const tmp = new THREE.Vector3();
+  for (const p of PLANETS) {
+    const size = 0.28 + 0.13 * Math.sqrt(p.R / 1000);
+    p.mesh = new THREE.Mesh(new THREE.SphereGeometry(size, 32, 24), new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.85 }));
+    p.mesh.userData.planet = p;
+    p.size = size;
+    if (p.ring) {
+      const ring = new THREE.Mesh(new THREE.RingGeometry(size * 1.3, size * 2.3, 64),
+        new THREE.MeshBasicMaterial({ color: 0xcdb98a, side: THREE.DoubleSide, transparent: true, opacity: 0.7 }));
+      ring.rotation.x = Math.PI / 2 - 26.7 * DEG;
+      p.mesh.add(ring);
+    }
+    p.label = makeLabel(p.name);
+    p.mesh.add(p.label);
+    scene.add(p.mesh);
+    pickables.push(p.mesh);
+    p.orbit = new THREE.Line(new THREE.BufferGeometry(), orbitMat);
+    scene.add(p.orbit);
+  }
+
+  function buildOrbits() {
+    for (const p of PLANETS) {
+      const pts = [], steps = 256;
+      for (let k = 0; k <= steps; k++) pts.push(toScene(position(p, J2000 + (k / steps) * p.T * 365.25 * DAY), new THREE.Vector3()));
+      p.orbit.geometry.dispose();
+      p.orbit.geometry = new THREE.BufferGeometry().setFromPoints(pts);
+    }
+  }
+  buildOrbits();
+
+  // UI
+  const $ = id => document.getElementById(id);
+  const dateEl = $("date"), speed = $("speed"), speedOut = $("speed-out"), pauseBtn = $("pause"), focusSel = $("focus");
+  let simTime = Date.now(), paused = reduceMotion;
+  pauseBtn.setAttribute("aria-pressed", String(paused));
+  pauseBtn.textContent = paused ? "Play" : "Pause";
+  const fmtDate = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const syncSpeed = () => { speedOut.textContent = speedLabel(SPEEDS[speed.value]); };
+  speed.addEventListener("input", syncSpeed); syncSpeed();
+  pauseBtn.addEventListener("click", () => {
+    paused = !paused;
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.textContent = paused ? "Play" : "Pause";
+  });
+  $("today").addEventListener("click", () => { simTime = Date.now(); });
+  $("jump").addEventListener("change", e => { if (e.target.value) simTime = Date.parse(e.target.value + "T12:00:00Z"); });
+  $("orbits").addEventListener("change", e => PLANETS.forEach(p => { p.orbit.visible = e.target.checked; }));
+  $("labels").addEventListener("change", e => PLANETS.forEach(p => { p.label.visible = e.target.checked; }));
+  $("linear").addEventListener("change", e => {
+    linear = e.target.checked;
+    buildOrbits();
+    if (!focus) camera.position.multiplyScalar(linear ? 4 : 0.25);
+  });
+
+  focusSel.innerHTML = ['<option value="">Sun (whole system)</option>', ...PLANETS.map((p, k) => `<option value="${k}">${p.name}</option>`)].join("");
+  let focus = null;
+  function setFocus(p) {
+    focus = p;
+    focusSel.value = p ? String(PLANETS.indexOf(p)) : "";
+    if (p) {
+      const off = camera.position.clone().sub(controls.target).setLength(p.size * 14);
+      controls.target.copy(p.mesh.position);
+      camera.position.copy(p.mesh.position).add(off);
+      showInfo(p);
+    } else {
+      controls.target.set(0, 0, 0);
+      camera.position.set(0, 38, 62).multiplyScalar(linear ? 4 : 1);
+      $("info").hidden = true;
+    }
+  }
+  focusSel.addEventListener("change", () => setFocus(focusSel.value === "" ? null : PLANETS[+focusSel.value]));
+
+  let infoPlanet = null;
+  function showInfo(p) {
+    infoPlanet = p;
+    $("info").hidden = false;
+    $("info-name").textContent = p.name;
+    $("info-note").textContent = p.note;
+    updateInfo();
+  }
+  function updateInfo() {
+    if (!infoPlanet || $("info").hidden) return;
+    const p = infoPlanet, q = position(p, simTime);
+    $("info-data").innerHTML = [
+      ["Distance from Sun", `${q.r.toFixed(3)} AU (${(q.r * 149.598).toFixed(1)} million km)`],
+      ["Perihelion / aphelion", `${(p.a * (1 - p.e)).toFixed(3)} / ${(p.a * (1 + p.e)).toFixed(3)} AU`],
+      ["Orbital speed now", `${(29.7847 * Math.sqrt(2 / q.r - 1 / p.a)).toFixed(1)} km/s`],
+      ["Orbital period", p.T < 2 ? `${Math.round(p.T * 365.25)} days` : `${p.T} years`],
+      ["Eccentricity", p.e.toFixed(4)],
+      ["Inclination", `${p.i.toFixed(2)}°`],
+      ["Mean radius", `${p.R.toLocaleString("en")} km`],
+    ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  }
+  $("info-close").addEventListener("click", () => { $("info").hidden = true; });
+  addEventListener("keydown", e => { if (e.key === "Escape") $("info").hidden = true; });
+
+  // Click / tap to select (ignore drags).
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let down = null;
+  renderer.domElement.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener("pointerup", e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    // Generous pick radius: test distance from the ray to each planet.
+    let best = null, bestD = Infinity;
+    for (const p of PLANETS) {
+      const d = ray.ray.distanceToPoint(p.mesh.position), lim = Math.max(p.size * 1.6, camera.position.distanceTo(p.mesh.position) * 0.02);
+      if (d < lim && d < bestD) { best = p; bestD = d; }
+    }
+    if (best) setFocus(best);
+  });
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.fov = w < h ? 62 : 45;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  const clock = new THREE.Clock();
+  let lastText = "", infoTimer = 0;
+  const prevFocusPos = new THREE.Vector3();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.1);
+    if (!paused) simTime += SPEEDS[speed.value] * DAY * dt;
+    simTime = Math.min(Math.max(simTime, Date.UTC(1800, 0, 1)), Date.UTC(2200, 11, 31));
+    if (focus) prevFocusPos.copy(focus.mesh.position);
+    for (const p of PLANETS) {
+      toScene(position(p, simTime), p.mesh.position);
+      p.mesh.rotation.y += dt * 0.5;
+    }
+    if (focus) { // follow the focused planet
+      tmp.copy(focus.mesh.position).sub(prevFocusPos);
+      camera.position.add(tmp); controls.target.add(tmp);
+    }
+    const text = fmtDate(simTime);
+    if (text !== lastText) { dateEl.textContent = text; lastText = text; }
+    if ((infoTimer += dt) > 0.2) { infoTimer = 0; updateInfo(); }
+    controls.update();
+    renderer.render(scene, camera);
+  });
+})();
+</script>
+</body>
+</html>

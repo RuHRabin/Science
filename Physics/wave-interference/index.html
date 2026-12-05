@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wave Interference in 3D: Two-Source Ripple Tank | Science</title>
+<meta name="description" content="An interactive 3D ripple tank. Two point sources send out circular waves that add up into bright and dark fringes. Change the wavelength, the source spacing and the phase to see constructive and destructive interference.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<style>
+  :root {
+    --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
+    --rule: #2c3848; --accent: #8ba6ee;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { position: relative; height: 88svh; min-height: 460px; overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
+         background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .bar > * { pointer-events: auto; }
+  .bar a { text-decoration: none; color: var(--mute); }
+  .bar h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+  .panel { position: absolute; left: 1rem; bottom: 1rem; width: min(20rem, calc(100% - 2rem)); padding: .9rem 1rem;
+           background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(6px); }
+  .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
+  .panel:not([open]) { width: auto; }
+  .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .45rem 0 .15rem; }
+  .panel label.check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; color: var(--ink); }
+  .panel input[type=range] { width: 100%; accent-color: var(--accent); }
+  .panel output { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .panel .row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+  .panel button { font: inherit; font-size: .85rem; color: var(--ink); background: #1a2433;
+           border: 1px solid var(--rule); border-radius: 6px; padding: .3rem .6rem; cursor: pointer; }
+  .panel button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+  .readout { margin: .6rem 0 0; font-size: .85rem; color: var(--mute); }
+  .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
+  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
+  .formula { font-family: Georgia, serif; font-size: 1.1rem; text-align: center; margin: 1rem 0; }
+  .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
+  @media (max-width: 640px) { .hint { display: none; } }
+</style>
+</head>
+<body>
+<section class="stage" id="stage" aria-label="3D water-surface simulation of circular waves from two sources interfering">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Wave Interference</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="lambda">Wavelength &lambda;: <output id="lambda-out"></output></label>
+    <input id="lambda" type="range" min="0.6" max="3" step="0.1" value="1.4">
+    <label for="sep">Source separation d: <output id="sep-out"></output></label>
+    <input id="sep" type="range" min="0" max="8" step="0.2" value="4">
+    <label for="phase">Phase difference: <output id="phase-out"></output></label>
+    <input id="phase" type="range" min="0" max="360" step="15" value="0">
+    <label class="check"><input type="checkbox" id="second" checked> Second source on</label>
+    <label class="check"><input type="checkbox" id="nodal"> Mark nodal lines (no motion)</label>
+    <div class="row">
+      <button id="pause" aria-pressed="false">Pause</button>
+      <button id="top">Top view</button>
+    </div>
+    <p class="readout" id="readout"></p>
+  </details>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A patch of water surface, like a ripple tank in a school lab. Each glowing dot is a source that bobs up and down and sends out circular waves. Where the waves from the two sources meet, they simply add together. This adding is called <strong>superposition</strong>, and the striped pattern it creates is an <strong>interference pattern</strong>.</p>
+
+  <h2>Constructive and destructive interference</h2>
+  <p>Where a crest from one source meets a crest from the other, the water rises twice as high: <strong>constructive interference</strong>. Where a crest meets a trough, they cancel and the water barely moves: <strong>destructive interference</strong>. Tick <em>Mark nodal lines</em> to colour the calm regions. They fan out from between the sources along curved lines (hyperbolas).</p>
+  <p>Whether two waves arrive in step depends on the <strong>path difference</strong>, the difference between the distances to each source. With the sources in phase:</p>
+  <p class="formula">bright (antinodal) lines: path difference = <em>m</em>&lambda; &nbsp;&nbsp;&nbsp; calm (nodal) lines: path difference = (<em>m</em> + &frac12;)&lambda;</p>
+  <p>where <em>m</em> = 0, 1, 2 and so on. Far from the sources this becomes <em>d</em>&nbsp;sin&nbsp;&theta; = <em>m</em>&lambda;, the same equation used for Young's double-slit experiment with light.</p>
+
+  <h2>Things to try</h2>
+  <ul>
+    <li><strong>Shorten the wavelength</strong>: more lines appear and they crowd together.</li>
+    <li><strong>Move the sources apart</strong>: the number of nodal lines is roughly 2<em>d</em>/&lambda;. When <em>d</em> is less than &lambda;/2 there are none at all.</li>
+    <li><strong>Set the phase difference to 180&deg;</strong>: the centre line, which was bright, becomes calm, and the whole pattern shifts.</li>
+    <li><strong>Turn off the second source</strong>: the stripes vanish and you are left with plain circular ripples.</li>
+  </ul>
+
+  <h2>Simplifications</h2>
+  <p>The sources are ideal points that oscillate forever. Each circular wave weakens with distance as 1/&radic;<em>r</em>, which is what conserving energy on a two-dimensional surface requires, but the model ignores friction, reflections from the tank walls and the fact that real water waves of different lengths travel at different speeds (dispersion). The height of the waves is exaggerated so the pattern is easy to see.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>R. P. Feynman, R. B. Leighton and M. Sands, <em>The Feynman Lectures on Physics</em>, Vol. I, chapter 29 &ldquo;Interference&rdquo; (Caltech, free online edition).</li>
+    <li>D. Halliday, R. Resnick and J. Walker, <em>Fundamentals of Physics</em>, chapters on waves and interference.</li>
+    <li>T. Young, &ldquo;On the Theory of Light and Colours&rdquo;, <em>Philosophical Transactions of the Royal Society</em> 92 (1802).</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage");
+  if (!window.THREE || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const panel = document.getElementById("panel");
+  if (matchMedia("(max-width: 640px)").matches) panel.open = false;
+  const $ = id => document.getElementById(id);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b1018);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+  camera.position.set(0, 20, 24);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.maxPolarAngle = Math.PI * 0.49;
+  controls.minDistance = 6;
+  controls.maxDistance = 80;
+
+  scene.add(new THREE.HemisphereLight(0xbcd4ff, 0x10141c, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 0.8);
+  key.position.set(-6, 12, 8);
+  scene.add(key);
+
+  // Water surface: a grid whose heights are recomputed on the CPU each frame.
+  const SIZE = 24, SEG = 150;
+  const geo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  const N = pos.count;
+  const colors = new Float32Array(N * 3);
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  const surface = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 60, specular: 0x334455, side: THREE.DoubleSide }));
+  scene.add(surface);
+
+  // Tank rim
+  const rim = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(SIZE, 1.6, SIZE)), new THREE.LineBasicMaterial({ color: 0x2c3848 }));
+  rim.position.y = -0.4;
+  scene.add(rim);
+
+  // Sources
+  const srcGeo = new THREE.SphereGeometry(0.22, 24, 16);
+  const srcA = new THREE.Mesh(srcGeo, new THREE.MeshBasicMaterial({ color: 0xffd27a }));
+  const srcB = new THREE.Mesh(srcGeo, new THREE.MeshBasicMaterial({ color: 0xffd27a }));
+  scene.add(srcA, srcB);
+
+  const lambda = $("lambda"), sep = $("sep"), phase = $("phase"), second = $("second"), nodal = $("nodal");
+  let paused = reduceMotion, t = 0;
+  const pauseBtn = $("pause");
+  const syncPause = () => { pauseBtn.setAttribute("aria-pressed", String(paused)); pauseBtn.textContent = paused ? "Play" : "Pause"; };
+  syncPause();
+  pauseBtn.addEventListener("click", () => { paused = !paused; syncPause(); });
+  $("top").addEventListener("click", () => { camera.position.set(0, 34, 0.01); controls.target.set(0, 0, 0); });
+
+  function syncLabels() {
+    const L = +lambda.value, d = +sep.value;
+    $("lambda-out").textContent = L.toFixed(1);
+    $("sep-out").textContent = `${d.toFixed(1)} (${(d / L).toFixed(1)} λ)`;
+    $("phase-out").textContent = `${phase.value}°`;
+    // Count nodal lines: a path difference of (m + 1/2 + phi/2pi) * lambda must lie strictly between -d and d.
+    let count = 0;
+    if (second.checked && d > 0) {
+      const phi = +phase.value / 360;
+      for (let m = -50; m <= 50; m++) { const pd = (m + 0.5 + phi) * L; if (Math.abs(pd) < d) count++; }
+    }
+    $("readout").textContent = second.checked
+      ? `${count} nodal line${count === 1 ? "" : "s"} in the pattern. Calm where the path difference is (m + ½)λ${+phase.value ? ", shifted by the phase difference" : ""}.`
+      : "One source: plain circular waves, no interference.";
+  }
+  [lambda, sep, phase, second].forEach(el => el.addEventListener("input", syncLabels));
+  syncLabels();
+
+  const AMP = 0.55, SPEED = 2.2; // wave speed in scene units per second
+  const deep = new THREE.Color(0x0e3a6b), crest = new THREE.Color(0x9fd8ff), calm = new THREE.Color(0xd99acb), c = new THREE.Color();
+
+  function update() {
+    const L = +lambda.value, k = 2 * Math.PI / L, w = k * SPEED, d = +sep.value, phi = (+phase.value) * Math.PI / 180;
+    const two = second.checked;
+    const ax = two ? -d / 2 : 0, bx = d / 2;
+    srcA.position.set(ax, 0.25, 0);
+    srcB.position.set(bx, 0.25, 0);
+    srcB.visible = two;
+    for (let i = 0; i < N; i++) {
+      const x = pos.getX(i), z = pos.getZ(i);
+      const r1 = Math.hypot(x - ax, z), r2 = Math.hypot(x - bx, z);
+      // Complex amplitude of each wave; 1/sqrt(r) spreading, softened near the source.
+      const a1 = 1 / Math.sqrt(1 + r1), p1 = k * r1;
+      let re = a1 * Math.cos(p1), im = a1 * Math.sin(p1), sum = a1;
+      if (two) { const a2 = 1 / Math.sqrt(1 + r2), p2 = k * r2 - phi; re += a2 * Math.cos(p2); im += a2 * Math.sin(p2); sum += a2; }
+      // Height at time t is the real part of A * e^{-i w t}.
+      const h = AMP * 2 * (re * Math.cos(w * t) + im * Math.sin(w * t));
+      pos.setY(i, h);
+      const env = Math.hypot(re, im) / sum; // 0 = fully cancelled, 1 = fully reinforced
+      c.copy(deep).lerp(crest, Math.min(1, Math.max(0, 0.5 + h / (AMP * 2.2))));
+      if (nodal.checked && two && env < 0.18) c.lerp(calm, 0.85);
+      colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
+    }
+    pos.needsUpdate = true;
+    geo.attributes.color.needsUpdate = true;
+    geo.computeVertexNormals();
+    const bob = AMP * 0.6 * Math.sin(-w * t);
+    srcA.position.y = 0.25 + bob;
+    srcB.position.y = 0.25 + Math.sin(-w * t + phi) * AMP * 0.6;
+  }
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.fov = w < h ? 62 : 45;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  const clock = new THREE.Clock();
+  let dirty = true;
+  [lambda, sep, phase, second, nodal].forEach(el => el.addEventListener("input", () => { dirty = true; }));
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (!paused) { t += dt; dirty = true; }
+    if (dirty) { update(); dirty = false; }
+    controls.update();
+    renderer.render(scene, camera);
+  });
+})();
+</script>
+</body>
+</html>
