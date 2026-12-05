@@ -116,7 +116,8 @@ Science/
 ├── style.css                   # Shared style for the contents and subject pages
 ├── 404.html                    # "Page not found" page for GitHub Pages
 ├── assets/
-│   ├── favicon.svg             # Site icon
+│   ├── favicon.ico             # Site icon (16–256 px)
+│   ├── favicon.webp            # Site icon (192 px, high resolution)
 │   ├── theme.js                # Theme picker: Auto, Paper, Night, Blueprint, Chalkboard
 │   └── number-art.js           # Generative number art used by the home page and Art/
 ├── templates/
