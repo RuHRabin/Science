@@ -305,12 +305,14 @@ Science/
 ├── style.css                   # Shared styles and the five colour themes
 ├── 404.html                    # "Page not found" page
 ├── llms.txt                    # Plain-text project summary for AI assistants and search
+├── sitemap.xml                 # Every public page and its share image, for search engines
 ├── CITATION.cff                # Citation metadata ("Cite this repository" on GitHub)
 ├── assets/
 │   ├── favicon.ico, favicon.webp
 │   ├── theme.js                # Theme picker
 │   ├── number-art.js           # Generative art engine (home page and Art/)
-│   └── preview/                # README preview images (.webp)
+│   ├── preview/                # README preview images (.webp)
+│   └── og/                     # Link-sharing images (1200×630 .jpg) and the GitHub social preview (.png)
 ├── templates/
 │   └── module-template.html    # Starter file for a new 3D module
 ├── Physics/                    # solar-system/, wave-interference/
@@ -331,7 +333,7 @@ Each subject folder has an `index.html` that lists its modules and a `README.md`
 - [x] An article with sources and simplifications for every module
 - [x] Colour themes and the Number Art gallery
 - [x] Mobile-friendly controls and reduced-motion support
-- [ ] Social preview image and per-module Open Graph images
+- [x] Sitemap, link-sharing images for every page and a GitHub social preview
 - [ ] Optional offline mode with bundled libraries
 - [ ] Translations of the articles
 - [ ] More modules: electric and magnetic fields, atomic orbitals, DNA, the pendulum and chaos, fractals
