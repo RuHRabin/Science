@@ -152,4 +152,4 @@ By submitting a contribution, you agree that it is released under the project's 
 
 ## Questions?
 
-Open a [discussion or issue](https://github.com/RuHRabin/Science/issues), or visit [rabin.ruhrbin.site](https://rabin.ruhrbin.site). Thank you for helping make science easier to see.
+Open a [discussion or issue](https://github.com/RuHRabin/Science/issues), or visit [ruhrbin.site](https://ruhrbin.site). Thank you for helping make science easier to see.
