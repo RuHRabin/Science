@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Five Platonic Solids in 3D: Duals and Euler's Formula | Science</title>
+<meta name="description" content="Rotate the five Platonic solids in 3D. Count their vertices, edges and faces, check Euler's formula V − E + F = 2, explode the faces, and overlay each solid's dual. Learn why there are exactly five.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<style>
+  :root {
+    --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
+    --rule: #2c3848; --accent: #d99acb;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { position: relative; height: 88svh; min-height: 480px; overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
+         background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .bar > * { pointer-events: auto; }
+  .bar a { text-decoration: none; color: var(--mute); }
+  .bar h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+  .panel { position: absolute; left: 1rem; bottom: 1rem; width: min(20rem, calc(100% - 2rem)); padding: .9rem 1rem;
+           background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(6px); }
+  .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
+  .panel:not([open]) { width: auto; }
+  .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .45rem 0 .15rem; }
+  .panel label.check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; color: var(--ink); }
+  .panel input[type=range] { width: 100%; accent-color: var(--accent); }
+  .panel output { color: var(--ink); }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; margin-top: .5rem; }
+  .tabs button { font: inherit; font-size: .78rem; color: var(--mute); background: #1a2433; border: 1px solid var(--rule); border-radius: 6px; padding: .35rem .1rem; cursor: pointer; }
+  .tabs button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); }
+  .card { position: absolute; right: 1rem; top: 3.5rem; width: min(19rem, calc(100% - 2rem)); padding: .9rem 1rem;
+          background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
+  .card h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; margin: 0; font-size: .88rem; }
+  .card dt { color: var(--mute); }
+  .card dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .euler { margin: .6rem 0 0; padding: .4rem .6rem; border-radius: 6px; background: #1a2433; font-variant-numeric: tabular-nums; text-align: center; }
+  .euler b { color: var(--accent); }
+  .card p { font-size: .88rem; color: var(--mute); margin: .6rem 0 0; }
+  .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
+  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
+  .article table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .article th, .article td { border-bottom: 1px solid var(--rule); padding: .35rem .5rem; text-align: left; }
+  .scroll { overflow-x: auto; }
+  .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
+  @media (max-width: 640px) {
+    .hint { display: none; }
+    .card { top: auto; bottom: 4.2rem; left: 1rem; right: auto; width: auto; padding: .5rem .8rem; }
+    .card h2 { font-size: 1rem; margin: 0; }
+    .card dl, .card p { display: none; }
+    .euler { margin-top: .3rem; font-size: .85rem; }
+    .panel[open] ~ .card { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="stage" id="stage" aria-label="3D model of the selected Platonic solid">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Platonic Solids</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Solid" id="tabs"></div>
+    <label for="explode">Explode faces: <output id="explode-out"></output></label>
+    <input id="explode" type="range" min="0" max="1" step="0.02" value="0">
+    <label for="opacity">Face opacity: <output id="opacity-out"></output></label>
+    <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.9">
+    <label class="check"><input type="checkbox" id="vertices" checked> Mark vertices</label>
+    <label class="check"><input type="checkbox" id="dual"> Overlay the dual solid</label>
+    <label class="check"><input type="checkbox" id="spin" checked> Slow spin</label>
+  </details>
+  <aside class="card" id="card" aria-live="polite">
+    <h2 id="c-name"></h2>
+    <dl id="c-data"></dl>
+    <div class="euler" id="euler"></div>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; keys 1&ndash;5 switch solid &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A <strong>Platonic solid</strong> is a convex shape where every face is the same regular polygon and the same number of faces meet at every corner. There are exactly five: the tetrahedron, cube, octahedron, dodecahedron and icosahedron. They are named after Plato, who linked them to the classical elements around 360 BCE, and Euclid's <em>Elements</em> ends by constructing all five and proving there are no more.</p>
+
+  <h2>Why there are only five</h2>
+  <p>At each corner at least three faces must meet, and their angles must add up to <strong>less than 360&deg;</strong>, otherwise the corner would lie flat instead of folding into a point.</p>
+  <ul>
+    <li><strong>Triangles</strong> have 60&deg; corners. Three, four or five can meet (180&deg;, 240&deg;, 300&deg;): tetrahedron, octahedron, icosahedron. Six would make 360&deg;, a flat sheet.</li>
+    <li><strong>Squares</strong> have 90&deg; corners. Only three fit (270&deg;): the cube.</li>
+    <li><strong>Pentagons</strong> have 108&deg; corners. Only three fit (324&deg;): the dodecahedron.</li>
+    <li><strong>Hexagons</strong> already reach 3 &times; 120&deg; = 360&deg;, so no polygon with six or more sides works.</li>
+  </ul>
+  <p>That is the whole proof: five cases, and no others are possible.</p>
+
+  <h2>Euler's formula</h2>
+  <p>Count the vertices <em>V</em>, edges <em>E</em> and faces <em>F</em> of any of these solids and you always get <strong><em>V</em> &minus; <em>E</em> + <em>F</em> = 2</strong>. Leonhard Euler noticed this in 1750, and it holds for every convex polyhedron, not just the regular ones. The number 2 is a <em>topological</em> fact about the sphere: stretch or bend the solid as you like and it does not change. The counts in the panel are computed by the page from the 3D model itself.</p>
+
+  <h2>Duals</h2>
+  <p>Put a new vertex at the centre of every face and join neighbouring ones. The result is the <strong>dual</strong> solid. Faces and vertices swap, while the number of edges stays the same. The cube and octahedron are duals of each other, as are the dodecahedron and icosahedron, and the tetrahedron is its own dual. Tick <em>Overlay the dual solid</em>: the dual is scaled so that each of its edges crosses an edge of the original at a right angle.</p>
+
+  <h2>Where they show up</h2>
+  <p>Many viruses build their shells as icosahedra. Methane and many silicate minerals are tetrahedral. Pyrite forms near-perfect cubes, and fluorite forms octahedra. Gaming dice use all five shapes as the d4, d6, d8, d12 and d20.</p>
+
+  <h2>Data</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Solid</th><th scope="col">Faces</th><th scope="col">V</th><th scope="col">E</th><th scope="col">F</th><th scope="col">Faces per vertex</th><th scope="col">Dihedral angle</th><th scope="col">Dual</th></tr></thead>
+    <tbody id="data-table"></tbody>
+  </table></div>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Euclid, <em>Elements</em>, Book XIII (propositions 13&ndash;18 and the closing remark on why there are only five).</li>
+    <li>H. S. M. Coxeter, <em>Regular Polytopes</em>, 3rd edition, Dover (1973), chapter 1.</li>
+    <li>D. S. Richeson, <em>Euler's Gem: The Polyhedron Formula and the Birth of Topology</em>, Princeton University Press (2008).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+(() => {
+  "use strict";
+  const PHI = (1 + Math.sqrt(5)) / 2, IP = 1 / PHI;
+  const cyc = ([a, b, c]) => [[a, b, c], [b, c, a], [c, a, b]];
+  const signs = (p) => { // all sign combinations of the non-zero coordinates
+    let out = [[]];
+    for (const c of p) out = out.flatMap(o => c === 0 ? [[...o, 0]] : [[...o, c], [...o, -c]]);
+    return out;
+  };
+  const SOLIDS = [
+    { name: "Tetrahedron", face: "Equilateral triangle", color: 0xf28b74, verts: [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]],
+      note: "The simplest solid: four triangles, three at each corner. Plato's element: fire." },
+    { name: "Cube", face: "Square", color: 0xf4c25b, verts: signs([1, 1, 1]),
+      note: "Six squares, three at each corner. The only Platonic solid that fills space with no gaps. Plato's element: earth." },
+    { name: "Octahedron", face: "Equilateral triangle", color: 0x86cfa3, verts: [[1, 0, 0], [0, 1, 0], [0, 0, 1]].flatMap(signs),
+      note: "Eight triangles, four at each corner. Two square pyramids joined base to base. Plato's element: air." },
+    { name: "Dodecahedron", face: "Regular pentagon", color: 0x86aee6, verts: [...signs([1, 1, 1]), ...cyc([0, IP, PHI]).flatMap(signs)],
+      note: "Twelve pentagons, three at each corner. Plato associated it with the heavens." },
+    { name: "Icosahedron", face: "Equilateral triangle", color: 0xd99acb, verts: cyc([0, 1, PHI]).flatMap(signs),
+      note: "Twenty triangles, five at each corner. The most nearly round of the five. Plato's element: water." },
+  ];
+
+  // --- Small exact convex-hull for a handful of points: find every face plane and its polygon. ---
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const unit = a => { const l = Math.hypot(...a); return a.map(c => c / l); };
+  function hull(points) {
+    const P = points.map(unit), faces = [], seen = new Set(), eps = 1e-6;
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) for (let k = j + 1; k < P.length; k++) {
+      let n = cross(sub(P[j], P[i]), sub(P[k], P[i]));
+      if (Math.hypot(...n) < eps) continue;
+      n = unit(n);
+      let d = dot(n, P[i]);
+      if (d < 0) { n = n.map(c => -c); d = -d; }
+      if (P.some(p => dot(n, p) > d + eps)) continue; // not a supporting plane
+      const idx = P.map((p, q) => Math.abs(dot(n, p) - d) < eps ? q : -1).filter(q => q >= 0);
+      const keyStr = idx.join(",");
+      if (seen.has(keyStr)) continue;
+      seen.add(keyStr);
+      // Order the polygon's vertices counter-clockwise around the outward normal.
+      const c = [0, 1, 2].map(a => idx.reduce((s, q) => s + P[q][a], 0) / idx.length);
+      const u = unit(sub(P[idx[0]], c)), w = cross(n, u);
+      idx.sort((a, b) => Math.atan2(dot(sub(P[a], c), w), dot(sub(P[a], c), u)) - Math.atan2(dot(sub(P[b], c), w), dot(sub(P[b], c), u)));
+      faces.push({ idx, normal: n, centre: c, dist: d });
+    }
+    const edges = new Set();
+    faces.forEach(f => f.idx.forEach((a, t) => { const b = f.idx[(t + 1) % f.idx.length]; edges.add(a < b ? `${a}-${b}` : `${b}-${a}`); }));
+    return { P, faces, edges: [...edges].map(e => e.split("-").map(Number)) };
+  }
+
+  SOLIDS.forEach(S => {
+    S.h = hull(S.verts);
+    const f = S.h.faces[0];
+    S.V = S.h.P.length; S.E = S.h.edges.length; S.F = S.h.faces.length;
+    S.perVertex = (2 * S.E) / S.V;
+    // Dihedral angle between two faces that share an edge.
+    const [a, b] = S.h.edges[0];
+    const two = S.h.faces.filter(g => g.idx.includes(a) && g.idx.includes(b));
+    S.dihedral = 180 - Math.acos(Math.min(1, dot(two[0].normal, two[1].normal))) * 180 / Math.PI;
+    S.inradius = f.dist;
+    const m = S.h.P[a].map((c, i) => (c + S.h.P[b][i]) / 2);
+    S.midradius = Math.hypot(...m);
+  });
+  SOLIDS.forEach(S => { S.dual = SOLIDS.find(T => T.V === S.F && T.F === S.V); });
+
+  document.getElementById("data-table").innerHTML = SOLIDS.map(S =>
+    `<tr><td>${S.name}</td><td>${S.face}</td><td>${S.V}</td><td>${S.E}</td><td>${S.F}</td><td>${S.perVertex}</td><td>${S.dihedral.toFixed(2)}°</td><td>${S.dual.name}</td></tr>`).join("");
+
+  const stage = document.getElementById("stage");
+  if (!window.THREE || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const panel = document.getElementById("panel");
+  if (matchMedia("(max-width: 640px)").matches) panel.open = false;
+  const $ = id => document.getElementById(id);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b1018);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(2.2, 1.6, 3.6);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.minDistance = 2;
+  controls.maxDistance = 15;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2230, 0.6));
+  const key = new THREE.DirectionalLight(0xffffff, 0.8);
+  key.position.set(3, 5, 4);
+  camera.add(key);
+  scene.add(camera);
+
+  const group = new THREE.Group();
+  scene.add(group);
+  const dotGeo = new THREE.SphereGeometry(0.045, 16, 12);
+
+  function polyMeshes(S, radius, color, opacity, explode, lineColor) {
+    const g = new THREE.Group();
+    const faceMat = new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.05, transparent: opacity < 1, opacity, side: THREE.DoubleSide, depthWrite: opacity >= 1, flatShading: true });
+    const lineMat = new THREE.LineBasicMaterial({ color: lineColor });
+    S.h.faces.forEach(f => {
+      const off = f.normal.map(c => c * explode * 0.6);
+      const pts = f.idx.map(q => S.h.P[q].map((c, i) => c * radius + off[i]));
+      const pos = [];
+      for (let t = 1; t < pts.length - 1; t++) pos.push(...pts[0], ...pts[t], ...pts[t + 1]);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      geo.computeVertexNormals();
+      if (opacity > 0) g.add(new THREE.Mesh(geo, faceMat));
+      const outline = new THREE.BufferGeometry().setFromPoints([...pts, pts[0]].map(p => new THREE.Vector3(...p)));
+      g.add(new THREE.Line(outline, lineMat));
+    });
+    return g;
+  }
+
+  let current = 4;
+  const tabs = $("tabs");
+  tabs.innerHTML = SOLIDS.map((S, i) => `<button data-i="${i}" aria-pressed="false" title="${S.name}">${["Tetra", "Cube", "Octa", "Dodeca", "Icosa"][i]}</button>`).join("");
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { current = +b.dataset.i; build(); } });
+  addEventListener("keydown", e => {
+    if (e.target.closest("input, select, textarea")) return;
+    if (e.key >= "1" && e.key <= "5") { current = +e.key - 1; build(); }
+  });
+
+  function build() {
+    group.traverse(o => { if (o.geometry && o.geometry !== dotGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+    group.clear();
+    const S = SOLIDS[current], ex = +$("explode").value, op = +$("opacity").value;
+    $("explode-out").textContent = ex ? `${Math.round(ex * 100)}%` : "off";
+    $("opacity-out").textContent = `${Math.round(op * 100)}%`;
+    [...tabs.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === current)));
+    group.add(polyMeshes(S, 1, S.color, op, ex, 0xe6ebf1));
+    if ($("vertices").checked && ex === 0) {
+      const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      S.h.P.forEach(p => { const d = new THREE.Mesh(dotGeo, mat); d.position.set(...p); group.add(d); });
+    }
+    if ($("dual").checked) {
+      // Reciprocal with respect to the midsphere: dual vertices at distance midradius² / inradius.
+      const D = S.dual, rDual = (S.midradius ** 2) / S.inradius;
+      // Use this solid's own face normals as the dual's vertex directions so the two line up exactly.
+      const dualHull = hull(S.h.faces.map(f => f.normal));
+      const fake = { h: dualHull };
+      group.add(polyMeshes(fake, rDual, D.color, Math.min(op, 0.35), 0, 0xffd27a));
+    }
+    $("c-name").textContent = S.name;
+    $("c-data").innerHTML = [
+      ["Faces", `${S.F} × ${S.face.toLowerCase()}`],
+      ["Faces at each vertex", S.perVertex],
+      ["Angle sum at a vertex", `${S.perVertex * (180 - 360 / S.h.faces[0].idx.length)}° (gap ${360 - S.perVertex * (180 - 360 / S.h.faces[0].idx.length)}°)`],
+      ["Dihedral angle", `${S.dihedral.toFixed(2)}°`],
+      ["Dual", S.dual.name + (S.dual === S ? " (self-dual)" : "")],
+    ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+    $("euler").innerHTML = `V − E + F = <b>${S.V}</b> − <b>${S.E}</b> + <b>${S.F}</b> = <b>${S.V - S.E + S.F}</b>`;
+    $("c-note").textContent = S.note;
+  }
+  ["explode", "opacity", "vertices", "dual"].forEach(id => $(id).addEventListener("input", build));
+  const spin = $("spin");
+  if (reduceMotion) spin.checked = false;
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.fov = w < h ? 58 : 40;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  build();
+
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (spin.checked) { group.rotation.y += dt * 0.3; group.rotation.x += dt * 0.08; }
+    controls.update();
+    renderer.render(scene, camera);
+  });
+})();
+</script>
+</body>
+</html>
