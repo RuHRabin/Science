@@ -58,8 +58,14 @@ The repository is organised by subject. Put new work in the folder that fits bes
 
 ```text
 Science/
-├── index.html           # Book-style index of all modules and articles
+├── index.html                  # Book-style contents page
+├── style.css                   # Shared style for contents and subject pages
+├── assets/                     # Shared images such as the favicon
+├── templates/
+│   └── module-template.html    # Copy this to start a new module
 ├── Physics/
+│   ├── index.html              # Lists the Physics modules
+│   └── <module-name>/index.html
 ├── Chemistry/
 ├── Math/
 ├── CONTRIBUTING.md
@@ -67,6 +73,14 @@ Science/
 ├── LICENSE
 └── README.md
 ```
+
+### Adding a new module
+
+1. Copy `templates/module-template.html` to `<Subject>/<module-name>/index.html`. Use a lowercase, hyphenated folder name.
+2. Replace every `TODO` in the copy: title, meta description, accent colour, scene code and article.
+3. Add an entry to `<Subject>/index.html`, and to `<Subject>/README.md` if the subject has one.
+4. Update the entry count for that subject on the root `index.html`.
+5. Serve the repository locally and check the module on a desktop and a phone-sized viewport.
 
 Keep a module and its article together in the same folder so the visual and the explanation stay in sync.
 

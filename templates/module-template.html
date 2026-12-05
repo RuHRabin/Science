@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  Module template for the Science repository.
+
+  1. Copy this file to <Subject>/<module-name>/index.html (lowercase, hyphenated folder name).
+  2. Replace every TODO below: title, description, accent colour, back link, scene and article.
+  3. List the module on <Subject>/index.html and in <Subject>/README.md.
+  See CONTRIBUTING.md for the full checklist.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TODO Module name | Science</title>
+<meta name="description" content="TODO One sentence that says what the reader can explore.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<style>
+  :root {
+    --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
+    --rule: #2c3848; --accent: #8ba6ee; /* TODO: physics #8ba6ee, chemistry #6fd0bd, math #d99acb */
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { position: relative; height: 88svh; min-height: 420px; overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
+         background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .bar > * { pointer-events: auto; }
+  .bar a { text-decoration: none; color: var(--mute); }
+  .bar h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+  .panel { position: absolute; left: 1rem; bottom: 1rem; width: min(20rem, calc(100% - 2rem)); padding: .9rem 1rem;
+           background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(6px); }
+  .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .5rem 0 .2rem; }
+  .panel input[type=range] { width: 100%; accent-color: var(--accent); }
+  .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); }
+  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
+  .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
+  @media (max-width: 640px) { .hint { display: none; } }
+</style>
+</head>
+<body>
+<section class="stage" id="stage" aria-label="TODO Short description of the 3D scene">
+  <header class="bar">
+    <a href="../">&larr; TODO Subject</a>
+    <h1>TODO Module name</h1>
+  </header>
+  <div class="panel" role="group" aria-label="Controls">
+    <label for="speed">Speed</label>
+    <input id="speed" type="range" min="0" max="2" step="0.1" value="1">
+  </div>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>TODO A short summary of the science, written for a curious general reader.</p>
+  <h2>Simplifications</h2>
+  <p>TODO Say what the model leaves out or exaggerates.</p>
+  <h2>Sources</h2>
+  <ul><li>TODO A reputable source (IUPAC, NIST, NASA, a textbook or a peer-reviewed paper).</li></ul>
+  <p><a href="../">Back to TODO Subject</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage");
+  if (!window.THREE || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.prepend(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b1018);
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 1000);
+  camera.position.set(0, 2, 6);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9);
+  sun.position.set(3, 5, 4);
+  scene.add(sun);
+
+  // TODO: build your scene here.
+  const mesh = new THREE.Mesh(new THREE.TorusKnotGeometry(1, 0.3, 160, 24), new THREE.MeshStandardMaterial({ color: 0x8ba6ee }));
+  scene.add(mesh);
+
+  const speed = document.getElementById("speed");
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  // Time-based animation: same speed on 60 Hz and 120 Hz screens.
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (!reduceMotion) mesh.rotation.y += dt * Number(speed.value);
+    controls.update();
+    renderer.render(scene, camera);
+  });
+})();
+</script>
+</body>
+</html>
