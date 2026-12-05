@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Molecular Shapes in 3D: VSEPR Geometry Viewer | Science</title>
+<meta name="description" content="Rotate eleven molecules in 3D, from water and methane to sulfur hexafluoride and benzene. See bond angles, bond lengths, lone pairs and polarity, in ball-and-stick or space-filling style, and learn how VSEPR theory predicts each shape.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<style>
+  :root {
+    --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
+    --rule: #2c3848; --accent: #6fd0bd;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { position: relative; height: 88svh; min-height: 480px; overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
+         background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .bar > * { pointer-events: auto; }
+  .bar a { text-decoration: none; color: var(--mute); }
+  .bar h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+  .panel { position: absolute; left: 1rem; bottom: 1rem; width: min(20rem, calc(100% - 2rem)); padding: .9rem 1rem;
+           background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(6px); }
+  .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
+  .panel:not([open]) { width: auto; }
+  .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .45rem 0 .15rem; }
+  .panel label.check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; color: var(--ink); }
+  .panel select { width: 100%; font: inherit; font-size: .9rem; color: var(--ink); background: #1a2433; border: 1px solid var(--rule); border-radius: 6px; padding: .3rem .4rem; }
+  .seg { display: flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin-top: .5rem; }
+  .seg button { flex: 1; font: inherit; font-size: .85rem; color: var(--mute); background: #1a2433; border: 0; padding: .35rem .5rem; cursor: pointer; }
+  .seg button[aria-pressed=true] { background: #23384a; color: var(--accent); }
+  .card { position: absolute; right: 1rem; top: 3.5rem; width: min(19rem, calc(100% - 2rem)); padding: .9rem 1rem;
+          background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
+  .card h2 { margin: 0; font-size: 1.2rem; }
+  .card .formula { color: var(--accent); font-size: 1.05rem; margin: 0 0 .5rem; }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; margin: 0; font-size: .88rem; }
+  .card dt { color: var(--mute); }
+  .card dd { margin: 0; }
+  .card p { font-size: .88rem; color: var(--mute); margin: .6rem 0 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin-top: .6rem; font-size: .8rem; color: var(--mute); }
+  .legend span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; background: var(--c); }
+  .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
+  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
+  .article table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  .article th, .article td { border-bottom: 1px solid var(--rule); padding: .35rem .5rem; text-align: left; }
+  .scroll { overflow-x: auto; }
+  .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
+  @media (max-width: 640px) {
+    .hint { display: none; }
+    .card { top: auto; bottom: 4.2rem; left: 1rem; right: auto; width: auto; padding: .5rem .8rem; }
+    .card h2 { font-size: 1rem; }
+    .card dl, .card p, .legend { display: none; }
+    .panel[open] ~ .card { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="stage" id="stage" aria-label="3D model of the selected molecule">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Molecular Shapes</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="mol">Molecule</label>
+    <select id="mol"></select>
+    <div class="seg" role="group" aria-label="Display style">
+      <button id="style-ball" aria-pressed="true">Ball and stick</button>
+      <button id="style-fill" aria-pressed="false">Space-filling</button>
+    </div>
+    <label class="check"><input type="checkbox" id="lone" checked> Show lone pairs</label>
+    <label class="check"><input type="checkbox" id="labels" checked> Show atom labels</label>
+    <label class="check"><input type="checkbox" id="spin" checked> Slow spin</label>
+  </details>
+  <aside class="card" id="card" aria-live="polite">
+    <h2 id="c-name"></h2>
+    <p class="formula" id="c-formula"></p>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+    <div class="legend" id="legend"></div>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Real molecules are three-dimensional. Their shape decides how they pack, how they react, and whether they are polar, which is why water is a liquid that dissolves salt while carbon dioxide is a gas. This viewer shows eleven small molecules built from measured bond lengths and bond angles. Pick one from the list and rotate it.</p>
+  <p>Atoms use the common <strong>CPK colours</strong>: white for hydrogen, grey for carbon, blue for nitrogen, red for oxygen, green for fluorine and chlorine, yellow for sulfur, orange for phosphorus. Double and triple bonds are drawn as two or three sticks.</p>
+
+  <h2>VSEPR: why molecules have the shapes they do</h2>
+  <p><strong>Valence Shell Electron Pair Repulsion</strong> (VSEPR) theory starts from a simple idea: the groups of electrons around a central atom (bonds and lone pairs) repel each other, so they spread out as far apart as possible.</p>
+  <ul>
+    <li>Two groups point in opposite directions: <strong>linear</strong>, 180&deg; (CO<sub>2</sub>, C<sub>2</sub>H<sub>2</sub>).</li>
+    <li>Three groups lie in a plane: <strong>trigonal planar</strong>, 120&deg; (BF<sub>3</sub>).</li>
+    <li>Four groups point to the corners of a tetrahedron: 109.5&deg; (CH<sub>4</sub>).</li>
+    <li>Five groups form a <strong>trigonal bipyramid</strong> (PCl<sub>5</sub>); six form an <strong>octahedron</strong> (SF<sub>6</sub>).</li>
+  </ul>
+  <p><strong>Lone pairs</strong> count as groups too, but we name the shape only by where the atoms are. Water has four groups around oxygen (two bonds, two lone pairs), so it is built on a tetrahedron but the atoms form a <strong>bent</strong> shape. Lone pairs push harder than bonding pairs, squeezing the H&ndash;O&ndash;H angle from 109.5&deg; to 104.5&deg;. Ammonia, with one lone pair, closes to 107&deg;. Turn on <em>Show lone pairs</em> to see them as translucent lobes.</p>
+
+  <h2>Polarity</h2>
+  <p>A bond between atoms of different electronegativity is polar. Whether the whole molecule is polar depends on the shape. In CO<sub>2</sub> the two polar C=O bonds point in exactly opposite directions and cancel. In water the two O&ndash;H bonds are at an angle, so they add up to a net <strong>dipole moment</strong> of 1.85 debye. That dipole is why water is such a good solvent.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Atoms are drawn as hard spheres. Ball-and-stick shrinks them to show bonds; space-filling uses van der Waals radii to show the space a molecule takes up.</li>
+    <li>Lone pairs are drawn as lobes to show direction only. Electrons are really spread out in orbitals.</li>
+    <li>Atoms in a real molecule vibrate constantly. The model shows the average (equilibrium) geometry.</li>
+    <li>Benzene's six C&ndash;C bonds are identical, between single and double. The model draws them with one full stick and one thin stick to show this bond order of 1.5.</li>
+  </ul>
+
+  <h2>Data used</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Molecule</th><th scope="col">Shape</th><th scope="col">Bond length</th><th scope="col">Bond angle</th><th scope="col">Dipole (D)</th></tr></thead>
+    <tbody id="data-table"></tbody>
+  </table></div>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), experimental geometries and dipole moments.</li>
+    <li>CRC Handbook of Chemistry and Physics, &ldquo;Bond lengths and angles in gas-phase molecules&rdquo; and &ldquo;Dipole moments&rdquo;.</li>
+    <li>R. J. Gillespie and R. S. Nyholm, &ldquo;Inorganic stereochemistry&rdquo;, <em>Quarterly Reviews, Chemical Society</em> 11 (1957), the original VSEPR paper.</li>
+    <li>A. Bondi, &ldquo;van der Waals Volumes and Radii&rdquo;, <em>J. Phys. Chem.</em> 68 (1964), for space-filling radii.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+(() => {
+  "use strict";
+  // Element data: CPK/Jmol colour, ball radius (Å, for ball-and-stick), van der Waals radius (Å, Bondi).
+  const EL = {
+    H:  { name: "Hydrogen",   color: "#ffffff", ball: 0.25, vdw: 1.20 },
+    B:  { name: "Boron",      color: "#ffb5b5", ball: 0.38, vdw: 1.92 },
+    C:  { name: "Carbon",     color: "#909090", ball: 0.38, vdw: 1.70 },
+    N:  { name: "Nitrogen",   color: "#3050f8", ball: 0.38, vdw: 1.55 },
+    O:  { name: "Oxygen",     color: "#ff0d0d", ball: 0.38, vdw: 1.52 },
+    F:  { name: "Fluorine",   color: "#90e050", ball: 0.34, vdw: 1.47 },
+    P:  { name: "Phosphorus", color: "#ff8000", ball: 0.45, vdw: 1.80 },
+    S:  { name: "Sulfur",     color: "#ffff30", ball: 0.45, vdw: 1.80 },
+    Cl: { name: "Chlorine",   color: "#1ff01f", ball: 0.42, vdw: 1.75 },
+    Xe: { name: "Xenon",      color: "#429eb0", ball: 0.50, vdw: 2.16 },
+  };
+  const DEG = Math.PI / 180;
+  const v = (x, y, z) => [x, y, z];
+  const scale = (a, s) => a.map(c => c * s);
+  const norm = a => scale(a, 1 / Math.hypot(...a));
+
+  // Central atom with n ligands at polar angle th (from -y) spread evenly around y.
+  function pyramid(n, th, r, phase = 0) {
+    const out = [];
+    for (let k = 0; k < n; k++) {
+      const ph = phase + k * 2 * Math.PI / n;
+      out.push(v(r * Math.sin(th) * Math.cos(ph), -r * Math.cos(th), r * Math.sin(th) * Math.sin(ph)));
+    }
+    return out;
+  }
+  // Polar angle for a regular pyramid with a given ligand-centre-ligand angle (n = 3).
+  const pyrTheta = a => Math.asin(Math.sqrt((1 - Math.cos(a * DEG)) / 1.5));
+
+  function central(c, ligand, dirs, order = 1) {
+    const atoms = [{ el: c, p: v(0, 0, 0) }], bonds = [];
+    dirs.forEach(d => { atoms.push({ el: ligand, p: d }); bonds.push([0, atoms.length - 1, order]); });
+    return { atoms, bonds };
+  }
+
+  const MOLS = [];
+  function add(m) { MOLS.push(m); }
+
+  { // Water: bent, 104.5°, O–H 0.958 Å, two lone pairs.
+    const r = 0.958, h = 104.5 / 2 * DEG;
+    const m = central("O", "H", [v(Math.sin(h) * r, -Math.cos(h) * r, 0), v(-Math.sin(h) * r, -Math.cos(h) * r, 0)]);
+    const lp = 0.5 * Math.acos(-1 / 3) * 1.08; // lone pairs splay a little wider than bonds
+    m.lone = [norm(v(0, Math.cos(lp), Math.sin(lp))), norm(v(0, Math.cos(lp), -Math.sin(lp)))];
+    add(Object.assign(m, { name: "Water", formula: "H₂O", shape: "Bent", groups: "4 (2 bonds, 2 lone pairs)", bond: "O–H 0.958 Å", angle: "104.5°", dipole: 1.85,
+      note: "Two lone pairs on oxygen squeeze the H–O–H angle below the tetrahedral 109.5°." }));
+  }
+  { // Ammonia: trigonal pyramidal, 106.7°, N–H 1.012 Å.
+    const m = central("N", "H", pyramid(3, pyrTheta(106.7), 1.012, Math.PI / 2));
+    m.lone = [v(0, 1, 0)];
+    add(Object.assign(m, { name: "Ammonia", formula: "NH₃", shape: "Trigonal pyramidal", groups: "4 (3 bonds, 1 lone pair)", bond: "N–H 1.012 Å", angle: "106.7°", dipole: 1.47,
+      note: "A tetrahedron with one corner taken by a lone pair, so the three hydrogens form a squat pyramid." }));
+  }
+  { // Methane: tetrahedral, C–H 1.087 Å.
+    const r = 1.087;
+    const m = central("C", "H", [v(1, 1, 1), v(1, -1, -1), v(-1, 1, -1), v(-1, -1, 1)].map(d => scale(norm(d), r)));
+    add(Object.assign(m, { name: "Methane", formula: "CH₄", shape: "Tetrahedral", groups: "4 bonds", bond: "C–H 1.087 Å", angle: "109.5°", dipole: 0,
+      note: "Four identical bonds as far apart as possible. The polar C–H bonds cancel exactly." }));
+  }
+  { // Carbon dioxide: linear, C=O 1.160 Å.
+    const m = central("C", "O", [v(1.16, 0, 0), v(-1.16, 0, 0)], 2);
+    add(Object.assign(m, { name: "Carbon dioxide", formula: "CO₂", shape: "Linear", groups: "2 double bonds", bond: "C=O 1.160 Å", angle: "180°", dipole: 0,
+      note: "Each C=O bond is polar, but they point in opposite directions, so the molecule has no dipole." }));
+  }
+  { // Boron trifluoride: trigonal planar, B–F 1.307 Å.
+    const r = 1.307, m = central("B", "F", [0, 1, 2].map(k => v(r * Math.cos(k * 120 * DEG + Math.PI / 2), r * Math.sin(k * 120 * DEG + Math.PI / 2), 0)));
+    add(Object.assign(m, { name: "Boron trifluoride", formula: "BF₃", shape: "Trigonal planar", groups: "3 bonds", bond: "B–F 1.307 Å", angle: "120°", dipole: 0,
+      note: "Boron has only three electron groups, so all four atoms lie flat in one plane." }));
+  }
+  { // Phosphorus pentachloride: trigonal bipyramidal; P–Cl axial 2.14 Å, equatorial 2.02 Å.
+    const eq = [0, 1, 2].map(k => v(2.02 * Math.cos(k * 120 * DEG), 0, 2.02 * Math.sin(k * 120 * DEG)));
+    const m = central("P", "Cl", [...eq, v(0, 2.14, 0), v(0, -2.14, 0)]);
+    add(Object.assign(m, { name: "Phosphorus pentachloride", formula: "PCl₅", shape: "Trigonal bipyramidal", groups: "5 bonds", bond: "P–Cl 2.02 Å (equatorial), 2.14 Å (axial)", angle: "120° and 90°", dipole: 0,
+      note: "Not every position is equal: the two axial bonds are longer than the three equatorial ones." }));
+  }
+  { // Sulfur hexafluoride: octahedral, S–F 1.561 Å.
+    const r = 1.561;
+    const m = central("S", "F", [v(r, 0, 0), v(-r, 0, 0), v(0, r, 0), v(0, -r, 0), v(0, 0, r), v(0, 0, -r)]);
+    add(Object.assign(m, { name: "Sulfur hexafluoride", formula: "SF₆", shape: "Octahedral", groups: "6 bonds", bond: "S–F 1.561 Å", angle: "90°", dipole: 0,
+      note: "Six fluorines at the corners of an octahedron. SF₆ is very stable and is used as an insulating gas." }));
+  }
+  { // Xenon tetrafluoride: square planar, Xe–F 1.95 Å, two lone pairs.
+    const r = 1.95, m = central("Xe", "F", [v(r, 0, 0), v(-r, 0, 0), v(0, 0, r), v(0, 0, -r)]);
+    m.lone = [v(0, 1, 0), v(0, -1, 0)];
+    add(Object.assign(m, { name: "Xenon tetrafluoride", formula: "XeF₄", shape: "Square planar", groups: "6 (4 bonds, 2 lone pairs)", bond: "Xe–F 1.95 Å", angle: "90°", dipole: 0,
+      note: "An octahedron with two lone pairs opposite each other, leaving the atoms in a flat square. A noble gas compound!" }));
+  }
+  { // Ethene: planar, C=C 1.339 Å, C–H 1.087 Å, H–C–H 117.4°.
+    const cc = 1.339, ch = 1.087, a = (180 - 117.4 / 2) * DEG;
+    const atoms = [{ el: "C", p: v(cc / 2, 0, 0) }, { el: "C", p: v(-cc / 2, 0, 0) }];
+    const bonds = [[0, 1, 2]];
+    [[0, 1], [0, -1], [1, 1], [1, -1]].forEach(([c, s]) => {
+      const sx = c === 0 ? 1 : -1;
+      atoms.push({ el: "H", p: v(sx * (cc / 2 - ch * Math.cos(a)), s * ch * Math.sin(a), 0) });
+      bonds.push([c, atoms.length - 1, 1]);
+    });
+    add({ atoms, bonds, name: "Ethene (ethylene)", formula: "C₂H₄", shape: "Trigonal planar at each carbon", groups: "3 per carbon", bond: "C=C 1.339 Å, C–H 1.087 Å", angle: "H–C–H 117.4°", dipole: 0,
+      note: "The double bond stops rotation, so all six atoms stay locked in one plane." });
+  }
+  { // Ethyne: linear, C≡C 1.203 Å, C–H 1.063 Å.
+    const atoms = [{ el: "C", p: v(0.6015, 0, 0) }, { el: "C", p: v(-0.6015, 0, 0) }, { el: "H", p: v(1.6645, 0, 0) }, { el: "H", p: v(-1.6645, 0, 0) }];
+    add({ atoms, bonds: [[0, 1, 3], [0, 2, 1], [1, 3, 1]], name: "Ethyne (acetylene)", formula: "C₂H₂", shape: "Linear", groups: "2 per carbon", bond: "C≡C 1.203 Å, C–H 1.063 Å", angle: "180°", dipole: 0,
+      note: "A triple bond: the shortest and strongest of the carbon–carbon bonds shown here." });
+  }
+  { // Benzene: planar hexagon, C–C 1.397 Å, C–H 1.084 Å, aromatic.
+    const atoms = [], bonds = [];
+    for (let k = 0; k < 6; k++) atoms.push({ el: "C", p: v(1.397 * Math.cos(k * 60 * DEG), 1.397 * Math.sin(k * 60 * DEG), 0) });
+    for (let k = 0; k < 6; k++) atoms.push({ el: "H", p: v(2.481 * Math.cos(k * 60 * DEG), 2.481 * Math.sin(k * 60 * DEG), 0) });
+    for (let k = 0; k < 6; k++) { bonds.push([k, (k + 1) % 6, 1.5]); bonds.push([k, k + 6, 1]); }
+    add({ atoms, bonds, name: "Benzene", formula: "C₆H₆", shape: "Planar hexagon", groups: "3 per carbon", bond: "C–C 1.397 Å, C–H 1.084 Å", angle: "120°", dipole: 0,
+      note: "All six C–C bonds are the same length, between a single and a double bond: the electrons are shared around the ring." });
+  }
+
+  document.getElementById("data-table").innerHTML = MOLS.map(m =>
+    `<tr><td>${m.name} (${m.formula})</td><td>${m.shape}</td><td>${m.bond}</td><td>${m.angle}</td><td>${m.dipole.toFixed(2)}</td></tr>`).join("");
+
+  const stage = document.getElementById("stage");
+  if (!window.THREE || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const panel = document.getElementById("panel");
+  if (matchMedia("(max-width: 640px)").matches) panel.open = false;
+  const $ = id => document.getElementById(id);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b1018);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+  camera.position.set(2, 3.5, 8.5);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.minDistance = 3;
+  controls.maxDistance = 30;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 0.85);
+  key.position.set(4, 6, 5);
+  camera.add(key); // light follows the camera so the molecule is always lit from the viewer's side
+  scene.add(camera);
+
+  const group = new THREE.Group();
+  scene.add(group);
+  const sphereGeo = new THREE.SphereGeometry(1, 40, 28);
+  const stickGeo = new THREE.CylinderGeometry(1, 1, 1, 20);
+  const lobeGeo = new THREE.SphereGeometry(1, 24, 16);
+  const mats = {};
+  const matFor = el => mats[el] || (mats[el] = new THREE.MeshStandardMaterial({ color: EL[el].color, roughness: 0.35, metalness: 0.05 }));
+  const stickMat = new THREE.MeshStandardMaterial({ color: 0xb8c2cf, roughness: 0.5 });
+  const lobeMat = new THREE.MeshStandardMaterial({ color: 0xd99acb, emissive: 0x5a3053, transparent: true, opacity: 0.45, roughness: 0.4, depthWrite: false });
+
+  function makeLabel(text) {
+    const c = document.createElement("canvas"); c.width = 128; c.height = 64;
+    const g = c.getContext("2d");
+    g.font = "700 38px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.lineWidth = 6; g.strokeStyle = "rgba(11,16,24,.85)"; g.strokeText(text, 64, 34);
+    g.fillStyle = "#ffffff"; g.fillText(text, 64, 34);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true }));
+    s.scale.set(0.6, 0.3, 1); s.renderOrder = 5;
+    return s;
+  }
+  const labelCache = {};
+  const labelFor = el => (labelCache[el] || (labelCache[el] = makeLabel(el))).clone();
+
+  let style = "ball", current = 0;
+  const up = new THREE.Vector3(0, 1, 0);
+
+  function stick(a, b, radius, offset) {
+    const A = new THREE.Vector3(...a).add(offset), B = new THREE.Vector3(...b).add(offset);
+    const mesh = new THREE.Mesh(stickGeo, stickMat);
+    mesh.position.copy(A).add(B).multiplyScalar(0.5);
+    mesh.scale.set(radius, A.distanceTo(B), radius);
+    mesh.quaternion.setFromUnitVectors(up, B.clone().sub(A).normalize());
+    group.add(mesh);
+  }
+
+  function build() {
+    group.clear(); // geometries, materials and label textures are shared and cached, so nothing to dispose
+    const m = MOLS[current];
+    const fill = style === "fill";
+    // Centre the molecule on its centre of geometry.
+    const cen = [0, 1, 2].map(i => m.atoms.reduce((s, a) => s + a.p[i], 0) / m.atoms.length);
+    m.atoms.forEach(a => {
+      const r = fill ? EL[a.el].vdw : EL[a.el].ball;
+      const s = new THREE.Mesh(sphereGeo, matFor(a.el));
+      s.position.set(a.p[0] - cen[0], a.p[1] - cen[1], a.p[2] - cen[2]);
+      s.scale.setScalar(r);
+      group.add(s);
+      if ($("labels").checked) {
+        const l = labelFor(a.el);
+        l.position.copy(s.position).add(new THREE.Vector3(0, r + 0.18, 0));
+        group.add(l);
+      }
+    });
+    if (!fill) {
+      m.bonds.forEach(([i, j, order]) => {
+        const a = m.atoms[i].p.map((c, k) => c - cen[k]), b = m.atoms[j].p.map((c, k) => c - cen[k]);
+        const dir = new THREE.Vector3(...b).sub(new THREE.Vector3(...a)).normalize();
+        // A side vector perpendicular to the bond, for drawing double and triple bonds.
+        let side = new THREE.Vector3().crossVectors(dir, Math.abs(dir.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : up).normalize();
+        if (m.atoms.length > 6 && order === 1.5) { // benzene: put the thin stick on the inside of the ring
+          side = new THREE.Vector3(...a).add(new THREE.Vector3(...b)).multiplyScalar(-0.5).normalize();
+        }
+        const zero = new THREE.Vector3();
+        if (order === 1) stick(a, b, 0.09, zero);
+        else if (order === 2) { stick(a, b, 0.07, side.clone().multiplyScalar(0.11)); stick(a, b, 0.07, side.clone().multiplyScalar(-0.11)); }
+        else if (order === 3) { stick(a, b, 0.06, zero); stick(a, b, 0.06, side.clone().multiplyScalar(0.16)); stick(a, b, 0.06, side.clone().multiplyScalar(-0.16)); }
+        else { stick(a, b, 0.09, zero); stick(a, b, 0.04, side.clone().multiplyScalar(0.22)); }
+      });
+    }
+    if (m.lone && $("lone").checked) {
+      m.lone.forEach(d => {
+        const dir = new THREE.Vector3(...d).normalize();
+        const lobe = new THREE.Mesh(lobeGeo, lobeMat);
+        const reach = fill ? EL[m.atoms[0].el].vdw + 0.3 : 0.85;
+        lobe.position.set(-cen[0], -cen[1], -cen[2]).add(dir.clone().multiplyScalar(reach));
+        lobe.scale.set(0.32, 0.55, 0.32);
+        lobe.quaternion.setFromUnitVectors(up, dir);
+        group.add(lobe);
+      });
+    }
+    // Info card
+    $("c-name").textContent = m.name;
+    $("c-formula").textContent = m.formula;
+    $("c-data").innerHTML = [
+      ["Shape", m.shape], ["Electron groups", m.groups], ["Bond length", m.bond], ["Bond angle", m.angle],
+      ["Polarity", m.dipole ? `Polar, ${m.dipole.toFixed(2)} D` : "Non-polar"],
+    ].map(([k, val]) => `<dt>${k}</dt><dd>${val}</dd>`).join("");
+    $("c-note").textContent = m.note;
+    const els = [...new Set(m.atoms.map(a => a.el))];
+    $("legend").innerHTML = els.map(e => `<span style="--c:${EL[e].color}">${EL[e].name}</span>`).join("") +
+      (m.lone ? '<span style="--c:#d99acb">Lone pair</span>' : "");
+    // Frame the molecule
+    const radius = Math.max(...m.atoms.map(a => Math.hypot(a.p[0] - cen[0], a.p[1] - cen[1], a.p[2] - cen[2]))) + (fill ? 1.8 : 1);
+    const dist = radius / Math.tan(camera.fov * DEG / 2) * (camera.aspect < 1 ? 1.6 : 1.15);
+    camera.position.copy(camera.position.clone().sub(controls.target).setLength(dist));
+    controls.target.set(0, 0, 0);
+  }
+
+  const sel = $("mol");
+  sel.innerHTML = MOLS.map((m, i) => `<option value="${i}">${m.name} (${m.formula})</option>`).join("");
+  sel.addEventListener("change", () => { current = +sel.value; build(); });
+  const setStyle = s => {
+    style = s;
+    $("style-ball").setAttribute("aria-pressed", String(s === "ball"));
+    $("style-fill").setAttribute("aria-pressed", String(s === "fill"));
+    build();
+  };
+  $("style-ball").addEventListener("click", () => setStyle("ball"));
+  $("style-fill").addEventListener("click", () => setStyle("fill"));
+  $("lone").addEventListener("change", build);
+  $("labels").addEventListener("change", build);
+  const spin = $("spin");
+  if (reduceMotion) spin.checked = false;
+  addEventListener("keydown", e => {
+    if (e.target.closest("input, select, textarea")) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      current = (current + (e.key === "ArrowRight" ? 1 : MOLS.length - 1)) % MOLS.length;
+      sel.value = String(current); build();
+    }
+  });
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  build();
+
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (spin.checked) group.rotation.y += dt * 0.35;
+    controls.update();
+    renderer.render(scene, camera);
+  });
+})();
+</script>
+</body>
+</html>

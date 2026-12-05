@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crystal Lattices in 3D: Unit Cells, Packing and Coordination | Science</title>
+<meta name="description" content="Explore seven crystal structures in 3D: simple cubic, body-centred cubic, face-centred cubic, hexagonal close-packed, rock salt, caesium chloride and diamond. Grow the lattice, see each atom's neighbours and compare packing efficiency.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<style>
+  :root {
+    --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
+    --rule: #2c3848; --accent: #6fd0bd;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { position: relative; height: 88svh; min-height: 480px; overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
+         background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .bar > * { pointer-events: auto; }
+  .bar a { text-decoration: none; color: var(--mute); }
+  .bar h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+  .panel { position: absolute; left: 1rem; bottom: 1rem; width: min(20rem, calc(100% - 2rem)); padding: .9rem 1rem;
+           background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(6px); }
+  .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
+  .panel:not([open]) { width: auto; }
+  .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .45rem 0 .15rem; }
+  .panel label.check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; color: var(--ink); }
+  .panel input[type=range] { width: 100%; accent-color: var(--accent); }
+  .panel output { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .panel select { width: 100%; font: inherit; font-size: .9rem; color: var(--ink); background: #1a2433; border: 1px solid var(--rule); border-radius: 6px; padding: .3rem .4rem; }
+  .card { position: absolute; right: 1rem; top: 3.5rem; width: min(19rem, calc(100% - 2rem)); padding: .9rem 1rem;
+          background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
+  .card h2 { margin: 0 0 .1rem; font-size: 1.15rem; }
+  .card .sub { color: var(--accent); margin: 0 0 .5rem; font-size: .9rem; }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; margin: 0; font-size: .88rem; }
+  .card dt { color: var(--mute); }
+  .card dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .card p { font-size: .88rem; color: var(--mute); margin: .6rem 0 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin-top: .6rem; font-size: .8rem; color: var(--mute); }
+  .legend span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; background: var(--c); }
+  .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
+  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
+  .article table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .article th, .article td { border-bottom: 1px solid var(--rule); padding: .35rem .5rem; text-align: left; }
+  .scroll { overflow-x: auto; }
+  .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
+  @media (max-width: 640px) {
+    .hint { display: none; }
+    .card { top: auto; bottom: 4.2rem; left: 1rem; right: auto; width: auto; padding: .5rem .8rem; }
+    .card h2 { font-size: 1rem; }
+    .card dl, .card p, .legend { display: none; }
+    .panel[open] ~ .card { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="stage" id="stage" aria-label="3D model of the selected crystal structure">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Crystal Lattices</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="lattice">Structure</label>
+    <select id="lattice"></select>
+    <label for="cells">Unit cells per edge: <output id="cells-out"></output></label>
+    <input id="cells" type="range" min="1" max="4" step="1" value="1">
+    <label for="size">Atom size: <output id="size-out"></output></label>
+    <input id="size" type="range" min="0.2" max="1" step="0.05" value="0.35">
+    <label class="check"><input type="checkbox" id="box" checked> Show unit cell</label>
+    <label class="check"><input type="checkbox" id="coord" checked> Highlight one atom's neighbours</label>
+    <label class="check"><input type="checkbox" id="spin" checked> Slow spin</label>
+  </details>
+  <aside class="card" id="card" aria-live="polite">
+    <h2 id="c-name"></h2>
+    <p class="sub" id="c-example"></p>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+    <div class="legend" id="legend"></div>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>In a crystalline solid, atoms or ions sit in a pattern that repeats in every direction. The smallest box that, stacked over and over like bricks, rebuilds the whole crystal is the <strong>unit cell</strong>. This module shows seven of the most important structures. Start with one unit cell, then grow the lattice with the slider to see how the cells fit together.</p>
+
+  <h2>Three ideas to look for</h2>
+  <p><strong>Coordination number</strong> is how many nearest neighbours each atom touches. With <em>Highlight one atom's neighbours</em> on, one atom is drawn larger with lines to its neighbours: 6 in simple cubic, 8 in body-centred cubic, 12 in face-centred cubic and hexagonal close-packed, and just 4 in diamond.</p>
+  <p><strong>Atoms per unit cell</strong> counts only the part of each atom that lies inside the box. A corner atom is shared by 8 cells (it counts as &#8539;), a face atom by 2 (&frac12;), an edge atom by 4 (&frac14;), and a body-centre atom belongs to one cell. So a face-centred cubic cell holds 8 &times; &#8539; + 6 &times; &frac12; = 4 atoms.</p>
+  <p><strong>Packing efficiency</strong> is the fraction of space filled when the atoms are touching hard spheres. Drag <em>Atom size</em> to the right end to make neighbours touch. Face-centred cubic and hexagonal close-packed reach the maximum possible for equal spheres, about 74%, a result conjectured by Kepler in 1611 and only proved by Thomas Hales in 1998.</p>
+
+  <h2>FCC and HCP: two ways to stack oranges</h2>
+  <p>Stack layers of close-packed spheres and each new layer sits in the hollows of the one below. There are two choices for the third layer. Repeating ABAB gives <strong>hexagonal close-packed</strong> (magnesium, zinc, titanium). Repeating ABCABC gives <strong>face-centred cubic</strong> (copper, aluminium, gold). Both are equally dense, but the different stacking makes FCC metals generally easier to bend.</p>
+
+  <h2>Ionic and covalent crystals</h2>
+  <p><strong>Rock salt</strong> (NaCl) is two interpenetrating face-centred cubic lattices, one of Na<sup>+</sup> and one of Cl<sup>&minus;</sup>; each ion has 6 neighbours of the opposite charge. <strong>Caesium chloride</strong> uses a simple cubic lattice of each ion with 8 neighbours, because the large Cs<sup>+</sup> ion has room for more. <strong>Diamond</strong> is face-centred cubic with a second copy shifted a quarter of the way along the body diagonal. Every carbon bonds to 4 others in a tetrahedron, making a very open (34% filled) but extremely strong network.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Atoms are drawn as hard spheres. Real atoms have no sharp edge, and they vibrate about their lattice sites.</li>
+    <li>Atom size starts small so you can see inside. At the largest setting, neighbouring spheres touch.</li>
+    <li>Real crystals contain defects, impurities and grain boundaries. These models are perfect.</li>
+    <li>Ion sizes in NaCl and CsCl are drawn in proportion to their Shannon ionic radii.</li>
+  </ul>
+
+  <h2>Data used</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Structure</th><th scope="col">Example</th><th scope="col">Lattice constant</th><th scope="col">Coordination</th><th scope="col">Atoms per cell</th><th scope="col">Packing</th></tr></thead>
+    <tbody id="data-table"></tbody>
+  </table></div>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>C. Kittel, <em>Introduction to Solid State Physics</em>, 8th edition, chapter 1 &ldquo;Crystal Structure&rdquo; (lattice constants and structures).</li>
+    <li>W. D. Callister and D. G. Rethwisch, <em>Materials Science and Engineering: An Introduction</em>, chapter 3.</li>
+    <li>R. D. Shannon, &ldquo;Revised effective ionic radii&rdquo;, <em>Acta Crystallographica</em> A32 (1976).</li>
+    <li>T. C. Hales, &ldquo;A proof of the Kepler conjecture&rdquo;, <em>Annals of Mathematics</em> 162 (2005).</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+(() => {
+  "use strict";
+  const S3 = Math.sqrt(3), S2 = Math.sqrt(2);
+  // basis: fractional coordinates within the cubic cell, with species index.
+  // rTouch: sphere radius (in units of the lattice constant a) at which nearest neighbours touch.
+  // For two-species structures, ratio gives the relative radius of each species (Shannon ionic radii).
+  const FCC = [[0, 0, 0], [0.5, 0.5, 0], [0.5, 0, 0.5], [0, 0.5, 0.5]];
+  const LATTICES = [
+    { id: "sc", name: "Simple cubic", example: "Polonium (α-Po)", a: "3.35 Å", cn: 6, n: 1, pack: Math.PI / 6,
+      species: [{ name: "Po", color: "#a8b4c8" }], basis: [[0, 0, 0, 0]], rTouch: [0.5],
+      note: "Atoms only at the corners. So inefficient that polonium is the only element that crystallises this way." },
+    { id: "bcc", name: "Body-centred cubic", example: "Iron (α-Fe), chromium, tungsten, sodium", a: "2.87 Å (Fe)", cn: 8, n: 2, pack: Math.PI * S3 / 8,
+      species: [{ name: "Fe", color: "#d0a27a" }], basis: [[0, 0, 0, 0], [0.5, 0.5, 0.5, 0]], rTouch: [S3 / 4],
+      note: "One extra atom in the very centre. The atoms touch along the body diagonal of the cube." },
+    { id: "fcc", name: "Face-centred cubic", example: "Copper, aluminium, gold, silver", a: "3.61 Å (Cu)", cn: 12, n: 4, pack: Math.PI / (3 * S2),
+      species: [{ name: "Cu", color: "#e08a5a" }], basis: FCC.map(p => [...p, 0]), rTouch: [S2 / 4],
+      note: "Atoms at the corners and the centre of every face: ABC stacking of close-packed layers, one of the two densest packings." },
+    { id: "hcp", name: "Hexagonal close-packed", example: "Magnesium, zinc, titanium, cobalt", a: "a = 3.21 Å, c = 5.21 Å (Mg)", cn: 12, n: 6, pack: Math.PI / (3 * S2), hex: true,
+      species: [{ name: "Mg", color: "#b9c7a0" }], rTouch: [0.5],
+      note: "ABAB stacking of close-packed layers. Shown as the hexagonal prism, which holds 6 atoms." },
+    { id: "nacl", name: "Rock salt (sodium chloride)", example: "NaCl, MgO, KCl, LiF", a: "5.64 Å (NaCl)", cn: 6, n: "4 Na⁺ + 4 Cl⁻", pack: (4 / 3) * Math.PI * 4 * (1.02 ** 3 + 1.81 ** 3) / 5.64 ** 3,
+      species: [{ name: "Na⁺", color: "#a98cf0" }, { name: "Cl⁻", color: "#5fe07a" }],
+      basis: [...FCC.map(p => [...p, 0]), ...FCC.map(p => [(p[0] + 0.5) % 1, p[1], p[2], 1])],
+      rTouch: [0.5 * 1.02 / 2.83, 0.5 * 1.81 / 2.83],
+      note: "Two interleaved face-centred cubic lattices. Each ion is surrounded by 6 ions of the opposite charge in an octahedron." },
+    { id: "cscl", name: "Caesium chloride", example: "CsCl, CsBr, β-brass (CuZn)", a: "4.12 Å (CsCl)", cn: 8, n: "1 Cs⁺ + 1 Cl⁻", pack: (4 / 3) * Math.PI * (1.74 ** 3 + 1.81 ** 3) / 4.12 ** 3,
+      species: [{ name: "Cl⁻", color: "#5fe07a" }, { name: "Cs⁺", color: "#c9a2f2" }],
+      basis: [[0, 0, 0, 0], [0.5, 0.5, 0.5, 1]], rTouch: [(S3 / 2) * 1.81 / 3.55, (S3 / 2) * 1.74 / 3.55],
+      note: "Looks like body-centred cubic, but the centre ion is a different species, so it is really two simple cubic lattices." },
+    { id: "diamond", name: "Diamond cubic", example: "Diamond, silicon, germanium", a: "3.57 Å (diamond)", cn: 4, n: 8, pack: Math.PI * S3 / 16, bonds: true,
+      species: [{ name: "C", color: "#9fb6c9" }], basis: [...FCC.map(p => [...p, 0]), ...FCC.map(p => [p[0] + 0.25, p[1] + 0.25, p[2] + 0.25, 0])], rTouch: [S3 / 8],
+      note: "Face-centred cubic plus a copy shifted ¼ of the way along the body diagonal. Every atom bonds to 4 others in a tetrahedron." },
+  ];
+  const pct = x => `${(x * 100).toFixed(0)}%`;
+  document.getElementById("data-table").innerHTML = LATTICES.map(L =>
+    `<tr><td>${L.name}</td><td>${L.example.split(",")[0]}</td><td>${L.a}</td><td>${L.cn}</td><td>${L.n}</td><td>${pct(L.pack)}</td></tr>`).join("");
+
+  const stage = document.getElementById("stage");
+  if (!window.THREE || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const panel = document.getElementById("panel");
+  if (matchMedia("(max-width: 640px)").matches) panel.open = false;
+  const $ = id => document.getElementById(id);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b1018);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+  camera.position.set(2.6, 1.9, 3.4);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 0.8);
+  key.position.set(3, 5, 4);
+  camera.add(key);
+  scene.add(camera);
+
+  const group = new THREE.Group();
+  scene.add(group);
+  const sphereGeo = new THREE.SphereGeometry(1, 28, 20);
+  const EPS = 1e-6;
+
+  // Generate atom positions (in units of a) for n×n×n cells, including atoms on the far faces.
+  function atomsFor(L, n) {
+    const out = [];
+    if (L.hex) {
+      // Hexagonal prism(s): a = 1, c = sqrt(8/3). Layer A on the hexagonal lattice, layer B in alternate hollows.
+      const c = Math.sqrt(8 / 3), a1 = [1, 0], a2 = [0.5, Math.sqrt(3) / 2];
+      const R = n; // hexagon "radius" in units of a
+      const inside = (x, y) => { // point inside a regular hexagon of circumradius R with a vertex on +x
+        const ax = Math.abs(x), ay = Math.abs(y);
+        return ay <= Math.sqrt(3) / 2 * R + EPS && Math.sqrt(3) * ax + ay <= Math.sqrt(3) * R + EPS;
+      };
+      for (let layer = 0; layer <= 2 * n; layer++) {
+        const shift = layer % 2 ? [(a1[0] + a2[0]) / 3, (a1[1] + a2[1]) / 3] : [0, 0];
+        for (let i = -3 * n; i <= 3 * n; i++) for (let j = -3 * n; j <= 3 * n; j++) {
+          const x = i * a1[0] + j * a2[0] + shift[0], y = i * a1[1] + j * a2[1] + shift[1];
+          if (inside(x, y)) out.push({ p: [x, layer * c / 2, y], s: 0 });
+        }
+      }
+      return out;
+    }
+    for (const [bx, by, bz, s] of L.basis)
+      for (let i = -1; i <= n; i++) for (let j = -1; j <= n; j++) for (let k = -1; k <= n; k++) {
+        const p = [bx + i, by + j, bz + k];
+        if (p.every(q => q >= -EPS && q <= n + EPS)) out.push({ p, s });
+      }
+    return out;
+  }
+
+  function cellOutline(L, n) {
+    const pts = [];
+    if (L.hex) {
+      const c = Math.sqrt(8 / 3) * n, R = n;
+      const hex = [...Array(6)].map((_, k) => [R * Math.cos(k * Math.PI / 3), R * Math.sin(k * Math.PI / 3)]);
+      for (let k = 0; k < 6; k++) {
+        const [x1, y1] = hex[k], [x2, y2] = hex[(k + 1) % 6];
+        pts.push(x1, 0, y1, x2, 0, y2, x1, c, y1, x2, c, y2, x1, 0, y1, x1, c, y1);
+      }
+    } else {
+      const box = new THREE.EdgesGeometry(new THREE.BoxGeometry(n, n, n));
+      box.translate(n / 2, n / 2, n / 2);
+      return box;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    return g;
+  }
+
+  const sel = $("lattice"), cells = $("cells"), size = $("size");
+  sel.innerHTML = LATTICES.map((L, i) => `<option value="${i}">${L.name}</option>`).join("");
+  let lastId = null;
+
+  function build() {
+    group.children.forEach(o => { if (o.geometry && o.geometry !== sphereGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+    group.clear();
+    const L = LATTICES[+sel.value], n = +cells.value, f = +size.value;
+    $("cells-out").textContent = n === 1 ? "1 (one unit cell)" : `${n} (${n ** 3} cells)`;
+    $("size-out").textContent = f >= 0.999 ? "touching" : `${Math.round(f * 100)}% of touching`;
+    const atoms = atomsFor(L, n);
+    // Centre the structure at the origin.
+    const ys = atoms.map(a => a.p[1]);
+    const centre = L.hex ? [0, (Math.min(...ys) + Math.max(...ys)) / 2, 0] : [n / 2, n / 2, n / 2];
+    group.position.set(-centre[0], -centre[1], -centre[2]);
+
+    // One InstancedMesh per species keeps it to a handful of draw calls.
+    L.species.forEach((sp, s) => {
+      const list = atoms.filter(a => a.s === s);
+      const mesh = new THREE.InstancedMesh(sphereGeo, new THREE.MeshStandardMaterial({ color: sp.color, roughness: 0.4, metalness: 0.1 }), list.length);
+      const m = new THREE.Matrix4(), r = L.rTouch[s] * f;
+      list.forEach((a, k) => { m.makeScale(r, r, r).setPosition(...a.p); mesh.setMatrixAt(k, m); });
+      group.add(mesh);
+    });
+
+    if ($("box").checked) group.add(new THREE.LineSegments(cellOutline(L, n), new THREE.LineBasicMaterial({ color: 0x6fd0bd, transparent: true, opacity: 0.7 })));
+
+    // Nearest-neighbour distance across the generated set.
+    let dmin = Infinity;
+    const sample = atoms.slice(0, 40);
+    for (const a of sample) for (const b of atoms) { if (a === b) continue; const d = Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2]); if (d > EPS && d < dmin) dmin = d; }
+
+    // Diamond: draw the covalent bonds.
+    if (L.bonds) {
+      const pts = [];
+      for (let i = 0; i < atoms.length; i++) for (let j = i + 1; j < atoms.length; j++) {
+        const a = atoms[i].p, b = atoms[j].p;
+        if (Math.abs(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) - dmin) < 1e-3) pts.push(...a, ...b);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+      group.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xb8c2cf })));
+    }
+
+    // Coordination highlight: the atom closest to the centre, with lines to its nearest neighbours (any species).
+    if ($("coord").checked) {
+      let best = null, bd = Infinity;
+      for (const a of atoms) { const d = Math.hypot(a.p[0] - centre[0], a.p[1] - centre[1], a.p[2] - centre[2]); if (d < bd) { bd = d; best = a; } }
+      // In one cubic cell the most central atom may lack neighbours inside the box; pick the one with the most.
+      const neigh = a => atoms.filter(b => b !== a && Math.abs(Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2]) - dmin) < 1e-3);
+      let nb = neigh(best);
+      if (nb.length < L.cn) for (const a of atoms) { const t = neigh(a); if (t.length > nb.length) { best = a; nb = t; } }
+      const hl = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({ color: 0xffd27a, emissive: 0x6a4a10, roughness: 0.3 }));
+      const r = Math.max(L.rTouch[best.s] * f * 1.15, 0.08);
+      hl.scale.setScalar(r);
+      hl.position.set(...best.p);
+      group.add(hl);
+      const pts = [];
+      nb.forEach(b => pts.push(...best.p, ...b.p));
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+      group.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffd27a })));
+      $("c-note").textContent = `${L.note} The gold atom has ${nb.length} nearest neighbour${nb.length === 1 ? "" : "s"} in view${nb.length < L.cn ? ` (${L.cn} in the full crystal; add more cells to see them all)` : ""}.`;
+    } else {
+      $("c-note").textContent = L.note;
+    }
+
+    $("c-name").textContent = L.name;
+    $("c-example").textContent = L.example;
+    $("c-data").innerHTML = [
+      ["Lattice constant", L.a], ["Coordination number", L.cn], ["Atoms per cell", L.n], ["Packing efficiency", pct(L.pack)], ["Atoms shown", atoms.length],
+    ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+    $("legend").innerHTML = L.species.map(s => `<span style="--c:${s.color}">${s.name}</span>`).join("") +
+      ($("coord").checked ? '<span style="--c:#ffd27a">Highlighted atom</span>' : "");
+
+    // Re-frame when the structure or size changes.
+    const key = L.id + n;
+    if (key !== lastId) {
+      lastId = key;
+      const radius = (L.hex ? Math.hypot(n, Math.sqrt(8 / 3) * n / 2) : n * Math.sqrt(3) / 2) + 0.4; // bounding sphere
+      const dist = radius / Math.sin(camera.fov * Math.PI / 360) * (camera.aspect < 1 ? 1.6 : 1.15);
+      camera.position.copy(camera.position.clone().sub(controls.target).setLength(dist));
+      controls.target.set(0, 0, 0);
+    }
+  }
+  [sel, cells, size, $("box"), $("coord")].forEach(el => el.addEventListener("input", build));
+  const spin = $("spin");
+  if (reduceMotion) spin.checked = false;
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  build();
+
+  const clock = new THREE.Clock();
+  const pivot = new THREE.Vector3(0, 1, 0);
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (spin.checked) { camera.position.applyAxisAngle(pivot, dt * 0.25); }
+    controls.update();
+    renderer.render(scene, camera);
+  });
+})();
+</script>
+</body>
+</html>
