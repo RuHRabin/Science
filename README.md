@@ -9,6 +9,7 @@
 [![License: MIT](https://img.shields.io/github/license/RuHRabin/Science?style=for-the-badge)](LICENSE)
 [![Built with three.js](https://img.shields.io/badge/three.js-WebGL-black?style=for-the-badge&logo=three.js)](https://threejs.org/)
 [![Last update](https://img.shields.io/github/last-commit/RuHRabin/Science?style=for-the-badge&label=last%20update)](https://github.com/RuHRabin/Science/commits/main)
+[![Follow @RuHRabin on X](https://img.shields.io/badge/follow-%40RuHRabin-000000?style=for-the-badge&logo=x)](https://x.com/RuHRabin)
 
 [**Explore the site**](https://ruhrbin.site/Science/) · [**Modules**](#the-3d-modules) · [**Number Art**](#number-art-gallery) · [**For teachers**](#for-teachers-and-students) · [**FAQ**](#faq) · [**Contribute**](CONTRIBUTING.md)
 
@@ -22,7 +23,7 @@
 
 **Science is a free, open-source collection of interactive 3D simulations and visualisations for physics, chemistry and mathematics that runs in a web browser.** Each module is a single web page: a 3D scene you can rotate, zoom and control at the top, and a short illustrated article with cited sources underneath. It is built with [three.js](https://threejs.org/) and WebGL, works on desktop computers, tablets and phones, and needs no installation, account or plug-in.
 
-The project is created and maintained by **Rakib Ul Hasan Rabin** ([@RuHRabin](https://github.com/RuHRabin)), with **Arbin** checking that the science is correct. It is released under the **MIT License** and updated continuously.
+The project is created and maintained by **Rakib Ul Hasan Rabin** ([@RuHRabin on GitHub](https://github.com/RuHRabin) and [on X](https://x.com/RuHRabin)), with **Arbin** checking that the science is correct. It is released under the **MIT License** and updated continuously.
 
 ### At a glance
 
@@ -351,7 +352,7 @@ Contributions are very welcome: bug fixes, corrections, articles, translations a
 
 | Name | Role |
 |---|---|
-| **Rakib Ul Hasan Rabin** ([@RuHRabin](https://github.com/RuHRabin)) | Creator and maintainer · [ruhrbin.site](https://ruhrbin.site) |
+| **Rakib Ul Hasan Rabin** ([@RuHRabin](https://github.com/RuHRabin)) | Creator and maintainer · [ruhrbin.site](https://ruhrbin.site) · [X @RuHRabin](https://x.com/RuHRabin) |
 | **Arbin** | Co-builder; verifies that the information is correct |
 
 Thank you to everyone who reports issues, corrects data and adds modules. Contributors are welcome to add themselves here in their pull request. 3D rendering by [three.js](https://threejs.org/) (MIT).
@@ -374,6 +375,8 @@ https://github.com/RuHRabin/Science
 <div align="center">
 
 **If this project helped you learn or teach, consider giving it a ⭐ so others can find it.**
+
+**New modules and number art are posted first on X: [follow @RuHRabin](https://x.com/RuHRabin).**
 
 <sub>Keywords: interactive 3D science simulations · physics simulation · chemistry visualization · math visualization · 3D periodic table · Bohr model · VSEPR molecular geometry · crystal lattice unit cell · Kepler orbits solar system · wave interference ripple tank · Platonic solids · Möbius strip · Klein bottle · Gaussian curvature · generative art · digits of pi · golden ratio · Lorenz attractor · Ulam spiral · Collatz · three.js · WebGL · STEM education · free teaching resources</sub>
 
