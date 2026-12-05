@@ -216,7 +216,7 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE).
 
 ## Author
 
-**Rakib Ul Hasan Rabin** — [@RuHRabin](https://github.com/RuHRabin) · [rabin.ruhrbin.site](https://rabin.ruhrbin.site)
+**Rakib Ul Hasan Rabin** — [@RuHRabin](https://github.com/RuHRabin) · [rabin.ruhrbin.site](https://ruhrbin.site)
 
 With contributions from **Arbin** (see [Contributors and Acknowledgements](#contributors-and-acknowledgements)).
 
