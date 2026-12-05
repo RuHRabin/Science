@@ -1,13 +1,32 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Interactive 3D science in the browser: physics, chemistry and math models you can rotate, zoom and run, with short articles that explain them.">
+<meta name="description" content="Interactive 3D science in the browser: physics, chemistry and math models you can rotate, zoom and run, with short articles that explain them, plus generative art drawn from π, φ, primes and chaos.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="assets/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
 <link rel="stylesheet" href="style.css"><title>Science</title></head>
-<body><main class="page">
+<body>
+<header class="topbar"><div class="theme-picker" data-theme-picker></div></header>
+<main class="page home">
+<p class="eyebrow">An open book of things you can turn over in your hands</p>
 <h1>Science</h1>
-<p class="lede">Physics, chemistry and math as things you can open, rotate and run in the browser.</p>
+<p class="lede">Physics, chemistry and math as things you can open, rotate and run in the browser. And the numbers underneath them, drawn as art.</p>
+
+<figure class="hero-art" style="--c:var(--artc)">
+<canvas id="hero" role="img" aria-label="Generative artwork drawn from a mathematical constant"></canvas>
+<figcaption>
+<span><strong id="hero-title">Golden Sunflower</strong> &middot; <span id="hero-number">137.50776…° = 360° / φ²</span></span>
+<span class="btn-row"><button class="btn" id="hero-next" type="button">Next artwork</button><a class="btn" href="Art/">Open the gallery</a></span>
+</figcaption>
+</figure>
+
+<div class="stats" id="stats" aria-label="At a glance">
+<div><b id="stat-modules">7</b><span>3D modules</span></div>
+<div><b>3</b><span>subjects</span></div>
+<div><b id="stat-art">7</b><span>number artworks</span></div>
+<div><b>0</b><span>things to install</span></div>
+</div>
 
 <nav aria-label="Contents">
 <h2>Contents</h2>
@@ -27,8 +46,79 @@
 <p>Shapes, functions and proofs you can see.</p>
 <ul class="entries"><li><a href="Math/platonic-solids/">The five Platonic solids</a></li><li><a href="Math/parametric-surfaces/">Surfaces, from the torus to the Klein bottle</a></li></ul>
 </li>
+<li class="chapter" style="--c:var(--artc)">
+<a class="head" href="Art/"><span class="title">Number Art</span><span class="leader"></span><span class="count">7 works</span></a>
+<p>π, φ, the primes and chaos, painted by their own digits.</p>
+<ul class="entries"><li><a href="Art/#sunflower">Golden Sunflower</a></li><li><a href="Art/#chords">Threads of a Constant</a></li><li><a href="Art/#lorenz">The Butterfly</a></li><li><a href="Art/">and four more</a></li></ul>
+</li>
 </ul>
 </nav>
 
+<aside class="constant" id="constant" aria-live="polite">
+<p class="kicker">Number of the day</p>
+<p class="symbol" id="k-symbol">π</p>
+<p class="value" id="k-value">3.14159 26535 89793 23846 …</p>
+<p class="about" id="k-about">The ratio of any circle's circumference to its diameter.</p>
+<p><button class="btn" id="k-next" type="button">Another number</button></p>
+</aside>
+
 <footer>Released under the MIT license. Source on <a href="https://github.com/RuHRabin/Science">GitHub</a>.</footer>
-</main></body></html>
+</main>
+
+<script src="assets/number-art.js"></script>
+<script>
+(function () {
+  "use strict";
+  if (!window.NumberArt) return;
+
+  // Hero: cycle through the artworks.
+  var ORDER = ["sunflower", "chords", "lorenz", "walk", "collatz", "harmonograph", "ulam"];
+  var canvas = document.getElementById("hero"), i = 0, art = null;
+  function show() {
+    if (art) art.destroy();
+    art = NumberArt.mount(canvas, ORDER[i]);
+    document.getElementById("hero-title").textContent = art.piece.title;
+    document.getElementById("hero-number").textContent = art.piece.number;
+    canvas.setAttribute("aria-label", "Generative artwork: " + art.piece.title + ", " + art.piece.number);
+  }
+  document.getElementById("hero-next").addEventListener("click", function () { i = (i + 1) % ORDER.length; show(); });
+  show();
+
+  // Counts straight from the contents, so they never go stale.
+  document.getElementById("stat-modules").textContent =
+    document.querySelectorAll('nav .chapter:not([style*="artc"]) .entries li').length;
+  document.getElementById("stat-art").textContent = ORDER.length;
+
+  // Number of the day. Exact values are SI defining constants (2019); G and alpha are CODATA 2022.
+  var group = function (s) { return s.replace(/(\d{5})(?=\d)/g, "$1 "); };
+  var digitsOf = function (name) {
+    var d = Array.prototype.join.call(NumberArt.digits(name, 61), "");
+    return d[0] + "." + group(d.slice(1)) + " …";
+  };
+  var NUMBERS = [
+    { s: "π", v: function () { return digitsOf("pi"); }, a: "The ratio of any circle's circumference to its diameter. It never ends and never repeats." },
+    { s: "e", v: function () { return digitsOf("e"); }, a: "The base of natural growth: what 1 grows to in one year at 100% interest compounded continuously." },
+    { s: "φ", v: function () { return digitsOf("phi"); }, a: "The golden ratio, (1 + √5) / 2. Ratios of neighbouring Fibonacci numbers close in on it." },
+    { s: "√2", v: function () { return digitsOf("sqrt2"); }, a: "The diagonal of a unit square. The first number proved irrational, by the ancient Greeks." },
+    { s: "c", v: function () { return "299 792 458 m/s (exact)"; }, a: "The speed of light in vacuum. Since 1983 the metre has been defined from it." },
+    { s: "h", v: function () { return "6.626 070 15 × 10⁻³⁴ J s (exact)"; }, a: "Planck's constant, the size of a quantum of action. Since 2019 it defines the kilogram." },
+    { s: "N<sub>A</sub>", v: function () { return "6.022 140 76 × 10²³ per mole (exact)"; }, a: "Avogadro's number: how many atoms or molecules make one mole, the chemist's dozen." },
+    { s: "k<sub>B</sub>", v: function () { return "1.380 649 × 10⁻²³ J/K (exact)"; }, a: "Boltzmann's constant, the bridge between temperature and the energy of jiggling particles." },
+    { s: "G", v: function () { return "6.674 30(15) × 10⁻¹¹ m³ kg⁻¹ s⁻²"; }, a: "Newton's gravitational constant. Gravity is so weak that it is the least precisely known of the fundamental constants." },
+    { s: "α", v: function () { return "1 / 137.035 999 177(21)"; }, a: "The fine-structure constant: how strongly light and charged matter interact. It has no units at all." },
+    { s: "δ", v: function () { return "4.669 201 609 102 990 …"; }, a: "Feigenbaum's constant: the same ratio appears whenever a system doubles its rhythm on the road to chaos." },
+    { s: "γ", v: function () { return "0.577 215 664 901 532 …"; }, a: "The Euler–Mascheroni constant. Nobody yet knows whether it is rational or irrational." }
+  ];
+  var day = Math.floor((Date.now() - Date.UTC(new Date().getUTCFullYear(), 0, 0)) / 86400000);
+  var k = day % NUMBERS.length;
+  function showNumber() {
+    var n = NUMBERS[k];
+    document.getElementById("k-symbol").innerHTML = n.s;
+    document.getElementById("k-value").textContent = n.v();
+    document.getElementById("k-about").textContent = n.a;
+  }
+  document.getElementById("k-next").addEventListener("click", function () { k = (k + 1) % NUMBERS.length; showNumber(); });
+  showNumber();
+})();
+</script>
+</body></html>
