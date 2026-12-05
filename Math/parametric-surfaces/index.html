@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Surfaces in 3D: Möbius Strip, Klein Bottle, Torus and Curvature | Science</title>
+<meta name="description" content="Explore famous mathematical surfaces in 3D: sphere, torus, saddle, Möbius strip, Klein bottle and the helicoid–catenoid morph. Colour them by Gaussian curvature, see which have only one side, and walk a normal vector around them.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<style>
+  :root {
+    --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
+    --rule: #2c3848; --accent: #d99acb;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { position: relative; height: 88svh; min-height: 480px; overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
+         background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .bar > * { pointer-events: auto; }
+  .bar a { text-decoration: none; color: var(--mute); }
+  .bar h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+  .panel { position: absolute; left: 1rem; bottom: 1rem; width: min(20rem, calc(100% - 2rem)); padding: .9rem 1rem;
+           background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(6px); }
+  .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
+  .panel:not([open]) { width: auto; }
+  .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .45rem 0 .15rem; }
+  .panel label.check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; color: var(--ink); }
+  .panel input[type=range] { width: 100%; accent-color: var(--accent); }
+  .panel output { color: var(--ink); }
+  .panel select { width: 100%; font: inherit; font-size: .9rem; color: var(--ink); background: #1a2433; border: 1px solid var(--rule); border-radius: 6px; padding: .3rem .4rem; }
+  .panel [hidden] { display: none !important; }
+  .card { position: absolute; right: 1rem; top: 3.5rem; width: min(19rem, calc(100% - 2rem)); padding: .9rem 1rem;
+          background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
+  .card h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; margin: 0; font-size: .88rem; }
+  .card dt { color: var(--mute); }
+  .card dd { margin: 0; }
+  .card code { font-size: .8rem; color: var(--ink); display: block; margin-top: .5rem; white-space: pre-wrap; background: #1a2433; padding: .4rem .5rem; border-radius: 6px; }
+  .card p { font-size: .88rem; color: var(--mute); margin: .6rem 0 0; }
+  .scale { height: .5rem; border-radius: 4px; margin-top: .6rem; background: linear-gradient(90deg, #3a6fd8, #e6ebf1, #e0604a); }
+  .scale-l { display: flex; justify-content: space-between; font-size: .75rem; color: var(--mute); }
+  .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
+  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
+  .article table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  .article th, .article td { border-bottom: 1px solid var(--rule); padding: .35rem .5rem; text-align: left; }
+  .scroll { overflow-x: auto; }
+  .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
+  @media (max-width: 640px) {
+    .hint { display: none; }
+    .card { top: auto; bottom: 4.2rem; left: 1rem; right: auto; width: auto; padding: .5rem .8rem; }
+    .card h2 { font-size: 1rem; margin: 0; }
+    .card dl, .card p, .card code { display: none; }
+    .panel[open] ~ .card { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="stage" id="stage" aria-label="3D model of the selected mathematical surface">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Surfaces</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="surface">Surface</label>
+    <select id="surface"></select>
+    <div id="param-box">
+      <label for="param"><span id="param-name"></span>: <output id="param-out"></output></label>
+      <input id="param" type="range" min="0" max="1" step="0.01" value="0">
+      <label class="check"><input type="checkbox" id="animate"> Animate</label>
+    </div>
+    <label for="colour">Colour by</label>
+    <select id="colour">
+      <option value="sides">Two sides (outside / inside)</option>
+      <option value="curvature">Gaussian curvature</option>
+      <option value="grid">Parameter grid</option>
+    </select>
+    <label class="check"><input type="checkbox" id="wire"> Show mesh lines</label>
+    <label class="check"><input type="checkbox" id="walk"> Walk a normal vector around</label>
+  </details>
+  <aside class="card" id="card" aria-live="polite">
+    <h2 id="c-name"></h2>
+    <dl id="c-data"></dl>
+    <div id="c-scale" hidden><div class="scale"></div><div class="scale-l"><span>negative (saddle)</span><span>0 (flat)</span><span>positive (dome)</span></div></div>
+    <code id="c-eq"></code>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Each shape is a <strong>parametric surface</strong>: a rule that takes two numbers <em>u</em> and <em>v</em> and returns a point (<em>x</em>, <em>y</em>, <em>z</em>) in space. Sweep <em>u</em> and <em>v</em> over a rectangle and the points trace out a surface, the way latitude and longitude trace out the globe. The page evaluates each rule on a grid of about 20,000 points and joins them into triangles.</p>
+
+  <h2>One side or two?</h2>
+  <p>Paint the outside of a sphere orange and the inside blue and the colours never meet. That makes the sphere <strong>orientable</strong>. With <em>Colour by: Two sides</em>, pick the <strong>M&ouml;bius strip</strong>: follow the orange side around once and you arrive on the blue side. A M&ouml;bius strip has only one side and only one edge. You can make one with a strip of paper, half a twist and some tape.</p>
+  <p>Tick <em>Walk a normal vector around</em> to send an arrow, always pointing straight out of the surface, along a loop. On the torus it comes back pointing the same way. On the M&ouml;bius strip and the Klein bottle it comes back pointing the <em>opposite</em> way, which is exactly what non-orientable means.</p>
+  <p>The <strong>Klein bottle</strong> is a closed surface with no inside and no outside. In four dimensions it can be built without touching itself. In our three-dimensional space it has to pass through itself, so the model shows the &ldquo;figure-8&rdquo; version, which does.</p>
+
+  <h2>Gaussian curvature</h2>
+  <p>At any point a surface can bend like a dome, like a saddle, or not at all. Carl Friedrich Gauss measured this with a single number, the <strong>Gaussian curvature</strong> <em>K</em>, the product of the surface's largest and smallest bending at that point (its two principal curvatures).</p>
+  <ul>
+    <li><strong><em>K</em> &gt; 0</strong> (red): dome-shaped, like a sphere or the outside of a torus.</li>
+    <li><strong><em>K</em> &lt; 0</strong> (blue): saddle-shaped, like a Pringle or the inside of a torus.</li>
+    <li><strong><em>K</em> = 0</strong> (white): bent in one direction only, like a cylinder, or flat.</li>
+  </ul>
+  <p>Gauss's <em>Theorema Egregium</em> (&ldquo;remarkable theorem&rdquo;, 1827) says <em>K</em> can be measured by a creature living on the surface, without leaving it. That is why you cannot flatten an orange peel without tearing it, and why a slice of pizza stays stiff when you bend its crust.</p>
+  <p>The page computes <em>K</em> at every point numerically from the first and second derivatives of the parametric rule, using the formula <em>K</em> = (<em>LN</em> &minus; <em>M</em>&sup2;) / (<em>EG</em> &minus; <em>F</em>&sup2;).</p>
+
+  <h2>The helicoid&ndash;catenoid morph</h2>
+  <p>A <strong>catenoid</strong> is the shape a soap film makes between two rings. A <strong>helicoid</strong> is a spiral ramp. Both are <strong>minimal surfaces</strong>: like soap films, they have zero mean curvature, so they are saddle-shaped (<em>K</em> &le; 0) everywhere. Drag the slider and one bends into the other without stretching or tearing. Every distance measured along the surface stays the same, and so, by Gauss's theorem, does the curvature at every point. Switch the colour to Gaussian curvature and watch the colours hold still while the shape changes.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The surfaces are drawn as a fine mesh of flat triangles, so curves are approximations.</li>
+    <li>Curvature is estimated with finite differences, so values very close to seams or to the Klein bottle's self-intersection can be slightly off.</li>
+    <li>The helicoid and catenoid really extend forever. Only a finite piece is shown.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>M. P. do Carmo, <em>Differential Geometry of Curves and Surfaces</em>, 2nd edition, Dover (2016): parametric surfaces, Gaussian curvature, minimal surfaces.</li>
+    <li>C. F. Gauss, <em>Disquisitiones generales circa superficies curvas</em> (1827), the Theorema Egregium.</li>
+    <li>D. Hilbert and S. Cohn-Vossen, <em>Geometry and the Imagination</em>, Chelsea (1952): the M&ouml;bius strip and the Klein bottle.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+(() => {
+  "use strict";
+  const { PI, sin, cos, sinh, cosh } = Math;
+  const TAU = 2 * PI;
+  // Each surface maps (u, v) in [0,1]² (and a parameter t in [0,1]) to [x, y, z] with y up.
+  const SURFACES = [
+    { name: "Sphere", orientable: "Yes", chi: "2", K: "Positive everywhere (1/r²)", eq: "x = sin(πv) cos(2πu)\ny = cos(πv)\nz = sin(πv) sin(2πu)",
+      note: "The simplest closed surface. Its curvature is the same positive number at every point.",
+      f: (u, v) => { const th = PI * v, ph = TAU * u; return [1.3 * sin(th) * cos(ph), 1.3 * cos(th), 1.3 * sin(th) * sin(ph)]; }, walkV: 0.5 },
+    { name: "Torus", orientable: "Yes", chi: "0", K: "Positive outside, negative inside, zero on the top and bottom circles", eq: "x = (R + r cos 2πv) cos 2πu\ny = r sin 2πv\nz = (R + r cos 2πv) sin 2πu",
+      param: { name: "Tube radius r", min: 0.15, max: 0.95, def: 0.5, fmt: t => t.toFixed(2) },
+      note: "A doughnut. The total curvature over the whole torus is exactly 0, as the Gauss–Bonnet theorem predicts for Euler characteristic 0.",
+      f: (u, v, t) => { const R = 1.1, r = t, a = TAU * u, b = TAU * v; return [(R + r * cos(b)) * cos(a), r * sin(b), (R + r * cos(b)) * sin(a)]; }, walkV: 0 },
+    { name: "Saddle (hyperbolic paraboloid)", orientable: "Yes", chi: "1 (a disc)", K: "Negative everywhere", eq: "y = x² − z²",
+      note: "Curves up in one direction and down in the other. Used for roofs because it is stiff and can be built from straight beams.",
+      f: (u, v) => { const x = 2.4 * (u - 0.5), z = 2.4 * (v - 0.5); return [x, 0.7 * (x * x - z * z), z]; }, walkV: 0.5, open: true },
+    { name: "Möbius strip", orientable: "No (one side)", chi: "0", K: "Negative (slightly)", eq: "x = (R + s cos(πku)) cos 2πu\ny = s sin(πku)\nz = (R + s cos(πku)) sin 2πu\n(s from −w to w, k half-twists)",
+      param: { name: "Half-twists k", min: 1, max: 4, def: 1, step: 1, fmt: t => `${t} (${t % 2 ? "one side" : "two sides"})` },
+      note: "One side and one edge. With an even number of half-twists the strip becomes two-sided again: try k = 2.",
+      f: (u, v, k) => { const s = 0.55 * (2 * v - 1), a = TAU * u, h = PI * u * k; return [(1.2 + s * cos(h)) * cos(a), s * sin(h), (1.2 + s * cos(h)) * sin(a)]; }, walkV: 0.5, open: true },
+    { name: "Klein bottle (figure-8)", orientable: "No (one side)", chi: "0", K: "Both signs", eq: "x = (r + cos(πu) sin 2πv − sin(πu) sin 4πv) cos 2πu\ny = sin(πu) sin 2πv + cos(πu) sin 4πv\nz = (r + …) sin 2πu",
+      note: "A closed surface with no inside. In 3D it must pass through itself; in 4D it would not.",
+      f: (u, v) => { const r = 1.6, a = TAU * u, b = TAU * v, c = cos(a / 2), s = sin(a / 2), w = r + c * sin(b) - s * sin(2 * b); return [0.7 * w * cos(a), 0.7 * (s * sin(b) + c * sin(2 * b)), 0.7 * w * sin(a)]; }, walkV: 0.25 },
+    { name: "Helicoid ↔ catenoid", orientable: "Yes", chi: "1 for the helicoid piece (a disc), 0 for the catenoid (a tube)", K: "Negative everywhere (minimal surface)", eq: "x = cos α sinh v sin u + sin α cosh v cos u\ny = u cos α + v sin α\nz = −cos α sinh v cos u + sin α cosh v sin u",
+      param: { name: "Bend α", min: 0, max: 1, def: 0, fmt: t => `${Math.round(t * 90)}° (${t < 0.02 ? "helicoid" : t > 0.98 ? "catenoid" : "in between"})` },
+      note: "Two soap-film shapes that bend into each other without stretching. Watch the curvature colours stay put as you morph.",
+      f: (u, v, t) => { const al = t * PI / 2, U = TAU * (u - 0.5), V = 2.4 * (v - 0.5), ca = cos(al), sa = sin(al); const k = 0.55;
+        return [k * (ca * sinh(V) * sin(U) + sa * cosh(V) * cos(U)), k * (U * ca + V * sa), k * (-ca * sinh(V) * cos(U) + sa * cosh(V) * sin(U))]; }, walkV: 0.5, open: true },
+  ];
+
+  const stage = document.getElementById("stage");
+  if (!window.THREE || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const panel = document.getElementById("panel");
+  if (matchMedia("(max-width: 640px)").matches) panel.open = false;
+  const $ = id => document.getElementById(id);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b1018);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(3.2, 2.6, 4.6);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.minDistance = 2;
+  controls.maxDistance = 20;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2230, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 0.75);
+  key.position.set(3, 5, 4);
+  camera.add(key);
+  scene.add(camera);
+
+  // One reusable grid geometry; positions and colours are rewritten when the surface changes.
+  const NU = 160, NV = 120, N = (NU + 1) * (NV + 1);
+  const geo = new THREE.BufferGeometry();
+  const posArr = new Float32Array(N * 3), colArr = new Float32Array(N * 3);
+  geo.setAttribute("position", new THREE.BufferAttribute(posArr, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(colArr, 3));
+  const index = [];
+  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+    const a = i * (NV + 1) + j, b = a + NV + 1;
+    index.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  geo.setIndex(index);
+
+  // Front and back faces get different materials so the "two sides" colouring works.
+  const front = new THREE.MeshStandardMaterial({ side: THREE.FrontSide, roughness: 0.55, metalness: 0.05, vertexColors: true });
+  const back = new THREE.MeshStandardMaterial({ side: THREE.BackSide, roughness: 0.55, metalness: 0.05, vertexColors: true });
+  const meshF = new THREE.Mesh(geo, front), meshB = new THREE.Mesh(geo, back);
+  const wire = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x0b1018, wireframe: true, transparent: true, opacity: 0.25 }));
+  scene.add(meshF, meshB, wire);
+
+  const ORANGE = new THREE.Color(0xf2a35e), BLUE = new THREE.Color(0x5b8fe6);
+  const NEG = new THREE.Color(0x3a6fd8), ZERO = new THREE.Color(0xe6ebf1), POS = new THREE.Color(0xe0604a);
+  const c = new THREE.Color();
+
+  // Numerical Gaussian curvature from first and second derivatives.
+  const h = 1e-3;
+  function curvature(f, u, v, t) {
+    const p = f(u, v, t), pu1 = f(u + h, v, t), pu0 = f(u - h, v, t), pv1 = f(u, v + h, t), pv0 = f(u, v - h, t);
+    const puv = f(u + h, v + h, t), pUv = f(u - h, v + h, t), puV = f(u + h, v - h, t), pUV = f(u - h, v - h, t);
+    const fu = [0, 1, 2].map(k => (pu1[k] - pu0[k]) / (2 * h)), fv = [0, 1, 2].map(k => (pv1[k] - pv0[k]) / (2 * h));
+    const fuu = [0, 1, 2].map(k => (pu1[k] - 2 * p[k] + pu0[k]) / (h * h)), fvv = [0, 1, 2].map(k => (pv1[k] - 2 * p[k] + pv0[k]) / (h * h));
+    const fuv = [0, 1, 2].map(k => (puv[k] - pUv[k] - puV[k] + pUV[k]) / (4 * h * h));
+    const n = [fu[1] * fv[2] - fu[2] * fv[1], fu[2] * fv[0] - fu[0] * fv[2], fu[0] * fv[1] - fu[1] * fv[0]];
+    const nl = Math.hypot(...n) || 1;
+    const d = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const E = d(fu, fu), F = d(fu, fv), G = d(fv, fv);
+    const L = d(fuu, n) / nl, M = d(fuv, n) / nl, Nn = d(fvv, n) / nl;
+    const den = E * G - F * F;
+    return den > 1e-12 ? (L * Nn - M * M) / den : 0;
+  }
+
+  const sel = $("surface"), param = $("param"), colour = $("colour"), anim = $("animate");
+  sel.innerHTML = SURFACES.map((s, i) => `<option value="${i}">${s.name}</option>`).join("");
+  let S = SURFACES[0], t = 0;
+
+  function evaluate() {
+    const tv = S.param ? +param.value : 0;
+    const mode = colour.value;
+    const Ks = mode === "curvature" ? new Float32Array(N) : null;
+    let kMax = 0;
+    for (let i = 0; i <= NU; i++) for (let j = 0; j <= NV; j++) {
+      const k = i * (NV + 1) + j, u = i / NU, v = j / NV;
+      const p = S.f(u, v, tv);
+      posArr[k * 3] = p[0]; posArr[k * 3 + 1] = p[1]; posArr[k * 3 + 2] = p[2];
+      if (Ks) {
+        // Sample slightly inside the parameter domain so the derivatives stay on the surface.
+        const K = curvature(S.f, Math.min(Math.max(u, 2e-3), 1 - 2e-3), Math.min(Math.max(v, 2e-3), 1 - 2e-3), tv);
+        Ks[k] = K;
+        if (Number.isFinite(K)) kMax = Math.max(kMax, Math.abs(K));
+      }
+    }
+    // Colour pass
+    const scaleK = kMax > 0 ? kMax * 0.6 : 1;
+    for (let i = 0; i <= NU; i++) for (let j = 0; j <= NV; j++) {
+      const k = i * (NV + 1) + j;
+      if (mode === "curvature") {
+        const x = Math.max(-1, Math.min(1, Math.sign(Ks[k]) * Math.sqrt(Math.abs(Ks[k]) / scaleK)));
+        c.copy(ZERO).lerp(x < 0 ? NEG : POS, Math.abs(x));
+      } else if (mode === "grid") {
+        const gu = (i % 10 === 0), gv = (j % 10 === 0);
+        c.setHSL(i / NU, 0.55, gu || gv ? 0.35 : 0.62);
+      } else {
+        c.setRGB(1, 1, 1);
+      }
+      colArr[k * 3] = c.r; colArr[k * 3 + 1] = c.g; colArr[k * 3 + 2] = c.b;
+    }
+    front.color.copy(mode === "sides" ? ORANGE : new THREE.Color(1, 1, 1));
+    back.color.copy(mode === "sides" ? BLUE : new THREE.Color(0.8, 0.8, 0.8));
+    geo.attributes.position.needsUpdate = true;
+    geo.attributes.color.needsUpdate = true;
+    geo.computeVertexNormals();
+    geo.computeBoundingSphere();
+  }
+
+  function syncParam() {
+    if (!S.param) return;
+    const v = +param.value;
+    $("param-out").textContent = S.param.fmt(v);
+  }
+
+  function selectSurface() {
+    S = SURFACES[+sel.value];
+    $("param-box").hidden = !S.param;
+    anim.parentElement.hidden = !S.param || !!S.param.step; // stepped parameters are not animated
+    if (S.param) {
+      $("param-name").textContent = S.param.name;
+      param.min = S.param.min; param.max = S.param.max; param.step = S.param.step || 0.01; param.value = S.param.def;
+      syncParam();
+    }
+    anim.checked = false;
+    $("c-name").textContent = S.name;
+    $("c-data").innerHTML = [["Orientable", S.orientable], ["Euler characteristic", S.chi], ["Gaussian curvature", S.K]]
+      .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+    $("c-eq").textContent = S.eq;
+    $("c-note").textContent = S.note;
+    walkT = 0;
+    evaluate();
+  }
+
+  sel.addEventListener("change", selectSurface);
+  param.addEventListener("input", () => { syncParam(); evaluate(); });
+  colour.addEventListener("change", () => { $("c-scale").hidden = colour.value !== "curvature"; evaluate(); });
+  $("wire").addEventListener("change", e => { wire.visible = e.target.checked; });
+  wire.visible = false;
+
+  // Normal-vector walk: an arrow that travels along u at fixed v and always points along the surface normal.
+  const arrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 0.7, 0xffd27a, 0.2, 0.12);
+  const trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffd27a }));
+  scene.add(arrow, trail);
+  let walkT = 0;
+  function normalAt(u, v, tv) {
+    const e = 1e-4, p = S.f(u, v, tv), a = S.f(Math.min(u + e, 1), v, tv), b = S.f(u, Math.min(v + e, 1), tv);
+    const du = new THREE.Vector3(a[0] - p[0], a[1] - p[1], a[2] - p[2]), dv = new THREE.Vector3(b[0] - p[0], b[1] - p[1], b[2] - p[2]);
+    return { p: new THREE.Vector3(...p), n: du.cross(dv).normalize() };
+  }
+  function updateWalk() {
+    const on = $("walk").checked;
+    arrow.visible = trail.visible = on;
+    if (!on) return;
+    const tv = S.param ? +param.value : 0;
+    const u = Math.min(walkT, 0.999);
+    const { p, n } = normalAt(u, S.walkV, tv);
+    arrow.position.copy(p);
+    arrow.setDirection(n);
+    const pts = [];
+    for (let s = 0; s <= 120 && s / 120 <= walkT; s++) pts.push(new THREE.Vector3(...S.f(s / 120, S.walkV, tv)));
+    trail.geometry.dispose();
+    trail.geometry = new THREE.BufferGeometry().setFromPoints(pts.length > 1 ? pts : [p, p]);
+  }
+
+  function resize() {
+    const w = stage.clientWidth, hgt = stage.clientHeight;
+    renderer.setSize(w, hgt, false);
+    camera.aspect = w / hgt;
+    camera.fov = w < hgt ? 60 : 40;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  selectSurface();
+
+  const clock = new THREE.Clock();
+  let animDir = 1;
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (anim.checked && S.param && !reduceMotion) {
+      const lo = +param.min, hi = +param.max, step = S.param.step;
+      if (!step) {
+        let v = +param.value + animDir * dt * (hi - lo) * 0.25;
+        if (v >= hi || v <= lo) { animDir *= -1; v = Math.min(hi, Math.max(lo, v)); }
+        param.value = v; syncParam(); evaluate();
+      }
+    }
+    if ($("walk").checked) {
+      walkT += dt * (reduceMotion ? 0.5 : 0.12);
+      if (walkT > 1.25) walkT = 0; // pause briefly at the end of the loop
+    }
+    updateWalk();
+    controls.update();
+    renderer.render(scene, camera);
+  });
+})();
+</script>
+</body>
+</html>
