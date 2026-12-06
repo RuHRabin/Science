@@ -3,7 +3,7 @@
 # Science: Free Interactive 3D Simulations for Physics, Chemistry and Math
 
 **Rotate a molecule. Watch the planets move on their real orbits. Grow a crystal, bend a Möbius strip, and let the digits of π paint a picture.**
-**Seven interactive 3D science modules and seven pieces of generative number art. Free and open source, nothing to install, and they run in any browser.**
+**Eight interactive 3D science modules and seven pieces of generative number art. Free and open source, nothing to install, and they run in any browser.**
 
 [**Open the live site: ruhrbin.site/Science**](https://ruhrbin.site/Science/) · [MIT License](LICENSE) · Built with [three.js](https://threejs.org/) (WebGL) · [Latest changes](https://github.com/RuHRabin/Science/commits/main) · [Follow @RuHRabin on X](https://x.com/RuHRabin)
 
@@ -78,6 +78,20 @@ Two point sources send out circular waves that add up, by **superposition**, int
 - Change the wavelength, the source separation and the **phase difference**
 - Highlight the **nodal lines** and count them live
 - Article: constructive and destructive interference, path difference and *d* sin θ = *m*λ, the same idea as Young's double-slit experiment
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://ruhrbin.site/Science/Physics/scale-of-universe/"><img src="assets/preview/scale-of-universe.webp" alt="Four steps of the Scale of the Universe zoom: a proton, a red blood cell, Earth and the Milky Way, each labelled with its size in metres"></a>
+
+#### [The Scale of the Universe: 62 powers of ten](https://ruhrbin.site/Science/Physics/scale-of-universe/)
+Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable universe** (8.8 × 10²⁶ m), past a proton, an atom, DNA, a virus, a cell, an ant, a person, Everest, Earth, the Sun, the Solar System and the Milky Way.
+
+- Every size is cited (CODATA, NASA, IAU, peer-reviewed papers) and listed in a table
+- Marks what has really been measured: nothing below about 10⁻¹⁸ m has been probed
+- Article: why the Planck length is not a pixel of space, and why the biggest distances are **comoving**
+</td>
+<td width="50%" valign="top">
 </td>
 </tr>
 </table>
@@ -199,6 +213,7 @@ The modules are designed for lessons, homework and self-study, from secondary sc
 |---|---|
 | Kepler's laws, orbits, gravitation | [Solar System](https://ruhrbin.site/Science/Physics/solar-system/) |
 | Waves, superposition, interference, double-slit | [Wave Interference](https://ruhrbin.site/Science/Physics/wave-interference/) |
+| Orders of magnitude, standard form, units, the size of things | [The Scale of the Universe](https://ruhrbin.site/Science/Physics/scale-of-universe/) |
 | Periodic table, electron shells, groups and periods | [Elementum 3D](https://ruhrbin.site/Science/Chemistry/periodic-table/) |
 | Molecular geometry, VSEPR, bond angles, polarity | [Molecular Shapes](https://ruhrbin.site/Science/Chemistry/molecules/) |
 | Solid state, unit cells, ionic and metallic crystals | [Crystal Lattices](https://ruhrbin.site/Science/Chemistry/crystal-lattices/) |
@@ -236,6 +251,7 @@ Any static file server works (for example `npx serve`). The 3D modules load thre
 | **3D rendering** | [three.js](https://threejs.org/) r128 (WebGL), with OrbitControls for rotate, zoom and pan |
 | **Solar System** | Kepler's equation solved with Newton's method every frame, using J2000 orbital elements |
 | **Wave Interference** | A 151 × 151 vertex water surface updated each frame from the sum of two circular waves |
+| **Scale of the Universe** | One logarithmic zoom value; each object is scaled by its size divided by the view width and fades out when it outgrows the screen |
 | **Crystal Lattices** | `InstancedMesh`, one draw call per species, for up to hundreds of atoms |
 | **Platonic Solids** | A small exact convex hull, so V, E, F and the dual are computed rather than typed in |
 | **Surfaces** | Gaussian curvature from finite-difference first and second fundamental forms |
@@ -252,6 +268,7 @@ Correct information is the core promise of this project. Each module's article l
 |---|---|
 | Solar System | E. M. Standish, *Keplerian Elements for Approximate Positions of the Major Planets*, NASA JPL; NASA *Planetary Fact Sheet* |
 | Wave Interference | *The Feynman Lectures on Physics*, Vol. I ch. 29; Halliday, Resnick and Walker, *Fundamentals of Physics* |
+| Scale of the Universe | CODATA 2022; NASA fact sheets; IAU 2012 and 2015 resolutions; ZEUS (2016); Tully et al. (2014); Davis and Lineweaver (2004); Planck 2018 |
 | Elementum 3D | IUPAC standard atomic weights |
 | Molecular Shapes | NIST CCCBDB; *CRC Handbook of Chemistry and Physics*; Gillespie and Nyholm (1957); Bondi (1964) |
 | Crystal Lattices | Kittel, *Introduction to Solid State Physics*; Shannon (1976) ionic radii; Hales (2005) |
@@ -270,7 +287,7 @@ A free, open-source collection of interactive 3D simulations for physics, chemis
 Yes. It is free to use, with no account, ads or tracking, and the source code is MIT-licensed.
 
 **What can I explore right now?**
-Seven 3D modules: a Solar System with real Kepler orbits, a wave interference ripple tank, Elementum 3D (the 3D periodic table), a VSEPR molecular shapes viewer, crystal lattices, the Platonic solids and mathematical surfaces such as the Möbius strip and Klein bottle. There is also a Number Art gallery of seven generative artworks.
+Eight 3D modules: a Solar System with real Kepler orbits, a wave interference ripple tank, a zoom through the scale of the universe, Elementum 3D (the 3D periodic table), a VSEPR molecular shapes viewer, crystal lattices, the Platonic solids and mathematical surfaces such as the Möbius strip and Klein bottle. There is also a Number Art gallery of seven generative artworks.
 
 **Do I need to install anything?**
 No. Open [ruhrbin.site/Science](https://ruhrbin.site/Science/) in any modern browser with WebGL.
@@ -311,7 +328,7 @@ Science/
 │   └── og/                     # Link-sharing images (1200×630 .jpg) and the GitHub social preview (.png)
 ├── templates/
 │   └── module-template.html    # Starter file for a new 3D module
-├── Physics/                    # solar-system/, wave-interference/
+├── Physics/                    # solar-system/, wave-interference/, scale-of-universe/
 ├── Chemistry/                  # periodic-table/ (Elementum 3D), molecules/, crystal-lattices/
 ├── Math/                       # platonic-solids/, parametric-surfaces/
 ├── Art/                        # Number Art gallery
@@ -376,6 +393,6 @@ https://github.com/RuHRabin/Science
 
 **New modules and number art are posted first on X: [follow @RuHRabin](https://x.com/RuHRabin).**
 
-<sub>Keywords: interactive 3D science simulations · physics simulation · chemistry visualization · math visualization · 3D periodic table · Bohr model · VSEPR molecular geometry · crystal lattice unit cell · Kepler orbits solar system · wave interference ripple tank · Platonic solids · Möbius strip · Klein bottle · Gaussian curvature · generative art · digits of pi · golden ratio · Lorenz attractor · Ulam spiral · Collatz · three.js · WebGL · STEM education · free teaching resources</sub>
+<sub>Keywords: interactive 3D science simulations · physics simulation · chemistry visualization · math visualization · 3D periodic table · Bohr model · VSEPR molecular geometry · crystal lattice unit cell · Kepler orbits solar system · wave interference ripple tank · scale of the universe · powers of ten · Planck length · Platonic solids · Möbius strip · Klein bottle · Gaussian curvature · generative art · digits of pi · golden ratio · Lorenz attractor · Ulam spiral · Collatz · three.js · WebGL · STEM education · free teaching resources</sub>
 
 </div>

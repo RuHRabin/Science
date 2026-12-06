@@ -8,7 +8,8 @@ abstract: >-
   Each module pairs a three.js (WebGL) scene with a short article that
   cites its sources and states its simplifications. Includes Elementum 3D
   (an interactive periodic table), Kepler orbits of the Solar System, a
-  wave interference ripple tank, a VSEPR molecular shapes viewer, crystal
+  wave interference ripple tank, a zoom through the scale of the universe,
+  a VSEPR molecular shapes viewer, crystal
   lattices, the Platonic solids, parametric surfaces and a gallery of
   generative number art.
 authors:
