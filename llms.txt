@@ -10,6 +10,7 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 
 - [Solar System: Kepler orbits in 3D](https://ruhrbin.site/Science/Physics/solar-system/): The eight planets on their real elliptical orbits, positioned by solving Kepler's equation from NASA JPL J2000 orbital elements. Time controls, date jump (1800 to 2200), true or compressed distance scale, and per-planet distance, orbital speed, period and eccentricity.
 - [Wave Interference: a 3D ripple tank](https://ruhrbin.site/Science/Physics/wave-interference/): Two point sources produce circular waves that superpose into an interference pattern. Controls for wavelength, source separation and phase difference, with nodal lines highlighted and counted. Explains path difference and d sin θ = mλ.
+- [The Scale of the Universe: 62 powers of ten](https://ruhrbin.site/Science/Physics/scale-of-universe/): A 3D logarithmic zoom from the Planck length (1.616255 × 10⁻³⁵ m, CODATA 2022) to the observable universe (about 8.8 × 10²⁶ m, comoving). Objects: proton (1.68 fm, twice the CODATA 2022 charge radius), hydrogen atom (twice the Bohr radius), DNA (2 nm), SARS-CoV-2 (60–140 nm), red blood cell (7–8 µm), ant, human, Mount Everest (8848.86 m), Earth, Sun, 1 AU (149 597 870 700 m), Neptune's orbit (30.07 AU), light-year, Milky Way (about 100 000 light-years), Local Group (about 10 million light-years), Laniakea (about 160 Mpc). States that nothing below about 10⁻¹⁸ m has been probed and that the Planck length is not a pixel of space.
 
 ## Chemistry
 

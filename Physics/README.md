@@ -6,5 +6,6 @@ Interactive 3D physics simulations. Each module is a single self-contained `inde
 |---|---|---|
 | [Solar System](solar-system/) | The eight planets on their real elliptical orbits, positioned with Kepler's equation from JPL J2000 orbital elements. Speed up time, jump to a date, click a planet for its distance and orbital speed. | [Open](https://ruhrbin.site/Science/Physics/solar-system/) |
 | [Wave Interference](wave-interference/) | A 3D ripple tank with two point sources. Change the wavelength, source spacing and phase to see constructive and destructive interference and the nodal lines. | [Open](https://ruhrbin.site/Science/Physics/wave-interference/) |
+| [The Scale of the Universe](scale-of-universe/) | Zoom through 62 powers of ten, from the Planck length to the observable universe: proton, atom, DNA, virus, cell, ant, human, Everest, Earth, Sun, the AU, the Solar System, a light-year, the Milky Way, the Local Group, Laniakea. Every size is cited, and the page marks what has really been measured. | [Open](https://ruhrbin.site/Science/Physics/scale-of-universe/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).
