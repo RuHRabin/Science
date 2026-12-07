@@ -44,7 +44,7 @@
   .bar > * { pointer-events: auto; }
   .bar a { text-decoration: none; color: var(--mute); }
   .bar h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
-  .panel { position: absolute; left: 1rem; bottom: 1rem; width: min(20rem, calc(100% - 2rem)); padding: .9rem 1rem;
+  .panel { position: absolute; left: 1rem; top: 3.4rem; bottom: auto; width: min(20rem, calc(100% - 2rem)); padding: .9rem 1rem;
            background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(6px); }
   .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
   .panel:not([open]) { width: auto; }
@@ -52,11 +52,12 @@
   .panel label.check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; color: var(--ink); }
   .panel input[type=range] { width: 100%; accent-color: var(--accent); }
   .panel output { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .panel .field-hint { margin: .15rem 0 .35rem; font-size: .78rem; color: var(--mute); line-height: 1.35; }
   .panel .row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
   .panel button { font: inherit; font-size: .85rem; color: var(--ink); background: #1a2433;
            border: 1px solid var(--rule); border-radius: 6px; padding: .3rem .6rem; cursor: pointer; }
   .panel button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
-  .readout { margin: .6rem 0 0; font-size: .85rem; color: var(--mute); }
+  .readout { margin: .6rem 0 0; min-height: 4.3em; font-size: .85rem; line-height: 1.45; color: var(--mute); }
   .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
   .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
   .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
@@ -78,14 +79,15 @@
     <label for="sep">Source separation d: <output id="sep-out"></output></label>
     <input id="sep" type="range" min="0" max="8" step="0.2" value="4">
     <label for="phase">Phase difference: <output id="phase-out"></output></label>
-    <input id="phase" type="range" min="0" max="360" step="15" value="0">
+    <input id="phase" type="range" min="0" max="360" step="15" value="0" aria-describedby="phase-hint">
+    <p class="field-hint" id="phase-hint">Only affects the pattern when both sources are on.</p>
     <label class="check"><input type="checkbox" id="second" checked> Second source on</label>
     <label class="check"><input type="checkbox" id="nodal"> Mark nodal lines (no motion)</label>
     <div class="row">
       <button id="pause" aria-pressed="false">Pause</button>
       <button id="top">Top view</button>
     </div>
-    <p class="readout" id="readout" role="status" aria-live="polite"></p>
+    <p class="readout" id="readout"></p>
   </details>
   <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
 </section>
