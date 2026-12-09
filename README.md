@@ -172,7 +172,7 @@ Six famous **parametric surfaces**: sphere, torus, saddle, **Möbius strip**, **
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Math/fourier-series/"><img src="assets/preview/fourier-series.jpg" alt="A heart traced by a chain of spinning circles, from the Fourier series module"></a>
+<a href="https://ruhrbin.site/Science/Math/fourier-series/"><img src="assets/preview/fourier-series.webp" alt="A heart traced by a chain of spinning circles, from the Fourier series module"></a>
 
 #### [Fourier Series: draw anything with circles](https://ruhrbin.site/Science/Math/fourier-series/)
 Draw any shape and watch a chain of **spinning circles** redraw it. Each circle is one term of a **discrete Fourier transform**.
