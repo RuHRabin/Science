@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/GLjtLeuAvpJN+lJ1scrPepDy0CX+i+/Klt+vU4pfJ8=' https://cdn.jsdelivr.net/npm/three@0.128.0/; style-src 'sha256-a5c/EE4PX89jlh6k+Hkzuok6yJtsu+tIoiACZP46rME='; img-src 'self' data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/GLjtLeuAvpJN+lJ1scrPepDy0CX+i+/Klt+vU4pfJ8=' https://cdn.jsdelivr.net/npm/three@0.128.0/; style-src 'sha256-a5c/EE4PX89jlh6k+Hkzuok6yJtsu+tIoiACZP46rME='; img-src 'self' data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Interactive 3D Periodic Table of the 118 Elements | Elementum 3D</title>
@@ -143,7 +143,9 @@ footer{max-width:980px;margin:0 auto;padding:24px 20px 56px;color:var(--muted);f
 @media(max-width:600px){.hud{left:calc(8px + var(--sal));right:calc(8px + var(--sar))}.top{padding:8px 10px}h1{font-size:18px}.logo{width:32px;height:32px;line-height:32px;font-size:16px}
 .viewer{display:block;overflow-y:auto;height:100%}.stage{height:46vh;height:46dvh;min-height:260px}.details{border-left:0;border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{scroll-behavior:auto!important}}
-</style></head><body>
+</style>
+<script src="../../assets/embed.js" defer></script>
+</head><body>
 <a class="skip" href="#guide">Skip to guide and data table</a>
 <section class="app" id="top" aria-label="Interactive periodic table">
 <div id="scene"></div>
@@ -151,7 +153,7 @@ footer{max-width:980px;margin:0 auto;padding:24px 20px 56px;color:var(--muted);f
 <header class="top panel"><div class="brand"><div class="logo" aria-hidden="true">El</div><h1>Elementum 3D<small>Interactive periodic table</small></h1></div>
 <label class="search"><span class="sr">Search elements</span><input id="search" type="search" placeholder="Search by name, symbol or number" enterkeyhint="search" autocomplete="off"><span class="mag" aria-hidden="true">⌕</span></label>
 <div class="ctl"><span class="lab">Layout</span><div class="seg" role="group" aria-label="Layout"><button aria-pressed="true" data-layout="grid">Table</button><button aria-pressed="false" data-layout="sphere">Sphere</button><button aria-pressed="false" data-layout="helix">Helix</button><button aria-pressed="false" data-layout="rings">Rings</button></div></div>
-<div class="actions"><button class="btn" id="auto" aria-pressed="false">Auto</button><button class="btn" id="reset">Reset</button><button class="btn" id="play" aria-pressed="false">Play</button><a class="btn" href="#guide">Guide &amp; data ↓</a></div></header>
+<div class="actions"><button class="btn" id="auto" aria-pressed="false">Auto</button><button class="btn" id="reset">Reset</button><button class="btn" id="play" aria-pressed="false">Play</button><a class="btn" href="#guide">Guide &amp; data ↓</a><span data-embed="btn"></span></div></header>
 <nav class="filters" aria-label="Colour and filter"><div class="seg" id="modes" role="group" aria-label="Colour by"><button aria-pressed="true" data-mode="category">Category</button><button aria-pressed="false" data-mode="block">Block</button><button aria-pressed="false" data-mode="stability">Stability</button></div><span class="rule"></span><div class="chips" id="chips"></div></nav>
 <div class="game panel" id="game" hidden><div><strong id="gq" aria-live="polite"></strong><span id="gs"></span></div><button class="btn" id="gquit">Quit</button></div>
 </div>
