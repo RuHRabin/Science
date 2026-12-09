@@ -22,6 +22,7 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 
 - [The Five Platonic Solids](https://ruhrbin.site/Science/Math/platonic-solids/): Tetrahedron, cube, octahedron, dodecahedron and icosahedron, with vertex, edge and face counts computed from the model to verify Euler's formula V − E + F = 2, exploded faces, dual solids and the proof that there are exactly five.
 - [Surfaces: from the torus to the Klein bottle](https://ruhrbin.site/Science/Math/parametric-surfaces/): Sphere, torus, saddle, Möbius strip, Klein bottle and the helicoid–catenoid morph, coloured by Gaussian curvature or by side, with a normal vector walked around to show orientability.
+- [Fourier Series: draw anything with circles](https://ruhrbin.site/Science/Math/fourier-series/): Draw any shape and watch a chain of spinning circles (a discrete Fourier transform) redraw it, build a square wave from odd harmonics, see the Gibbs overshoot settle near 9%, and hear the harmonics as tones.
 
 ## Number Art
 
