@@ -13,50 +13,66 @@
 <meta property="og:description" content="Draw any shape and watch spinning circles redraw it. Build a square wave from sine waves, see the 9% Gibbs overshoot that never goes away, and hear the harmonics.">
 <meta property="og:url" content="https://ruhrbin.site/Science/Math/fourier-series/">
 <meta property="og:locale" content="en">
-<meta property="og:image" content="https://ruhrbin.site/Science/assets/preview/fourier-series.jpg">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/fourier-series.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="722">
-<meta property="og:image:height" content="547">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A heart traced by a chain of spinning circles.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@RuHRabin">
 <meta name="twitter:creator" content="@RuHRabin">
 <meta name="twitter:title" content="Fourier Series: Draw Anything with Spinning Circles">
 <meta name="twitter:description" content="Draw any shape and watch spinning circles redraw it. Build a square wave from sine waves, see the 9% Gibbs overshoot that never goes away, and hear the harmonics.">
-<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/preview/fourier-series.jpg">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/fourier-series.jpg">
 <meta name="twitter:image:alt" content="A heart traced by a chain of spinning circles.">
 <link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/embed.js" defer></script>
 <style>@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
 <style>
-  :root{--bg:#171b24;--panel:#1f2430;--ink:#e8eaf0;--mute:#9aa3b5;--line:#2d3342;--a:#f2b45c;--b:#6cc4c0;--c:#e48fb0;--d:#7f9cf5}
+  /* Themes match the rest of the site: Auto follows the system, or Paper, Night, Blueprint, Chalkboard. */
+  :root,[data-theme="paper"]{color-scheme:light;--bg:#eceff3;--panel:#f6f8fa;--canvas:#ffffff;--ink:#16212f;--text:#2a3644;--mute:#586779;--line:#c3ccd6;--btn:#e4e9ef;--btn-line:#a9b4c0;--a:#b0532a;--on-a:#ffffff;--link:#1b7566;--c1:#2b4c9b;--c2:#1b7566;--c3:#7d3a70;--c4:#c0612b;--faint:22,33,47}
+  [data-theme="night"]{color-scheme:dark;--bg:#171b24;--panel:#1f2430;--canvas:#12151c;--ink:#e8eaf0;--text:#cfd4df;--mute:#9aa3b5;--line:#2d3342;--btn:#2a3040;--btn-line:#3a4154;--a:#f2b45c;--on-a:#171b24;--link:#6cc4c0;--c1:#f2b45c;--c2:#6cc4c0;--c3:#e48fb0;--c4:#7f9cf5;--faint:232,234,240}
+  [data-theme="blueprint"]{color-scheme:dark;--bg:#123a64;--panel:#164576;--canvas:#0f3157;--ink:#eef5ff;--text:#dbe8f7;--mute:#a9c3e2;--line:#4d7aab;--btn:#1b4f86;--btn-line:#4d7aab;--a:#ffe08a;--on-a:#123a64;--link:#9fd3ff;--c1:#ffffff;--c2:#9fd3ff;--c3:#ffe08a;--c4:#ffb3c7;--faint:238,245,255}
+  [data-theme="chalk"]{color-scheme:dark;--bg:#243328;--panel:#2b3d30;--canvas:#1f2c23;--ink:#f3f1e7;--text:#e4e2d6;--mute:#bac3b4;--line:#5f7262;--btn:#34493a;--btn-line:#5f7262;--a:#ffe08a;--on-a:#243328;--link:#cdf1a6;--c1:#f3f1e7;--c2:#ffe08a;--c3:#acd6ff;--c4:#ffc7df;--faint:243,241,231}
+  @media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#171b24;--panel:#1f2430;--canvas:#12151c;--ink:#e8eaf0;--text:#cfd4df;--mute:#9aa3b5;--line:#2d3342;--btn:#2a3040;--btn-line:#3a4154;--a:#f2b45c;--on-a:#171b24;--link:#6cc4c0;--c1:#f2b45c;--c2:#6cc4c0;--c3:#e48fb0;--c4:#7f9cf5;--faint:232,234,240}}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
   main{max-width:860px;margin:0 auto;padding:48px 20px 80px}
   .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--mute)}
   h1{font-size:clamp(34px,6vw,54px);font-weight:400;margin:.2em 0 .3em;line-height:1.05}
   h2{font-weight:400;font-size:26px;margin:2.2em 0 .4em}
-  p{font-size:18px;line-height:1.65;color:#cfd4df}
+  p{font-size:18px;line-height:1.65;color:var(--text)}
   .lede{font-size:20px;color:var(--ink)}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
-  canvas{display:block;width:100%;height:auto;background:#12151c;border-radius:10px;touch-action:none}
+  canvas{display:block;width:100%;height:auto;background:var(--canvas);border-radius:10px;touch-action:none}
   .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px;font-family:system-ui,sans-serif;font-size:14px;color:var(--mute)}
   .row label{display:flex;align-items:center;gap:8px}
   input[type=range]{accent-color:var(--a);width:200px}
-  button{font:inherit;font-family:system-ui,sans-serif;font-size:14px;background:#2a3040;color:var(--ink);border:1px solid #3a4154;border-radius:999px;padding:7px 14px;cursor:pointer}
+  button{font:inherit;font-family:system-ui,sans-serif;font-size:14px;background:var(--btn);color:var(--ink);border:1px solid var(--btn-line);border-radius:999px;padding:7px 14px;cursor:pointer}
   button:hover{border-color:var(--a)}
-  button.on{background:var(--a);color:#171b24;border-color:var(--a)}
+  button.on{background:var(--a);color:var(--on-a);border-color:var(--a)}
   .val{color:var(--ink);font-variant-numeric:tabular-nums;min-width:3ch;display:inline-block}
   .note{font-family:system-ui,sans-serif;font-size:13px;color:var(--mute);margin-top:8px}
   code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:var(--a)}
   ol.src{font-size:15px;color:var(--mute);line-height:1.6}
-  a{color:var(--b)}
+  a{color:var(--link)}
   footer{margin-top:48px;font-family:system-ui,sans-serif;font-size:13px;color:var(--mute)}
+  .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .theme-picker{display:flex;align-items:center;gap:.4rem;font-family:system-ui,sans-serif;font-size:13px;color:var(--mute)}
+  .theme-picker .label{margin-right:.2rem}
+  .theme-picker button{width:1.5rem;height:1.5rem;border-radius:50%;padding:0;border:2px solid var(--line);background:var(--swatch)}
+  .theme-picker button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+  .embed-btn{color:var(--ink)!important;border-color:var(--btn-line)!important;background:var(--btn)!important;opacity:1!important;padding:7px 14px!important;font-size:14px!important}
 </style>
 </head>
 <body>
 <main>
-  <div class="kicker"><a href="../" style="color:inherit;text-decoration:none">&larr; Math</a> · Fourier series</div>
+  <div class="top">
+    <div class="kicker"><a href="../" style="color:inherit;text-decoration:none">&larr; Math</a> · Fourier series</div>
+    <div class="theme-picker" data-theme-picker></div>
+  </div>
   <h1>Draw anything with circles</h1>
   <p class="lede">Every drawing is secretly a pile of spinning circles. Draw something below and watch them find it.</p>
 
@@ -69,8 +85,10 @@
       <button data-shape="star">Star</button>
       <button data-shape="pi">π</button>
       <button id="pause">Pause</button>
+      <button id="save">Save PNG</button>
+      <span data-embed></span>
     </div>
-    <div class="note">Draw with your mouse or finger. The shape is closed automatically. Drag the slider to add or remove circles.</div>
+    <div class="note">Draw with your mouse or finger. The shape is closed automatically. Drag the slider to add or remove circles. Save PNG keeps the drawing as an image you can share.</div>
   </div>
 
   <h2>One circle is one wave</h2>
@@ -192,11 +210,27 @@
   pauseBtn.onclick = () => { paused = !paused; pauseBtn.textContent = paused ? 'Play' : 'Pause'; pauseBtn.classList.toggle('on', paused); };
   nIn.oninput = () => { nv.textContent = nIn.value; path = []; };
 
-  const colors = ['#f2b45c','#6cc4c0','#e48fb0','#7f9cf5'];
+  let colors = [], C = {};
+  function readTheme() {
+    const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue(n).trim();
+    colors = [v('--c1'), v('--c2'), v('--c3'), v('--c4')];
+    C = { bg: v('--canvas'), mute: v('--mute'), accent: v('--a'), wave: v('--c2'), faint: v('--faint') };
+  }
+  readTheme();
+  window.addEventListener('themechange', readTheme);
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTheme);
+  const rgba = a => 'rgba(' + C.faint + ',' + a + ')';
+
+  document.getElementById('save').onclick = () => {
+    const link = document.createElement('a');
+    link.download = 'fourier-drawing.png';
+    link.href = cv.toDataURL('image/png');
+    document.body.appendChild(link); link.click(); link.remove();
+  };
   function frameDraw() {
-    cx.fillStyle = '#12151c'; cx.fillRect(0, 0, W, H);
+    cx.fillStyle = C.bg; cx.fillRect(0, 0, W, H);
     if (pts.length > 1) {
-      cx.strokeStyle = 'rgba(154,163,181,.25)'; cx.lineWidth = 3; cx.beginPath();
+      cx.strokeStyle = rgba(.25); cx.lineWidth = 3; cx.beginPath();
       pts.forEach((p, i) => i ? cx.lineTo(p.x, p.y) : cx.moveTo(p.x, p.y));
       if (!drawing) cx.closePath();
       cx.stroke();
@@ -208,9 +242,9 @@
         const c = coeffs[i], px = x, py = y, a = c.freq * t + c.phase;
         x += c.amp * Math.cos(a); y += c.amp * Math.sin(a);
         if (i > 0) {
-          cx.strokeStyle = 'rgba(232,234,240,.13)'; cx.lineWidth = 1.5;
+          cx.strokeStyle = rgba(.15); cx.lineWidth = 1.5;
           cx.beginPath(); cx.arc(px, py, c.amp, 0, TAU); cx.stroke();
-          cx.strokeStyle = 'rgba(232,234,240,.45)';
+          cx.strokeStyle = rgba(.45);
           cx.beginPath(); cx.moveTo(px, py); cx.lineTo(x, y); cx.stroke();
         }
       }
@@ -221,11 +255,11 @@
         cx.strokeStyle = colors[Math.floor(i / 130) % 4];
         cx.beginPath(); cx.moveTo(path[i-1].x, path[i-1].y); cx.lineTo(path[i].x, path[i].y); cx.stroke();
       }
-      cx.fillStyle = '#f2b45c'; cx.beginPath(); cx.arc(x, y, 7, 0, TAU); cx.fill();
+      cx.fillStyle = C.accent; cx.beginPath(); cx.arc(x, y, 7, 0, TAU); cx.fill();
       if (!paused) t += TAU / 512;
       if (t > TAU) t -= TAU;
     } else if (!pts.length) {
-      cx.fillStyle = '#9aa3b5'; cx.font = '42px Georgia, serif'; cx.textAlign = 'center';
+      cx.fillStyle = C.mute; cx.font = '42px Georgia, serif'; cx.textAlign = 'center';
       cx.fillText('Draw a shape here', W/2, H/2);
     }
   }
@@ -243,30 +277,30 @@
   kIn.oninput = () => { kv.textContent = kIn.value; wave = []; ov.textContent = overshoot(+kIn.value).toFixed(1) + '%'; };
   kIn.oninput();
   function frameSq() {
-    sx.fillStyle = '#12151c'; sx.fillRect(0, 0, SW, SH);
+    sx.fillStyle = C.bg; sx.fillRect(0, 0, SW, SH);
     const K = +kIn.value, R = 150, cx0 = 260, cy0 = SH/2;
     let x = cx0, y = cy0;
     for (let j = 0; j < K; j++) {
       const m = 2*j + 1, r = R * 4 / (Math.PI * m), px = x, py = y;
       x += r * Math.cos(m * st); y -= r * Math.sin(m * st);
       if (j < 40) {
-        sx.strokeStyle = 'rgba(232,234,240,.15)'; sx.lineWidth = 1.5;
+        sx.strokeStyle = rgba(.15); sx.lineWidth = 1.5;
         sx.beginPath(); sx.arc(px, py, r, 0, TAU); sx.stroke();
-        sx.strokeStyle = 'rgba(232,234,240,.5)';
+        sx.strokeStyle = rgba(.5);
         sx.beginPath(); sx.moveTo(px, py); sx.lineTo(x, y); sx.stroke();
       }
     }
     wave.unshift(y); if (wave.length > 1000) wave.pop();
     const x0 = 560;
-    sx.strokeStyle = 'rgba(242,180,92,.35)'; sx.setLineDash([6, 8]);
+    sx.strokeStyle = rgba(.3); sx.setLineDash([6, 8]);
     sx.beginPath(); sx.moveTo(x, y); sx.lineTo(x0, y); sx.stroke(); sx.setLineDash([]);
     // reference lines at ±1
-    sx.strokeStyle = 'rgba(154,163,181,.25)'; sx.lineWidth = 1;
+    sx.strokeStyle = rgba(.25); sx.lineWidth = 1;
     [cy0 - R, cy0 + R].forEach(yy => { sx.beginPath(); sx.moveTo(x0, yy); sx.lineTo(SW - 20, yy); sx.stroke(); });
-    sx.strokeStyle = '#6cc4c0'; sx.lineWidth = 4; sx.beginPath();
+    sx.strokeStyle = C.wave; sx.lineWidth = 4; sx.beginPath();
     wave.forEach((yy, i) => i ? sx.lineTo(x0 + i, yy) : sx.moveTo(x0, yy));
     sx.stroke();
-    sx.fillStyle = '#f2b45c'; sx.beginPath(); sx.arc(x, y, 7, 0, TAU); sx.fill();
+    sx.fillStyle = C.accent; sx.beginPath(); sx.arc(x, y, 7, 0, TAU); sx.fill();
     st += 0.012;
   }
 
