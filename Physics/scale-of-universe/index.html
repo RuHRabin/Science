@@ -31,23 +31,25 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebApplication","LearningResource"],"@id":"https://ruhrbin.site/Science/Physics/scale-of-universe/#module","name":"The Scale of the Universe","description":"An interactive 3D zoom through 62 powers of ten, from the Planck length (1.616 × 10⁻³⁵ m) to the observable universe (about 8.8 × 10²⁶ m), with a cited size for every object and clear notes on what has been measured.","url":"https://ruhrbin.site/Science/Physics/scale-of-universe/","image":"https://ruhrbin.site/Science/assets/og/scale-of-universe.jpg","applicationCategory":"EducationalApplication","operatingSystem":"Any web browser with WebGL","isAccessibleForFree":true,"inLanguage":"en","learningResourceType":"Interactive simulation","audience":{"@type":"EducationalAudience","educationalRole":["student","teacher"]},"about":[{"@type":"Thing","name":"Orders of magnitude (length)"},{"@type":"Thing","name":"Planck length"},{"@type":"Thing","name":"Observable universe"}],"keywords":"scale of the universe, powers of ten, orders of magnitude, Planck length, size of a proton, size of an atom, light-year, observable universe, comoving distance","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/RuHRabin/Science","author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"}},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","jobTitle":"Python & Web Developer, AI Builder","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many powers of ten separate the Planck length from the observable universe?","acceptedAnswer":{"@type":"Answer","text":"About 62. The Planck length is 1.616 × 10⁻³⁵ m (CODATA 2022) and the observable universe is about 8.8 × 10²⁶ m across, so the ratio is about 5 × 10⁶¹."}},{"@type":"Question","name":"Is the Planck length the smallest possible length, or a pixel of space?","acceptedAnswer":{"@type":"Answer","text":"No experiment shows that. The Planck length is a length built from the constants G, ħ and c. It marks roughly where physicists expect quantum effects of gravity to matter, but nothing smaller than about 10⁻¹⁸ m has ever been probed, so whether space has a smallest size is an open question."}},{"@type":"Question","name":"Why is the observable universe 93 billion light-years across if it is only 13.8 billion years old?","acceptedAnswer":{"@type":"Answer","text":"Because space kept expanding while the light was travelling. The matter that sent us the oldest light we can see is now about 46 billion light-years away. This present-day distance is called the comoving distance."}}]}]}</script>
 <style>
   :root {
-    --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
-    --rule: #2c3848; --accent: #8ba6ee;
+    --bg: #0b1018; --panel: rgba(14, 20, 30, 0.82); --ink: #e6ebf1; --mute: #93a1b3;
+    --rule: #2c3848; --accent: #8ba6ee; --lb: min(11vh, 76px);
   }
   * { box-sizing: border-box; }
   html { color-scheme: dark; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
   a { color: var(--accent); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .stage { position: relative; height: 88svh; min-height: 460px; overflow: hidden; }
+  .stage { position: relative; height: 88svh; min-height: 460px; overflow: hidden; background: #05070d; }
   .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-  .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
-         background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .vignette { position: absolute; inset: 0; pointer-events: none;
+              background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(0, 0, 0, .6) 100%); }
+  .bar { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
+         background: linear-gradient(rgba(5, 7, 13, .85), transparent); pointer-events: none; }
   .bar > * { pointer-events: auto; }
   .bar a { text-decoration: none; color: var(--mute); }
   .bar h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
-  .panel { position: absolute; left: 1rem; bottom: 1rem; width: min(21rem, calc(100% - 2rem)); padding: .9rem 1rem;
-           background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(6px); }
+  .panel { position: absolute; left: 1rem; bottom: 3.1rem; width: min(21rem, calc(100% - 2rem)); padding: .9rem 1rem;
+           background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(8px); transition: opacity .6s; }
   .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
   .panel:not([open]) { width: auto; }
   .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .45rem 0 .15rem; }
@@ -59,14 +61,86 @@
   .panel button { font: inherit; font-size: .85rem; color: var(--ink); background: #1a2433;
            border: 1px solid var(--rule); border-radius: 6px; padding: .3rem .6rem; cursor: pointer; }
   .panel button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
-  .card { position: absolute; right: 1rem; top: 3.4rem; width: min(22rem, calc(100% - 2rem)); padding: .8rem 1rem;
-          background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(6px); font-size: .88rem; }
+  .card { position: absolute; right: 1rem; top: 3.4rem; z-index: 3; width: min(22rem, calc(100% - 2rem)); padding: .8rem 1rem;
+          background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; backdrop-filter: blur(8px); font-size: .88rem;
+          transition: top .9s cubic-bezier(.6, 0, .2, 1); }
   .card h2 { margin: 0 0 .2rem; font-size: 1rem; color: var(--accent); }
   .card .size { margin: 0; font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--ink); }
   .card p { margin: .35rem 0 0; color: var(--mute); }
+  .card .next { color: var(--ink); font-size: .84rem; border-top: 1px solid var(--rule); padding-top: .4rem; }
+  .card .next:empty { display: none; }
   .card .src { font-size: .78rem; }
   .card.gap h2 { color: #f0b46b; }
-  .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
+  .hint { position: absolute; right: 1rem; bottom: 3.1rem; font-size: .8rem; color: var(--mute); margin: 0; transition: opacity .6s; }
+
+  /* Big title for each stop of the journey */
+  .caption { position: absolute; left: 50%; bottom: 12%; z-index: 2; width: min(92%, 44rem); padding: 1rem 2rem; text-align: center;
+             pointer-events: none; opacity: 0; transform: translateX(-50%);
+             background: radial-gradient(ellipse closest-side, rgba(3, 4, 9, .62), rgba(3, 4, 9, .3) 60%, transparent); }
+  .caption b { display: block; font-size: clamp(1.7rem, 4.4vw, 3.3rem); font-weight: 300; line-height: 1.12; color: #fff;
+               text-shadow: 0 0 28px rgba(140, 170, 255, .55), 0 2px 12px rgba(0, 0, 0, .85); }
+  .caption span { display: block; margin-top: .4rem; font-size: clamp(.92rem, 1.7vw, 1.15rem); letter-spacing: .06em;
+                  color: #c9d6ff; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
+  .caption.show { animation: cap 3.8s ease forwards; }
+  .caption.hold { animation: cap-in 1.2s ease forwards; }
+  @keyframes cap-in { from { opacity: 0; filter: blur(10px); transform: translate(-50%, 14px); }
+                      to { opacity: 1; filter: blur(0); transform: translate(-50%, 0); } }
+  @keyframes cap { 0% { opacity: 0; filter: blur(10px); transform: translate(-50%, 14px); }
+                   18% { opacity: 1; filter: blur(0); transform: translate(-50%, 0); }
+                   75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -8px); } }
+
+  /* Cinema mode while the tour plays */
+  .lb { position: absolute; left: 0; right: 0; height: var(--lb); z-index: 2; background: #000; pointer-events: none;
+        transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
+  .lb.top { top: 0; transform: translateY(-100%); }
+  .lb.bot { bottom: 0; transform: translateY(100%); }
+  .cinema .lb { transform: none; }
+  .cinema .panel, .cinema .hint { opacity: 0; pointer-events: none; }
+  .cinema .card { top: calc(var(--lb) + .6rem); }
+  .cinema .bar { background: none; }
+  .stop { position: absolute; right: 1rem; bottom: .7rem; z-index: 4; display: none; font: inherit; font-size: .85rem;
+          color: var(--ink); background: rgba(26, 36, 51, .9); border: 1px solid var(--rule); border-radius: 999px;
+          padding: .3rem .9rem; cursor: pointer; }
+  .cinema .stop { display: block; }
+
+  /* The power-of-ten track along the bottom */
+  .track { position: absolute; left: 1rem; right: 1rem; bottom: .55rem; height: 2rem; z-index: 3; cursor: ew-resize;
+           touch-action: none; transition: right .6s; }
+  .cinema .track { right: 8rem; }
+  .track .line { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; opacity: .55;
+                 background: linear-gradient(90deg, #b88cff, #ff9f7a 30%, #7fd6ff 40%, #ff8a8a 50%, #c8e69a 56%, #9fc4ff 70%, #ffc27a 75%, #dfe6ff 82%, #c9b8ff 92%, #ffb07a); }
+  .track i { position: absolute; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #93a1b3; transition: transform .3s, background .3s; }
+  .track i.on { background: #fff; transform: scale(1.5); box-shadow: 0 0 10px #fff; }
+  .track .now { position: absolute; top: 50%; width: 2px; height: 16px; margin: -8px 0 0 -1px; background: #fff; box-shadow: 0 0 12px #8ba6ee; }
+  .track .now span { position: absolute; bottom: 17px; left: 50%; font-size: .72rem; white-space: nowrap; color: var(--ink);
+                     font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px #000; }
+
+  /* Opening title */
+  .intro { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 2rem; text-align: center;
+           background: radial-gradient(ellipse at center, rgba(5, 7, 13, .25), rgba(5, 7, 13, .92) 75%); transition: opacity 1s; }
+  .intro[hidden] { display: none; }
+  .intro.out { opacity: 0; pointer-events: none; }
+  .intro .kicker { margin: 0 0 1rem; font-size: .75rem; letter-spacing: .32em; text-transform: uppercase; color: var(--accent); }
+  .intro h2 { margin: 0 auto .7rem; max-width: 40rem; font-size: clamp(1.7rem, 4.6vw, 3.3rem); font-weight: 300; line-height: 1.12; }
+  .intro p { margin: 0 auto 1.6rem; max-width: 34rem; color: var(--mute); }
+  .intro .go { font: inherit; font-size: 1.02rem; color: #fff; cursor: pointer; padding: .75rem 1.5rem; border-radius: 999px;
+               border: 1px solid var(--accent); background: rgba(139, 166, 238, .16); box-shadow: 0 0 32px rgba(139, 166, 238, .35); }
+  .intro .go:hover { background: rgba(139, 166, 238, .3); }
+  .intro .free { display: block; margin: 1rem auto 0; font: inherit; font-size: .9rem; color: var(--mute); background: none;
+                 border: 0; text-decoration: underline; cursor: pointer; }
+  @media (prefers-reduced-motion: no-preference) {
+    .intro > div > * { animation: rise 1.4s cubic-bezier(.2, .7, .2, 1) both; }
+    .intro > div > :nth-child(2) { animation-delay: .25s; }
+    .intro > div > :nth-child(3) { animation-delay: .5s; }
+    .intro > div > :nth-child(n+4) { animation-delay: .8s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); filter: blur(6px); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caption.show { animation: cap-still 3.8s step-end forwards; }
+    .caption.hold { animation: none; opacity: 1; }
+    @keyframes cap-still { 0% { opacity: 1; } 100% { opacity: 0; } }
+  }
+
   .article { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
   .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
   .formula { font-family: Georgia, serif; font-size: 1.1rem; text-align: center; margin: 1rem 0; }
@@ -78,19 +152,25 @@
   .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
   @media (max-width: 640px) {
     .hint { display: none; }
-    .card { top: auto; bottom: 4.8rem; right: 1rem; font-size: .82rem; }
-    .card p:not(.size) { display: none; }
+    .card { top: auto; bottom: 3.1rem; right: 1rem; font-size: .82rem; }
+    .cinema .card { top: auto; bottom: calc(var(--lb) + .4rem); }
+    .card p:not(.size):not(.next) { display: none; }
     .panel[open] ~ .card { display: none; }
+    .caption { bottom: auto; top: 16%; }
   }
 </style>
 <script src="../../assets/embed.js" defer></script>
 </head>
 <body>
 <section class="stage" id="stage" aria-label="3D zoom through the powers of ten, from the Planck length to the observable universe">
+  <div class="vignette"></div>
+  <div class="lb top"></div>
+  <div class="lb bot"></div>
   <header class="bar">
     <a href="../">&larr; Physics</a>
     <h1>The Scale of the Universe</h1>
   </header>
+  <div class="caption" id="caption" aria-hidden="true"><b id="cap-name"></b><span id="cap-size"></span></div>
   <details class="panel" id="panel" open>
     <summary>Controls</summary>
     <label for="zoom">View width: <output id="zoom-out"></output></label>
@@ -101,7 +181,7 @@
     <div class="row">
       <button id="smaller" type="button">&larr; Smaller</button>
       <button id="bigger" type="button">Bigger &rarr;</button>
-      <button id="tour" type="button" aria-pressed="false">Play tour</button>
+      <button id="tour" type="button" aria-pressed="false">&#9654; Play tour</button>
     </div>
   </details>
   <div class="card" id="card" aria-live="polite">
@@ -109,9 +189,21 @@
     <p class="size" id="c-size"></p>
     <p id="c-what"></p>
     <p id="c-note"></p>
+    <p class="next" id="c-next"></p>
     <p class="src" id="c-src"></p>
   </div>
-  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom by powers of ten &middot; <a href="#article">Read the article</a></p>
+  <p class="hint">Drag to rotate &middot; scroll, pinch or drag the bar below to zoom &middot; <a href="#article">Read the article</a></p>
+  <div class="track" id="track" aria-hidden="true"><div class="line"></div><div class="now" id="now"><span id="now-l"></span></div></div>
+  <button class="stop" id="stop" type="button">&#9632; Stop tour</button>
+  <div class="intro" id="intro" hidden>
+    <div>
+      <p class="kicker">62 powers of ten</p>
+      <h2>From the Planck length to the edge of the observable universe</h2>
+      <p>Every size is measured or cited. Sit back for the whole journey, or zoom on your own.</p>
+      <button class="go" id="begin" type="button">&#9654; Begin the journey</button>
+      <button class="free" id="explore" type="button">Explore on my own</button>
+    </div>
+  </div>
 </section>
 
 <main class="article" id="article">
@@ -165,6 +257,7 @@
 
   <h2>Things to try</h2>
   <ul>
+    <li><strong>Take the whole journey.</strong> Press <em>Play tour</em> to fly from the Planck length to the edge of the observable universe in about two minutes, stopping at every object on the list.</li>
     <li><strong>Jump to the hydrogen atom</strong>, then press <em>Smaller</em>. The proton is about 60 000 times smaller than the atom, so the atom is almost entirely empty space.</li>
     <li><strong>Find the gaps.</strong> Between the proton and the atom, and between the Solar System and the Milky Way, there are several powers of ten with nothing on this list. Space is mostly empty at almost every scale.</li>
     <li><strong>Count the steps from you.</strong> From a 1.7&nbsp;m person, the proton is 15 powers of ten smaller and the observable universe is 27 powers of ten bigger. You are much nearer the top of the scale than the bottom.</li>
@@ -174,6 +267,7 @@
   <h2>Simplifications</h2>
   <p>Each object is drawn at its true size relative to the view, but not its true shape or colour. A proton and an atom have no sharp edge: the proton is drawn as a soft sphere, and the hydrogen atom as a cloud of dots that follows the ground-state probability of finding the electron. The three dots in the proton stand for its quarks, but their positions are not a real picture. In the Solar System, orbits are drawn as circles and the planets as dots. The galaxies in the Local Group and the flow lines in Laniakea are illustrative layouts, not maps.</p>
   <p>Objects that vary in size are shown at a typical value: virus particles range from 60 to 140&nbsp;nm, ants and people vary, and galaxies and superclusters have no sharp edge. The Milky Way&rsquo;s 100&nbsp;000 light-years is the commonly quoted size of its disc of stars. Some studies find stars further out, and its dark-matter halo is larger still.</p>
+  <p>The motion is there to make the scene feel alive, and most of it is not to scale in time. In the Solar System view the planets keep their true relative speeds (each orbit takes a time proportional to its size to the power 1.5, Kepler&rsquo;s third law), but one Earth year passes in eight seconds. The pulse of light on the light-year ruler crosses in five seconds instead of a year, and the galaxies turn billions of times faster than they really do. The flash in the &ldquo;smallest distance probed&rdquo; view stands for the electron beam at HERA. The points drifting in the background, and the streaks they make when you zoom fast, are decoration, not objects at that scale; their colour only marks which realm you are in.</p>
 
   <h2>Sources</h2>
   <ul>
@@ -313,8 +407,9 @@
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0b1018);
   const CAM_DIST = 4;
-  const camera = new THREE.PerspectiveCamera(50, 1, 0.01, 100);
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.01, 120);
   camera.position.set(0, 0.9, CAM_DIST).setLength(CAM_DIST);
+  scene.add(camera); // the background motes ride along with the camera
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.enableZoom = false;
@@ -322,77 +417,122 @@
   controls.autoRotate = !reduceMotion;
   controls.autoRotateSpeed = 0.35;
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.45));
-  const key = new THREE.DirectionalLight(0xffffff, 0.95);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+  const key = new THREE.DirectionalLight(0xffffff, 1.0);
   key.position.set(3, 4, 5);
   scene.add(key);
+  const rim = new THREE.DirectionalLight(0x7f9cff, 0.6); // cool back light for a cinematic edge
+  rim.position.set(-4, -1, -5);
+  scene.add(rim);
 
   // ---------------------------------------------------------------------------
   // Small helpers for building the drawings. Each drawing fits a sphere of
   // diameter 1 (or a length of 1 along its long axis) and is scaled at run time.
+  // A drawing may set userData.tick(t) to move; the motion is decoration and is
+  // not to scale in time (see the article).
   // ---------------------------------------------------------------------------
   let seed = 7;
   const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const gauss = () => Math.sqrt(-2 * Math.log(rand() + 1e-12)) * Math.cos(2 * Math.PI * rand());
+  const TAU = Math.PI * 2;
   const std = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05, transparent: true }, extra || {}));
   const basic = (color, extra) => new THREE.MeshBasicMaterial(Object.assign({ color, transparent: true }, extra || {}));
   const lineMat = (color, opacity) => new THREE.LineBasicMaterial({ color, transparent: true, opacity: opacity == null ? 1 : opacity });
-  function points(positions, colors, size, opacity) {
+  function canvasTexture(size, paint) {
+    const c = document.createElement("canvas"); c.width = c.height = size;
+    paint(c.getContext("2d"), size);
+    return new THREE.CanvasTexture(c);
+  }
+  function radial(stops) {
+    return canvasTexture(128, (x, s) => {
+      const gr = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+      stops.forEach(([at, col]) => gr.addColorStop(at, col));
+      x.fillStyle = gr; x.fillRect(0, 0, s, s);
+    });
+  }
+  const dotTex = radial([[0, "rgba(255,255,255,1)"], [0.4, "rgba(255,255,255,0.8)"], [1, "rgba(255,255,255,0)"]]);
+  function points(positions, colors, size, opacity, additive) {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
     if (colors) g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-    const m = new THREE.PointsMaterial({ size, sizeAttenuation: false, vertexColors: !!colors, color: colors ? 0xffffff : 0xe6ebf1,
-      transparent: true, opacity: opacity == null ? 1 : opacity, depthWrite: false });
+    const m = new THREE.PointsMaterial({ size: size * 1.8, map: dotTex, sizeAttenuation: false, vertexColors: !!colors, color: colors ? 0xffffff : 0xe6ebf1,
+      transparent: true, opacity: opacity == null ? 1 : opacity, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending });
     return new THREE.Points(g, m);
   }
   function circle(r, color, opacity, segments) {
     const n = segments || 128, p = [];
-    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; p.push(r * Math.cos(a), 0, r * Math.sin(a)); }
+    for (let i = 0; i < n; i++) { const a = (i / n) * TAU; p.push(r * Math.cos(a), 0, r * Math.sin(a)); }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
     return new THREE.LineLoop(g, lineMat(color, opacity));
   }
-  function glowTexture(inner, outer) {
-    const c = document.createElement("canvas"); c.width = c.height = 128;
-    const x = c.getContext("2d"), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gr.addColorStop(0, inner); gr.addColorStop(0.35, outer); gr.addColorStop(1, "rgba(0,0,0,0)");
-    x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
-    return new THREE.CanvasTexture(c);
+  function glow(inner, outer, scale, normal) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, inner], [0.35, outer], [1, "rgba(0,0,0,0)"]]),
+      transparent: true, depthWrite: false, blending: normal ? THREE.NormalBlending : THREE.AdditiveBlending }));
+    s.scale.setScalar(scale);
+    return s;
   }
   const sphereGeo = new THREE.SphereGeometry(0.5, 48, 32);
   const smallSphere = new THREE.SphereGeometry(1, 16, 12);
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
   const builders = {
     planck() {
       // A plain marker: a length, not a grain or a grid.
       const g = new THREE.Group();
       g.add(circle(0.5, 0x8ba6ee, 0.9));
-      const bar = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.5, 0, 0), new THREE.Vector3(0.5, 0, 0)]);
+      const bar = new THREE.BufferGeometry().setFromPoints([V(-0.5, 0, 0), V(0.5, 0, 0)]);
       g.add(new THREE.Line(bar, lineMat(0x8ba6ee, 0.9)));
       const q = circle(0.5, 0x8ba6ee, 0.35); q.rotation.x = Math.PI / 2; g.add(q);
+      g.userData.tick = t => { g.rotation.y = t * 0.15; g.rotation.x = 0.2 * Math.sin(t * 0.2); };
       return g;
     },
     probe() {
+      // An electron from the HERA beam arrives and scatters off a point-like quark.
       const g = new THREE.Group();
       const ring = circle(0.5, 0xf0b46b, 0.9); ring.rotation.x = Math.PI / 2; g.add(ring);
       g.add(circle(0.5, 0xf0b46b, 0.35));
       g.add(points([0, 0, 0], null, 6, 1));
+      const beam = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(-3, 0, 0), V(0, 0, 0)]), lineMat(0xffd28a, 0.3));
+      const bullet = points([0, 0, 0], [1, 0.85, 0.55], 7, 1, true);
+      const flash = circle(0.5, 0xffd28a, 0.9); flash.rotation.z = Math.PI / 2;
+      g.add(beam, bullet, flash);
+      g.userData.tick = t => {
+        const ph = (t * 0.45) % 1, hit = ph >= 0.6, f = hit ? (ph - 0.6) / 0.4 : 0;
+        bullet.position.x = -3 * (1 - Math.min(1, ph / 0.6));
+        bullet.material.opacity *= hit ? 0 : 1;
+        flash.scale.setScalar(0.15 + f * 1.4);
+        flash.material.opacity *= hit ? 1 - f : 0;
+        beam.material.opacity *= 0.5 + 0.5 * Math.sin(t * 3) ** 2;
+      };
       return g;
     },
     proton() {
       const g = new THREE.Group();
-      g.add(new THREE.Mesh(sphereGeo, std(0xd98f6b, { opacity: 0.28, depthWrite: false, emissive: 0x3a1a10 })));
-      const quarkColors = [0xff5a5a, 0x5ad07a, 0x5a8cff];
-      const qs = [];
+      const shell = new THREE.Mesh(sphereGeo, std(0xd98f6b, { opacity: 0.28, depthWrite: false, emissive: 0x3a1a10 }));
+      g.add(shell, glow("rgba(255,190,130,0.5)", "rgba(255,120,80,0.12)", 1.25));
+      const quarkColors = [0xff5a5a, 0x5ad07a, 0x5a8cff], qs = [], base = [];
       for (let i = 0; i < 3; i++) {
-        const a = (i / 3) * Math.PI * 2;
-        const m = new THREE.Mesh(smallSphere, std(quarkColors[i], { emissive: quarkColors[i], emissiveIntensity: 0.4 }));
+        const a = (i / 3) * TAU;
+        const m = new THREE.Mesh(smallSphere, std(quarkColors[i], { emissive: quarkColors[i], emissiveIntensity: 0.5 }));
         m.scale.setScalar(0.06);
         m.position.set(0.2 * Math.cos(a), 0.07 * (i - 1), 0.2 * Math.sin(a));
-        qs.push(m.position); g.add(m);
+        base.push(m.position.clone()); qs.push(m); g.add(m);
       }
-      const gl = new THREE.BufferGeometry().setFromPoints([qs[0], qs[1], qs[2], qs[0]]);
-      g.add(new THREE.Line(gl, lineMat(0xffd28a, 0.6)));
+      const lg = new THREE.BufferGeometry().setFromPoints([base[0], base[1], base[2], base[0]]);
+      const line = new THREE.Line(lg, lineMat(0xffd28a, 0.6));
+      g.add(line);
+      const lp = lg.attributes.position;
+      g.userData.tick = t => {
+        qs.forEach((m, i) => {
+          const b = base[i], a = t * 1.3 + i * 2.1;
+          m.position.set(b.x + 0.05 * Math.sin(a * 1.7), b.y + 0.05 * Math.sin(a * 2.3 + 1), b.z + 0.05 * Math.cos(a * 1.9));
+        });
+        for (let k = 0; k < 4; k++) { const p = qs[k % 3].position; lp.setXYZ(k, p.x, p.y, p.z); }
+        lp.needsUpdate = true;
+        line.material.opacity *= 0.55 + 0.45 * Math.sin(t * 9) ** 2;
+        shell.scale.setScalar(1 + 0.025 * Math.sin(t * 2.2));
+      };
       return g;
     },
     atom() {
@@ -401,13 +541,14 @@
       const p = [], a0 = 0.5;
       for (let i = 0; i < 9000; i++) {
         const r = -(a0 / 2) * Math.log(rand() * rand() * rand() + 1e-12);
-        const u = rand() * 2 - 1, t = rand() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+        const u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u);
         p.push(r * s * Math.cos(t), r * u, r * s * Math.sin(t));
       }
       const g = new THREE.Group();
-      g.add(points(p, null, 1.6, 0.55));
-      const ring = circle(a0, 0x8ba6ee, 0.5); g.add(ring);
-      g.add(points([0, 0, 0], null, 3, 1));
+      g.add(points(p, null, 1.6, 0.5));
+      g.add(circle(a0, 0x8ba6ee, 0.5));
+      g.add(points([0, 0, 0], null, 3, 1), glow("rgba(255,240,220,0.9)", "rgba(255,190,140,0.25)", 0.09));
+      g.userData.tick = t => { g.rotation.y = t * 0.12; g.rotation.z = 0.15 * Math.sin(t * 0.25); };
       return g;
     },
     dna() {
@@ -418,31 +559,33 @@
       const rungs = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 8), mBase, n);
       const M = new THREE.Matrix4(), q = new THREE.Quaternion(), S = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
       for (let i = 0; i < n; i++) {
-        const x = -len / 2 + (i + 0.5) * (len / n), ang = (i / perTurn) * Math.PI * 2;
-        const A = new THREE.Vector3(x, 0.45 * Math.cos(ang), 0.45 * Math.sin(ang));
-        const B = new THREE.Vector3(x, 0.45 * Math.cos(ang + 2.4), 0.45 * Math.sin(ang + 2.4)); // minor and major grooves
+        const x = -len / 2 + (i + 0.5) * (len / n), ang = (i / perTurn) * TAU;
+        const A = V(x, 0.45 * Math.cos(ang), 0.45 * Math.sin(ang));
+        const B = V(x, 0.45 * Math.cos(ang + 2.4), 0.45 * Math.sin(ang + 2.4)); // minor and major grooves
         ballA.setMatrixAt(i, M.compose(A, q.identity(), S.set(0.07, 0.07, 0.07)));
         ballB.setMatrixAt(i, M.compose(B, q.identity(), S.set(0.07, 0.07, 0.07)));
         const d = B.clone().sub(A), mid = A.clone().add(B).multiplyScalar(0.5);
         rungs.setMatrixAt(i, M.compose(mid, q.setFromUnitVectors(up, d.clone().normalize()), S.set(1, d.length(), 1)));
       }
       g.add(ballA, ballB, rungs);
+      g.userData.tick = t => { g.rotation.x = t * 0.45; };
       return g;
     },
     virus() {
       const g = new THREE.Group(), n = 70;
       g.add(new THREE.Mesh(new THREE.SphereGeometry(0.38, 40, 28), std(0xb7c4d6)));
       const stalks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.012, 0.02, 1, 6), std(0xd98f6b), n);
-      const heads = new THREE.InstancedMesh(smallSphere, std(0xe0645a), n);
+      const heads = new THREE.InstancedMesh(smallSphere, std(0xe0645a, { emissive: 0x3a0e0a }), n);
       const M = new THREE.Matrix4(), q = new THREE.Quaternion(), S = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
       for (let i = 0; i < n; i++) { // Fibonacci sphere
         const y = 1 - (2 * (i + 0.5)) / n, r = Math.sqrt(1 - y * y), t = i * 2.39996323;
-        const dir = new THREE.Vector3(r * Math.cos(t), y, r * Math.sin(t));
+        const dir = V(r * Math.cos(t), y, r * Math.sin(t));
         q.setFromUnitVectors(up, dir);
         stalks.setMatrixAt(i, M.compose(dir.clone().multiplyScalar(0.43), q, S.set(1, 0.1, 1)));
         heads.setMatrixAt(i, M.compose(dir.clone().multiplyScalar(0.48), q, S.set(0.028, 0.028, 0.028)));
       }
       g.add(stalks, heads);
+      g.userData.tick = t => { g.rotation.y = t * 0.22; g.rotation.x = 0.25 * Math.sin(t * 0.31); };
       return g;
     },
     cell() {
@@ -451,37 +594,54 @@
       const h = x => 0.5 * Math.sqrt(Math.max(0, 1 - x * x)) * (0.81 + 7.83 * x * x - 4.39 * x ** 4);
       for (let i = 0; i <= 40; i++) { const x = i / 40; pts.push(new THREE.Vector2(x * R * k, h(x) * k)); }
       for (let i = 40; i >= 0; i--) { const x = i / 40; pts.push(new THREE.Vector2(x * R * k, -h(x) * k)); }
-      const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), std(0xc8423c, { side: THREE.DoubleSide, roughness: 0.45 }));
+      const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), std(0xc8423c, { side: THREE.DoubleSide, roughness: 0.4, emissive: 0x2a0806 }));
       m.rotation.x = 0.35;
-      const g = new THREE.Group(); g.add(m); return g;
+      const g = new THREE.Group(); g.add(m);
+      g.userData.tick = t => { m.rotation.x = 0.35 + 0.35 * Math.sin(t * 0.27); g.rotation.y = t * 0.18; };
+      return g;
     },
     ant() {
-      // Length 1 along x: gaster, petiole, thorax, head.
+      // Length 1 along x: gaster, petiole, thorax, head. The legs walk in a tripod gait.
       const g = new THREE.Group(), mat = std(0x2a2522, { roughness: 0.35, metalness: 0.2 });
       const part = (sx, sy, sz, x, y) => { const m = new THREE.Mesh(smallSphere, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, 0); g.add(m); };
       part(0.17, 0.12, 0.12, -0.32, 0.02); part(0.03, 0.04, 0.03, -0.13, 0.04); part(0.13, 0.06, 0.06, 0.0, 0.06); part(0.08, 0.075, 0.075, 0.2, 0.08);
-      const leg = new THREE.CylinderGeometry(0.008, 0.008, 1, 5);
+      const leg = new THREE.CylinderGeometry(0.008, 0.008, 1, 5), legs = [], feelers = [];
       [-0.06, 0.0, 0.06].forEach((x, i) => [-1, 1].forEach(side => {
         const m = new THREE.Mesh(leg, mat); m.scale.y = 0.26;
         m.position.set(x + (i - 1) * 0.05, -0.02, side * 0.1);
         m.rotation.set(side * 1.0, 0, (i - 1) * 0.5); g.add(m);
+        legs.push({ m, side, rz: (i - 1) * 0.5, ph: ((i + (side > 0 ? 1 : 0)) % 2) * Math.PI });
       }));
-      [-1, 1].forEach(side => { const m = new THREE.Mesh(leg, mat); m.scale.y = 0.22; m.position.set(0.32, 0.15, side * 0.05); m.rotation.set(side * 0.5, 0, -0.9); g.add(m); });
+      [-1, 1].forEach(side => { const m = new THREE.Mesh(leg, mat); m.scale.y = 0.22; m.position.set(0.32, 0.15, side * 0.05); m.rotation.set(side * 0.5, 0, -0.9); g.add(m); feelers.push(m); });
+      g.userData.tick = t => {
+        legs.forEach(l => { const s = Math.sin(t * 9 + l.ph); l.m.rotation.z = l.rz + 0.35 * s; l.m.rotation.x = l.side * (1.0 + 0.15 * Math.max(0, s)); });
+        feelers.forEach((m, i) => { m.rotation.z = -0.9 + 0.18 * Math.sin(t * 3.1 + i * 1.7); });
+      };
       return g;
     },
     human() {
-      // Height 1 along y.
+      // Height 1 along y. Every few seconds the figure waves.
       const g = new THREE.Group(), skin = std(0xd9a37a), cloth = std(0x5a78c8), dark = std(0x2c3848);
       const cyl = (r, l, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 14), mat); m.position.set(x, y, z || 0); g.add(m); return m; };
       const head = new THREE.Mesh(smallSphere, skin); head.scale.setScalar(0.065); head.position.y = 0.43; g.add(head);
-      cyl(0.085, 0.32, cloth, 0, 0.19);
+      const torso = cyl(0.085, 0.32, cloth, 0, 0.19);
       cyl(0.035, 0.46, dark, -0.045, -0.27); cyl(0.035, 0.46, dark, 0.045, -0.27);
-      const a1 = cyl(0.026, 0.33, cloth, -0.12, 0.17); a1.rotation.z = -0.12;
-      const a2 = cyl(0.026, 0.33, cloth, 0.12, 0.17); a2.rotation.z = 0.12;
+      const arm = side => {
+        const p = new THREE.Group(); p.position.set(side * 0.12, 0.33, 0);
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.33, 14), cloth); m.position.y = -0.165;
+        p.add(m); p.rotation.z = side * 0.12; g.add(p); return p;
+      };
+      arm(-1); const right = arm(1);
+      g.userData.tick = t => {
+        const w = t % 7, lift = w < 2.4 ? Math.sin((Math.PI * w) / 2.4) : 0;
+        right.rotation.z = 0.12 + lift * (2.3 + 0.35 * Math.sin(t * 10));
+        torso.scale.x = torso.scale.z = 1 + 0.015 * Math.sin(t * 1.6);
+        head.rotation.z = 0.08 * lift;
+      };
       return g;
     },
     everest() {
-      // Height 1 along y, a rough pyramid with a snow line.
+      // Height 1 along y, a rough pyramid with a snow line, drifting clouds and a plume of snow off the summit.
       const geo = new THREE.ConeGeometry(0.8, 1, 9, 10);
       const pos = geo.attributes.position, col = [];
       for (let i = 0; i < pos.count; i++) {
@@ -492,11 +652,31 @@
       }
       geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
       geo.computeVertexNormals();
-      const m = new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, flatShading: true }));
-      const g = new THREE.Group(); g.add(m); return g;
+      const g = new THREE.Group();
+      g.add(new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, flatShading: true })));
+      const ring = new THREE.Group();
+      for (let k = 0; k < 8; k++) {
+        const s = glow("rgba(255,255,255,0.55)", "rgba(230,236,255,0.18)", 0.3 + 0.15 * rand(), true), a = (k / 8) * TAU + rand() * 0.4;
+        s.position.set(0.74 * Math.cos(a), -0.12 + 0.16 * rand(), 0.74 * Math.sin(a)); ring.add(s);
+      }
+      g.add(ring);
+      const N = 160, f0 = [], jy = [], jz = [], pp = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) { f0.push(rand()); jy.push(gauss()); jz.push(gauss()); }
+      const plume = points(pp, null, 1.4, 0.7); g.add(plume);
+      const ppos = plume.geometry.attributes.position;
+      g.userData.tick = t => {
+        ring.rotation.y = t * 0.1;
+        for (let i = 0; i < N; i++) {
+          const f = (f0[i] + t * 0.18) % 1;
+          ppos.setXYZ(i, f * 0.7, 0.48 + f * 0.06 + jy[i] * f * 0.05, jz[i] * f * 0.08);
+        }
+        ppos.needsUpdate = true;
+        plume.material.opacity *= 0.9;
+      };
+      return g;
     },
     earth() {
-      // Blue sphere with land made from smooth value noise (not a real map).
+      // Blue sphere with land made from smooth value noise (not a real map), tilted 23.4°, with clouds and air.
       const geo = new THREE.SphereGeometry(0.5, 96, 64), pos = geo.attributes.position, col = [];
       const f = (x, y, z) => Math.sin(4.1 * x + 1.7) * Math.cos(3.7 * y - 0.4) + Math.sin(3.3 * z + 2.9 * x + 0.5) * 0.9 + Math.cos(6.1 * y + 5.2 * z) * 0.45 + Math.sin(9.3 * x - 7.1 * z) * 0.25;
       for (let i = 0; i < pos.count; i++) {
@@ -506,41 +686,73 @@
         else col.push(0.12, 0.32, 0.68);
       }
       geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      const g = new THREE.Group(); g.add(new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, roughness: 0.75 }))); return g;
+      const globe = new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, roughness: 0.75 }));
+      const cp = [];
+      for (let i = 0; i < 4000; i++) {
+        const u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u), x = s * Math.cos(t), y = u, z = s * Math.sin(t);
+        if (Math.sin(5.3 * x + 1) * Math.cos(4.1 * y + 2) + Math.sin(6.7 * z - 3 * x) * 0.8 > 0.5) cp.push(0.515 * x, 0.515 * y, 0.515 * z);
+      }
+      const clouds = points(cp, null, 1.5, 0.6);
+      const air = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, "rgba(0,0,0,0)"], [0.76, "rgba(80,140,255,0)"], [0.81, "rgba(130,180,255,0.8)"], [0.9, "rgba(90,150,255,0.25)"], [1, "rgba(0,0,0,0)"]]),
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      air.scale.setScalar(1.25);
+      const g = new THREE.Group(); g.add(globe, clouds, air); g.rotation.z = 0.409;
+      g.userData.tick = t => { globe.rotation.y = t * 0.08; clouds.rotation.y = t * 0.11; };
+      return g;
     },
     sun() {
-      const g = new THREE.Group();
-      g.add(new THREE.Mesh(sphereGeo, basic(0xffd27a)));
-      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture("rgba(255,220,140,0.9)", "rgba(255,160,60,0.35)"), transparent: true, depthWrite: false }));
-      glow.scale.setScalar(1.9); g.add(glow);
+      const geo = new THREE.SphereGeometry(0.5, 96, 64), pos = geo.attributes.position, col = [];
+      for (let i = 0; i < pos.count; i++) { // a mottled surface, like granulation
+        const x = pos.getX(i) * 2, y = pos.getY(i) * 2, z = pos.getZ(i) * 2;
+        const k = 0.5 + 0.35 * Math.sin(23 * x) * Math.sin(19 * y + 1) * Math.sin(21 * z + 2) + 0.15 * Math.sin(41 * x + 37 * z) * Math.sin(43 * y);
+        col.push(1, 0.7 + 0.22 * k, 0.3 + 0.3 * k);
+      }
+      geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+      const body = new THREE.Mesh(geo, basic(0xffffff, { vertexColors: true }));
+      const corona = glow("rgba(255,220,140,0.9)", "rgba(255,160,60,0.35)", 1.9);
+      const outer = glow("rgba(255,200,120,0.35)", "rgba(255,140,60,0.08)", 3.6);
+      const g = new THREE.Group(); g.add(body, corona, outer);
+      g.userData.tick = t => {
+        body.rotation.y = t * 0.06;
+        corona.scale.setScalar(1.9 * (1 + 0.03 * Math.sin(t * 1.4)));
+        outer.material.opacity *= 0.75 + 0.25 * Math.sin(t * 0.9);
+      };
       return g;
     },
     au() {
       const g = new THREE.Group();
       g.add(circle(0.5, 0x8ba6ee, 0.85));
-      g.add(points([0, 0, 0], [1, 0.82, 0.48], 7, 1));
-      g.add(points([0.5, 0, 0], [0.3, 0.55, 1], 5, 1));
+      g.add(points([0, 0, 0], [1, 0.82, 0.48], 7, 1), glow("rgba(255,220,140,0.9)", "rgba(255,160,60,0.3)", 0.12));
+      const earth = points([0, 0, 0], [0.3, 0.55, 1], 6, 1, true); g.add(earth);
+      g.userData.tick = t => { const a = (t * TAU) / 8; earth.position.set(0.5 * Math.cos(a), 0, -0.5 * Math.sin(a)); };
+      g.userData.tick(0);
       return g;
     },
     solar() {
-      // Semi-major axes in AU (NASA fact sheets), drawn as circles.
+      // Semi-major axes in AU (NASA fact sheets), drawn as circles. The planets keep
+      // their true relative speeds (period ∝ a^1.5), with one Earth year = 8 seconds.
       const g = new THREE.Group(), a = [0.387, 0.723, 1.0, 1.524, 5.203, 9.537, 19.19, 30.07];
       const c = [[0.7, 0.7, 0.7], [0.95, 0.85, 0.6], [0.3, 0.55, 1], [0.9, 0.45, 0.3], [0.85, 0.7, 0.55], [0.9, 0.8, 0.55], [0.6, 0.85, 0.9], [0.4, 0.55, 1]];
       const p = [], pc = [];
-      a.forEach((r, i) => {
-        const R = 0.5 * r / 30.07; g.add(circle(R, 0x8ba6ee, i === 7 ? 0.9 : 0.45));
-        const t = i * 1.9 + 0.6; p.push(R * Math.cos(t), 0, R * Math.sin(t)); pc.push(...c[i]);
-      });
-      g.add(points(p, pc, 4, 1));
-      g.add(points([0, 0, 0], [1, 0.82, 0.48], 6, 1));
+      a.forEach((r, i) => { g.add(circle(0.5 * r / 30.07, 0x8ba6ee, i === 7 ? 0.9 : 0.45)); p.push(0, 0, 0); pc.push(...c[i]); });
+      const planets = points(p, pc, 4, 1, true); g.add(planets);
+      g.add(points([0, 0, 0], [1, 0.82, 0.48], 6, 1), glow("rgba(255,220,140,0.9)", "rgba(255,160,60,0.3)", 0.03));
+      const pp = planets.geometry.attributes.position;
+      g.userData.tick = t => {
+        a.forEach((r, i) => { const R = 0.5 * r / 30.07, ang = i * 1.9 + 0.6 + (t * TAU) / (8 * r ** 1.5); pp.setXYZ(i, R * Math.cos(ang), 0, -R * Math.sin(ang)); });
+        pp.needsUpdate = true;
+      };
+      g.userData.tick(0);
       return g;
     },
     ly() {
-      // A ruler one light-year long, with ticks every tenth, starting at the Sun.
-      const g = new THREE.Group(), p = [new THREE.Vector3(-0.5, 0, 0), new THREE.Vector3(0.5, 0, 0)];
-      for (let i = 0; i <= 10; i++) { const x = -0.5 + i / 10, h = i % 5 === 0 ? 0.05 : 0.025; p.push(new THREE.Vector3(x, -h, 0), new THREE.Vector3(x, h, 0)); }
+      // A ruler one light-year long, with ticks every tenth, starting at the Sun. A pulse of light runs along it.
+      const g = new THREE.Group(), p = [V(-0.5, 0, 0), V(0.5, 0, 0)];
+      for (let i = 0; i <= 10; i++) { const x = -0.5 + i / 10, h = i % 5 === 0 ? 0.05 : 0.025; p.push(V(x, -h, 0), V(x, h, 0)); }
       g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p), lineMat(0x8ba6ee, 0.9)));
       g.add(points([-0.5, 0, 0], [1, 0.82, 0.48], 6, 1));
+      const pulse = glow("rgba(255,255,255,1)", "rgba(160,200,255,0.35)", 0.07); g.add(pulse);
+      g.userData.tick = t => { const f = (t / 5) % 1; pulse.position.x = -0.5 + f; pulse.material.opacity *= Math.min(1, (1 - f) * 8); };
       return g;
     },
     mw() {
@@ -548,64 +760,78 @@
       const p = [], c = [];
       for (let i = 0; i < 16000; i++) {
         let x, y, z, col;
-        if (i < 3000) { const r = Math.abs(gauss()) * 0.06; const t = rand() * 6.283; x = r * Math.cos(t) * 1.6; z = r * Math.sin(t); y = gauss() * 0.02; col = [1, 0.86, 0.62]; }
+        if (i < 3000) { const r = Math.abs(gauss()) * 0.06; const t = rand() * TAU; x = r * Math.cos(t) * 1.6; z = r * Math.sin(t); y = gauss() * 0.02; col = [1, 0.86, 0.62]; }
         else {
           const arm = i % 2, r = 0.06 + 0.44 * Math.sqrt(rand()), t = Math.log(r / 0.06) / 0.25 + arm * Math.PI + gauss() * 0.28;
           x = r * Math.cos(t); z = r * Math.sin(t); y = gauss() * 0.008; const b = 0.6 + 0.4 * rand(); col = [0.65 * b, 0.75 * b, b];
         }
         p.push(x, y, z); c.push(...col);
       }
-      const g = new THREE.Group(); g.add(points(p, c, 1.4, 0.85)); return g;
+      const g = new THREE.Group(); g.add(points(p, c, 1.4, 0.7, true), glow("rgba(255,220,170,0.7)", "rgba(255,190,120,0.15)", 0.35));
+      g.userData.tick = t => { g.rotation.y = -t * 0.04; };
+      return g;
     },
     lg() {
       // Illustrative: two big spirals and a few dozen smaller galaxies.
       const g = new THREE.Group(), p = [], c = [];
       const disc = (cx, cz, r, n, tilt) => {
-        for (let i = 0; i < n; i++) { const rr = r * Math.sqrt(rand()), t = rand() * 6.283; const x = rr * Math.cos(t), z = rr * Math.sin(t) * Math.cos(tilt), y = rr * Math.sin(t) * Math.sin(tilt); p.push(cx + x, y, cz + z); c.push(0.8, 0.85, 1); }
+        for (let i = 0; i < n; i++) { const rr = r * Math.sqrt(rand()), t = rand() * TAU; const x = rr * Math.cos(t), z = rr * Math.sin(t) * Math.cos(tilt), y = rr * Math.sin(t) * Math.sin(tilt); p.push(cx + x, y, cz + z); c.push(0.8, 0.85, 1); }
+        const s = glow("rgba(220,230,255,0.6)", "rgba(160,180,255,0.12)", r * 5); s.position.set(cx, 0, cz); g.add(s);
       };
       disc(-0.12, 0.02, 0.012, 600, 0.2); disc(0.12, -0.03, 0.016, 800, 1.0);
       for (let k = 0; k < 40; k++) {
-        const r = 0.5 * Math.cbrt(rand()), u = rand() * 2 - 1, t = rand() * 6.283, s = Math.sqrt(1 - u * u);
+        const r = 0.5 * Math.cbrt(rand()), u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u);
         const cx = r * s * Math.cos(t), cy = r * u * 0.6, cz = r * s * Math.sin(t);
         for (let i = 0; i < 20; i++) { p.push(cx + gauss() * 0.003, cy + gauss() * 0.003, cz + gauss() * 0.003); c.push(0.9, 0.85, 0.75); }
       }
-      g.add(points(p, c, 1.6, 0.9));
-      const edge = circle(0.5, 0x8ba6ee, 0.25); g.add(edge);
+      g.add(points(p, c, 1.6, 0.9, true));
+      g.add(circle(0.5, 0x8ba6ee, 0.25));
+      g.userData.tick = t => { g.rotation.y = t * 0.02; };
       return g;
     },
     lan() {
-      // Illustrative flow lines converging on one basin.
-      const p = [], c = [], sink = new THREE.Vector3(0.04, 0, -0.03);
+      // Illustrative flow lines converging on one basin; pulses of light run along them.
+      const p = [], c = [], fs = [], sink = V(0.04, 0, -0.03);
       for (let k = 0; k < 90; k++) {
-        const u = rand() * 2 - 1, t = rand() * 6.283, s = Math.sqrt(1 - u * u);
-        const start = new THREE.Vector3(s * Math.cos(t), u * 0.5, s * Math.sin(t)).multiplyScalar(0.5 * (0.7 + 0.3 * rand()));
-        const bend = new THREE.Vector3(gauss(), gauss() * 0.5, gauss()).multiplyScalar(0.08);
+        const u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u);
+        const start = V(s * Math.cos(t), u * 0.5, s * Math.sin(t)).multiplyScalar(0.5 * (0.7 + 0.3 * rand()));
+        const bend = V(gauss(), gauss() * 0.5, gauss()).multiplyScalar(0.08), off = rand();
         for (let i = 0; i < 70; i++) {
           const f = i / 70, q = start.clone().lerp(sink, f).add(bend.clone().multiplyScalar(Math.sin(f * Math.PI)));
           p.push(q.x + gauss() * 0.004, q.y + gauss() * 0.004, q.z + gauss() * 0.004);
-          const b = 0.4 + 0.6 * f; c.push(0.55 * b, 0.7 * b, b);
+          const b = 0.4 + 0.6 * f; c.push(0.55 * b, 0.7 * b, b); fs.push(f + off);
         }
       }
-      const g = new THREE.Group(); g.add(points(p, c, 1.5, 0.85)); return g;
+      const pts = points(p, c, 1.5, 0.85, true), base = Float32Array.from(c), ca = pts.geometry.attributes.color;
+      const g = new THREE.Group(); g.add(pts, glow("rgba(200,215,255,0.6)", "rgba(140,160,255,0.12)", 0.18));
+      g.children[1].position.copy(sink);
+      g.userData.tick = t => {
+        for (let i = 0; i < fs.length; i++) {
+          const k = 0.55 + 1.1 * Math.max(0, Math.sin((fs[i] * 3 - t * 0.35) * TAU)) ** 8;
+          ca.array[3 * i] = base[3 * i] * k; ca.array[3 * i + 1] = base[3 * i + 1] * k; ca.array[3 * i + 2] = base[3 * i + 2] * k;
+        }
+        ca.needsUpdate = true;
+      };
+      return g;
     },
     obs() {
       // A mottled shell for the cosmic microwave background, a faint web inside, and us at the centre.
       const p = [], c = [], w = [], wc = [];
       for (let i = 0; i < 9000; i++) {
-        const u = rand() * 2 - 1, t = rand() * 6.283, s = Math.sqrt(1 - u * u);
+        const u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u);
         const x = s * Math.cos(t), y = u, z = s * Math.sin(t);
         const v = Math.sin(7 * x + 2) * Math.cos(6 * y - 1) + Math.sin(5 * z + 3 * x) + 0.6 * gauss();
         p.push(0.5 * x, 0.5 * y, 0.5 * z);
         c.push(...(v > 0 ? [1, 0.55 + 0.1 * Math.min(1, v), 0.3] : [0.35, 0.5, 1]));
       }
       for (let i = 0; i < 5000; i++) {
-        const r = 0.47 * Math.cbrt(rand()), u = rand() * 2 - 1, t = rand() * 6.283, s = Math.sqrt(1 - u * u);
+        const r = 0.47 * Math.cbrt(rand()), u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u);
         w.push(r * s * Math.cos(t), r * u, r * s * Math.sin(t)); wc.push(0.6, 0.65, 0.8);
       }
       const g = new THREE.Group();
-      g.add(points(p, c, 1.8, 0.8));
-      g.add(points(w, wc, 1.1, 0.35));
-      g.add(points([0, 0, 0], [1, 1, 1], 5, 1));
+      const you = glow("rgba(255,255,255,1)", "rgba(180,200,255,0.3)", 0.04);
+      g.add(points(p, c, 1.8, 0.7, true), points(w, wc, 1.1, 0.35, true), points([0, 0, 0], [1, 1, 1], 5, 1), you);
+      g.userData.tick = t => { g.rotation.y = t * 0.012; you.scale.setScalar(0.04 * (1 + 0.35 * Math.sin(t * 2))); };
       return g;
     }
   };
@@ -618,6 +844,68 @@
     o.group.visible = false;
     scene.add(o.group);
   });
+  const soft = m => m.isPointsMaterial || m.isSpriteMaterial || m.isLineBasicMaterial || m.blending === THREE.AdditiveBlending;
+
+  // ---------------------------------------------------------------------------
+  // Mood: the colour of the background and of the drifting motes changes with
+  // the scale (violet for the quantum realm, teal for molecules, warm near the Sun...).
+  // ---------------------------------------------------------------------------
+  const MOOD = [
+    [-35, 0x0d0718, 0xb88cff], [-19, 0x110a1e, 0xd59cff], [-14, 0x120b14, 0xff9f7a], [-10, 0x07122a, 0x7fd6ff],
+    [-7, 0x061a20, 0x7ff0d0], [-4.5, 0x160a0d, 0xff8a8a], [-1.5, 0x0b120c, 0xc8e69a], [1, 0x0a1220, 0xbcd0ff],
+    [4.5, 0x0d1424, 0xe6f0ff], [7.5, 0x040a18, 0x9fc4ff], [9.6, 0x150b04, 0xffc27a], [13, 0x05070f, 0xdfe6ff],
+    [17, 0x04050c, 0xffffff], [21, 0x070510, 0xc9b8ff], [25, 0x05040c, 0x9fb4ff], [27.5, 0x0c0608, 0xffb07a]
+  ].map(([l, b, m]) => [l, new THREE.Color(b), new THREE.Color(m)]);
+  const moteColor = new THREE.Color();
+  function mood(l) {
+    let k = 0;
+    while (k < MOOD.length - 2 && l > MOOD[k + 1][0]) k++;
+    const [l0, b0, m0] = MOOD[k], [l1, b1, m1] = MOOD[k + 1];
+    const f = Math.min(1, Math.max(0, (l - l0) / (l1 - l0))), s = f * f * (3 - 2 * f);
+    scene.background.copy(b0).lerp(b1, s);
+    moteColor.copy(m0).lerp(m1, s);
+  }
+
+  // Motes fly past the camera; when the zoom moves fast they stretch into streaks.
+  const MN = 700, mPos = new Float32Array(MN * 3), sPos = new Float32Array(MN * 6), sCol = new Float32Array(MN * 6);
+  function placeMote(i, z) {
+    const spread = Math.abs(z) * 0.8;
+    mPos[3 * i] = (Math.random() * 2 - 1) * spread; mPos[3 * i + 1] = (Math.random() * 2 - 1) * spread * 0.65; mPos[3 * i + 2] = z;
+  }
+  for (let i = 0; i < MN; i++) { placeMote(i, -(7 + Math.random() * 83)); sCol.set([1, 1, 1, 0, 0, 0], 6 * i); }
+  const moteGeo = new THREE.BufferGeometry();
+  moteGeo.setAttribute("position", new THREE.BufferAttribute(mPos, 3));
+  const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ size: 0.16, map: dotTex, transparent: true, opacity: 0.75,
+    depthWrite: false, blending: THREE.AdditiveBlending }));
+  const streakGeo = new THREE.BufferGeometry();
+  streakGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
+  streakGeo.setAttribute("color", new THREE.BufferAttribute(sCol, 3));
+  const streaks = new THREE.LineSegments(streakGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  motes.frustumCulled = streaks.frustumCulled = false;
+  camera.add(motes, streaks);
+  const halo = glow("rgba(255,255,255,0.5)", "rgba(255,255,255,0.1)", 3.4);
+  scene.add(halo);
+
+  function flyMotes(vL, dt, t) {
+    // vL is the zoom speed in powers of ten per second; zooming in flies forward.
+    const speed = Math.max(-300, Math.min(300, -vL * 14 + (reduceMotion ? 0 : 0.8)));
+    const len = Math.min(18, Math.max(0, Math.abs(vL) * 4 - 0.3)) * Math.sign(speed);
+    for (let i = 0; i < MN; i++) {
+      let z = mPos[3 * i + 2] + speed * dt;
+      if (z > -7) placeMote(i, z - 83); else if (z < -90) placeMote(i, z + 83); else mPos[3 * i + 2] = z;
+      const x = mPos[3 * i], y = mPos[3 * i + 1], zz = mPos[3 * i + 2];
+      sPos[6 * i] = x; sPos[6 * i + 1] = y; sPos[6 * i + 2] = zz;
+      sPos[6 * i + 3] = x; sPos[6 * i + 4] = y; sPos[6 * i + 5] = zz - len;
+    }
+    moteGeo.attributes.position.needsUpdate = true;
+    streakGeo.attributes.position.needsUpdate = true;
+    motes.material.color.copy(moteColor);
+    streaks.material.color.copy(moteColor);
+    streaks.visible = Math.abs(len) > 0.05;
+    streaks.material.opacity = Math.min(0.9, Math.abs(vL) / 1.5);
+    halo.material.color.copy(moteColor);
+    halo.material.opacity = 0.11 + 0.03 * Math.sin(t * 0.8);
+  }
 
   // ---------------------------------------------------------------------------
   // The zoom. L = log10(view width in metres). An object's drawing is scaled
@@ -637,9 +925,10 @@
   }
 
   const SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+  const sup = n => String(n).replace(/./g, ch => SUP[ch]);
   function sci(x) {
     const e = Math.floor(Math.log10(x)), m = x / 10 ** e;
-    const ms = m >= 9.95 ? "1.0" : m.toFixed(1), es = String(m >= 9.95 ? e + 1 : e).replace(/./g, ch => SUP[ch]);
+    const ms = m >= 9.95 ? "1.0" : m.toFixed(1), es = sup(m >= 9.95 ? e + 1 : e);
     return (es === "⁰" ? ms : ms + " × 10" + es) + " m";
   }
   function friendly(x) {
@@ -647,6 +936,13 @@
       [1e-3, "mm"], [1e-6, "µm"], [1e-9, "nm"], [1e-12, "pm"], [1e-15, "fm"]];
     for (const [v, name] of u) if (x >= v * 0.999) { const n = x / v; return (n >= 100 ? Math.round(n).toLocaleString("en") : n.toPrecision(2)) + " " + name; }
     return null;
+  }
+  function times(r) {
+    // How many times bigger, in words a reader can say out loud.
+    if (r < 1000) return String(Number(r.toPrecision(r < 10 ? 2 : 3)));
+    if (r < 1e6) return Number(r.toPrecision(2)).toLocaleString("en").replace(/,/g, " ");
+    const e = Math.floor(Math.log10(r)), m = r / 10 ** e;
+    return (m >= 9.95 ? "1" : m.toFixed(1)) + " × 10" + sup(m >= 9.95 ? e + 1 : e);
   }
 
   let shown = null;
@@ -659,9 +955,19 @@
     $("c-size").hidden = !o.text;
     $("c-what").textContent = o.what;
     $("c-note").textContent = o.note;
+    const i = OBJECTS.indexOf(o), next = OBJECTS[i + 1];
+    $("c-next").textContent = o === GAP ? "" : next ? "Next: " + next.name + ", about " + times(next.size / o.size) + " times bigger."
+      : "Nothing bigger can be seen: light from further away has not reached us yet.";
     $("c-src").textContent = o.src ? "Source: " + o.src : "";
   }
 
+  // The power-of-ten track along the bottom of the scene.
+  const track = $("track"), now = $("now"), nowL = $("now-l");
+  const minL = Number(zoom.min), maxL = Number(zoom.max), pct = v => ((v - minL) / (maxL - minL)) * 100;
+  const focusL = i => Math.log10(OBJECTS[i].size * (OBJECTS[i].extent || 1)) - FOCUS;
+  OBJECTS.forEach((o, i) => { o.dot = document.createElement("i"); o.dot.style.left = pct(focusL(i)) + "%"; o.dot.title = o.name; track.appendChild(o.dot); });
+
+  let lastBest = -1;
   function update() {
     const width = 10 ** L, vu = viewUnits();
     let best = null, bestD = Infinity;
@@ -670,7 +976,7 @@
       o.group.visible = a > 0.003;
       if (o.group.visible) {
         o.group.scale.setScalar((o.size / width) * vu);
-        o.mats.forEach(([m, base]) => { m.opacity = base * a; m.depthWrite = a > 0.98 && !(m instanceof THREE.PointsMaterial) && base >= 1; });
+        o.mats.forEach(([m, base]) => { m.opacity = base * a; m.depthWrite = a > 0.98 && base >= 1 && !soft(m); });
       }
       const d = Math.abs(r - FOCUS);
       if (r > -2.2 && r < 0.2 && d < bestD) { bestD = d; best = i; }
@@ -682,10 +988,29 @@
     const probeL = Math.log10(OBJECTS[1].size);
     if (L < probeL - 0.8 && (best === null || OBJECTS[best].id !== "planck")) showCard(GAP);
     else if (best !== null) { showCard(OBJECTS[best]); jump.value = String(best); }
+    if (best !== lastBest) {
+      if (lastBest >= 0) OBJECTS[lastBest].dot.classList.remove("on");
+      if (best !== null) OBJECTS[best].dot.classList.add("on");
+      lastBest = best === null ? -1 : best;
+    }
+    const p = pct(L);
+    now.style.left = p + "%";
+    nowL.textContent = sw;
+    nowL.style.transform = "translateX(" + (p < 8 ? -10 : p > 92 ? -90 : -50) + "%)";
   }
 
-  const clampL = v => Math.min(Number(zoom.max), Math.max(Number(zoom.min), v));
-  const focusL = i => Math.log10(OBJECTS[i].size * (OBJECTS[i].extent || 1)) - FOCUS;
+  // Big title, shown once the zoom settles on something new.
+  const cap = $("caption");
+  let captioned = null, captionsOn = false;
+  function showCaption(name, size, hold) {
+    $("cap-name").textContent = name;
+    $("cap-size").textContent = size;
+    cap.classList.remove("show", "hold");
+    void cap.offsetWidth; // restart the animation
+    cap.classList.add(hold ? "hold" : "show");
+  }
+
+  const clampL = v => Math.min(maxL, Math.max(minL, v));
   function goTo(i) { target = clampL(focusL(i)); if (reduceMotion) L = target; }
   function currentIndex() {
     let best = 0, d = Infinity;
@@ -703,15 +1028,48 @@
   $("smaller").addEventListener("click", () => { stopTour(); step(-1); });
   $("bigger").addEventListener("click", () => { stopTour(); step(1); });
 
-  // Tour: from the Planck length to the observable universe, one object every few seconds.
-  function stopTour() { if (tour) { clearInterval(tour); tour = null; $("tour").setAttribute("aria-pressed", "false"); $("tour").textContent = "Play tour"; } }
-  $("tour").addEventListener("click", () => {
-    if (tour) return stopTour();
-    let i = currentIndex() >= OBJECTS.length - 1 ? 0 : currentIndex();
-    goTo(i);
-    $("tour").setAttribute("aria-pressed", "true"); $("tour").textContent = "Stop tour";
-    tour = setInterval(() => { i += 1; if (i >= OBJECTS.length) return stopTour(); goTo(i); }, 4200);
-  });
+  // Tour: from the Planck length to the observable universe, holding on each object.
+  const tourBtn = $("tour"), LAST = OBJECTS.length - 1;
+  function startTour(fromStart) {
+    const c = currentIndex();
+    tour = { i: fromStart || c >= LAST ? 0 : c, until: 0 };
+    goTo(tour.i);
+    captioned = null;
+    stage.classList.add("cinema");
+    controls.autoRotateSpeed = 0.9;
+    tourBtn.setAttribute("aria-pressed", "true"); tourBtn.innerHTML = "&#9632; Stop tour";
+  }
+  function stopTour() {
+    if (!tour) return;
+    tour = null;
+    stage.classList.remove("cinema");
+    controls.autoRotateSpeed = 0.35;
+    tourBtn.setAttribute("aria-pressed", "false"); tourBtn.innerHTML = "&#9654; Play tour";
+  }
+  function tourStep(ms) {
+    if (!tour || Math.abs(target - L) > 0.03) return;
+    if (!tour.until) { tour.until = ms + (tour.i === LAST ? 6500 : 3600); return; }
+    if (ms < tour.until) return;
+    if (tour.i >= LAST) { stopTour(); showCaption("62 powers of ten", "from the Planck length to the edge of what we can see"); return; }
+    tour.i += 1; tour.until = 0; goTo(tour.i);
+  }
+  tourBtn.addEventListener("click", () => (tour ? stopTour() : startTour(false)));
+  $("stop").addEventListener("click", stopTour);
+
+  // Opening title: begin the journey at the Planck length, or explore freely.
+  const intro = $("intro");
+  function closeIntro() {
+    intro.classList.add("out");
+    setTimeout(() => { intro.hidden = true; }, reduceMotion ? 0 : 1000);
+    captionsOn = true; captioned = null;
+  }
+  $("begin").addEventListener("click", () => { closeIntro(); startTour(true); });
+  $("explore").addEventListener("click", closeIntro);
+
+  // Drag along the track to scrub through all 62 powers of ten.
+  const scrub = e => { const r = track.getBoundingClientRect(); target = clampL(minL + ((e.clientX - r.left) / r.width) * (maxL - minL)); };
+  track.addEventListener("pointerdown", e => { stopTour(); track.setPointerCapture(e.pointerId); scrub(e); });
+  track.addEventListener("pointermove", e => { if (track.hasPointerCapture(e.pointerId)) scrub(e); });
 
   // Wheel and pinch change the power of ten; one-finger drag still rotates.
   renderer.domElement.addEventListener("wheel", e => {
@@ -734,6 +1092,7 @@
   renderer.domElement.addEventListener("pointercancel", lift);
   document.addEventListener("keydown", e => {
     if (e.target.closest("input, select, textarea")) return;
+    if (e.key === "Escape") stopTour();
     if (e.key === "+" || e.key === "=") { stopTour(); step(-1); }
     if (e.key === "-" || e.key === "_") { stopTour(); step(1); }
   });
@@ -748,9 +1107,10 @@
   new ResizeObserver(resize).observe(stage);
   resize();
 
-  // Start at a deep link such as #atom or #sun, else on the hydrogen atom.
+  // Start at a deep link such as #atom or #sun (no title card), else on the hydrogen atom behind the title card.
   const fromHash = OBJECTS.findIndex(o => "#" + o.id === location.hash);
   L = target = focusL(fromHash >= 0 ? fromHash : 3);
+  if (fromHash >= 0) captionsOn = true; else intro.hidden = false;
   addEventListener("hashchange", () => {
     const i = OBJECTS.findIndex(o => "#" + o.id === location.hash);
     if (i >= 0) { stopTour(); goTo(i); }
@@ -758,14 +1118,28 @@
 
   // Time-based animation: the zoom eases towards its target at the same speed on any screen.
   const clock = new THREE.Clock();
-  renderer.setAnimationLoop(() => {
+  let t = 0, prevL = L;
+  renderer.setAnimationLoop(ms => {
     const dt = Math.min(clock.getDelta(), 0.05);
-    if (Math.abs(target - L) > 1e-4) {
-      const far = Math.abs(target - L) > 8; // long jumps move faster
-      L += (target - L) * Math.min(1, dt * (far ? 3.2 : 4.5));
+    t += dt;
+    const d = target - L;
+    if (Math.abs(d) > 1e-4) {
+      let move = d * Math.min(1, dt * (Math.abs(d) > 8 ? 3.2 : 4.5));
+      const maxV = (tour ? 5 : 14) * dt; // the tour cruises, so long jumps become a warp
+      if (Math.abs(move) > maxV) move = Math.sign(d) * maxV;
+      L += move;
       if (Math.abs(target - L) < 1e-3) L = target;
     }
     update();
+    if (!reduceMotion) OBJECTS.forEach(o => { if (o.group.visible && o.group.userData.tick) o.group.userData.tick(t); });
+    mood(L);
+    flyMotes(dt > 0 ? (L - prevL) / dt : 0, dt, t);
+    prevL = L;
+    tourStep(ms);
+    if (captionsOn && shown && shown !== captioned && Math.abs(target - L) < 0.12) {
+      captioned = shown;
+      showCaption(shown.name, shown.text || "below about 10⁻¹⁸ m", !!tour);
+    }
     controls.update();
     renderer.render(scene, camera);
   });
