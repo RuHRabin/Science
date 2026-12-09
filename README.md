@@ -170,6 +170,21 @@ Six famous **parametric surfaces**: sphere, torus, saddle, **Möbius strip**, **
 - Article: orientability, Gauss's *Theorema Egregium* and minimal surfaces
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://ruhrbin.site/Science/Math/fourier-series/"><img src="assets/preview/fourier-series.jpg" alt="A heart traced by a chain of spinning circles, from the Fourier series module"></a>
+
+#### [Fourier Series: draw anything with circles](https://ruhrbin.site/Science/Math/fourier-series/)
+Draw any shape and watch a chain of **spinning circles** redraw it. Each circle is one term of a **discrete Fourier transform**.
+
+- Build a **square wave** from odd harmonics, 1 to 100 terms
+- Watch the **Gibbs overshoot** settle near 9% and never go away
+- **Hear** the harmonics as real tones with the Web Audio API
+- Article: from one sine wave to any drawing, with sources back to Fourier (1822)
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
 </table>
 
 ---
