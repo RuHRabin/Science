@@ -3,10 +3,10 @@ name: PR preview links
 # Posts one comment on each pull request with a run-it-now link for every
 # changed page, and keeps that comment up to date on every new push.
 #
-# Safe for pull requests from forks: this workflow never checks out or runs
-# code from the pull request. It only reads the list of changed files.
+# It never checks out or runs code from the pull request: it only reads the
+# list of changed files. It runs for branches in this repository only.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -16,6 +16,7 @@ permissions:
 jobs:
   preview:
     name: Preview links
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
