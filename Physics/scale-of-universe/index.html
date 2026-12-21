@@ -70,6 +70,11 @@
   .card .next { color: var(--ink); font-size: .84rem; border-top: 1px solid var(--rule); padding-top: .4rem; }
   .card .next:empty { display: none; }
   .card .src { font-size: .78rem; }
+  .card .you { color: #c9d4e4; font-size: .84rem; }
+  .card .you:empty { display: none; }
+  .panel .row.cmp { margin-top: 0; flex-wrap: nowrap; }
+  .panel .row.cmp select { flex: 1 1 0; min-width: 0; }
+  .cmp-out { margin: .35rem 0 0; font-size: .82rem; color: var(--ink); line-height: 1.4; }
   .card.gap h2 { color: #f0b46b; }
   .hint { position: absolute; right: 1rem; bottom: 3.1rem; font-size: .8rem; color: var(--mute); margin: 0; transition: opacity .6s; }
 
@@ -178,6 +183,9 @@
     <p class="hint" id="zoom-help" hidden>Each step of 1 on this slider is a factor of ten.</p>
     <label for="jump">Jump to</label>
     <select id="jump"></select>
+    <label for="cmp-a">Compare two things</label>
+    <div class="row cmp"><select id="cmp-a" aria-label="First object"></select><select id="cmp-b" aria-label="Second object"></select></div>
+    <p class="cmp-out" id="cmp-out" aria-live="polite"></p>
     <div class="row">
       <button id="smaller" type="button">&larr; Smaller</button>
       <button id="bigger" type="button">Bigger &rarr;</button>
@@ -189,6 +197,7 @@
     <p class="size" id="c-size"></p>
     <p id="c-what"></p>
     <p id="c-note"></p>
+    <p class="you" id="c-you"></p>
     <p class="next" id="c-next"></p>
     <p class="src" id="c-src"></p>
   </div>
@@ -221,18 +230,26 @@
       <tr><td>Planck length</td><td class="n">1.616 255 &times; 10<sup>&minus;35</sup> m</td><td>&radic;(&hbar;G/c<sup>3</sup>), a length made from three constants</td><td>CODATA 2022</td></tr>
       <tr><td>Smallest distance probed</td><td class="n">&lt; 0.43 &times; 10<sup>&minus;18</sup> m</td><td>Upper limit on the radius of a quark</td><td>ZEUS, HERA (2016)</td></tr>
       <tr><td>Proton</td><td class="n">1.68 &times; 10<sup>&minus;15</sup> m</td><td>Twice the rms charge radius, 0.840 75 fm</td><td>CODATA 2022</td></tr>
+      <tr><td>Gold nucleus</td><td class="n">1.09 &times; 10<sup>&minus;14</sup> m</td><td>Twice the rms charge radius of <sup>197</sup>Au, 5.437 fm</td><td>Angeli &amp; Marinova (2013)</td></tr>
       <tr><td>Hydrogen atom</td><td class="n">1.06 &times; 10<sup>&minus;10</sup> m</td><td>Twice the Bohr radius, a<sub>0</sub> = 5.291 772 &times; 10<sup>&minus;11</sup> m</td><td>CODATA 2022</td></tr>
+      <tr><td>Water molecule</td><td class="n">&asymp; 2.8 &times; 10<sup>&minus;10</sup> m</td><td>O&ndash;O spacing in liquid water; bond 95.84 pm at 104.45&deg;</td><td>Soper (2000); NIST CCCBDB</td></tr>
       <tr><td>DNA double helix</td><td class="n">2 &times; 10<sup>&minus;9</sup> m</td><td>Width of the helix (20 &Aring;)</td><td>Watson &amp; Crick (1953)</td></tr>
       <tr><td>Coronavirus (SARS-CoV-2)</td><td class="n">&asymp; 1 &times; 10<sup>&minus;7</sup> m</td><td>Diameter of one particle, 60&ndash;140 nm</td><td>Bullock et al., CDC (2021)</td></tr>
+      <tr><td><em>E. coli</em> bacterium</td><td class="n">&asymp; 2 &times; 10<sup>&minus;6</sup> m</td><td>Length of the rod (about 1 &micro;m wide)</td><td>Milo &amp; Phillips (2015)</td></tr>
       <tr><td>Human red blood cell</td><td class="n">&asymp; 7.5 &times; 10<sup>&minus;6</sup> m</td><td>Diameter of the disc, 7&ndash;8 &micro;m</td><td>OpenStax <em>Anatomy and Physiology</em></td></tr>
+      <tr><td>Human hair</td><td class="n">&asymp; 7 &times; 10<sup>&minus;5</sup> m</td><td>Width of one hair, typically 50&ndash;100 &micro;m</td><td>Robbins (2012)</td></tr>
       <tr><td>Black garden ant (worker)</td><td class="n">&asymp; 4 &times; 10<sup>&minus;3</sup> m</td><td>Body length, 3.5&ndash;5 mm</td><td>Collingwood (1979)</td></tr>
       <tr><td>Adult human</td><td class="n">&asymp; 1.7 m</td><td>Height; the tallest national average, Dutch men, is about 1.83 m</td><td>NCD-RisC (2016)</td></tr>
+      <tr><td>Blue whale</td><td class="n">&asymp; 25 m</td><td>Length of an adult; the largest reach about 30 m</td><td>NOAA Fisheries</td></tr>
       <tr><td>Mount Everest</td><td class="n">8 848.86 m</td><td>Height of the summit above sea level</td><td>Nepal&ndash;China survey (2020)</td></tr>
+      <tr><td>The Moon</td><td class="n">3.475 &times; 10<sup>6</sup> m</td><td>Diameter, from the mean radius 1 737.4 km</td><td>NASA Moon Fact Sheet</td></tr>
       <tr><td>Earth</td><td class="n">1.274 &times; 10<sup>7</sup> m</td><td>Diameter, from the mean radius 6 371 km</td><td>NASA Earth Fact Sheet</td></tr>
       <tr><td>Sun</td><td class="n">1.391 &times; 10<sup>9</sup> m</td><td>Diameter, from the radius 695 700 km</td><td>NASA Sun Fact Sheet; IAU 2015</td></tr>
       <tr><td>Astronomical unit</td><td class="n">1.496 &times; 10<sup>11</sup> m</td><td>Exactly 149 597 870 700 m, about Earth&rsquo;s mean distance from the Sun</td><td>IAU 2012</td></tr>
       <tr><td>Solar System (to Neptune)</td><td class="n">9.0 &times; 10<sup>12</sup> m</td><td>Diameter of Neptune&rsquo;s orbit, 2 &times; 30.07 AU</td><td>NASA Neptune Fact Sheet</td></tr>
       <tr><td>Light-year</td><td class="n">9.461 &times; 10<sup>15</sup> m</td><td>Distance light travels in 365.25 days</td><td>IAU</td></tr>
+      <tr><td>Proxima Centauri</td><td class="n">4.02 &times; 10<sup>16</sup> m</td><td>Distance from the Sun, 4.2465 light-years (parallax 768.07 mas)</td><td>Gaia DR3 (2022)</td></tr>
+      <tr><td>Omega Centauri</td><td class="n">&asymp; 1.4 &times; 10<sup>18</sup> m</td><td>Diameter of the globular cluster, about 150 light-years</td><td>ESA/Hubble</td></tr>
       <tr><td>Milky Way</td><td class="n">&asymp; 9.5 &times; 10<sup>20</sup> m</td><td>Diameter of the stellar disc, about 100 000 light-years</td><td>NASA</td></tr>
       <tr><td>Local Group</td><td class="n">&asymp; 9.5 &times; 10<sup>22</sup> m</td><td>About 10 million light-years across</td><td>NASA</td></tr>
       <tr><td>Laniakea Supercluster</td><td class="n">&asymp; 4.9 &times; 10<sup>24</sup> m</td><td>About 160 Mpc (520 million light-years) across, today</td><td>Tully et al., <em>Nature</em> (2014)</td></tr>
@@ -257,31 +274,39 @@
 
   <h2>Things to try</h2>
   <ul>
-    <li><strong>Take the whole journey.</strong> Press <em>Play tour</em> to fly from the Planck length to the edge of the observable universe in about two minutes, stopping at every object on the list.</li>
-    <li><strong>Jump to the hydrogen atom</strong>, then press <em>Smaller</em>. The proton is about 60 000 times smaller than the atom, so the atom is almost entirely empty space.</li>
-    <li><strong>Find the gaps.</strong> Between the proton and the atom, and between the Solar System and the Milky Way, there are several powers of ten with nothing on this list. Space is mostly empty at almost every scale.</li>
+    <li><strong>Take the whole journey.</strong> Press <em>Play tour</em> to fly from the Planck length to the edge of the observable universe in about two and a half minutes, stopping at all 27 objects on the list.</li>
+    <li><strong>Jump to the hydrogen atom</strong>, then press <em>Smaller</em> twice, past a gold nucleus to a proton. The proton is about 60 000 times smaller than the atom, so the atom is almost entirely empty space.</li>
+    <li><strong>Find the gaps.</strong> Between the gold nucleus and the hydrogen atom there are four powers of ten with nothing in them, and between the Solar System and the nearest star there are almost four more. Space is mostly empty at almost every scale.</li>
+    <li><strong>Compare two things.</strong> Open <em>Compare two things</em> in the controls and pick any pair, such as a human hair and a red blood cell, or the Moon and Earth. The panel gives the ratio and the number of powers of ten between them, and every card says how each object compares with you.</li>
     <li><strong>Count the steps from you.</strong> From a 1.7&nbsp;m person, the proton is 15 powers of ten smaller and the observable universe is 27 powers of ten bigger. You are much nearer the top of the scale than the bottom.</li>
     <li><strong>Zoom below 10<sup>&minus;18</sup>&nbsp;m</strong> and read the panel. Everything from there down is unexplored.</li>
   </ul>
 
   <h2>Simplifications</h2>
-  <p>Each object is drawn at its true size relative to the view, but not its true shape or colour. A proton and an atom have no sharp edge: the proton is drawn as a soft sphere, and the hydrogen atom as a cloud of dots that follows the ground-state probability of finding the electron. The three dots in the proton stand for its quarks, but their positions are not a real picture. In the Solar System, orbits are drawn as circles and the planets as dots. The galaxies in the Local Group and the flow lines in Laniakea are illustrative layouts, not maps.</p>
+  <p>Each object is drawn at its true size relative to the view, but not its true shape or colour. A proton and an atom have no sharp edge: the proton is drawn as a soft sphere, and the hydrogen atom as a cloud of dots that follows the ground-state probability of finding the electron. The three dots in the proton stand for its quarks, but their positions are not a real picture. The gold nucleus is drawn as 197 packed balls, though real nucleons are fuzzy and constantly moving; the water molecule uses van der Waals radii, which are a convention, not a hard edge. The Moon&rsquo;s craters, the whale&rsquo;s shape and the stars around Proxima Centauri and in Omega Centauri are illustrative. In the Solar System, orbits are drawn as circles and the planets as dots. The galaxies in the Local Group and the flow lines in Laniakea are illustrative layouts, not maps.</p>
   <p>Objects that vary in size are shown at a typical value: virus particles range from 60 to 140&nbsp;nm, ants and people vary, and galaxies and superclusters have no sharp edge. The Milky Way&rsquo;s 100&nbsp;000 light-years is the commonly quoted size of its disc of stars. Some studies find stars further out, and its dark-matter halo is larger still.</p>
-  <p>The motion is there to make the scene feel alive, and most of it is not to scale in time. In the Solar System view the planets keep their true relative speeds (each orbit takes a time proportional to its size to the power 1.5, Kepler&rsquo;s third law), but one Earth year passes in eight seconds. The pulse of light on the light-year ruler crosses in five seconds instead of a year, and the galaxies turn billions of times faster than they really do. The flash in the &ldquo;smallest distance probed&rdquo; view stands for the electron beam at HERA. The points drifting in the background, and the streaks they make when you zoom fast, are decoration, not objects at that scale; their colour only marks which realm you are in.</p>
+  <p>The motion is there to make the scene feel alive, and most of it is not to scale in time. In the Solar System view the planets keep their true relative speeds (each orbit takes a time proportional to its size to the power 1.5, Kepler&rsquo;s third law), but one Earth year passes in eight seconds. The pulse of light on the light-year ruler crosses in five seconds instead of a year (and the one to Proxima Centauri in six seconds instead of 4.25 years), and the galaxies turn billions of times faster than they really do. The flash in the &ldquo;smallest distance probed&rdquo; view stands for the electron beam at HERA. The points drifting in the background, and the streaks they make when you zoom fast, are decoration, not objects at that scale; their colour only marks which realm you are in.</p>
 
   <h2>Sources</h2>
   <ul>
     <li>P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga, &ldquo;CODATA Recommended Values of the Fundamental Physical Constants: 2022&rdquo;, <em>Reviews of Modern Physics</em> 97, 025002 (2025), and the NIST constants tables. Planck length, proton charge radius, Bohr radius.</li>
     <li>ZEUS Collaboration, &ldquo;Limits on the effective quark radius from inclusive ep scattering at HERA&rdquo;, <em>Physics Letters B</em> 757, 468 (2016).</li>
+    <li>I. Angeli and K. P. Marinova, &ldquo;Table of experimental nuclear ground state charge radii: An update&rdquo;, <em>Atomic Data and Nuclear Data Tables</em> 99, 69 (2013).</li>
+    <li>NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), experimental geometry of H<sub>2</sub>O; A. K. Soper, &ldquo;The radial distribution functions of water and ice from 220 to 673 K and at pressures up to 400 MPa&rdquo;, <em>Chemical Physics</em> 258, 121 (2000); A. Bondi, &ldquo;van der Waals Volumes and Radii&rdquo;, <em>Journal of Physical Chemistry</em> 68, 441 (1964).</li>
     <li>J. D. Watson and F. H. C. Crick, &ldquo;Molecular Structure of Nucleic Acids&rdquo;, <em>Nature</em> 171, 737 (1953).</li>
     <li>H. A. Bullock et al., &ldquo;Difficulties in Differentiating Coronaviruses from Subcellular Structures in Human Tissues by Electron Microscopy&rdquo;, <em>Emerging Infectious Diseases</em> 27(4), 2021 (CDC).</li>
+    <li>R. Milo and R. Phillips, <em>Cell Biology by the Numbers</em>, Garland Science (2015): size of <em>E. coli</em>.</li>
+    <li>C. R. Robbins, <em>Chemical and Physical Behavior of Human Hair</em>, 5th ed., Springer (2012).</li>
     <li>J. G. Betts et al., <em>Anatomy and Physiology</em>, OpenStax, section 18.3 &ldquo;Erythrocytes&rdquo;.</li>
     <li>C. A. Collingwood, <em>The Formicidae (Hymenoptera) of Fennoscandia and Denmark</em>, Fauna Entomologica Scandinavica 8 (1979).</li>
+    <li>NOAA Fisheries, &ldquo;Blue Whale&rdquo; species profile.</li>
     <li>NCD Risk Factor Collaboration, &ldquo;A century of trends in adult human height&rdquo;, <em>eLife</em> 5, e13410 (2016).</li>
     <li>Survey Department of Nepal and the Ministry of Natural Resources of China, joint announcement of the height of Mount Everest, 8 December 2020.</li>
-    <li>NASA Space Science Data Coordinated Archive, Earth, Sun and Neptune fact sheets; planet semi-major axes for the Solar System view.</li>
+    <li>NASA Space Science Data Coordinated Archive, Earth, Moon, Sun and Neptune fact sheets; planet semi-major axes for the Solar System view.</li>
     <li>International Astronomical Union, Resolution B2 (2012) on the astronomical unit and Resolution B3 (2015) on the nominal solar radius; IAU definition of the light-year (Julian year &times; <em>c</em>).</li>
     <li>NASA, &ldquo;NASA Spacecraft Embarks on Historic Journey Into Interstellar Space&rdquo; (Voyager 1, 2013).</li>
+    <li>Gaia Collaboration, &ldquo;Gaia Data Release 3: Summary of the content and survey properties&rdquo;, <em>Astronomy &amp; Astrophysics</em> 674, A1 (2023): parallax of Proxima Centauri.</li>
+    <li>ESA/Hubble, Omega Centauri; W. E. Harris, &ldquo;A New Catalog of Globular Clusters in the Milky Way&rdquo; (2010 edition), arXiv:1012.3224.</li>
     <li>NASA Goddard, <em>Imagine the Universe</em>: the Milky Way (about 100 000 light-years across) and the Local Group (nearly 10 million light-years across).</li>
     <li>R. B. Tully, H. Courtois, Y. Hoffman and D. Pomar&egrave;de, &ldquo;The Laniakea supercluster of galaxies&rdquo;, <em>Nature</em> 513, 71 (2014).</li>
     <li>T. M. Davis and C. H. Lineweaver, &ldquo;Expanding Confusion: Common Misconceptions of Cosmological Horizons and the Superluminal Expansion of the Universe&rdquo;, <em>Publications of the Astronomical Society of Australia</em> 21, 97 (2004).</li>
@@ -318,10 +343,18 @@
       what: "Twice the rms charge radius, 0.840 75 fm.",
       note: "A proton has no hard surface. The three dots stand for its quarks; their positions are not a real picture.",
       src: "CODATA 2022 (NIST)" },
+    { id: "gold", name: "Gold nucleus", size: 2 * 5.4371e-15, text: "1.09 × 10⁻¹⁴ m (10.9 fm)",
+      what: "Twice the rms charge radius of gold-197, 5.437 fm: 79 protons (red) and 118 neutrons (grey).",
+      note: "The nucleus holds 99.98% of the atom's mass, yet the whole gold atom is about 25 000 times wider.",
+      src: "Angeli & Marinova, Atomic Data and Nuclear Data Tables (2013)" },
     { id: "atom", name: "Hydrogen atom", size: 2 * 5.29177210544e-11, text: "1.06 × 10⁻¹⁰ m",
       what: "Twice the Bohr radius a₀ = 5.291 772 × 10⁻¹¹ m.",
       note: "The dots show where the electron is likely to be. There is no sharp edge, and the nucleus is about 60 000 times smaller than the atom.",
       src: "CODATA 2022 (NIST)" },
+    { id: "water", name: "Water molecule", size: 2.8e-10, extent: 1.4, text: "about 2.8 × 10⁻¹⁰ m (0.28 nm)",
+      what: "The spacing between neighbouring molecules in liquid water. Each O–H bond is 95.8 pm long, at 104.5° to the other.",
+      note: "Drawn space-filling, with van der Waals radii. One drop of water holds about 1.7 × 10²¹ of them.",
+      src: "NIST CCCBDB (geometry); Soper, Chemical Physics (2000); Bondi (1964)" },
     { id: "dna", name: "DNA double helix", size: 2e-9, extent: 2.6, text: "2 × 10⁻⁹ m (2 nm) wide",
       what: "Width of the helix: the phosphates sit 10 Å from its axis.",
       note: "One full turn is about 3.4 nm long and holds about ten base pairs.",
@@ -330,10 +363,18 @@
       what: "Diameter of one virus particle; they range from 60 to 140 nm.",
       note: "The spikes on the surface are what give coronaviruses their name.",
       src: "Bullock et al., Emerging Infectious Diseases (CDC, 2021)" },
+    { id: "ecoli", name: "E. coli bacterium", size: 2e-6, text: "about 2 × 10⁻⁶ m (2 µm) long",
+      what: "A rod about 2 µm long and 1 µm wide, pushed along by spinning flagella.",
+      note: "A bacterium is typically ten to twenty times longer than a virus particle, and several times smaller than most human cells.",
+      src: "Milo & Phillips, Cell Biology by the Numbers (2015)" },
     { id: "cell", name: "Human red blood cell", size: 7.5e-6, text: "about 7.5 × 10⁻⁶ m (7–8 µm)",
       what: "Diameter of the disc, which is thinner in the middle.",
       note: "About 75 virus particles would fit across one.",
       src: "OpenStax, Anatomy and Physiology §18.3" },
+    { id: "hair", name: "Human hair", size: 7e-5, extent: 1.6, text: "about 7 × 10⁻⁵ m (70 µm) wide",
+      what: "Width of one hair. It varies from person to person, roughly 50 to 100 µm.",
+      note: "The overlapping scales are the cuticle. About ten red blood cells would fit across one hair.",
+      src: "Robbins, Chemical and Physical Behavior of Human Hair (2012)" },
     { id: "ant", name: "Black garden ant (worker)", size: 4e-3, text: "about 4 × 10⁻³ m (3.5–5 mm)",
       what: "Body length of a worker of Lasius niger.",
       note: "Sizes vary between ant species and within a colony; queens are larger.",
@@ -342,10 +383,18 @@
       what: "Height of a typical adult.",
       note: "The tallest national average, for men born in the Netherlands, is about 1.83 m.",
       src: "NCD Risk Factor Collaboration, eLife (2016)" },
+    { id: "whale", name: "Blue whale", size: 25, text: "about 25 m long (up to 30 m)",
+      what: "Length of an adult blue whale, the largest animal known ever to have lived.",
+      note: "About fifteen people lying head to toe would match one whale.",
+      src: "NOAA Fisheries, Blue Whale species profile" },
     { id: "everest", name: "Mount Everest", size: 8848.86, extent: 1.6, text: "8 848.86 m (8.8 × 10³ m)",
       what: "Height of the summit above sea level.",
       note: "Measured by survey teams from Nepal and China and announced on 8 December 2020.",
       src: "Survey Department of Nepal; MNR China (2020)" },
+    { id: "moon", name: "The Moon", size: 3474.8e3, text: "3.47 × 10⁶ m (3 475 km)",
+      what: "Diameter of the Moon, a little more than a quarter of Earth's.",
+      note: "It orbits about 384 400 km from Earth, roughly 30 Earth diameters away. The craters drawn here are illustrative.",
+      src: "NASA Moon Fact Sheet" },
     { id: "earth", name: "Earth", size: 2 * 6371000, text: "1.274 × 10⁷ m (12 742 km)",
       what: "Diameter, from the volumetric mean radius of 6 371 km.",
       note: "Mount Everest is less than one thousandth of Earth's radius.",
@@ -366,6 +415,14 @@
       what: "The distance light travels in a Julian year of 365.25 days.",
       note: "It is a distance, not a time: about 63 000 AU.",
       src: "IAU (from c and the Julian year)" },
+    { id: "proxima", name: "Nearest star (Proxima Centauri)", size: 4.2465 * LY, extent: 2, text: "4.25 light-years away (4.02 × 10¹⁶ m)",
+      what: "Distance from the Sun to Proxima Centauri, a small red dwarf. Alpha Centauri A and B sit just beyond, at 4.37 light-years.",
+      note: "The circle is drawn at Proxima's distance. Voyager 1, our fastest outbound probe, would need more than 70 000 years to get there.",
+      src: "Gaia DR3 (ESA, 2022); NASA" },
+    { id: "omega", name: "Omega Centauri star cluster", size: 150 * LY, text: "about 1.4 × 10¹⁸ m (150 light-years)",
+      what: "Diameter of the Milky Way's largest globular cluster: about ten million stars in a ball.",
+      note: "It lies about 17 000 light-years away. Near its centre the stars are about 0.1 light-years apart, forty times closer than our nearest neighbour.",
+      src: "ESA/Hubble; Harris catalogue (2010 edition)" },
     { id: "mw", name: "Milky Way", size: 1e5 * LY, text: "about 9.5 × 10²⁰ m (100 000 light-years)",
       what: "Diameter of the disc of stars.",
       note: "The disc has no sharp edge, and the dark-matter halo around it is larger still.",
@@ -391,6 +448,42 @@
   // Fill the "Jump to" menu even if WebGL is missing, so the data stays readable.
   const jump = $("jump");
   OBJECTS.forEach((o, i) => jump.add(new Option(o.name, String(i))));
+
+  const SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+  const sup = n => String(n).replace(/./g, ch => SUP[ch]);
+  function sci(x) {
+    const e = Math.floor(Math.log10(x)), m = x / 10 ** e;
+    const ms = m >= 9.95 ? "1.0" : m.toFixed(1), es = sup(m >= 9.95 ? e + 1 : e);
+    return (es === "⁰" ? ms : ms + " × 10" + es) + " m";
+  }
+  function friendly(x) {
+    const u = [[1e9 * LY, "billion light-years"], [1e6 * LY, "million light-years"], [LY, "light-years"], [AU, "AU"], [1e3, "km"], [1, "m"],
+      [1e-3, "mm"], [1e-6, "µm"], [1e-9, "nm"], [1e-12, "pm"], [1e-15, "fm"]];
+    for (const [v, name] of u) if (x >= v * 0.999) { const n = x / v; return (n >= 100 ? Math.round(n).toLocaleString("en") : n.toPrecision(2)) + " " + name; }
+    return null;
+  }
+  function times(r) {
+    // How many times bigger, in words a reader can say out loud.
+    if (r < 1000) return String(Number(r.toPrecision(r < 10 ? 2 : 3)));
+    if (r < 1e6) return Number(r.toPrecision(2)).toLocaleString("en").replace(/,/g, " ");
+    const e = Math.floor(Math.log10(r)), m = r / 10 ** e;
+    return (m >= 9.95 ? "1" : m.toFixed(1)) + " × 10" + sup(m >= 9.95 ? e + 1 : e);
+  }
+  // Compare any two objects. This works without WebGL, so it sits before the 3D set-up.
+  const cmpA = $("cmp-a"), cmpB = $("cmp-b"), cmpOut = $("cmp-out");
+  OBJECTS.forEach((o, i) => { cmpA.add(new Option(o.name, String(i))); cmpB.add(new Option(o.name, String(i))); });
+  cmpA.value = String(OBJECTS.findIndex(o => o.id === "human"));
+  cmpB.value = String(OBJECTS.findIndex(o => o.id === "earth"));
+  function compare() {
+    const a = OBJECTS[Number(cmpA.value)], b = OBJECTS[Number(cmpB.value)];
+    if (a === b) { cmpOut.textContent = "Pick two different objects."; return; }
+    const [big, small] = a.size >= b.size ? [a, b] : [b, a], r = big.size / small.size, p = Math.log10(r);
+    const n = Math.round(p);
+    cmpOut.textContent = big.name + " ≈ " + times(r) + " × " + small.name + " (" +
+      (p < 0.5 ? "less than one power of ten" : "about " + n + (n === 1 ? " power" : " powers") + " of ten") + ").";
+  }
+  cmpA.addEventListener("change", compare); cmpB.addEventListener("change", compare);
+  compare();
 
   if (!window.THREE || !window.WebGLRenderingContext) {
     stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js. Every size is listed in the table below.</p>');
@@ -535,6 +628,45 @@
       };
       return g;
     },
+    gold() {
+      // 197 nucleons packed as the 197 sites of an FCC lattice nearest the centre (a liquid-drop picture).
+      // 79 protons (red) and 118 neutrons (grey), shuffled. Real nucleons are not hard balls.
+      const sites = [];
+      for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) for (let z = -5; z <= 5; z++)
+        if ((x + y + z) % 2 === 0) sites.push(V(x, y, z).add(V(0.31, 0.17, 0.11)));
+      sites.sort((a, b) => a.length() - b.length());
+      const use = sites.slice(0, 197), d = Math.SQRT2, k = 0.5 / (use[196].length() + d / 2);
+      const kind = use.map((_, i) => i < 79);
+      for (let i = kind.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [kind[i], kind[j]] = [kind[j], kind[i]]; }
+      const pMesh = new THREE.InstancedMesh(smallSphere, std(0xe0645a, { roughness: 0.45, emissive: 0x3a0e0a }), 79);
+      const nMesh = new THREE.InstancedMesh(smallSphere, std(0xb7c4d6, { roughness: 0.45 }), 118);
+      const M = new THREE.Matrix4(), q = new THREE.Quaternion(), S = V(1, 1, 1).multiplyScalar(k * d * 0.49);
+      const base = use.map(v => v.multiplyScalar(k)), ph = use.map(() => rand() * TAU);
+      const place = t => {
+        let pi = 0, ni = 0;
+        base.forEach((b, i) => {
+          const j = 0.012 * Math.sin(t * 2.3 + ph[i]), P = V(b.x + j, b.y + 0.012 * Math.cos(t * 1.9 + ph[i]), b.z - j);
+          (kind[i] ? pMesh : nMesh).setMatrixAt(kind[i] ? pi++ : ni++, M.compose(P, q, S));
+        });
+        pMesh.instanceMatrix.needsUpdate = nMesh.instanceMatrix.needsUpdate = true;
+      };
+      place(0);
+      const g = new THREE.Group(); g.add(pMesh, nMesh, glow("rgba(255,200,150,0.35)", "rgba(255,140,90,0.08)", 1.5));
+      g.userData.tick = t => { place(t); g.rotation.y = t * 0.15; g.rotation.x = 0.2 * Math.sin(t * 0.21); };
+      return g;
+    },
+    water() {
+      // Space-filling H₂O at true proportions: O–H 95.84 pm, H–O–H 104.45° (NIST CCCBDB),
+      // van der Waals radii O 152 pm, H 120 pm (Bondi). One unit = 280 pm. The bend vibrates (not to scale in time).
+      const u = 1 / 280, g = new THREE.Group(), mol = new THREE.Group();
+      const O = new THREE.Mesh(sphereGeo, std(0xe0503c, { roughness: 0.35, emissive: 0x2a0806 })); O.scale.setScalar(2 * 152 * u);
+      const Hs = [-1, 1].map(() => { const m = new THREE.Mesh(sphereGeo, std(0xf2f4f8, { roughness: 0.35 })); m.scale.setScalar(2 * 120 * u); mol.add(m); return m; });
+      mol.add(O); mol.position.y = 0.1; g.add(mol);
+      const bend = a => { const h = (a / 2) * Math.PI / 180; Hs.forEach((m, i) => m.position.set((i ? 1 : -1) * 95.84 * u * Math.sin(h), -95.84 * u * Math.cos(h), 0)); };
+      bend(104.45);
+      g.userData.tick = t => { bend(104.45 + 4 * Math.sin(t * 5)); g.rotation.y = t * 0.2; g.rotation.x = 0.3 * Math.sin(t * 0.27); };
+      return g;
+    },
     atom() {
       // Ground-state hydrogen: radial density proportional to r² e^(−2r/a₀).
       // With the drawing's diameter = 2 a₀, a₀ = 0.5. Sample r as a Gamma(3) variable.
@@ -588,6 +720,47 @@
       g.userData.tick = t => { g.rotation.y = t * 0.22; g.rotation.x = 0.25 * Math.sin(t * 0.31); };
       return g;
     },
+    ecoli() {
+      // A rod 1 unit (2 µm) long and 0.5 units wide, with a few helical flagella trailing behind it.
+      const g = new THREE.Group(), body = new THREE.Group(), mat = std(0x7fc98a, { roughness: 0.5, emissive: 0x0c2410 });
+      const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.5, 48, 1, true), mat); tube.rotation.z = Math.PI / 2;
+      body.add(tube);
+      [-0.25, 0.25].forEach(x => { const c = new THREE.Mesh(sphereGeo, mat); c.scale.setScalar(0.5); c.position.x = x; body.add(c); });
+      const inner = [];
+      for (let i = 0; i < 900; i++) { const x = (rand() - 0.5) * 0.85, r = 0.19 * Math.sqrt(rand()), a = rand() * TAU; inner.push(x, r * Math.cos(a), r * Math.sin(a)); }
+      body.add(points(inner, null, 1.2, 0.35)); // the nucleoid and ribosomes, as a haze
+      g.add(body);
+      const flag = [], N = 60;
+      for (let k = 0; k < 4; k++) {
+        const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(N * 3), 3));
+        const line = new THREE.Line(geo, lineMat(0xcfe8d2, 0.7)); g.add(line);
+        flag.push({ line, y: 0.12 * Math.cos(k * 1.6), z: 0.12 * Math.sin(k * 1.6), ph: k });
+      }
+      g.userData.tick = t => {
+        flag.forEach(f => {
+          const p = f.line.geometry.attributes.position;
+          for (let i = 0; i < N; i++) { const s = i / (N - 1), a = s * 14 - t * 12 + f.ph, amp = 0.05 * Math.min(1, s * 4);
+            p.setXYZ(i, -0.45 - s * 0.7, f.y * (1 - s * 0.3) + amp * Math.cos(a), f.z * (1 - s * 0.3) + amp * Math.sin(a)); }
+          p.needsUpdate = true;
+        });
+        g.position.x = 0.03 * Math.sin(t * 0.7); g.rotation.y = 0.5 * Math.sin(t * 0.18); g.rotation.z = 0.12 * Math.sin(t * 0.5);
+      };
+      g.userData.tick(0);
+      return g;
+    },
+    hair() {
+      // A strand 1 unit wide (70 µm), long enough to run off the screen, with overlapping cuticle scales.
+      const g = new THREE.Group(), mat = std(0x6b4a33, { roughness: 0.55, metalness: 0.1 }), scaleMat = std(0x7a5640, { roughness: 0.4 });
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.47, 4, 48), mat); core.rotation.z = Math.PI / 2; g.add(core);
+      const ring = new THREE.CylinderGeometry(0.5, 0.47, 0.16, 48, 1, true);
+      for (let k = 0; k < 28; k++) {
+        const s = new THREE.Mesh(ring, scaleMat);
+        s.rotation.z = Math.PI / 2; s.position.x = -1.9 + k * 0.14; s.rotation.x = 0.08 * (rand() - 0.5); g.add(s);
+      }
+      g.rotation.z = 0.35;
+      g.userData.tick = t => { g.rotation.x = t * 0.25; g.rotation.y = 0.12 * Math.sin(t * 0.2); };
+      return g;
+    },
     cell() {
       // Biconcave disc (Evans & Fung shape), scaled so the diameter is 1.
       const R = 3.91, k = 0.5 / R, pts = [];
@@ -638,6 +811,37 @@
         torso.scale.x = torso.scale.z = 1 + 0.015 * Math.sin(t * 1.6);
         head.rotation.z = 0.08 * lift;
       };
+      return g;
+    },
+    whale() {
+      // Length 1 along x: a streamlined body, flippers and flukes that beat up and down.
+      const g = new THREE.Group(), mat = std(0x5f7896, { roughness: 0.55 });
+      const pts = [];
+      for (let i = 0; i <= 40; i++) { const s = i / 40, r = 0.075 * Math.pow(Math.sin(Math.PI * Math.pow(s, 1.4)), 0.85) + 0.004; pts.push(new THREE.Vector2(r, s - 0.5)); }
+      const hull = new THREE.LatheGeometry(pts, 32);
+      const body = new THREE.Mesh(hull, mat); body.rotation.z = -Math.PI / 2; body.scale.set(0.9, 1, 1.05);
+      g.add(body);
+      [-1, 1].forEach(side => { const f = new THREE.Mesh(smallSphere, mat); f.scale.set(0.06, 0.006, 0.02); f.position.set(0.2, -0.04, side * 0.07); f.rotation.y = side * 0.5; f.rotation.x = side * 0.35; g.add(f); });
+      const tail = new THREE.Group(); tail.position.x = -0.47; g.add(tail);
+      [-1, 1].forEach(side => { const f = new THREE.Mesh(smallSphere, mat); f.scale.set(0.045, 0.006, 0.075); f.position.set(-0.03, 0, side * 0.065); f.rotation.y = side * 0.55; tail.add(f); });
+      g.userData.tick = t => { tail.rotation.z = 0.35 * Math.sin(t * 1.6); g.position.y = 0.015 * Math.sin(t * 1.6 - 1); g.rotation.z = 0.04 * Math.sin(t * 1.6 - 0.6); g.rotation.y = 0.25 * Math.sin(t * 0.15); g.rotation.x = 0.25; };
+      return g;
+    },
+    moon() {
+      // Grey sphere with illustrative dark maria and bright craters (not a real map).
+      const geo = new THREE.SphereGeometry(0.5, 96, 64), pos = geo.attributes.position, col = [], craters = [];
+      for (let i = 0; i < 60; i++) { const u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u); craters.push([V(s * Math.cos(t), u, s * Math.sin(t)), 0.03 + 0.12 * rand() ** 2, rand() < 0.15]); }
+      const tmp = V(0, 0, 0);
+      for (let i = 0; i < pos.count; i++) {
+        tmp.set(pos.getX(i), pos.getY(i), pos.getZ(i)).normalize();
+        let k = 0.62 + 0.06 * Math.sin(13 * tmp.x + 7 * tmp.y) * Math.sin(11 * tmp.z);
+        if (Math.sin(3.1 * tmp.x + 1.3) * Math.cos(2.7 * tmp.y - 0.8) + 0.6 * Math.sin(2.3 * tmp.z) > 0.55) k -= 0.2; // maria
+        craters.forEach(([c, r, ray]) => { const d = tmp.distanceTo(c) / r; if (d < 1) k += d > 0.8 ? 0.12 : -0.06; else if (ray && d < 2.2) k += 0.04; });
+        col.push(k, k, k * 1.02);
+      }
+      geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+      const g = new THREE.Group(); g.add(new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, roughness: 0.95 })));
+      g.userData.tick = t => { g.rotation.y = t * 0.07; };
       return g;
     },
     everest() {
@@ -753,6 +957,35 @@
       g.add(points([-0.5, 0, 0], [1, 0.82, 0.48], 6, 1));
       const pulse = glow("rgba(255,255,255,1)", "rgba(160,200,255,0.35)", 0.07); g.add(pulse);
       g.userData.tick = t => { const f = (t / 5) % 1; pulse.position.x = -0.5 + f; pulse.material.opacity *= Math.min(1, (1 - f) * 8); };
+      return g;
+    },
+    proxima() {
+      // The Sun at the centre; Proxima Centauri at distance 1 (4.25 ly); Alpha Centauri A and B at 1.03 (4.37 ly).
+      // A pulse of light crosses in six seconds instead of 4.25 years.
+      const g = new THREE.Group(), dir = V(0.8, 0.12, -0.59).normalize();
+      g.add(circle(1, 0x8ba6ee, 0.35), points([0, 0, 0], [1, 0.82, 0.48], 7, 1), glow("rgba(255,220,140,0.9)", "rgba(255,160,60,0.25)", 0.08));
+      const P = dir.clone(), A = dir.clone().applyAxisAngle(V(0, 1, 0), 0.04).multiplyScalar(1.03);
+      g.add(points([P.x, P.y, P.z], [1, 0.4, 0.3], 6, 1, true), glow("rgba(255,120,90,0.9)", "rgba(255,80,60,0.2)", 0.07));
+      g.children[g.children.length - 1].position.copy(P);
+      g.add(points([A.x, A.y, A.z, A.x + 0.006, A.y, A.z + 0.004], [1, 0.9, 0.7, 1, 0.75, 0.5], 5, 1, true));
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0, 0, 0), P]), lineMat(0x8ba6ee, 0.4)));
+      const pulse = glow("rgba(255,255,255,1)", "rgba(160,200,255,0.35)", 0.06); g.add(pulse);
+      const stars = [];
+      for (let i = 0; i < 1500; i++) { const r = 1 + 0.8 * Math.cbrt(rand()), u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u); stars.push(r * s * Math.cos(t), r * u * 0.6, r * s * Math.sin(t)); }
+      g.add(points(stars, null, 1, 0.35));
+      g.userData.tick = t => { const f = (t / 6) % 1; pulse.position.copy(P).multiplyScalar(f); pulse.material.opacity *= Math.min(1, (1 - f) * 8); g.rotation.y = t * 0.03; };
+      return g;
+    },
+    omega() {
+      // A globular cluster: stars concentrated toward the centre (illustrative King-like profile), diameter 1.
+      const p = [], c = [];
+      for (let i = 0; i < 14000; i++) {
+        const r = 0.5 * Math.pow(rand(), 2.2) * (0.92 + 0.08 * rand()), u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u);
+        p.push(r * s * Math.cos(t), r * u, r * s * Math.sin(t));
+        const red = rand() < 0.12, b = 0.6 + 0.4 * rand(); c.push(...(red ? [1, 0.6 * b + 0.2, 0.35 * b] : [0.95 * b, 0.92 * b, 0.8 * b + 0.15]));
+      }
+      const g = new THREE.Group(); g.add(points(p, c, 1.3, 0.75, true), glow("rgba(255,240,210,0.8)", "rgba(255,220,170,0.15)", 0.45));
+      g.userData.tick = t => { g.rotation.y = t * 0.05; };
       return g;
     },
     mw() {
@@ -924,26 +1157,7 @@
     return 1;
   }
 
-  const SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
-  const sup = n => String(n).replace(/./g, ch => SUP[ch]);
-  function sci(x) {
-    const e = Math.floor(Math.log10(x)), m = x / 10 ** e;
-    const ms = m >= 9.95 ? "1.0" : m.toFixed(1), es = sup(m >= 9.95 ? e + 1 : e);
-    return (es === "⁰" ? ms : ms + " × 10" + es) + " m";
-  }
-  function friendly(x) {
-    const u = [[1e9 * LY, "billion light-years"], [1e6 * LY, "million light-years"], [LY, "light-years"], [AU, "AU"], [1e3, "km"], [1, "m"],
-      [1e-3, "mm"], [1e-6, "µm"], [1e-9, "nm"], [1e-12, "pm"], [1e-15, "fm"]];
-    for (const [v, name] of u) if (x >= v * 0.999) { const n = x / v; return (n >= 100 ? Math.round(n).toLocaleString("en") : n.toPrecision(2)) + " " + name; }
-    return null;
-  }
-  function times(r) {
-    // How many times bigger, in words a reader can say out loud.
-    if (r < 1000) return String(Number(r.toPrecision(r < 10 ? 2 : 3)));
-    if (r < 1e6) return Number(r.toPrecision(2)).toLocaleString("en").replace(/,/g, " ");
-    const e = Math.floor(Math.log10(r)), m = r / 10 ** e;
-    return (m >= 9.95 ? "1" : m.toFixed(1)) + " × 10" + sup(m >= 9.95 ? e + 1 : e);
-  }
+
 
   let shown = null;
   function showCard(o) {
@@ -959,6 +1173,8 @@
     $("c-next").textContent = o === GAP ? "" : next ? "Next: " + next.name + ", about " + times(next.size / o.size) + " times bigger."
       : "Nothing bigger can be seen: light from further away has not reached us yet.";
     $("c-src").textContent = o.src ? "Source: " + o.src : "";
+    const you = 1.7, k = o.size / you;
+    $("c-you").textContent = o === GAP || o.id === "human" ? "" : "Compared with you (1.7 m): about " + times(k >= 1 ? k : 1 / k) + " times " + (k >= 1 ? "bigger." : "smaller.");
   }
 
   // The power-of-ten track along the bottom of the scene.
@@ -1109,7 +1325,7 @@
 
   // Start at a deep link such as #atom or #sun (no title card), else on the hydrogen atom behind the title card.
   const fromHash = OBJECTS.findIndex(o => "#" + o.id === location.hash);
-  L = target = focusL(fromHash >= 0 ? fromHash : 3);
+  L = target = focusL(fromHash >= 0 ? fromHash : OBJECTS.findIndex(o => o.id === "atom"));
   if (fromHash >= 0) captionsOn = true; else intro.hidden = false;
   addEventListener("hashchange", () => {
     const i = OBJECTS.findIndex(o => "#" + o.id === location.hash);
