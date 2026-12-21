@@ -3,7 +3,7 @@
 # Science: Free Interactive 3D Simulations for Physics, Chemistry and Math
 
 **Rotate a molecule. Watch the planets move on their real orbits. Grow a crystal, bend a Möbius strip, and let the digits of π paint a picture.**
-**Eight interactive 3D science modules and seven pieces of generative number art. Free and open source, nothing to install, and they run in any browser.**
+**Nine interactive science modules (eight in 3D) and seven pieces of generative number art. Free and open source, nothing to install, and they run in any browser.**
 
 [**Open the live site: ruhrbin.site/Science**](https://ruhrbin.site/Science/) · [MIT License](LICENSE) · Built with [three.js](https://threejs.org/) (WebGL) · [Latest changes](https://github.com/RuHRabin/Science/commits/main) · [Follow @RuHRabin on X](https://x.com/RuHRabin)
 
@@ -27,7 +27,7 @@ The project is created and maintained by **Rakib Ul Hasan Rabin** ([@RuHRabin on
 |---|---|
 | **What it is** | Interactive 3D science simulations, each with an explanatory article |
 | **Subjects** | Physics, Chemistry, Mathematics, plus a gallery of generative number art |
-| **Modules** | 7 interactive 3D modules and 7 number artworks |
+| **Modules** | 9 interactive modules (8 in 3D, plus the 2D Fourier Series) and 7 number artworks |
 | **Audience** | Secondary school and university students, teachers, science communicators, curious readers |
 | **Cost** | Free, no account, no ads, no tracking |
 | **Runs on** | Any modern browser with WebGL (Chrome, Edge, Firefox, Safari), on desktop and mobile |
@@ -85,10 +85,11 @@ Two point sources send out circular waves that add up, by **superposition**, int
 <a href="https://ruhrbin.site/Science/Physics/scale-of-universe/"><img src="assets/preview/scale-of-universe.webp" alt="Four steps of the Scale of the Universe zoom: a proton, a red blood cell, Earth and the Milky Way, each labelled with its size in metres"></a>
 
 #### [The Scale of the Universe: 62 powers of ten](https://ruhrbin.site/Science/Physics/scale-of-universe/)
-Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable universe** (8.8 × 10²⁶ m), past a proton, an atom, DNA, a virus, a cell, an ant, a person, Everest, Earth, the Sun, the Solar System and the Milky Way.
+Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable universe** (8.8 × 10²⁶ m), through **27 real objects**: a proton, a gold nucleus, an atom, a water molecule, DNA, a virus, a bacterium, a blood cell, a hair, an ant, a person, a blue whale, Everest, the Moon, Earth, the Sun, the Solar System, the nearest star, a globular cluster, the Milky Way and beyond.
 
 - Every size is cited (CODATA, NASA, IAU, peer-reviewed papers) and listed in a table
 - Marks what has really been measured: nothing below about 10⁻¹⁸ m has been probed
+- **Compare any two objects** and see how each one compares with you
 - Article: why the Planck length is not a pixel of space, and why the biggest distances are **comoving**
 </td>
 <td width="50%" valign="top">
@@ -234,6 +235,7 @@ The modules are designed for lessons, homework and self-study, from secondary sc
 | Solid state, unit cells, ionic and metallic crystals | [Crystal Lattices](https://ruhrbin.site/Science/Chemistry/crystal-lattices/) |
 | 3D geometry, polyhedra, Euler's formula | [Platonic Solids](https://ruhrbin.site/Science/Math/platonic-solids/) |
 | Topology, curvature, parametric equations | [Surfaces](https://ruhrbin.site/Science/Math/parametric-surfaces/) |
+| Fourier series, harmonics, sound and signals | [Fourier Series](https://ruhrbin.site/Science/Math/fourier-series/) |
 | Irrational numbers, primes, chaos, the golden ratio | [Number Art](https://ruhrbin.site/Science/Art/) |
 
 **Project a module in class**, or **embed it** in a learning platform or slide deck:
@@ -266,10 +268,11 @@ Any static file server works (for example `npx serve`). The 3D modules load thre
 | **3D rendering** | [three.js](https://threejs.org/) r128 (WebGL), with OrbitControls for rotate, zoom and pan |
 | **Solar System** | Kepler's equation solved with Newton's method every frame, using J2000 orbital elements |
 | **Wave Interference** | A 151 × 151 vertex water surface updated each frame from the sum of two circular waves |
-| **Scale of the Universe** | One logarithmic zoom value; each object is scaled by its size divided by the view width and fades out when it outgrows the screen |
+| **Scale of the Universe** | One logarithmic zoom value; each object is scaled by its size divided by the view width and fades out when it outgrows the screen. Earth and the Moon use NASA maps (Blue Marble, Black Marble, LRO) in custom shaders, the person is NASA's astronaut model (GLTFLoader), and the Sun is a granulation shader with limb darkening |
 | **Crystal Lattices** | `InstancedMesh`, one draw call per species, for up to hundreds of atoms |
 | **Platonic Solids** | A small exact convex hull, so V, E, F and the dual are computed rather than typed in |
 | **Surfaces** | Gaussian curvature from finite-difference first and second fundamental forms |
+| **Fourier Series** | Canvas 2D: a discrete Fourier transform of the drawn path, chained as spinning circles; the Web Audio API plays the harmonics |
 | **Number Art** | Canvas 2D with digits computed by BigInt (Machin's formula for π, the factorial series for e, Newton's method for square roots) |
 | **Themes** | CSS custom properties, set before first paint and kept in `localStorage` |
 
@@ -283,12 +286,13 @@ Correct information is the core promise of this project. Each module's article l
 |---|---|
 | Solar System | E. M. Standish, *Keplerian Elements for Approximate Positions of the Major Planets*, NASA JPL; NASA *Planetary Fact Sheet* |
 | Wave Interference | *The Feynman Lectures on Physics*, Vol. I ch. 29; Halliday, Resnick and Walker, *Fundamentals of Physics* |
-| Scale of the Universe | CODATA 2022; NASA fact sheets; IAU 2012 and 2015 resolutions; ZEUS (2016); Tully et al. (2014); Davis and Lineweaver (2004); Planck 2018 |
+| Scale of the Universe | CODATA 2022; NASA fact sheets; IAU 2012 and 2015 resolutions; ZEUS (2016); Angeli and Marinova (2013); Gaia DR3; Tully et al. (2014); Davis and Lineweaver (2004); Planck 2018 |
 | Elementum 3D | IUPAC standard atomic weights |
 | Molecular Shapes | NIST CCCBDB; *CRC Handbook of Chemistry and Physics*; Gillespie and Nyholm (1957); Bondi (1964) |
 | Crystal Lattices | Kittel, *Introduction to Solid State Physics*; Shannon (1976) ionic radii; Hales (2005) |
 | Platonic Solids | Euclid, *Elements* Book XIII; Coxeter, *Regular Polytopes* |
 | Surfaces | do Carmo, *Differential Geometry of Curves and Surfaces*; Gauss (1827) |
+| Fourier Series | Fourier (1822); Wilbraham (1848); Gibbs (1898, 1899); Hewitt and Hewitt (1979) |
 | Number Art | Vogel (1979); Lorenz (1963); Stein, Ulam and Wells (1964); Lagarias (2010) |
 
 Found an error? Please [open an issue](https://github.com/RuHRabin/Science/issues) and include a reputable source (IUPAC, NIST, NASA, a textbook or a peer-reviewed paper).
@@ -302,7 +306,7 @@ A free, open-source collection of interactive 3D simulations for physics, chemis
 Yes. It is free to use, with no account, ads or tracking, and the source code is MIT-licensed.
 
 **What can I explore right now?**
-Eight 3D modules: a Solar System with real Kepler orbits, a wave interference ripple tank, a zoom through the scale of the universe, Elementum 3D (the 3D periodic table), a VSEPR molecular shapes viewer, crystal lattices, the Platonic solids and mathematical surfaces such as the Möbius strip and Klein bottle. There is also a Number Art gallery of seven generative artworks.
+Nine modules: a Solar System with real Kepler orbits, a wave interference ripple tank, a zoom through the scale of the universe, Elementum 3D (the 3D periodic table), a VSEPR molecular shapes viewer, crystal lattices, the Platonic solids, mathematical surfaces such as the Möbius strip and Klein bottle, and Fourier series drawings made of spinning circles. The first eight are in 3D. There is also a Number Art gallery of seven generative artworks.
 
 **Do I need to install anything?**
 No. Open [ruhrbin.site/Science](https://ruhrbin.site/Science/) in any modern browser with WebGL.
@@ -317,7 +321,7 @@ They use real data (NASA JPL orbital elements, NIST molecular geometries, measur
 Yes. You can project it, link to it or embed it with an `<iframe>` (see [For teachers and students](#for-teachers-and-students)). The MIT License also lets you copy and adapt it, as long as you keep the copyright notice.
 
 **Which technologies does it use?**
-HTML, CSS and plain JavaScript, with three.js (WebGL) for the 3D modules and Canvas 2D for the Number Art. There is no framework and no build step.
+HTML, CSS and plain JavaScript, with three.js (WebGL) for the 3D modules and Canvas 2D for the Fourier Series and the Number Art. There is no framework and no build step.
 
 **Why is the 3D periodic table called Elementum 3D?**
 *Elementum* is Latin for "element". Elementum 3D is the project's interactive 3D periodic table of all 118 elements.
@@ -338,14 +342,16 @@ Science/
 ├── assets/
 │   ├── favicon.ico, favicon.webp
 │   ├── theme.js                # Theme picker
+│   ├── embed.js                # The Embed button on module pages
 │   ├── number-art.js           # Generative art engine (home page and Art/)
+│   ├── scale/                  # NASA Earth and Moon maps and the NASA astronaut for Scale of the Universe (see CREDITS.md)
 │   ├── preview/                # README preview images (.webp)
 │   └── og/                     # Link-sharing images (1200×630 .jpg) and the GitHub social preview (.png)
 ├── templates/
 │   └── module-template.html    # Starter file for a new 3D module
 ├── Physics/                    # solar-system/, wave-interference/, scale-of-universe/
 ├── Chemistry/                  # periodic-table/ (Elementum 3D), molecules/, crystal-lattices/
-├── Math/                       # platonic-solids/, parametric-surfaces/
+├── Math/                       # platonic-solids/, parametric-surfaces/, fourier-series/
 ├── Art/                        # Number Art gallery
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md

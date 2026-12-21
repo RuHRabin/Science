@@ -70,6 +70,11 @@
   .card .next { color: var(--ink); font-size: .84rem; border-top: 1px solid var(--rule); padding-top: .4rem; }
   .card .next:empty { display: none; }
   .card .src { font-size: .78rem; }
+  .card .you { color: #c9d4e4; font-size: .84rem; }
+  .card .you:empty { display: none; }
+  .panel .row.cmp { margin-top: 0; flex-wrap: nowrap; }
+  .panel .row.cmp select { flex: 1 1 0; min-width: 0; }
+  .cmp-out { margin: .35rem 0 0; font-size: .82rem; color: var(--ink); line-height: 1.4; }
   .card.gap h2 { color: #f0b46b; }
   .hint { position: absolute; right: 1rem; bottom: 3.1rem; font-size: .8rem; color: var(--mute); margin: 0; transition: opacity .6s; }
 
@@ -178,6 +183,9 @@
     <p class="hint" id="zoom-help" hidden>Each step of 1 on this slider is a factor of ten.</p>
     <label for="jump">Jump to</label>
     <select id="jump"></select>
+    <label for="cmp-a">Compare two things</label>
+    <div class="row cmp"><select id="cmp-a" aria-label="First object"></select><select id="cmp-b" aria-label="Second object"></select></div>
+    <p class="cmp-out" id="cmp-out" aria-live="polite"></p>
     <div class="row">
       <button id="smaller" type="button">&larr; Smaller</button>
       <button id="bigger" type="button">Bigger &rarr;</button>
@@ -189,6 +197,7 @@
     <p class="size" id="c-size"></p>
     <p id="c-what"></p>
     <p id="c-note"></p>
+    <p class="you" id="c-you"></p>
     <p class="next" id="c-next"></p>
     <p class="src" id="c-src"></p>
   </div>
@@ -221,18 +230,26 @@
       <tr><td>Planck length</td><td class="n">1.616 255 &times; 10<sup>&minus;35</sup> m</td><td>&radic;(&hbar;G/c<sup>3</sup>), a length made from three constants</td><td>CODATA 2022</td></tr>
       <tr><td>Smallest distance probed</td><td class="n">&lt; 0.43 &times; 10<sup>&minus;18</sup> m</td><td>Upper limit on the radius of a quark</td><td>ZEUS, HERA (2016)</td></tr>
       <tr><td>Proton</td><td class="n">1.68 &times; 10<sup>&minus;15</sup> m</td><td>Twice the rms charge radius, 0.840 75 fm</td><td>CODATA 2022</td></tr>
+      <tr><td>Gold nucleus</td><td class="n">1.09 &times; 10<sup>&minus;14</sup> m</td><td>Twice the rms charge radius of <sup>197</sup>Au, 5.437 fm</td><td>Angeli &amp; Marinova (2013)</td></tr>
       <tr><td>Hydrogen atom</td><td class="n">1.06 &times; 10<sup>&minus;10</sup> m</td><td>Twice the Bohr radius, a<sub>0</sub> = 5.291 772 &times; 10<sup>&minus;11</sup> m</td><td>CODATA 2022</td></tr>
+      <tr><td>Water molecule</td><td class="n">&asymp; 2.8 &times; 10<sup>&minus;10</sup> m</td><td>O&ndash;O spacing in liquid water; bond 95.84 pm at 104.45&deg;</td><td>Soper (2000); NIST CCCBDB</td></tr>
       <tr><td>DNA double helix</td><td class="n">2 &times; 10<sup>&minus;9</sup> m</td><td>Width of the helix (20 &Aring;)</td><td>Watson &amp; Crick (1953)</td></tr>
       <tr><td>Coronavirus (SARS-CoV-2)</td><td class="n">&asymp; 1 &times; 10<sup>&minus;7</sup> m</td><td>Diameter of one particle, 60&ndash;140 nm</td><td>Bullock et al., CDC (2021)</td></tr>
+      <tr><td><em>E. coli</em> bacterium</td><td class="n">&asymp; 2 &times; 10<sup>&minus;6</sup> m</td><td>Length of the rod (about 1 &micro;m wide)</td><td>Milo &amp; Phillips (2015)</td></tr>
       <tr><td>Human red blood cell</td><td class="n">&asymp; 7.5 &times; 10<sup>&minus;6</sup> m</td><td>Diameter of the disc, 7&ndash;8 &micro;m</td><td>OpenStax <em>Anatomy and Physiology</em></td></tr>
+      <tr><td>Human hair</td><td class="n">&asymp; 7 &times; 10<sup>&minus;5</sup> m</td><td>Width of one hair, typically 50&ndash;100 &micro;m</td><td>Robbins (2012)</td></tr>
       <tr><td>Black garden ant (worker)</td><td class="n">&asymp; 4 &times; 10<sup>&minus;3</sup> m</td><td>Body length, 3.5&ndash;5 mm</td><td>Collingwood (1979)</td></tr>
       <tr><td>Adult human</td><td class="n">&asymp; 1.7 m</td><td>Height; the tallest national average, Dutch men, is about 1.83 m</td><td>NCD-RisC (2016)</td></tr>
+      <tr><td>Blue whale</td><td class="n">&asymp; 25 m</td><td>Length of an adult; the largest reach about 30 m</td><td>NOAA Fisheries</td></tr>
       <tr><td>Mount Everest</td><td class="n">8 848.86 m</td><td>Height of the summit above sea level</td><td>Nepal&ndash;China survey (2020)</td></tr>
+      <tr><td>The Moon</td><td class="n">3.475 &times; 10<sup>6</sup> m</td><td>Diameter, from the mean radius 1 737.4 km</td><td>NASA Moon Fact Sheet</td></tr>
       <tr><td>Earth</td><td class="n">1.274 &times; 10<sup>7</sup> m</td><td>Diameter, from the mean radius 6 371 km</td><td>NASA Earth Fact Sheet</td></tr>
       <tr><td>Sun</td><td class="n">1.391 &times; 10<sup>9</sup> m</td><td>Diameter, from the radius 695 700 km</td><td>NASA Sun Fact Sheet; IAU 2015</td></tr>
       <tr><td>Astronomical unit</td><td class="n">1.496 &times; 10<sup>11</sup> m</td><td>Exactly 149 597 870 700 m, about Earth&rsquo;s mean distance from the Sun</td><td>IAU 2012</td></tr>
       <tr><td>Solar System (to Neptune)</td><td class="n">9.0 &times; 10<sup>12</sup> m</td><td>Diameter of Neptune&rsquo;s orbit, 2 &times; 30.07 AU</td><td>NASA Neptune Fact Sheet</td></tr>
       <tr><td>Light-year</td><td class="n">9.461 &times; 10<sup>15</sup> m</td><td>Distance light travels in 365.25 days</td><td>IAU</td></tr>
+      <tr><td>Proxima Centauri</td><td class="n">4.02 &times; 10<sup>16</sup> m</td><td>Distance from the Sun, 4.2465 light-years (parallax 768.07 mas)</td><td>Gaia DR3 (2022)</td></tr>
+      <tr><td>Omega Centauri</td><td class="n">&asymp; 1.4 &times; 10<sup>18</sup> m</td><td>Diameter of the globular cluster, about 150 light-years</td><td>ESA/Hubble</td></tr>
       <tr><td>Milky Way</td><td class="n">&asymp; 9.5 &times; 10<sup>20</sup> m</td><td>Diameter of the stellar disc, about 100 000 light-years</td><td>NASA</td></tr>
       <tr><td>Local Group</td><td class="n">&asymp; 9.5 &times; 10<sup>22</sup> m</td><td>About 10 million light-years across</td><td>NASA</td></tr>
       <tr><td>Laniakea Supercluster</td><td class="n">&asymp; 4.9 &times; 10<sup>24</sup> m</td><td>About 160 Mpc (520 million light-years) across, today</td><td>Tully et al., <em>Nature</em> (2014)</td></tr>
@@ -257,31 +274,48 @@
 
   <h2>Things to try</h2>
   <ul>
-    <li><strong>Take the whole journey.</strong> Press <em>Play tour</em> to fly from the Planck length to the edge of the observable universe in about two minutes, stopping at every object on the list.</li>
-    <li><strong>Jump to the hydrogen atom</strong>, then press <em>Smaller</em>. The proton is about 60 000 times smaller than the atom, so the atom is almost entirely empty space.</li>
-    <li><strong>Find the gaps.</strong> Between the proton and the atom, and between the Solar System and the Milky Way, there are several powers of ten with nothing on this list. Space is mostly empty at almost every scale.</li>
+    <li><strong>Take the whole journey.</strong> Press <em>Play tour</em> to fly from the Planck length to the edge of the observable universe in about two and a half minutes, stopping at all 27 objects on the list.</li>
+    <li><strong>Jump to the hydrogen atom</strong>, then press <em>Smaller</em> twice, past a gold nucleus to a proton. The proton is about 60 000 times smaller than the atom, so the atom is almost entirely empty space.</li>
+    <li><strong>Find the gaps.</strong> Between the gold nucleus and the hydrogen atom there are four powers of ten with nothing in them, and between the Solar System and the nearest star there are almost four more. Space is mostly empty at almost every scale.</li>
+    <li><strong>Compare two things.</strong> Open <em>Compare two things</em> in the controls and pick any pair, such as a human hair and a red blood cell, or the Moon and Earth. The panel gives the ratio and the number of powers of ten between them, and every card says how each object compares with you.</li>
     <li><strong>Count the steps from you.</strong> From a 1.7&nbsp;m person, the proton is 15 powers of ten smaller and the observable universe is 27 powers of ten bigger. You are much nearer the top of the scale than the bottom.</li>
     <li><strong>Zoom below 10<sup>&minus;18</sup>&nbsp;m</strong> and read the panel. Everything from there down is unexplored.</li>
   </ul>
 
   <h2>Simplifications</h2>
-  <p>Each object is drawn at its true size relative to the view, but not its true shape or colour. A proton and an atom have no sharp edge: the proton is drawn as a soft sphere, and the hydrogen atom as a cloud of dots that follows the ground-state probability of finding the electron. The three dots in the proton stand for its quarks, but their positions are not a real picture. In the Solar System, orbits are drawn as circles and the planets as dots. The galaxies in the Local Group and the flow lines in Laniakea are illustrative layouts, not maps.</p>
+  <p>Each object is drawn at its true size relative to the view, but not its true shape or colour. A proton and an atom have no sharp edge: the proton is drawn as a soft sphere, and the hydrogen atom as a cloud of dots that follows the ground-state probability of finding the electron. The three dots in the proton stand for its quarks, but their positions are not a real picture. The gold nucleus is drawn as 197 packed balls, though real nucleons are fuzzy and constantly moving; the water molecule uses van der Waals radii, which are a convention, not a hard edge. The Earth and the Moon are real NASA maps (see <a href="#credits">Images and models</a>), but the clouds on Earth are generated, not real weather. The Sun&rsquo;s surface is a simulation of granulation and sunspots with the measured limb darkening, not a photograph. The person is drawn as NASA&rsquo;s astronaut model, scaled to 1.7&nbsp;m. The whale, the ant, Everest&rsquo;s terrain, the virus, the bacterium and the hair are modelled by hand from photographs and measurements, so their proportions are right but their details are approximate; microscopic objects are far smaller than the wavelength of light, so their colours are a choice. The stars around Proxima Centauri and in Omega Centauri are illustrative. In the Solar System, orbits are drawn as circles and the planets as dots. The galaxies in the Local Group and the flow lines in Laniakea are illustrative layouts, not maps.</p>
   <p>Objects that vary in size are shown at a typical value: virus particles range from 60 to 140&nbsp;nm, ants and people vary, and galaxies and superclusters have no sharp edge. The Milky Way&rsquo;s 100&nbsp;000 light-years is the commonly quoted size of its disc of stars. Some studies find stars further out, and its dark-matter halo is larger still.</p>
-  <p>The motion is there to make the scene feel alive, and most of it is not to scale in time. In the Solar System view the planets keep their true relative speeds (each orbit takes a time proportional to its size to the power 1.5, Kepler&rsquo;s third law), but one Earth year passes in eight seconds. The pulse of light on the light-year ruler crosses in five seconds instead of a year, and the galaxies turn billions of times faster than they really do. The flash in the &ldquo;smallest distance probed&rdquo; view stands for the electron beam at HERA. The points drifting in the background, and the streaks they make when you zoom fast, are decoration, not objects at that scale; their colour only marks which realm you are in.</p>
+  <p>The motion is there to make the scene feel alive, and most of it is not to scale in time. In the Solar System view the planets keep their true relative speeds (each orbit takes a time proportional to its size to the power 1.5, Kepler&rsquo;s third law), but one Earth year passes in eight seconds. The pulse of light on the light-year ruler crosses in five seconds instead of a year (and the one to Proxima Centauri in six seconds instead of 4.25 years), and the galaxies turn billions of times faster than they really do. The flash in the &ldquo;smallest distance probed&rdquo; view stands for the electron beam at HERA. The points drifting in the background, and the streaks they make when you zoom fast, are decoration, not objects at that scale; their colour only marks which realm you are in.</p>
+
+  <h2 id="credits">Images and models</h2>
+  <p>The real-world textures and the astronaut are public-domain NASA works, hosted with this page in <code>assets/scale/</code>:</p>
+  <ul>
+    <li><strong>Earth:</strong> NASA Earth Observatory, <em>Blue Marble: Next Generation</em> (day), <em>Black Marble</em> (night lights), and the topography and water masks from NASA Visible Earth, as prepared in the <a href="https://github.com/vasturiano/three-globe">three-globe</a> examples (MIT).</li>
+    <li><strong>Moon:</strong> NASA Goddard Scientific Visualization Studio, <em>CGI Moon Kit</em> (Ernie Wright, 2019): LROC colour map and LOLA elevation, from the Lunar Reconnaissance Orbiter.</li>
+    <li><strong>Astronaut:</strong> NASA, <em>NASA 3D Resources</em>, &ldquo;Astronaut&rdquo; model (<a href="https://github.com/nasa/NASA-3D-Resources">github.com/nasa/NASA-3D-Resources</a>).</li>
+  </ul>
+  <p>NASA material is not protected by copyright in the United States; NASA asks to be credited and does not endorse this page. Every other drawing on this page is generated in code.</p>
 
   <h2>Sources</h2>
   <ul>
     <li>P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga, &ldquo;CODATA Recommended Values of the Fundamental Physical Constants: 2022&rdquo;, <em>Reviews of Modern Physics</em> 97, 025002 (2025), and the NIST constants tables. Planck length, proton charge radius, Bohr radius.</li>
     <li>ZEUS Collaboration, &ldquo;Limits on the effective quark radius from inclusive ep scattering at HERA&rdquo;, <em>Physics Letters B</em> 757, 468 (2016).</li>
+    <li>I. Angeli and K. P. Marinova, &ldquo;Table of experimental nuclear ground state charge radii: An update&rdquo;, <em>Atomic Data and Nuclear Data Tables</em> 99, 69 (2013).</li>
+    <li>NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), experimental geometry of H<sub>2</sub>O; A. K. Soper, &ldquo;The radial distribution functions of water and ice from 220 to 673 K and at pressures up to 400 MPa&rdquo;, <em>Chemical Physics</em> 258, 121 (2000); A. Bondi, &ldquo;van der Waals Volumes and Radii&rdquo;, <em>Journal of Physical Chemistry</em> 68, 441 (1964).</li>
     <li>J. D. Watson and F. H. C. Crick, &ldquo;Molecular Structure of Nucleic Acids&rdquo;, <em>Nature</em> 171, 737 (1953).</li>
     <li>H. A. Bullock et al., &ldquo;Difficulties in Differentiating Coronaviruses from Subcellular Structures in Human Tissues by Electron Microscopy&rdquo;, <em>Emerging Infectious Diseases</em> 27(4), 2021 (CDC).</li>
+    <li>R. Milo and R. Phillips, <em>Cell Biology by the Numbers</em>, Garland Science (2015): size of <em>E. coli</em>.</li>
+    <li>C. R. Robbins, <em>Chemical and Physical Behavior of Human Hair</em>, 5th ed., Springer (2012).</li>
     <li>J. G. Betts et al., <em>Anatomy and Physiology</em>, OpenStax, section 18.3 &ldquo;Erythrocytes&rdquo;.</li>
     <li>C. A. Collingwood, <em>The Formicidae (Hymenoptera) of Fennoscandia and Denmark</em>, Fauna Entomologica Scandinavica 8 (1979).</li>
+    <li>NOAA Fisheries, &ldquo;Blue Whale&rdquo; species profile.</li>
     <li>NCD Risk Factor Collaboration, &ldquo;A century of trends in adult human height&rdquo;, <em>eLife</em> 5, e13410 (2016).</li>
     <li>Survey Department of Nepal and the Ministry of Natural Resources of China, joint announcement of the height of Mount Everest, 8 December 2020.</li>
-    <li>NASA Space Science Data Coordinated Archive, Earth, Sun and Neptune fact sheets; planet semi-major axes for the Solar System view.</li>
+    <li>NASA Space Science Data Coordinated Archive, Earth, Moon, Sun and Neptune fact sheets; planet semi-major axes for the Solar System view.</li>
     <li>International Astronomical Union, Resolution B2 (2012) on the astronomical unit and Resolution B3 (2015) on the nominal solar radius; IAU definition of the light-year (Julian year &times; <em>c</em>).</li>
     <li>NASA, &ldquo;NASA Spacecraft Embarks on Historic Journey Into Interstellar Space&rdquo; (Voyager 1, 2013).</li>
+    <li>Gaia Collaboration, &ldquo;Gaia Data Release 3: Summary of the content and survey properties&rdquo;, <em>Astronomy &amp; Astrophysics</em> 674, A1 (2023): parallax of Proxima Centauri.</li>
+    <li>ESA/Hubble, Omega Centauri; W. E. Harris, &ldquo;A New Catalog of Globular Clusters in the Milky Way&rdquo; (2010 edition), arXiv:1012.3224.</li>
     <li>NASA Goddard, <em>Imagine the Universe</em>: the Milky Way (about 100 000 light-years across) and the Local Group (nearly 10 million light-years across).</li>
     <li>R. B. Tully, H. Courtois, Y. Hoffman and D. Pomar&egrave;de, &ldquo;The Laniakea supercluster of galaxies&rdquo;, <em>Nature</em> 513, 71 (2014).</li>
     <li>T. M. Davis and C. H. Lineweaver, &ldquo;Expanding Confusion: Common Misconceptions of Cosmological Horizons and the Superluminal Expansion of the Universe&rdquo;, <em>Publications of the Astronomical Society of Australia</em> 21, 97 (2004).</li>
@@ -292,6 +326,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" integrity="sha384-fljlqkjWlmSFjkESkQvm77heIZpoWmXEOzlCA7kOpGUH+95Zk0yGfQieWM2q136E" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js" integrity="sha384-UpJYDNQ/8wDmBlzh4lZ9VMbunag9yRAOGFiBWYVaf6/FCnrwc9qlto25EZVLhpph" crossorigin="anonymous"></script>
 <script>
 (() => {
   "use strict";
@@ -318,10 +354,18 @@
       what: "Twice the rms charge radius, 0.840 75 fm.",
       note: "A proton has no hard surface. The three dots stand for its quarks; their positions are not a real picture.",
       src: "CODATA 2022 (NIST)" },
+    { id: "gold", name: "Gold nucleus", size: 2 * 5.4371e-15, text: "1.09 × 10⁻¹⁴ m (10.9 fm)",
+      what: "Twice the rms charge radius of gold-197, 5.437 fm: 79 protons (red) and 118 neutrons (grey).",
+      note: "The nucleus holds 99.98% of the atom's mass, yet the whole gold atom is about 25 000 times wider.",
+      src: "Angeli & Marinova, Atomic Data and Nuclear Data Tables (2013)" },
     { id: "atom", name: "Hydrogen atom", size: 2 * 5.29177210544e-11, text: "1.06 × 10⁻¹⁰ m",
       what: "Twice the Bohr radius a₀ = 5.291 772 × 10⁻¹¹ m.",
       note: "The dots show where the electron is likely to be. There is no sharp edge, and the nucleus is about 60 000 times smaller than the atom.",
       src: "CODATA 2022 (NIST)" },
+    { id: "water", name: "Water molecule", size: 2.8e-10, extent: 1.4, text: "about 2.8 × 10⁻¹⁰ m (0.28 nm)",
+      what: "The spacing between neighbouring molecules in liquid water. Each O–H bond is 95.8 pm long, at 104.5° to the other.",
+      note: "Drawn space-filling, with van der Waals radii. One drop of water holds about 1.7 × 10²¹ of them.",
+      src: "NIST CCCBDB (geometry); Soper, Chemical Physics (2000); Bondi (1964)" },
     { id: "dna", name: "DNA double helix", size: 2e-9, extent: 2.6, text: "2 × 10⁻⁹ m (2 nm) wide",
       what: "Width of the helix: the phosphates sit 10 Å from its axis.",
       note: "One full turn is about 3.4 nm long and holds about ten base pairs.",
@@ -330,25 +374,41 @@
       what: "Diameter of one virus particle; they range from 60 to 140 nm.",
       note: "The spikes on the surface are what give coronaviruses their name.",
       src: "Bullock et al., Emerging Infectious Diseases (CDC, 2021)" },
+    { id: "ecoli", name: "E. coli bacterium", size: 2e-6, text: "about 2 × 10⁻⁶ m (2 µm) long",
+      what: "A rod about 2 µm long and 1 µm wide, pushed along by spinning flagella.",
+      note: "A bacterium is typically ten to twenty times longer than a virus particle, and several times smaller than most human cells.",
+      src: "Milo & Phillips, Cell Biology by the Numbers (2015)" },
     { id: "cell", name: "Human red blood cell", size: 7.5e-6, text: "about 7.5 × 10⁻⁶ m (7–8 µm)",
       what: "Diameter of the disc, which is thinner in the middle.",
       note: "About 75 virus particles would fit across one.",
       src: "OpenStax, Anatomy and Physiology §18.3" },
+    { id: "hair", name: "Human hair", size: 7e-5, extent: 1.6, text: "about 7 × 10⁻⁵ m (70 µm) wide",
+      what: "Width of one hair. It varies from person to person, roughly 50 to 100 µm.",
+      note: "The overlapping scales are the cuticle. About ten red blood cells would fit across one hair.",
+      src: "Robbins, Chemical and Physical Behavior of Human Hair (2012)" },
     { id: "ant", name: "Black garden ant (worker)", size: 4e-3, text: "about 4 × 10⁻³ m (3.5–5 mm)",
       what: "Body length of a worker of Lasius niger.",
       note: "Sizes vary between ant species and within a colony; queens are larger.",
       src: "Collingwood (1979)" },
     { id: "human", name: "Adult human", size: 1.7, text: "about 1.7 m",
       what: "Height of a typical adult.",
-      note: "The tallest national average, for men born in the Netherlands, is about 1.83 m.",
+      note: "Drawn as NASA's astronaut model, scaled to 1.7 m. The tallest national average, for men born in the Netherlands, is about 1.83 m.",
       src: "NCD Risk Factor Collaboration, eLife (2016)" },
+    { id: "whale", name: "Blue whale", size: 25, text: "about 25 m long (up to 30 m)",
+      what: "Length of an adult blue whale, the largest animal known ever to have lived.",
+      note: "About fifteen people lying head to toe would match one whale.",
+      src: "NOAA Fisheries, Blue Whale species profile" },
     { id: "everest", name: "Mount Everest", size: 8848.86, extent: 1.6, text: "8 848.86 m (8.8 × 10³ m)",
       what: "Height of the summit above sea level.",
       note: "Measured by survey teams from Nepal and China and announced on 8 December 2020.",
       src: "Survey Department of Nepal; MNR China (2020)" },
+    { id: "moon", name: "The Moon", size: 3474.8e3, text: "3.47 × 10⁶ m (3 475 km)",
+      what: "Diameter of the Moon, a little more than a quarter of Earth's.",
+      note: "It orbits about 384 400 km from Earth, roughly 30 Earth diameters away. The map is real: colour from NASA's Lunar Reconnaissance Orbiter camera, relief from its laser altimeter.",
+      src: "NASA Moon Fact Sheet" },
     { id: "earth", name: "Earth", size: 2 * 6371000, text: "1.274 × 10⁷ m (12 742 km)",
       what: "Diameter, from the volumetric mean radius of 6 371 km.",
-      note: "Mount Everest is less than one thousandth of Earth's radius.",
+      note: "The map is NASA's Blue Marble by day and Black Marble city lights by night. Mount Everest is less than one thousandth of Earth's radius.",
       src: "NASA Earth Fact Sheet" },
     { id: "sun", name: "Sun", size: 2 * 695700000, text: "1.391 × 10⁹ m",
       what: "Diameter, from the radius of 695 700 km.",
@@ -366,6 +426,14 @@
       what: "The distance light travels in a Julian year of 365.25 days.",
       note: "It is a distance, not a time: about 63 000 AU.",
       src: "IAU (from c and the Julian year)" },
+    { id: "proxima", name: "Nearest star (Proxima Centauri)", size: 4.2465 * LY, extent: 2, text: "4.25 light-years away (4.02 × 10¹⁶ m)",
+      what: "Distance from the Sun to Proxima Centauri, a small red dwarf. Alpha Centauri A and B sit just beyond, at 4.37 light-years.",
+      note: "The circle is drawn at Proxima's distance. Voyager 1, our fastest outbound probe, would need more than 70 000 years to get there.",
+      src: "Gaia DR3 (ESA, 2022); NASA" },
+    { id: "omega", name: "Omega Centauri star cluster", size: 150 * LY, text: "about 1.4 × 10¹⁸ m (150 light-years)",
+      what: "Diameter of the Milky Way's largest globular cluster: about ten million stars in a ball.",
+      note: "It lies about 17 000 light-years away. Near its centre the stars are about 0.1 light-years apart, forty times closer than our nearest neighbour.",
+      src: "ESA/Hubble; Harris catalogue (2010 edition)" },
     { id: "mw", name: "Milky Way", size: 1e5 * LY, text: "about 9.5 × 10²⁰ m (100 000 light-years)",
       what: "Diameter of the disc of stars.",
       note: "The disc has no sharp edge, and the dark-matter halo around it is larger still.",
@@ -391,6 +459,42 @@
   // Fill the "Jump to" menu even if WebGL is missing, so the data stays readable.
   const jump = $("jump");
   OBJECTS.forEach((o, i) => jump.add(new Option(o.name, String(i))));
+
+  const SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+  const sup = n => String(n).replace(/./g, ch => SUP[ch]);
+  function sci(x) {
+    const e = Math.floor(Math.log10(x)), m = x / 10 ** e;
+    const ms = m >= 9.95 ? "1.0" : m.toFixed(1), es = sup(m >= 9.95 ? e + 1 : e);
+    return (es === "⁰" ? ms : ms + " × 10" + es) + " m";
+  }
+  function friendly(x) {
+    const u = [[1e9 * LY, "billion light-years"], [1e6 * LY, "million light-years"], [LY, "light-years"], [AU, "AU"], [1e3, "km"], [1, "m"],
+      [1e-3, "mm"], [1e-6, "µm"], [1e-9, "nm"], [1e-12, "pm"], [1e-15, "fm"]];
+    for (const [v, name] of u) if (x >= v * 0.999) { const n = x / v; return (n >= 100 ? Math.round(n).toLocaleString("en") : n.toPrecision(2)) + " " + name; }
+    return null;
+  }
+  function times(r) {
+    // How many times bigger, in words a reader can say out loud.
+    if (r < 1000) return String(Number(r.toPrecision(r < 10 ? 2 : 3)));
+    if (r < 1e6) return Number(r.toPrecision(2)).toLocaleString("en").replace(/,/g, " ");
+    const e = Math.floor(Math.log10(r)), m = r / 10 ** e;
+    return (m >= 9.95 ? "1" : m.toFixed(1)) + " × 10" + sup(m >= 9.95 ? e + 1 : e);
+  }
+  // Compare any two objects. This works without WebGL, so it sits before the 3D set-up.
+  const cmpA = $("cmp-a"), cmpB = $("cmp-b"), cmpOut = $("cmp-out");
+  OBJECTS.forEach((o, i) => { cmpA.add(new Option(o.name, String(i))); cmpB.add(new Option(o.name, String(i))); });
+  cmpA.value = String(OBJECTS.findIndex(o => o.id === "human"));
+  cmpB.value = String(OBJECTS.findIndex(o => o.id === "earth"));
+  function compare() {
+    const a = OBJECTS[Number(cmpA.value)], b = OBJECTS[Number(cmpB.value)];
+    if (a === b) { cmpOut.textContent = "Pick two different objects."; return; }
+    const [big, small] = a.size >= b.size ? [a, b] : [b, a], r = big.size / small.size, p = Math.log10(r);
+    const n = Math.round(p);
+    cmpOut.textContent = big.name + " ≈ " + times(r) + " × " + small.name + " (" +
+      (p < 0.5 ? "less than one power of ten" : "about " + n + (n === 1 ? " power" : " powers") + " of ten") + ").";
+  }
+  cmpA.addEventListener("change", compare); cmpB.addEventListener("change", compare);
+  compare();
 
   if (!window.THREE || !window.WebGLRenderingContext) {
     stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js. Every size is listed in the table below.</p>');
@@ -435,7 +539,7 @@
   const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const gauss = () => Math.sqrt(-2 * Math.log(rand() + 1e-12)) * Math.cos(2 * Math.PI * rand());
   const TAU = Math.PI * 2;
-  const std = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05, transparent: true }, extra || {}));
+  const std = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05, transparent: true, envMap: envTex, envMapIntensity: 0.2 }, extra || {}));
   const basic = (color, extra) => new THREE.MeshBasicMaterial(Object.assign({ color, transparent: true }, extra || {}));
   const lineMat = (color, opacity) => new THREE.LineBasicMaterial({ color, transparent: true, opacity: opacity == null ? 1 : opacity });
   function canvasTexture(size, paint) {
@@ -475,6 +579,52 @@
   const sphereGeo = new THREE.SphereGeometry(0.5, 48, 32);
   const smallSphere = new THREE.SphereGeometry(1, 16, 12);
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  // ---------------------------------------------------------------------------
+  // Real textures and models (NASA; see the credits in the article). They load in
+  // the background; each drawing looks reasonable before they arrive.
+  // ---------------------------------------------------------------------------
+  const ASSETS = "../../assets/scale/";
+  const texLoader = new THREE.TextureLoader();
+  const tex = name => { const t = texLoader.load(ASSETS + name); t.anisotropy = 4; return t; };
+  const envTex = new THREE.PMREMGenerator(renderer).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  function loadModel(name, done) {
+    if (!THREE.GLTFLoader) return;
+    new THREE.GLTFLoader().load(ASSETS + name, gltf => done(gltf.scene), undefined, () => {});
+  }
+  function adopt(id, obj) { // register a late-loaded model with the fade system
+    const o = OBJECTS.find(x => x.id === id);
+    obj.traverse(n => { if (n.material) { n.material.transparent = true; o.mats.push([n.material, n.material.opacity]); } });
+  }
+  // Smooth 3D value noise in [0, 1], for terrain, skin and clouds.
+  const vhash = (x, y, z) => { const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); };
+  function vnoise(x, y, z) {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+    let fx = x - xi, fy = y - yi, fz = z - zi;
+    fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); fz = fz * fz * (3 - 2 * fz);
+    const L = (a, b, f) => a + (b - a) * f, c = (i, j, k) => vhash(xi + i, yi + j, zi + k);
+    return L(L(L(c(0, 0, 0), c(1, 0, 0), fx), L(c(0, 1, 0), c(1, 1, 0), fx), fy),
+             L(L(c(0, 0, 1), c(1, 0, 1), fx), L(c(0, 1, 1), c(1, 1, 1), fx), fy), fz);
+  }
+  function noiseMap(w, h, octaves, cut, gain, salt) { // an equirectangular cloud mask that wraps without a seam
+    return (() => {
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const x = c.getContext("2d"), img = x.createImageData(w, h);
+      for (let j = 0; j < h; j++) {
+        const lat = Math.PI * (0.5 - (j + 0.5) / h), cy = Math.sin(lat), cr = Math.cos(lat);
+        for (let i = 0; i < w; i++) {
+          const lon = TAU * (i + 0.5) / w, px = cr * Math.cos(lon), pz = cr * Math.sin(lon);
+          let s = 0, a = 0.5, f = 2.2;
+          for (let o = 0; o < octaves; o++) { s += a * vnoise(px * f + salt, cy * f * 1.6, pz * f); a *= 0.5; f *= 2.1; }
+          const bands = 0.08 * Math.cos(lat * 6); // a hint of the trade-wind and storm-track bands
+          const v = Math.max(0, Math.min(1, (s + bands - cut) * 4 * gain));
+          const k = (j * w + i) * 4; img.data[k] = img.data[k + 1] = img.data[k + 2] = v * 255; img.data[k + 3] = 255;
+        }
+      }
+      x.putImageData(img, 0, 0);
+      return new THREE.CanvasTexture(c);
+    })();
+  }
 
   const builders = {
     planck() {
@@ -535,6 +685,45 @@
       };
       return g;
     },
+    gold() {
+      // 197 nucleons packed as the 197 sites of an FCC lattice nearest the centre (a liquid-drop picture).
+      // 79 protons (red) and 118 neutrons (grey), shuffled. Real nucleons are not hard balls.
+      const sites = [];
+      for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) for (let z = -5; z <= 5; z++)
+        if ((x + y + z) % 2 === 0) sites.push(V(x, y, z).add(V(0.31, 0.17, 0.11)));
+      sites.sort((a, b) => a.length() - b.length());
+      const use = sites.slice(0, 197), d = Math.SQRT2, k = 0.5 / (use[196].length() + d / 2);
+      const kind = use.map((_, i) => i < 79);
+      for (let i = kind.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [kind[i], kind[j]] = [kind[j], kind[i]]; }
+      const pMesh = new THREE.InstancedMesh(smallSphere, std(0xe0645a, { roughness: 0.45, emissive: 0x3a0e0a }), 79);
+      const nMesh = new THREE.InstancedMesh(smallSphere, std(0xb7c4d6, { roughness: 0.45 }), 118);
+      const M = new THREE.Matrix4(), q = new THREE.Quaternion(), S = V(1, 1, 1).multiplyScalar(k * d * 0.49);
+      const base = use.map(v => v.multiplyScalar(k)), ph = use.map(() => rand() * TAU);
+      const place = t => {
+        let pi = 0, ni = 0;
+        base.forEach((b, i) => {
+          const j = 0.012 * Math.sin(t * 2.3 + ph[i]), P = V(b.x + j, b.y + 0.012 * Math.cos(t * 1.9 + ph[i]), b.z - j);
+          (kind[i] ? pMesh : nMesh).setMatrixAt(kind[i] ? pi++ : ni++, M.compose(P, q, S));
+        });
+        pMesh.instanceMatrix.needsUpdate = nMesh.instanceMatrix.needsUpdate = true;
+      };
+      place(0);
+      const g = new THREE.Group(); g.add(pMesh, nMesh, glow("rgba(255,200,150,0.35)", "rgba(255,140,90,0.08)", 1.5));
+      g.userData.tick = t => { place(t); g.rotation.y = t * 0.15; g.rotation.x = 0.2 * Math.sin(t * 0.21); };
+      return g;
+    },
+    water() {
+      // Space-filling H₂O at true proportions: O–H 95.84 pm, H–O–H 104.45° (NIST CCCBDB),
+      // van der Waals radii O 152 pm, H 120 pm (Bondi). One unit = 280 pm. The bend vibrates (not to scale in time).
+      const u = 1 / 280, g = new THREE.Group(), mol = new THREE.Group();
+      const O = new THREE.Mesh(sphereGeo, std(0xe0503c, { roughness: 0.35, emissive: 0x2a0806 })); O.scale.setScalar(2 * 152 * u);
+      const Hs = [-1, 1].map(() => { const m = new THREE.Mesh(sphereGeo, std(0xf2f4f8, { roughness: 0.35 })); m.scale.setScalar(2 * 120 * u); mol.add(m); return m; });
+      mol.add(O); mol.position.y = 0.1; g.add(mol);
+      const bend = a => { const h = (a / 2) * Math.PI / 180; Hs.forEach((m, i) => m.position.set((i ? 1 : -1) * 95.84 * u * Math.sin(h), -95.84 * u * Math.cos(h), 0)); };
+      bend(104.45);
+      g.userData.tick = t => { bend(104.45 + 4 * Math.sin(t * 5)); g.rotation.y = t * 0.2; g.rotation.x = 0.3 * Math.sin(t * 0.27); };
+      return g;
+    },
     atom() {
       // Ground-state hydrogen: radial density proportional to r² e^(−2r/a₀).
       // With the drawing's diameter = 2 a₀, a₀ = 0.5. Sample r as a Gamma(3) variable.
@@ -552,40 +741,111 @@
       return g;
     },
     dna() {
-      // Width 1 = 2 nm; one turn is 3.4 nm long (1.7 units) with 10 base pairs.
-      const g = new THREE.Group(), turns = 1.5, perTurn = 10, n = Math.round(turns * perTurn);
-      const len = turns * 1.7, mA = std(0x8ba6ee), mB = std(0xd99acb), mBase = std(0xf0e6c8, { opacity: 0.9 });
-      const ballA = new THREE.InstancedMesh(smallSphere, mA, n), ballB = new THREE.InstancedMesh(smallSphere, mB, n);
-      const rungs = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 8), mBase, n);
-      const M = new THREE.Matrix4(), q = new THREE.Quaternion(), S = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+      // Width 1 = 2 nm; one turn is 3.4 nm long (1.7 units) with 10 base pairs. Two sugar-phosphate backbones wind
+      // round each other, leaving a wide major groove and a narrow minor groove; the base pairs (A–T and G–C) stack
+      // flat between them like the rungs of a twisted ladder.
+      const g = new THREE.Group(), turns = 1.5, perTurn = 10, n = Math.round(turns * perTurn), len = turns * 1.7;
+      const phys = (color, extra) => new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: 0.35, clearcoat: 0.6, envMap: envTex, envMapIntensity: 0.7, transparent: true }, extra || {}));
+      class Helix extends THREE.Curve { constructor(o) { super(); this.o = o; } getPoint(t, v = new THREE.Vector3()) { const x = -len / 2 + t * len, a = ((t * len) / 1.7) * TAU + this.o; return v.set(x, 0.45 * Math.cos(a), 0.45 * Math.sin(a)); } }
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new Helix(0), 200, 0.07, 14), phys(0x6f8fd8)));
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new Helix(2.4), 200, 0.07, 14), phys(0xb07cc6)));
+      const pairs = [[0xe0a34a, 0x4fb3a6], [0xd65a5a, 0xe8d36a]]; // A–T and G–C
+      const slab = new THREE.BoxGeometry(0.06, 0.035, 1);
       for (let i = 0; i < n; i++) {
-        const x = -len / 2 + (i + 0.5) * (len / n), ang = (i / perTurn) * TAU;
-        const A = V(x, 0.45 * Math.cos(ang), 0.45 * Math.sin(ang));
-        const B = V(x, 0.45 * Math.cos(ang + 2.4), 0.45 * Math.sin(ang + 2.4)); // minor and major grooves
-        ballA.setMatrixAt(i, M.compose(A, q.identity(), S.set(0.07, 0.07, 0.07)));
-        ballB.setMatrixAt(i, M.compose(B, q.identity(), S.set(0.07, 0.07, 0.07)));
-        const d = B.clone().sub(A), mid = A.clone().add(B).multiplyScalar(0.5);
-        rungs.setMatrixAt(i, M.compose(mid, q.setFromUnitVectors(up, d.clone().normalize()), S.set(1, d.length(), 1)));
+        const x = -len / 2 + (i + 0.5) * (len / n), a = ((x + len / 2) / 1.7) * TAU;
+        const A = V(x, 0.45 * Math.cos(a), 0.45 * Math.sin(a)), B = V(x, 0.45 * Math.cos(a + 2.4), 0.45 * Math.sin(a + 2.4));
+        const mid = A.clone().add(B).multiplyScalar(0.5), dir = B.clone().sub(A), L2 = dir.length() / 2;
+        const [c1, c2] = pairs[(i * 7) % 3 === 0 ? 1 : 0], flip = (i * 5) % 2;
+        [[A, flip ? c2 : c1], [B, flip ? c1 : c2]].forEach(([P, c]) => {
+          const m = new THREE.Mesh(slab, phys(c, { roughness: 0.5 })); m.scale.z = L2 * 0.92;
+          m.position.copy(P.clone().add(mid).multiplyScalar(0.5));
+          m.quaternion.setFromUnitVectors(V(0, 0, 1), dir.clone().normalize()); g.add(m);
+        });
       }
-      g.add(ballA, ballB, rungs);
-      g.userData.tick = t => { g.rotation.x = t * 0.45; };
+      g.userData.tick = t => { g.rotation.x = t * 0.4; };
       return g;
     },
     virus() {
-      const g = new THREE.Group(), n = 70;
-      g.add(new THREE.Mesh(new THREE.SphereGeometry(0.38, 40, 28), std(0xb7c4d6)));
-      const stalks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.012, 0.02, 1, 6), std(0xd98f6b), n);
-      const heads = new THREE.InstancedMesh(smallSphere, std(0xe0645a, { emissive: 0x3a0e0a }), n);
-      const M = new THREE.Matrix4(), q = new THREE.Quaternion(), S = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-      for (let i = 0; i < n; i++) { // Fibonacci sphere
-        const y = 1 - (2 * (i + 0.5)) / n, r = Math.sqrt(1 - y * y), t = i * 2.39996323;
-        const dir = V(r * Math.cos(t), y, r * Math.sin(t));
-        q.setFromUnitVectors(up, dir);
-        stalks.setMatrixAt(i, M.compose(dir.clone().multiplyScalar(0.43), q, S.set(1, 0.1, 1)));
-        heads.setMatrixAt(i, M.compose(dir.clone().multiplyScalar(0.48), q, S.set(0.028, 0.028, 0.028)));
+      // A SARS-CoV-2 particle: a lumpy lipid envelope studded with spike (S) proteins, each a stalk ending in a
+      // three-lobed head, plus many small membrane (M) and envelope (E) proteins. Proportions follow EM images;
+      // colours are a choice, since the real particle is far smaller than the wavelength of light.
+      const g = new THREE.Group();
+      const geo = new THREE.SphereGeometry(0.37, 96, 64), p = geo.attributes.position, v = V(0, 0, 0);
+      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 1 + 0.03 * (vnoise(v.x * 14, v.y * 14, v.z * 14) - 0.5) + 0.015 * (vnoise(v.x * 40, v.y * 40, v.z * 40) - 0.5); p.setXYZ(i, v.x * k, v.y * k, v.z * k); }
+      geo.computeVertexNormals();
+      g.add(new THREE.Mesh(geo, std(0x5d6874, { roughness: 0.8, envMapIntensity: 0.15 })));
+      const n = 64, stalk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.008, 0.013, 1, 8), std(0xa8584a, { roughness: 0.6 }), n);
+      const lobe = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), std(0xc0524a, { roughness: 0.55 }), n * 3);
+      const M = new THREE.Matrix4(), q = new THREE.Quaternion(), S = V(1, 1, 1), up = V(0, 1, 0);
+      for (let i = 0; i < n; i++) {
+        const y = 1 - (2 * (i + 0.5)) / n, r = Math.sqrt(1 - y * y), t = i * 2.39996323 + 0.3 * gauss();
+        const dir = V(r * Math.cos(t), y, r * Math.sin(t)).add(V(gauss(), gauss(), gauss()).multiplyScalar(0.06)).normalize();
+        q.setFromUnitVectors(up, dir).multiply(new THREE.Quaternion().setFromAxisAngle(up, rand() * TAU));
+        stalk.setMatrixAt(i, M.compose(dir.clone().multiplyScalar(0.41), q, S.set(1, 0.09, 1)));
+        for (let k = 0; k < 3; k++) {
+          const off = V(Math.cos(k * TAU / 3) * 0.016, 0, Math.sin(k * TAU / 3) * 0.016).applyQuaternion(q);
+          lobe.setMatrixAt(i * 3 + k, M.compose(dir.clone().multiplyScalar(0.468).add(off), q, S.set(0.02, 0.03, 0.02)));
+        }
       }
-      g.add(stalks, heads);
-      g.userData.tick = t => { g.rotation.y = t * 0.22; g.rotation.x = 0.25 * Math.sin(t * 0.31); };
+      const small = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), std(0xd9b36a, { roughness: 0.6 }), 240);
+      for (let i = 0; i < 240; i++) { const u = rand() * 2 - 1, t = rand() * TAU, s2 = Math.sqrt(1 - u * u); small.setMatrixAt(i, M.compose(V(s2 * Math.cos(t), u, s2 * Math.sin(t)).multiplyScalar(0.372), q.identity(), S.setScalar(0.009))); }
+      g.add(stalk, lobe, small);
+      g.userData.tick = t => { g.rotation.y = t * 0.18; g.rotation.x = 0.25 * Math.sin(t * 0.31); };
+      return g;
+    },
+    ecoli() {
+      // A rod 1 unit (2 µm) long and 0.5 wide, with a slightly uneven cell wall, hundreds of short pili, and long
+      // helical flagella that turn like propellers. Colour is a choice: bacteria are nearly transparent.
+      const g = new THREE.Group(), body = new THREE.Group();
+      const prof = []; for (let i = 0; i <= 48; i++) { const a = -Math.PI / 2 + (i / 48) * Math.PI; prof.push(new THREE.Vector2(0.25 * Math.cos(a), 0.25 * Math.sin(a) + (a > 0 ? 0.25 : a < 0 ? -0.25 : 0))); }
+      const geo = new THREE.LatheGeometry(prof, 64), pp = geo.attributes.position, v = V(0, 0, 0);
+      for (let i = 0; i < pp.count; i++) { v.fromBufferAttribute(pp, i); const k = 1 + 0.035 * (vnoise(v.x * 18, v.y * 9, v.z * 18) - 0.5); pp.setXYZ(i, v.x * k, v.y, v.z * k); }
+      geo.computeVertexNormals();
+      const cell = new THREE.Mesh(geo, std(0x4f6e3c, { roughness: 0.75, envMapIntensity: 0.12 })); cell.rotation.z = Math.PI / 2; body.add(cell);
+      const pil = [];
+      for (let i = 0; i < 260; i++) {
+        const x = (rand() - 0.5) * 0.85, a = rand() * TAU, ny = Math.cos(a), nz = Math.sin(a), L = 0.05 + 0.05 * rand();
+        const r0 = 0.25 * (Math.abs(x) > 0.25 ? Math.sqrt(Math.max(0, 1 - ((Math.abs(x) - 0.25) / 0.25) ** 2)) : 1);
+        pil.push(x, r0 * ny, r0 * nz, x + (rand() - 0.5) * 0.02, (r0 + L) * ny, (r0 + L) * nz);
+      }
+      const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.Float32BufferAttribute(pil, 3));
+      body.add(new THREE.LineSegments(pg, lineMat(0xd6e6c8, 0.45)));
+      g.add(body);
+      const flag = [], N = 120;
+      for (let k = 0; k < 5; k++) {
+        const geo2 = new THREE.BufferGeometry(); geo2.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(N * 3), 3));
+        const line = new THREE.Line(geo2, lineMat(0xe6f0dc, 0.75)); g.add(line);
+        const a = k * 1.4 + 0.3; flag.push({ line, y: 0.2 * Math.cos(a), z: 0.2 * Math.sin(a), x0: -0.1 - 0.07 * k, ph: k });
+      }
+      g.userData.tick = t => {
+        flag.forEach(f => {
+          const p = f.line.geometry.attributes.position;
+          for (let i = 0; i < N; i++) { const s = i / (N - 1), a = s * 22 - t * 14 + f.ph, amp = 0.045 * Math.min(1, s * 5);
+            p.setXYZ(i, f.x0 - s * 1.1 - 0.15 * Math.min(1, s * 4), f.y * (1 - Math.min(1, s * 3) * 0.6) + amp * Math.cos(a), f.z * (1 - Math.min(1, s * 3) * 0.6) + amp * Math.sin(a)); }
+          p.needsUpdate = true;
+        });
+        g.position.x = 0.03 * Math.sin(t * 0.7); g.rotation.y = 0.5 * Math.sin(t * 0.18); g.rotation.z = 0.12 * Math.sin(t * 0.5);
+      };
+      g.userData.tick(0);
+      return g;
+    },
+    hair() {
+      // A strand 1 unit wide (70 µm), running off the screen, as a scanning electron microscope shows it: the
+      // cuticle is a stack of thin, overlapping scales with ragged edges, all pointing toward the tip.
+      const g = new THREE.Group(), mat = std(0x24140c, { roughness: 0.55, envMapIntensity: 0.2 });
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 4, 64), mat); core.rotation.z = Math.PI / 2; g.add(core);
+      for (let k = 0; k < 30; k++) {
+        const geo = new THREE.CylinderGeometry(0.5, 0.465, 0.17, 72, 1, true), p = geo.attributes.position, v = V(0, 0, 0), salt = k * 13.7;
+        for (let i = 0; i < p.count; i++) {
+          v.fromBufferAttribute(p, i);
+          if (v.y > 0) { const a = Math.atan2(v.z, v.x), e = 0.05 * Math.sin(a * 3 + salt) + 0.04 * (vnoise(Math.cos(a) * 3 + salt, Math.sin(a) * 3, 0) - 0.5); p.setY(i, v.y + e); }
+        }
+        geo.computeVertexNormals();
+        const s2 = new THREE.Mesh(geo, std(0x2e1b11, { roughness: 0.5, side: THREE.DoubleSide, envMapIntensity: 0.2 }));
+        s2.rotation.z = -Math.PI / 2; s2.position.x = -1.95 + k * 0.135; s2.rotation.y = 0.04 * (rand() - 0.5); g.add(s2);
+      }
+      g.rotation.z = 0.35;
+      g.userData.tick = t => { g.rotation.x = t * 0.25; g.rotation.y = 0.12 * Math.sin(t * 0.2); };
       return g;
     },
     cell() {
@@ -594,126 +854,306 @@
       const h = x => 0.5 * Math.sqrt(Math.max(0, 1 - x * x)) * (0.81 + 7.83 * x * x - 4.39 * x ** 4);
       for (let i = 0; i <= 40; i++) { const x = i / 40; pts.push(new THREE.Vector2(x * R * k, h(x) * k)); }
       for (let i = 40; i >= 0; i--) { const x = i / 40; pts.push(new THREE.Vector2(x * R * k, -h(x) * k)); }
-      const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), std(0xc8423c, { side: THREE.DoubleSide, roughness: 0.4, emissive: 0x2a0806 }));
+      const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 96), new THREE.MeshPhysicalMaterial({ color: 0xa0141a, side: THREE.DoubleSide, roughness: 0.42, clearcoat: 0.35, emissive: 0x2a0204, envMap: envTex, envMapIntensity: 0.35, transparent: true }));
       m.rotation.x = 0.35;
       const g = new THREE.Group(); g.add(m);
       g.userData.tick = t => { m.rotation.x = 0.35 + 0.35 * Math.sin(t * 0.27); g.rotation.y = t * 0.18; };
       return g;
     },
     ant() {
-      // Length 1 along x: gaster, petiole, thorax, head. The legs walk in a tripod gait.
-      const g = new THREE.Group(), mat = std(0x2a2522, { roughness: 0.35, metalness: 0.2 });
-      const part = (sx, sy, sz, x, y) => { const m = new THREE.Mesh(smallSphere, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, 0); g.add(m); };
-      part(0.17, 0.12, 0.12, -0.32, 0.02); part(0.03, 0.04, 0.03, -0.13, 0.04); part(0.13, 0.06, 0.06, 0.0, 0.06); part(0.08, 0.075, 0.075, 0.2, 0.08);
-      const leg = new THREE.CylinderGeometry(0.008, 0.008, 1, 5), legs = [], feelers = [];
-      [-0.06, 0.0, 0.06].forEach((x, i) => [-1, 1].forEach(side => {
-        const m = new THREE.Mesh(leg, mat); m.scale.y = 0.26;
-        m.position.set(x + (i - 1) * 0.05, -0.02, side * 0.1);
-        m.rotation.set(side * 1.0, 0, (i - 1) * 0.5); g.add(m);
-        legs.push({ m, side, rz: (i - 1) * 0.5, ph: ((i + (side > 0 ? 1 : 0)) % 2) * Math.PI });
+      // Length 1 along x: a worker of Lasius niger with glossy chitin. Head with compound eyes, mandibles and elbowed
+      // antennae; the mesosoma carries six jointed legs (femur, tibia, tarsus) that walk in a tripod gait; then the
+      // petiole node and the gaster, with its segment seams.
+      const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+      const phys = (color, rough, coat, env) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0.05, clearcoat: coat, clearcoatRoughness: 0.3, envMap: envTex, envMapIntensity: env, transparent: true });
+      const chitin = phys(0x110c0a, 0.38, 1, 0.55), leg = phys(0x241912, 0.5, 0.4, 0.4), eye = phys(0x050505, 0.12, 1, 1.3), seam = phys(0x0c0807, 0.6, 0, 0.2);
+      const ell = (sx, sy, sz, x, y, mat, rz) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), mat || chitin); m.scale.set(sx, sy, sz); m.position.set(x, y, 0); m.rotation.z = rz || 0; body.add(m); return m; };
+      ell(0.15, 0.105, 0.11, -0.19, 0.065, chitin, 0.15); // gaster
+      [-0.13, -0.2, -0.27].forEach((x, k) => { const t = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 8, 48), seam); const r = 0.107 - 0.011 * k * k; t.scale.set(r * 1.04, r, 1); t.rotation.y = Math.PI / 2; t.position.set(x, 0.06 + 0.01 * k, 0); body.add(t); });
+      ell(0.024, 0.042, 0.03, -0.02, 0.085, chitin, -0.2); // petiole scale
+      ell(0.03, 0.022, 0.022, -0.035, 0.06);
+      ell(0.12, 0.05, 0.048, 0.1, 0.085, chitin, 0.12); // mesosoma
+      ell(0.06, 0.05, 0.052, 0.18, 0.1); // pronotum
+      const head = new THREE.Group(); head.position.set(0.33, 0.12, 0); body.add(head);
+      const hm = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), chitin); hm.scale.set(0.1, 0.08, 0.088); head.add(hm);
+      [-1, 1].forEach(side => {
+        const e = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), eye); e.scale.set(0.024, 0.03, 0.014); e.position.set(0.02, 0.018, side * 0.079); head.add(e);
+        const md = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.07, 12), chitin); md.rotation.z = -Math.PI / 2; md.rotation.y = side * 0.45; md.position.set(0.1, -0.03, side * 0.025); head.add(md);
+      });
+      const seg = (len, r0, r1, mat) => { const geo = new THREE.CylinderGeometry(r1, r0, len, 12); geo.translate(0, -len / 2, 0); const m = new THREE.Mesh(geo, mat); const j = new THREE.Mesh(smallSphere, mat); j.scale.setScalar(r1 * 1.15); j.position.y = -len; m.add(j); return m; };
+      const feelers = [-1, 1].map(side => { // scape, then the funiculus bent at the "elbow"
+        const base = new THREE.Group(); base.position.set(0.07, 0.04, side * 0.035); head.add(base);
+        const scape = seg(0.2, 0.008, 0.006, leg); base.add(scape);
+        const elbow = new THREE.Group(); elbow.position.y = -0.2; scape.add(elbow);
+        elbow.add(seg(0.25, 0.006, 0.009, leg));
+        return { base, elbow, side };
+      });
+      const legs = [];
+      [[0.17, 0.6], [0.11, -0.05], [0.05, -0.75]].forEach(([x, swing], i) => [-1, 1].forEach(side => {
+        const hip = new THREE.Group(); hip.position.set(x, 0.06, side * 0.035); body.add(hip);
+        const lf = 0.16 + 0.03 * i, lt = 0.19 + 0.04 * i;
+        const femur = seg(lf, 0.012, 0.009, leg); hip.add(femur);
+        const knee = new THREE.Group(); knee.position.y = -lf; femur.add(knee);
+        const tibia = seg(lt, 0.008, 0.006, leg); knee.add(tibia);
+        const ankle = new THREE.Group(); ankle.position.y = -lt; tibia.add(ankle);
+        ankle.add(seg(0.11, 0.005, 0.003, leg));
+        knee.rotation.x = side * 1.46; ankle.rotation.x = side * -0.9;
+        legs.push({ hip, side, swing, ph: ((i + (side > 0 ? 1 : 0)) % 2) * Math.PI });
       }));
-      [-1, 1].forEach(side => { const m = new THREE.Mesh(leg, mat); m.scale.y = 0.22; m.position.set(0.32, 0.15, side * 0.05); m.rotation.set(side * 0.5, 0, -0.9); g.add(m); feelers.push(m); });
+      body.position.set(-0.07, 0.05, 0);
       g.userData.tick = t => {
-        legs.forEach(l => { const s = Math.sin(t * 9 + l.ph); l.m.rotation.z = l.rz + 0.35 * s; l.m.rotation.x = l.side * (1.0 + 0.15 * Math.max(0, s)); });
-        feelers.forEach((m, i) => { m.rotation.z = -0.9 + 0.18 * Math.sin(t * 3.1 + i * 1.7); });
+        legs.forEach(l => {
+          const c = t * 7 + l.ph, s = Math.sin(c), lift = Math.max(0, Math.cos(c));
+          l.hip.rotation.set(l.side * (-1.75 + 0.18 * lift), 0, l.swing + 0.28 * s);
+        });
+        feelers.forEach((f, i) => { f.base.rotation.set(f.side * -0.7, 0, -2.2 + 0.15 * Math.sin(t * 2.7 + i * 1.9)); f.elbow.rotation.set(0, 0, 1.7 + 0.2 * Math.sin(t * 3.3 + i)); });
+        head.rotation.z = 0.05 * Math.sin(t * 1.3);
+        body.position.y = 0.05 + 0.004 * Math.sin(t * 14);
+        g.rotation.y = 0.75 + 0.3 * Math.sin(t * 0.2); g.rotation.x = 0.12;
       };
+      g.userData.tick(0);
       return g;
     },
     human() {
-      // Height 1 along y. Every few seconds the figure waves.
-      const g = new THREE.Group(), skin = std(0xd9a37a), cloth = std(0x5a78c8), dark = std(0x2c3848);
-      const cyl = (r, l, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 14), mat); m.position.set(x, y, z || 0); g.add(m); return m; };
-      const head = new THREE.Mesh(smallSphere, skin); head.scale.setScalar(0.065); head.position.y = 0.43; g.add(head);
-      const torso = cyl(0.085, 0.32, cloth, 0, 0.19);
-      cyl(0.035, 0.46, dark, -0.045, -0.27); cyl(0.035, 0.46, dark, 0.045, -0.27);
-      const arm = side => {
-        const p = new THREE.Group(); p.position.set(side * 0.12, 0.33, 0);
-        const m = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.33, 14), cloth); m.position.y = -0.165;
-        p.add(m); p.rotation.z = side * 0.12; g.add(p); return p;
+      // NASA's astronaut model (NASA 3D Resources), scaled to 1.7 m tall, drifting as if in orbit.
+      // A simple figure stands in until the model has loaded, or if it cannot load.
+      const g = new THREE.Group(), stand = new THREE.Group(), suit = std(0xe8ecf2), visor = std(0xd9a24a, { metalness: 0.6, roughness: 0.25 });
+      const cyl = (r, l, mat, x, y) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 14), mat); m.position.set(x, y, 0); stand.add(m); };
+      const head = new THREE.Mesh(smallSphere, visor); head.scale.setScalar(0.07); head.position.y = 0.42; stand.add(head);
+      cyl(0.09, 0.32, suit, 0, 0.19); cyl(0.04, 0.46, suit, -0.05, -0.27); cyl(0.04, 0.46, suit, 0.05, -0.27);
+      cyl(0.03, 0.34, suit, -0.14, 0.18); cyl(0.03, 0.34, suit, 0.14, 0.18);
+      g.add(stand);
+      loadModel("astronaut.glb", obj => {
+        const box = new THREE.Box3().setFromObject(obj), sz = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+        const s = 1 / sz.y; obj.scale.setScalar(s); obj.position.copy(c).multiplyScalar(-s);
+        obj.traverse(n => { if (n.material) { n.material.envMap = envTex; n.material.envMapIntensity = 0.6; } });
+        stand.visible = false; g.add(obj); adopt("human", obj);
+      });
+      g.userData.tick = t => { g.rotation.y = 0.4 * Math.sin(t * 0.25); g.rotation.z = 0.05 * Math.sin(t * 0.4); g.position.y = 0.015 * Math.sin(t * 0.8); };
+      return g;
+    },
+    whale() {
+      // Length 1 along x. A blue whale's long, slender body with a broad flat U-shaped head, throat grooves, a
+      // small dorsal fin far back, slim flippers and wide flukes. Mottled blue-grey skin, painted procedurally.
+      // The body flexes up and down from the tail, as whales swim.
+      const NU = 90, NV = 40, pos = [], uvs = [], idx = [];
+      const prof = s => { // s = 0 at the tail, 1 at the snout. Returns half-width and half-height.
+        const body = Math.pow(Math.sin(Math.PI * Math.pow(s, 1.25)), 0.7);
+        const peduncle = s < 0.25 ? 0.35 + 0.65 * Math.pow(s / 0.25, 1.6) : 1;
+        const w = 0.062 * body * peduncle * (s > 0.75 ? 1 + 0.25 * (s - 0.75) / 0.25 : 1); // the head is wide and flat
+        const hgt = 0.058 * body * peduncle * (s > 0.75 ? 1 - 0.35 * (s - 0.75) / 0.25 : 1);
+        return [w + 0.002, hgt + 0.002];
       };
-      arm(-1); const right = arm(1);
+      for (let i = 0; i <= NU; i++) {
+        const s = i / NU, [w, hh] = prof(s);
+        for (let j = 0; j <= NV; j++) {
+          const a = (j / NV) * TAU, c = Math.cos(a), sn = Math.sin(a);
+          const belly = sn < 0 ? 1.12 : 1; // a fuller belly
+          pos.push(s - 0.5, hh * sn * belly, w * c); uvs.push(s, j / NV);
+        }
+      }
+      for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const a = i * (NV + 1) + j, b = a + 1, c = a + NV + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(idx); geo.computeVertexNormals();
+      const base = Float32Array.from(pos);
+      // Skin: mottled blue-grey on top, paler under the throat, with throat grooves along the front half of the belly.
+      const skin = canvasTexture(512, (x, S) => {
+        const img = x.createImageData(S, S);
+        for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
+          const u = px / S, v = py / S, under = Math.max(0, -Math.sin(v * TAU)); // v runs around the body
+          const mot = vnoise(u * 60, v * 14, 3) * 0.6 + vnoise(u * 160, v * 40, 9) * 0.4;
+          let r = 0.2 + 0.1 * mot, gg = 0.27 + 0.11 * mot, b = 0.36 + 0.1 * mot;
+          r += 0.16 * under; gg += 0.15 * under; b += 0.12 * under;
+          if (u > 0.55 && under > 0.25 && Math.sin(v * 520) > 0.55) { r -= 0.12; gg -= 0.12; b -= 0.1; }
+          const k = (py * S + px) * 4; img.data[k] = r * 255; img.data[k + 1] = gg * 255; img.data[k + 2] = b * 255; img.data[k + 3] = 255;
+        }
+        x.putImageData(img, 0, 0);
+      });
+      const mat = std(0xffffff, { map: skin, roughness: 0.5, envMap: envTex, envMapIntensity: 0.25 });
+      const body = new THREE.Mesh(geo, mat);
+      const fin = (shape, depth) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelSegments: 2, curveSegments: 16 });
+      const flukeShape = new THREE.Shape(); // drawn in the x–z plane after rotation
+      flukeShape.moveTo(0, 0); flukeShape.bezierCurveTo(-0.03, 0.04, -0.07, 0.1, -0.06, 0.135);
+      flukeShape.bezierCurveTo(-0.035, 0.11, -0.02, 0.05, -0.012, 0.0);
+      flukeShape.bezierCurveTo(-0.02, -0.05, -0.035, -0.11, -0.06, -0.135);
+      flukeShape.bezierCurveTo(-0.07, -0.1, -0.03, -0.04, 0, 0);
+      const flukes = new THREE.Mesh(fin(flukeShape, 0.004), mat); flukes.rotation.x = Math.PI / 2; flukes.position.set(-0.49, 0.002, 0);
+      const dShape = new THREE.Shape(); dShape.moveTo(0, 0); dShape.quadraticCurveTo(-0.01, 0.012, -0.03, 0.02); dShape.lineTo(-0.035, 0); dShape.lineTo(0, 0);
+      const dorsal = new THREE.Mesh(fin(dShape, 0.002), mat); dorsal.position.set(-0.22, 0.038, -0.001);
+      const flippers = [-1, 1].map(side => {
+        const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(-0.02, side * 0.06, -0.05, side * 0.12); s.lineTo(-0.035, side * 0.11); s.quadraticCurveTo(-0.01, side * 0.05, 0.012, 0); s.lineTo(0, 0);
+        const m = new THREE.Mesh(fin(s, 0.003), mat); m.rotation.set(Math.PI / 2 + side * 0.6, side * 0.3, 0); m.position.set(0.24, -0.03, side * 0.045); return m;
+      });
+      const eyeMat = std(0x0b0d10, { roughness: 0.2 });
+      [-1, 1].forEach(side => { const e = new THREE.Mesh(smallSphere, eyeMat); e.scale.setScalar(0.0045); e.position.set(0.39, -0.012, side * 0.056); body.add(e); });
+      const g = new THREE.Group(), swim = new THREE.Group();
+      swim.add(body, flukes, dorsal, ...flippers); g.add(swim);
+      const p = geo.attributes.position;
+      const bend = s => 0.035 * Math.pow(Math.max(0, 0.6 - s) / 0.6, 2);
       g.userData.tick = t => {
-        const w = t % 7, lift = w < 2.4 ? Math.sin((Math.PI * w) / 2.4) : 0;
-        right.rotation.z = 0.12 + lift * (2.3 + 0.35 * Math.sin(t * 10));
-        torso.scale.x = torso.scale.z = 1 + 0.015 * Math.sin(t * 1.6);
-        head.rotation.z = 0.08 * lift;
+        const ph = t * 1.5;
+        for (let i = 0; i <= NU; i++) {
+          const s = i / NU, dy = bend(s) * Math.sin(ph - s * 4);
+          for (let j = 0; j <= NV; j++) { const k = i * (NV + 1) + j; p.setY(k, base[3 * k + 1] + dy); }
+        }
+        p.needsUpdate = true; geo.computeVertexNormals();
+        flukes.position.y = 0.002 + bend(0) * Math.sin(ph); flukes.rotation.y = -0.6 * bend(0) * Math.cos(ph) * 8;
+        swim.position.y = 0.01 * Math.sin(ph - 1.2); swim.rotation.z = 0.02 * Math.sin(ph - 0.8);
+        g.rotation.y = 0.45 + 0.25 * Math.sin(t * 0.15); g.rotation.x = -0.25;
       };
+      g.userData.tick(0);
+      return g;
+    },
+    moon() {
+      // NASA's CGI Moon Kit: the LRO camera colour map and LOLA laser-altimeter relief.
+      const geo = new THREE.SphereGeometry(0.5, 128, 96);
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex("moon-color.jpg"), bumpMap: tex("moon-bump.jpg"), bumpScale: 0.012, roughness: 1, metalness: 0 }));
+      m.rotation.y = -Math.PI / 2; // near side toward the camera at the start
+      const g = new THREE.Group(); g.add(m);
+      g.userData.tick = t => { g.rotation.y = t * 0.05; };
       return g;
     },
     everest() {
-      // Height 1 along y, a rough pyramid with a snow line, drifting clouds and a plume of snow off the summit.
-      const geo = new THREE.ConeGeometry(0.8, 1, 9, 10);
-      const pos = geo.attributes.position, col = [];
-      for (let i = 0; i < pos.count; i++) {
-        const y = pos.getY(i), top = y > 0.49;
-        if (!top && y > -0.49) { pos.setX(i, pos.getX(i) * (1 + 0.18 * (rand() - 0.5))); pos.setZ(i, pos.getZ(i) * (1 + 0.18 * (rand() - 0.5))); pos.setY(i, y + 0.03 * (rand() - 0.5)); }
-        const snow = y > 0.05 + 0.08 * rand();
-        col.push(...(snow ? [0.93, 0.95, 0.98] : [0.42, 0.38, 0.36]));
+      // Height 1 along y. A ridged-noise massif on a polar grid, with the summit at the centre, rock on steep
+      // faces, snow and ice on gentler slopes above the snow line, cloud drifting below the summit and a plume of
+      // snow streaming off the top. The terrain is illustrative, not a survey of the real mountain.
+      const R = 0.8, NR = 150, NA = 300, pos = [], col = [], idx = [];
+      const ridged = (x, z) => { let s = 0, a = 0.5, f = 3.2; for (let o = 0; o < 6; o++) { const v = 1 - Math.abs(vnoise(x * f + 11, 3.7 * o, z * f - 5) * 2 - 1); s += a * v * v; a *= 0.5; f *= 2.05; } return s; };
+      const peak = (x, z, cx, cz, h, w) => h * Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (w * w));
+      const height = (x, z) => {
+        const r = Math.hypot(x, z) / R, ang = Math.atan2(z, x);
+        const faces = Math.abs(Math.cos(1.5 * (ang + 0.4))); // three faces between three ridges
+        const pyramid = Math.max(0, 1 - r * (1.05 + 0.35 * faces)) ** 1.35;
+        const massif = Math.max(peak(x, z, 0, 0, 0.55, 0.42), peak(x, z, 0.22, 0.18, 0.62, 0.16), peak(x, z, -0.12, 0.3, 0.42, 0.13), peak(x, z, 0.35, -0.2, 0.3, 0.18));
+        const rough = ridged(x, z) * Math.min(1, (1 - r) * 3);
+        const rim = Math.min(1, (1 - r) * 4);
+        return Math.max(0, (Math.max(pyramid, massif) * (0.7 + 0.3 * rough) + 0.22 * rough * rough * (1 - r)) * rim);
+      };
+      for (let i = 0; i <= NR; i++) for (let j = 0; j < NA; j++) {
+        const r = (i / NR) * R, a = (j / NA) * TAU, x = r * Math.cos(a), z = r * Math.sin(a);
+        pos.push(x, height(x, z), z);
+      }
+      let max = 0; for (let k = 1; k < pos.length; k += 3) max = Math.max(max, pos[k]);
+      for (let k = 1; k < pos.length; k += 3) pos[k] = pos[k] / max - 0.5;
+      for (let i = 0; i < NR; i++) for (let j = 0; j < NA; j++) {
+        const a = i * NA + j, b = i * NA + (j + 1) % NA, c = (i + 1) * NA + j, d = (i + 1) * NA + (j + 1) % NA;
+        idx.push(a, c, b, b, c, d);
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+      const nrm = geo.attributes.normal;
+      for (let k = 0; k < pos.length / 3; k++) {
+        const y = pos[3 * k + 1] + 0.5, up = nrm.getY(k), jit = 0.06 * (vnoise(pos[3 * k] * 30, 0, pos[3 * k + 2] * 30) - 0.5);
+        const streak = vnoise(pos[3 * k] * 55, pos[3 * k + 1] * 9, pos[3 * k + 2] * 55); // snow lodged in gullies
+        const snow = Math.min(1, Math.max(0, (y - 0.26 + jit) * 5) * Math.min(1, Math.max(0, (up - 0.05) * 2.2 + (streak - 0.45) * 2.5)) + Math.max(0, (y - 0.85) * 6));
+        const grey = 0.23 + 0.1 * vnoise(pos[3 * k] * 12, 1, pos[3 * k + 2] * 12);
+        const rock = [grey + 0.03, grey + 0.01, grey], low = [0.3, 0.27, 0.22];
+        const base = y < 0.12 ? low.map((v, q) => v + (rock[q] - v) * (y / 0.12)) : rock;
+        col.push(...base.map((v, q) => v + ([0.93, 0.96, 1.0][q] - v) * Math.min(1, snow)));
       }
       geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      geo.computeVertexNormals();
       const g = new THREE.Group();
-      g.add(new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, flatShading: true })));
+      g.add(new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, roughness: 0.92, envMap: envTex, envMapIntensity: 0.25 })));
       const ring = new THREE.Group();
-      for (let k = 0; k < 8; k++) {
-        const s = glow("rgba(255,255,255,0.55)", "rgba(230,236,255,0.18)", 0.3 + 0.15 * rand(), true), a = (k / 8) * TAU + rand() * 0.4;
-        s.position.set(0.74 * Math.cos(a), -0.12 + 0.16 * rand(), 0.74 * Math.sin(a)); ring.add(s);
+      for (let k = 0; k < 14; k++) {
+        const s = glow("rgba(255,255,255,0.5)", "rgba(230,236,255,0.16)", 0.28 + 0.2 * rand(), true), a = (k / 14) * TAU + rand() * 0.4;
+        s.position.set(0.6 * Math.cos(a), -0.2 + 0.18 * rand(), 0.6 * Math.sin(a)); ring.add(s);
       }
       g.add(ring);
-      const N = 160, f0 = [], jy = [], jz = [], pp = new Float32Array(N * 3);
+      const N = 220, f0 = [], jy = [], jz = [], pp = new Float32Array(N * 3);
       for (let i = 0; i < N; i++) { f0.push(rand()); jy.push(gauss()); jz.push(gauss()); }
-      const plume = points(pp, null, 1.4, 0.7); g.add(plume);
+      const plume = points(pp, null, 1.4, 0.65); g.add(plume);
       const ppos = plume.geometry.attributes.position;
       g.userData.tick = t => {
-        ring.rotation.y = t * 0.1;
-        for (let i = 0; i < N; i++) {
-          const f = (f0[i] + t * 0.18) % 1;
-          ppos.setXYZ(i, f * 0.7, 0.48 + f * 0.06 + jy[i] * f * 0.05, jz[i] * f * 0.08);
-        }
-        ppos.needsUpdate = true;
-        plume.material.opacity *= 0.9;
+        ring.rotation.y = t * 0.08;
+        for (let i = 0; i < N; i++) { const f = (f0[i] + t * 0.18) % 1; ppos.setXYZ(i, f * 0.7, 0.49 + f * 0.05 + jy[i] * f * 0.05, jz[i] * f * 0.08); }
+        ppos.needsUpdate = true; plume.material.opacity *= 0.9;
       };
       return g;
     },
     earth() {
-      // Blue sphere with land made from smooth value noise (not a real map), tilted 23.4°, with clouds and air.
-      const geo = new THREE.SphereGeometry(0.5, 96, 64), pos = geo.attributes.position, col = [];
-      const f = (x, y, z) => Math.sin(4.1 * x + 1.7) * Math.cos(3.7 * y - 0.4) + Math.sin(3.3 * z + 2.9 * x + 0.5) * 0.9 + Math.cos(6.1 * y + 5.2 * z) * 0.45 + Math.sin(9.3 * x - 7.1 * z) * 0.25;
-      for (let i = 0; i < pos.count; i++) {
-        const x = pos.getX(i) * 2, y = pos.getY(i) * 2, z = pos.getZ(i) * 2, v = f(x, y, z);
-        if (Math.abs(y) > 0.93 + 0.04 * Math.sin(9 * x + 5 * z)) col.push(0.92, 0.95, 0.98); // ragged polar ice
-        else if (v > 0.55) col.push(0.25 + 0.15 * (v - 0.55), 0.48, 0.24);
-        else col.push(0.12, 0.32, 0.68);
-      }
-      geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      const globe = new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, roughness: 0.75 }));
-      const cp = [];
-      for (let i = 0; i < 4000; i++) {
-        const u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u), x = s * Math.cos(t), y = u, z = s * Math.sin(t);
-        if (Math.sin(5.3 * x + 1) * Math.cos(4.1 * y + 2) + Math.sin(6.7 * z - 3 * x) * 0.8 > 0.5) cp.push(0.515 * x, 0.515 * y, 0.515 * z);
-      }
-      const clouds = points(cp, null, 1.5, 0.6);
-      const air = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, "rgba(0,0,0,0)"], [0.76, "rgba(80,140,255,0)"], [0.81, "rgba(130,180,255,0.8)"], [0.9, "rgba(90,150,255,0.25)"], [1, "rgba(0,0,0,0)"]]),
+      // NASA Blue Marble (day) and Black Marble (night lights) on a sphere tilted 23.4°. The Sun lights it from the
+      // key-light direction; city lights show only on the night side, oceans catch a specular glint, relief comes
+      // from a topography map, and a thin blue atmosphere glows at the limb. Clouds are procedural (not real weather).
+      const g = new THREE.Group();
+      const uniforms = {
+        day: { value: tex("earth-day.jpg") }, night: { value: tex("earth-night.jpg") },
+        water: { value: tex("earth-water.jpg") }, bump: { value: tex("earth-bump.jpg") },
+        sunDir: { value: new THREE.Vector3() }, opacity: { value: 1 }
+      };
+      const mat = new THREE.ShaderMaterial({
+        uniforms, transparent: true,
+        vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+          void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+        fragmentShader: `uniform sampler2D day, night, water, bump; uniform vec3 sunDir; uniform float opacity;
+          varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+          void main(){
+            vec3 N = normalize(vN);
+            vec3 T = normalize(cross(vec3(0.0,1.0,0.0), N) + 1e-5), B = cross(N, T);
+            float e = 1.0/1024.0;
+            float hx = texture2D(bump, vUv + vec2(e,0.0)).r - texture2D(bump, vUv - vec2(e,0.0)).r;
+            float hy = texture2D(bump, vUv + vec2(0.0,e)).r - texture2D(bump, vUv - vec2(0.0,e)).r;
+            vec3 Nb = normalize(N - 2.2*(hx*T + hy*B));
+            float ndl = dot(Nb, sunDir), lit = smoothstep(-0.12, 0.25, dot(N, sunDir));
+            vec3 d = texture2D(day, vUv).rgb, n = texture2D(night, vUv).rgb;
+            float sea = texture2D(water, vUv).r;
+            vec3 V = normalize(cameraPosition - vW), H = normalize(sunDir + V);
+            float spec = pow(max(dot(N, H), 0.0), 60.0) * sea * 0.9 * lit;
+            vec3 col = d * (0.04 + 1.15 * max(ndl, 0.0)) + vec3(1.0,0.93,0.8) * spec;
+            col += n * vec3(1.0,0.82,0.55) * 1.4 * (1.0 - lit);
+            float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+            col += vec3(0.32,0.55,1.0) * rim * (0.25 + 0.9 * lit);
+            gl_FragColor = vec4(col, opacity);
+          }`
+      });
+      const globe = new THREE.Mesh(new THREE.SphereGeometry(0.5, 128, 96), mat);
+      // Procedural clouds: 3D value noise sampled on the sphere so the map wraps without a seam.
+      const clouds = new THREE.Mesh(new THREE.SphereGeometry(0.506, 96, 64),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, alphaMap: noiseMap(512, 256, 5, 0.52, 0.9, 101), transparent: true, depthWrite: false, roughness: 1 }));
+      const air = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, "rgba(0,0,0,0)"], [0.78, "rgba(80,140,255,0)"], [0.805, "rgba(140,190,255,0.75)"], [0.86, "rgba(90,150,255,0.18)"], [1, "rgba(0,0,0,0)"]]),
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
       air.scale.setScalar(1.25);
-      const g = new THREE.Group(); g.add(globe, clouds, air); g.rotation.z = 0.409;
-      g.userData.tick = t => { globe.rotation.y = t * 0.08; clouds.rotation.y = t * 0.11; };
+      const spin = new THREE.Group(); spin.add(globe, clouds); spin.rotation.z = 0.409;
+      g.add(spin, air);
+      const sd = new THREE.Vector3();
+      g.userData.tick = t => { globe.rotation.y = t * 0.06; clouds.rotation.y = t * 0.075; };
+      g.userData.everyFrame = () => { uniforms.sunDir.value.copy(sd.copy(key.position).normalize()); };
       return g;
     },
     sun() {
-      const geo = new THREE.SphereGeometry(0.5, 96, 64), pos = geo.attributes.position, col = [];
-      for (let i = 0; i < pos.count; i++) { // a mottled surface, like granulation
-        const x = pos.getX(i) * 2, y = pos.getY(i) * 2, z = pos.getZ(i) * 2;
-        const k = 0.5 + 0.35 * Math.sin(23 * x) * Math.sin(19 * y + 1) * Math.sin(21 * z + 2) + 0.15 * Math.sin(41 * x + 37 * z) * Math.sin(43 * y);
-        col.push(1, 0.7 + 0.22 * k, 0.3 + 0.3 * k);
-      }
-      geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      const body = new THREE.Mesh(geo, basic(0xffffff, { vertexColors: true }));
-      const corona = glow("rgba(255,220,140,0.9)", "rgba(255,160,60,0.35)", 1.9);
-      const outer = glow("rgba(255,200,120,0.35)", "rgba(255,140,60,0.08)", 3.6);
+      // A shader Sun: boiling granulation from 3D noise, a few sunspots, and limb darkening
+      // I(μ) = 1 − 0.6(1 − μ), the standard linear law for visible light. Corona glow is added on top.
+      const uniforms = { time: { value: 0 }, opacity: { value: 1 } };
+      const mat = new THREE.ShaderMaterial({
+        uniforms, transparent: true,
+        vertexShader: `varying vec3 vP; varying vec3 vN; varying vec3 vW;
+          void main(){ vP = position * 2.0; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+        fragmentShader: `uniform float time, opacity; varying vec3 vP; varying vec3 vN; varying vec3 vW;
+          float h(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
+          float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+            return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x), mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x), f.y),
+                       mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x), mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x), f.y), f.z); }
+          float fbm(vec3 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ s += a * n3(p); p *= 2.03; a *= 0.5; } return s; }
+          void main(){
+            vec3 p = normalize(vP);
+            float gran = fbm(p * 26.0 + vec3(0.0, time * 0.15, time * 0.1));
+            float cells = 1.0 - abs(fbm(p * 60.0 - time * 0.2) * 2.0 - 1.0);
+            float spots = smoothstep(0.66, 0.74, fbm(p * 3.2 + 7.0)) * smoothstep(0.55, 0.2, abs(p.y));
+            float mu = max(dot(normalize(vN), normalize(cameraPosition - vW)), 0.0);
+            float limb = 1.0 - 0.6 * (1.0 - mu);
+            float b = (0.7 + 0.25 * gran + 0.15 * cells) * limb * (1.0 - 0.75 * spots);
+            vec3 col = mix(vec3(0.85,0.25,0.02), vec3(1.0,0.78,0.38), smoothstep(0.35, 0.8, b));
+            col = mix(col, vec3(1.0,0.97,0.86), smoothstep(0.82, 1.05, b));
+            gl_FragColor = vec4(col * (0.5 + 0.75 * b), opacity);
+          }`
+      });
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 96, 64), mat);
+      const corona = glow("rgba(255,214,140,0.85)", "rgba(255,150,50,0.3)", 1.9);
+      const outer = glow("rgba(255,200,120,0.32)", "rgba(255,140,60,0.07)", 3.6);
       const g = new THREE.Group(); g.add(body, corona, outer);
       g.userData.tick = t => {
-        body.rotation.y = t * 0.06;
+        uniforms.time.value = t;
         corona.scale.setScalar(1.9 * (1 + 0.03 * Math.sin(t * 1.4)));
         outer.material.opacity *= 0.75 + 0.25 * Math.sin(t * 0.9);
       };
@@ -753,6 +1193,35 @@
       g.add(points([-0.5, 0, 0], [1, 0.82, 0.48], 6, 1));
       const pulse = glow("rgba(255,255,255,1)", "rgba(160,200,255,0.35)", 0.07); g.add(pulse);
       g.userData.tick = t => { const f = (t / 5) % 1; pulse.position.x = -0.5 + f; pulse.material.opacity *= Math.min(1, (1 - f) * 8); };
+      return g;
+    },
+    proxima() {
+      // The Sun at the centre; Proxima Centauri at distance 1 (4.25 ly); Alpha Centauri A and B at 1.03 (4.37 ly).
+      // A pulse of light crosses in six seconds instead of 4.25 years.
+      const g = new THREE.Group(), dir = V(0.8, 0.12, -0.59).normalize();
+      g.add(circle(1, 0x8ba6ee, 0.35), points([0, 0, 0], [1, 0.82, 0.48], 7, 1), glow("rgba(255,220,140,0.9)", "rgba(255,160,60,0.25)", 0.08));
+      const P = dir.clone(), A = dir.clone().applyAxisAngle(V(0, 1, 0), 0.04).multiplyScalar(1.03);
+      g.add(points([P.x, P.y, P.z], [1, 0.4, 0.3], 6, 1, true), glow("rgba(255,120,90,0.9)", "rgba(255,80,60,0.2)", 0.07));
+      g.children[g.children.length - 1].position.copy(P);
+      g.add(points([A.x, A.y, A.z, A.x + 0.006, A.y, A.z + 0.004], [1, 0.9, 0.7, 1, 0.75, 0.5], 5, 1, true));
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0, 0, 0), P]), lineMat(0x8ba6ee, 0.4)));
+      const pulse = glow("rgba(255,255,255,1)", "rgba(160,200,255,0.35)", 0.06); g.add(pulse);
+      const stars = [];
+      for (let i = 0; i < 1500; i++) { const r = 1 + 0.8 * Math.cbrt(rand()), u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u); stars.push(r * s * Math.cos(t), r * u * 0.6, r * s * Math.sin(t)); }
+      g.add(points(stars, null, 1, 0.35));
+      g.userData.tick = t => { const f = (t / 6) % 1; pulse.position.copy(P).multiplyScalar(f); pulse.material.opacity *= Math.min(1, (1 - f) * 8); g.rotation.y = t * 0.03; };
+      return g;
+    },
+    omega() {
+      // A globular cluster: stars concentrated toward the centre (illustrative King-like profile), diameter 1.
+      const p = [], c = [];
+      for (let i = 0; i < 14000; i++) {
+        const r = 0.5 * Math.pow(rand(), 2.2) * (0.92 + 0.08 * rand()), u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u);
+        p.push(r * s * Math.cos(t), r * u, r * s * Math.sin(t));
+        const red = rand() < 0.12, b = 0.6 + 0.4 * rand(); c.push(...(red ? [1, 0.6 * b + 0.2, 0.35 * b] : [0.95 * b, 0.92 * b, 0.8 * b + 0.15]));
+      }
+      const g = new THREE.Group(); g.add(points(p, c, 1.3, 0.75, true), glow("rgba(255,240,210,0.8)", "rgba(255,220,170,0.15)", 0.45));
+      g.userData.tick = t => { g.rotation.y = t * 0.05; };
       return g;
     },
     mw() {
@@ -924,26 +1393,7 @@
     return 1;
   }
 
-  const SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
-  const sup = n => String(n).replace(/./g, ch => SUP[ch]);
-  function sci(x) {
-    const e = Math.floor(Math.log10(x)), m = x / 10 ** e;
-    const ms = m >= 9.95 ? "1.0" : m.toFixed(1), es = sup(m >= 9.95 ? e + 1 : e);
-    return (es === "⁰" ? ms : ms + " × 10" + es) + " m";
-  }
-  function friendly(x) {
-    const u = [[1e9 * LY, "billion light-years"], [1e6 * LY, "million light-years"], [LY, "light-years"], [AU, "AU"], [1e3, "km"], [1, "m"],
-      [1e-3, "mm"], [1e-6, "µm"], [1e-9, "nm"], [1e-12, "pm"], [1e-15, "fm"]];
-    for (const [v, name] of u) if (x >= v * 0.999) { const n = x / v; return (n >= 100 ? Math.round(n).toLocaleString("en") : n.toPrecision(2)) + " " + name; }
-    return null;
-  }
-  function times(r) {
-    // How many times bigger, in words a reader can say out loud.
-    if (r < 1000) return String(Number(r.toPrecision(r < 10 ? 2 : 3)));
-    if (r < 1e6) return Number(r.toPrecision(2)).toLocaleString("en").replace(/,/g, " ");
-    const e = Math.floor(Math.log10(r)), m = r / 10 ** e;
-    return (m >= 9.95 ? "1" : m.toFixed(1)) + " × 10" + sup(m >= 9.95 ? e + 1 : e);
-  }
+
 
   let shown = null;
   function showCard(o) {
@@ -959,6 +1409,8 @@
     $("c-next").textContent = o === GAP ? "" : next ? "Next: " + next.name + ", about " + times(next.size / o.size) + " times bigger."
       : "Nothing bigger can be seen: light from further away has not reached us yet.";
     $("c-src").textContent = o.src ? "Source: " + o.src : "";
+    const you = 1.7, k = o.size / you;
+    $("c-you").textContent = o === GAP || o.id === "human" ? "" : "Compared with you (1.7 m): about " + times(k >= 1 ? k : 1 / k) + " times " + (k >= 1 ? "bigger." : "smaller.");
   }
 
   // The power-of-ten track along the bottom of the scene.
@@ -976,7 +1428,8 @@
       o.group.visible = a > 0.003;
       if (o.group.visible) {
         o.group.scale.setScalar((o.size / width) * vu);
-        o.mats.forEach(([m, base]) => { m.opacity = base * a; m.depthWrite = a > 0.98 && base >= 1 && !soft(m); });
+        o.mats.forEach(([m, base]) => { m.opacity = base * a; m.depthWrite = a > 0.98 && base >= 1 && !soft(m); if (m.uniforms && m.uniforms.opacity) m.uniforms.opacity.value = m.opacity; });
+        if (o.group.userData.everyFrame) o.group.userData.everyFrame();
       }
       const d = Math.abs(r - FOCUS);
       if (r > -2.2 && r < 0.2 && d < bestD) { bestD = d; best = i; }
@@ -1109,7 +1562,7 @@
 
   // Start at a deep link such as #atom or #sun (no title card), else on the hydrogen atom behind the title card.
   const fromHash = OBJECTS.findIndex(o => "#" + o.id === location.hash);
-  L = target = focusL(fromHash >= 0 ? fromHash : 3);
+  L = target = focusL(fromHash >= 0 ? fromHash : OBJECTS.findIndex(o => o.id === "atom"));
   if (fromHash >= 0) captionsOn = true; else intro.hidden = false;
   addEventListener("hashchange", () => {
     const i = OBJECTS.findIndex(o => "#" + o.id === location.hash);
