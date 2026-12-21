@@ -268,7 +268,7 @@ Any static file server works (for example `npx serve`). The 3D modules load thre
 | **3D rendering** | [three.js](https://threejs.org/) r128 (WebGL), with OrbitControls for rotate, zoom and pan |
 | **Solar System** | Kepler's equation solved with Newton's method every frame, using J2000 orbital elements |
 | **Wave Interference** | A 151 × 151 vertex water surface updated each frame from the sum of two circular waves |
-| **Scale of the Universe** | One logarithmic zoom value; each object is scaled by its size divided by the view width and fades out when it outgrows the screen |
+| **Scale of the Universe** | One logarithmic zoom value; each object is scaled by its size divided by the view width and fades out when it outgrows the screen. Earth and the Moon use NASA maps (Blue Marble, Black Marble, LRO) in custom shaders, the person is NASA's astronaut model (GLTFLoader), and the Sun is a granulation shader with limb darkening |
 | **Crystal Lattices** | `InstancedMesh`, one draw call per species, for up to hundreds of atoms |
 | **Platonic Solids** | A small exact convex hull, so V, E, F and the dual are computed rather than typed in |
 | **Surfaces** | Gaussian curvature from finite-difference first and second fundamental forms |
@@ -344,6 +344,7 @@ Science/
 │   ├── theme.js                # Theme picker
 │   ├── embed.js                # The Embed button on module pages
 │   ├── number-art.js           # Generative art engine (home page and Art/)
+│   ├── scale/                  # NASA Earth and Moon maps and the NASA astronaut for Scale of the Universe (see CREDITS.md)
 │   ├── preview/                # README preview images (.webp)
 │   └── og/                     # Link-sharing images (1200×630 .jpg) and the GitHub social preview (.png)
 ├── templates/

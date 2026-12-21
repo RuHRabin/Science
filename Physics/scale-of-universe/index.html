@@ -283,9 +283,18 @@
   </ul>
 
   <h2>Simplifications</h2>
-  <p>Each object is drawn at its true size relative to the view, but not its true shape or colour. A proton and an atom have no sharp edge: the proton is drawn as a soft sphere, and the hydrogen atom as a cloud of dots that follows the ground-state probability of finding the electron. The three dots in the proton stand for its quarks, but their positions are not a real picture. The gold nucleus is drawn as 197 packed balls, though real nucleons are fuzzy and constantly moving; the water molecule uses van der Waals radii, which are a convention, not a hard edge. The Moon&rsquo;s craters, the whale&rsquo;s shape and the stars around Proxima Centauri and in Omega Centauri are illustrative. In the Solar System, orbits are drawn as circles and the planets as dots. The galaxies in the Local Group and the flow lines in Laniakea are illustrative layouts, not maps.</p>
+  <p>Each object is drawn at its true size relative to the view, but not its true shape or colour. A proton and an atom have no sharp edge: the proton is drawn as a soft sphere, and the hydrogen atom as a cloud of dots that follows the ground-state probability of finding the electron. The three dots in the proton stand for its quarks, but their positions are not a real picture. The gold nucleus is drawn as 197 packed balls, though real nucleons are fuzzy and constantly moving; the water molecule uses van der Waals radii, which are a convention, not a hard edge. The Earth and the Moon are real NASA maps (see <a href="#credits">Images and models</a>), but the clouds on Earth are generated, not real weather. The Sun&rsquo;s surface is a simulation of granulation and sunspots with the measured limb darkening, not a photograph. The person is drawn as NASA&rsquo;s astronaut model, scaled to 1.7&nbsp;m. The whale, the ant, Everest&rsquo;s terrain, the virus, the bacterium and the hair are modelled by hand from photographs and measurements, so their proportions are right but their details are approximate; microscopic objects are far smaller than the wavelength of light, so their colours are a choice. The stars around Proxima Centauri and in Omega Centauri are illustrative. In the Solar System, orbits are drawn as circles and the planets as dots. The galaxies in the Local Group and the flow lines in Laniakea are illustrative layouts, not maps.</p>
   <p>Objects that vary in size are shown at a typical value: virus particles range from 60 to 140&nbsp;nm, ants and people vary, and galaxies and superclusters have no sharp edge. The Milky Way&rsquo;s 100&nbsp;000 light-years is the commonly quoted size of its disc of stars. Some studies find stars further out, and its dark-matter halo is larger still.</p>
   <p>The motion is there to make the scene feel alive, and most of it is not to scale in time. In the Solar System view the planets keep their true relative speeds (each orbit takes a time proportional to its size to the power 1.5, Kepler&rsquo;s third law), but one Earth year passes in eight seconds. The pulse of light on the light-year ruler crosses in five seconds instead of a year (and the one to Proxima Centauri in six seconds instead of 4.25 years), and the galaxies turn billions of times faster than they really do. The flash in the &ldquo;smallest distance probed&rdquo; view stands for the electron beam at HERA. The points drifting in the background, and the streaks they make when you zoom fast, are decoration, not objects at that scale; their colour only marks which realm you are in.</p>
+
+  <h2 id="credits">Images and models</h2>
+  <p>The real-world textures and the astronaut are public-domain NASA works, hosted with this page in <code>assets/scale/</code>:</p>
+  <ul>
+    <li><strong>Earth:</strong> NASA Earth Observatory, <em>Blue Marble: Next Generation</em> (day), <em>Black Marble</em> (night lights), and the topography and water masks from NASA Visible Earth, as prepared in the <a href="https://github.com/vasturiano/three-globe">three-globe</a> examples (MIT).</li>
+    <li><strong>Moon:</strong> NASA Goddard Scientific Visualization Studio, <em>CGI Moon Kit</em> (Ernie Wright, 2019): LROC colour map and LOLA elevation, from the Lunar Reconnaissance Orbiter.</li>
+    <li><strong>Astronaut:</strong> NASA, <em>NASA 3D Resources</em>, &ldquo;Astronaut&rdquo; model (<a href="https://github.com/nasa/NASA-3D-Resources">github.com/nasa/NASA-3D-Resources</a>).</li>
+  </ul>
+  <p>NASA material is not protected by copyright in the United States; NASA asks to be credited and does not endorse this page. Every other drawing on this page is generated in code.</p>
 
   <h2>Sources</h2>
   <ul>
@@ -317,6 +326,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" integrity="sha384-fljlqkjWlmSFjkESkQvm77heIZpoWmXEOzlCA7kOpGUH+95Zk0yGfQieWM2q136E" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js" integrity="sha384-UpJYDNQ/8wDmBlzh4lZ9VMbunag9yRAOGFiBWYVaf6/FCnrwc9qlto25EZVLhpph" crossorigin="anonymous"></script>
 <script>
 (() => {
   "use strict";
@@ -381,7 +392,7 @@
       src: "Collingwood (1979)" },
     { id: "human", name: "Adult human", size: 1.7, text: "about 1.7 m",
       what: "Height of a typical adult.",
-      note: "The tallest national average, for men born in the Netherlands, is about 1.83 m.",
+      note: "Drawn as NASA's astronaut model, scaled to 1.7 m. The tallest national average, for men born in the Netherlands, is about 1.83 m.",
       src: "NCD Risk Factor Collaboration, eLife (2016)" },
     { id: "whale", name: "Blue whale", size: 25, text: "about 25 m long (up to 30 m)",
       what: "Length of an adult blue whale, the largest animal known ever to have lived.",
@@ -393,11 +404,11 @@
       src: "Survey Department of Nepal; MNR China (2020)" },
     { id: "moon", name: "The Moon", size: 3474.8e3, text: "3.47 × 10⁶ m (3 475 km)",
       what: "Diameter of the Moon, a little more than a quarter of Earth's.",
-      note: "It orbits about 384 400 km from Earth, roughly 30 Earth diameters away. The craters drawn here are illustrative.",
+      note: "It orbits about 384 400 km from Earth, roughly 30 Earth diameters away. The map is real: colour from NASA's Lunar Reconnaissance Orbiter camera, relief from its laser altimeter.",
       src: "NASA Moon Fact Sheet" },
     { id: "earth", name: "Earth", size: 2 * 6371000, text: "1.274 × 10⁷ m (12 742 km)",
       what: "Diameter, from the volumetric mean radius of 6 371 km.",
-      note: "Mount Everest is less than one thousandth of Earth's radius.",
+      note: "The map is NASA's Blue Marble by day and Black Marble city lights by night. Mount Everest is less than one thousandth of Earth's radius.",
       src: "NASA Earth Fact Sheet" },
     { id: "sun", name: "Sun", size: 2 * 695700000, text: "1.391 × 10⁹ m",
       what: "Diameter, from the radius of 695 700 km.",
@@ -528,7 +539,7 @@
   const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const gauss = () => Math.sqrt(-2 * Math.log(rand() + 1e-12)) * Math.cos(2 * Math.PI * rand());
   const TAU = Math.PI * 2;
-  const std = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05, transparent: true }, extra || {}));
+  const std = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05, transparent: true, envMap: envTex, envMapIntensity: 0.2 }, extra || {}));
   const basic = (color, extra) => new THREE.MeshBasicMaterial(Object.assign({ color, transparent: true }, extra || {}));
   const lineMat = (color, opacity) => new THREE.LineBasicMaterial({ color, transparent: true, opacity: opacity == null ? 1 : opacity });
   function canvasTexture(size, paint) {
@@ -568,6 +579,52 @@
   const sphereGeo = new THREE.SphereGeometry(0.5, 48, 32);
   const smallSphere = new THREE.SphereGeometry(1, 16, 12);
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  // ---------------------------------------------------------------------------
+  // Real textures and models (NASA; see the credits in the article). They load in
+  // the background; each drawing looks reasonable before they arrive.
+  // ---------------------------------------------------------------------------
+  const ASSETS = "../../assets/scale/";
+  const texLoader = new THREE.TextureLoader();
+  const tex = name => { const t = texLoader.load(ASSETS + name); t.anisotropy = 4; return t; };
+  const envTex = new THREE.PMREMGenerator(renderer).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  function loadModel(name, done) {
+    if (!THREE.GLTFLoader) return;
+    new THREE.GLTFLoader().load(ASSETS + name, gltf => done(gltf.scene), undefined, () => {});
+  }
+  function adopt(id, obj) { // register a late-loaded model with the fade system
+    const o = OBJECTS.find(x => x.id === id);
+    obj.traverse(n => { if (n.material) { n.material.transparent = true; o.mats.push([n.material, n.material.opacity]); } });
+  }
+  // Smooth 3D value noise in [0, 1], for terrain, skin and clouds.
+  const vhash = (x, y, z) => { const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); };
+  function vnoise(x, y, z) {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+    let fx = x - xi, fy = y - yi, fz = z - zi;
+    fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); fz = fz * fz * (3 - 2 * fz);
+    const L = (a, b, f) => a + (b - a) * f, c = (i, j, k) => vhash(xi + i, yi + j, zi + k);
+    return L(L(L(c(0, 0, 0), c(1, 0, 0), fx), L(c(0, 1, 0), c(1, 1, 0), fx), fy),
+             L(L(c(0, 0, 1), c(1, 0, 1), fx), L(c(0, 1, 1), c(1, 1, 1), fx), fy), fz);
+  }
+  function noiseMap(w, h, octaves, cut, gain, salt) { // an equirectangular cloud mask that wraps without a seam
+    return (() => {
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const x = c.getContext("2d"), img = x.createImageData(w, h);
+      for (let j = 0; j < h; j++) {
+        const lat = Math.PI * (0.5 - (j + 0.5) / h), cy = Math.sin(lat), cr = Math.cos(lat);
+        for (let i = 0; i < w; i++) {
+          const lon = TAU * (i + 0.5) / w, px = cr * Math.cos(lon), pz = cr * Math.sin(lon);
+          let s = 0, a = 0.5, f = 2.2;
+          for (let o = 0; o < octaves; o++) { s += a * vnoise(px * f + salt, cy * f * 1.6, pz * f); a *= 0.5; f *= 2.1; }
+          const bands = 0.08 * Math.cos(lat * 6); // a hint of the trade-wind and storm-track bands
+          const v = Math.max(0, Math.min(1, (s + bands - cut) * 4 * gain));
+          const k = (j * w + i) * 4; img.data[k] = img.data[k + 1] = img.data[k + 2] = v * 255; img.data[k + 3] = 255;
+        }
+      }
+      x.putImageData(img, 0, 0);
+      return new THREE.CanvasTexture(c);
+    })();
+  }
 
   const builders = {
     planck() {
@@ -684,63 +741,87 @@
       return g;
     },
     dna() {
-      // Width 1 = 2 nm; one turn is 3.4 nm long (1.7 units) with 10 base pairs.
-      const g = new THREE.Group(), turns = 1.5, perTurn = 10, n = Math.round(turns * perTurn);
-      const len = turns * 1.7, mA = std(0x8ba6ee), mB = std(0xd99acb), mBase = std(0xf0e6c8, { opacity: 0.9 });
-      const ballA = new THREE.InstancedMesh(smallSphere, mA, n), ballB = new THREE.InstancedMesh(smallSphere, mB, n);
-      const rungs = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 8), mBase, n);
-      const M = new THREE.Matrix4(), q = new THREE.Quaternion(), S = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+      // Width 1 = 2 nm; one turn is 3.4 nm long (1.7 units) with 10 base pairs. Two sugar-phosphate backbones wind
+      // round each other, leaving a wide major groove and a narrow minor groove; the base pairs (A–T and G–C) stack
+      // flat between them like the rungs of a twisted ladder.
+      const g = new THREE.Group(), turns = 1.5, perTurn = 10, n = Math.round(turns * perTurn), len = turns * 1.7;
+      const phys = (color, extra) => new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: 0.35, clearcoat: 0.6, envMap: envTex, envMapIntensity: 0.7, transparent: true }, extra || {}));
+      class Helix extends THREE.Curve { constructor(o) { super(); this.o = o; } getPoint(t, v = new THREE.Vector3()) { const x = -len / 2 + t * len, a = ((t * len) / 1.7) * TAU + this.o; return v.set(x, 0.45 * Math.cos(a), 0.45 * Math.sin(a)); } }
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new Helix(0), 200, 0.07, 14), phys(0x6f8fd8)));
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new Helix(2.4), 200, 0.07, 14), phys(0xb07cc6)));
+      const pairs = [[0xe0a34a, 0x4fb3a6], [0xd65a5a, 0xe8d36a]]; // A–T and G–C
+      const slab = new THREE.BoxGeometry(0.06, 0.035, 1);
       for (let i = 0; i < n; i++) {
-        const x = -len / 2 + (i + 0.5) * (len / n), ang = (i / perTurn) * TAU;
-        const A = V(x, 0.45 * Math.cos(ang), 0.45 * Math.sin(ang));
-        const B = V(x, 0.45 * Math.cos(ang + 2.4), 0.45 * Math.sin(ang + 2.4)); // minor and major grooves
-        ballA.setMatrixAt(i, M.compose(A, q.identity(), S.set(0.07, 0.07, 0.07)));
-        ballB.setMatrixAt(i, M.compose(B, q.identity(), S.set(0.07, 0.07, 0.07)));
-        const d = B.clone().sub(A), mid = A.clone().add(B).multiplyScalar(0.5);
-        rungs.setMatrixAt(i, M.compose(mid, q.setFromUnitVectors(up, d.clone().normalize()), S.set(1, d.length(), 1)));
+        const x = -len / 2 + (i + 0.5) * (len / n), a = ((x + len / 2) / 1.7) * TAU;
+        const A = V(x, 0.45 * Math.cos(a), 0.45 * Math.sin(a)), B = V(x, 0.45 * Math.cos(a + 2.4), 0.45 * Math.sin(a + 2.4));
+        const mid = A.clone().add(B).multiplyScalar(0.5), dir = B.clone().sub(A), L2 = dir.length() / 2;
+        const [c1, c2] = pairs[(i * 7) % 3 === 0 ? 1 : 0], flip = (i * 5) % 2;
+        [[A, flip ? c2 : c1], [B, flip ? c1 : c2]].forEach(([P, c]) => {
+          const m = new THREE.Mesh(slab, phys(c, { roughness: 0.5 })); m.scale.z = L2 * 0.92;
+          m.position.copy(P.clone().add(mid).multiplyScalar(0.5));
+          m.quaternion.setFromUnitVectors(V(0, 0, 1), dir.clone().normalize()); g.add(m);
+        });
       }
-      g.add(ballA, ballB, rungs);
-      g.userData.tick = t => { g.rotation.x = t * 0.45; };
+      g.userData.tick = t => { g.rotation.x = t * 0.4; };
       return g;
     },
     virus() {
-      const g = new THREE.Group(), n = 70;
-      g.add(new THREE.Mesh(new THREE.SphereGeometry(0.38, 40, 28), std(0xb7c4d6)));
-      const stalks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.012, 0.02, 1, 6), std(0xd98f6b), n);
-      const heads = new THREE.InstancedMesh(smallSphere, std(0xe0645a, { emissive: 0x3a0e0a }), n);
-      const M = new THREE.Matrix4(), q = new THREE.Quaternion(), S = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-      for (let i = 0; i < n; i++) { // Fibonacci sphere
-        const y = 1 - (2 * (i + 0.5)) / n, r = Math.sqrt(1 - y * y), t = i * 2.39996323;
-        const dir = V(r * Math.cos(t), y, r * Math.sin(t));
-        q.setFromUnitVectors(up, dir);
-        stalks.setMatrixAt(i, M.compose(dir.clone().multiplyScalar(0.43), q, S.set(1, 0.1, 1)));
-        heads.setMatrixAt(i, M.compose(dir.clone().multiplyScalar(0.48), q, S.set(0.028, 0.028, 0.028)));
+      // A SARS-CoV-2 particle: a lumpy lipid envelope studded with spike (S) proteins, each a stalk ending in a
+      // three-lobed head, plus many small membrane (M) and envelope (E) proteins. Proportions follow EM images;
+      // colours are a choice, since the real particle is far smaller than the wavelength of light.
+      const g = new THREE.Group();
+      const geo = new THREE.SphereGeometry(0.37, 96, 64), p = geo.attributes.position, v = V(0, 0, 0);
+      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 1 + 0.03 * (vnoise(v.x * 14, v.y * 14, v.z * 14) - 0.5) + 0.015 * (vnoise(v.x * 40, v.y * 40, v.z * 40) - 0.5); p.setXYZ(i, v.x * k, v.y * k, v.z * k); }
+      geo.computeVertexNormals();
+      g.add(new THREE.Mesh(geo, std(0x5d6874, { roughness: 0.8, envMapIntensity: 0.15 })));
+      const n = 64, stalk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.008, 0.013, 1, 8), std(0xa8584a, { roughness: 0.6 }), n);
+      const lobe = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), std(0xc0524a, { roughness: 0.55 }), n * 3);
+      const M = new THREE.Matrix4(), q = new THREE.Quaternion(), S = V(1, 1, 1), up = V(0, 1, 0);
+      for (let i = 0; i < n; i++) {
+        const y = 1 - (2 * (i + 0.5)) / n, r = Math.sqrt(1 - y * y), t = i * 2.39996323 + 0.3 * gauss();
+        const dir = V(r * Math.cos(t), y, r * Math.sin(t)).add(V(gauss(), gauss(), gauss()).multiplyScalar(0.06)).normalize();
+        q.setFromUnitVectors(up, dir).multiply(new THREE.Quaternion().setFromAxisAngle(up, rand() * TAU));
+        stalk.setMatrixAt(i, M.compose(dir.clone().multiplyScalar(0.41), q, S.set(1, 0.09, 1)));
+        for (let k = 0; k < 3; k++) {
+          const off = V(Math.cos(k * TAU / 3) * 0.016, 0, Math.sin(k * TAU / 3) * 0.016).applyQuaternion(q);
+          lobe.setMatrixAt(i * 3 + k, M.compose(dir.clone().multiplyScalar(0.468).add(off), q, S.set(0.02, 0.03, 0.02)));
+        }
       }
-      g.add(stalks, heads);
-      g.userData.tick = t => { g.rotation.y = t * 0.22; g.rotation.x = 0.25 * Math.sin(t * 0.31); };
+      const small = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), std(0xd9b36a, { roughness: 0.6 }), 240);
+      for (let i = 0; i < 240; i++) { const u = rand() * 2 - 1, t = rand() * TAU, s2 = Math.sqrt(1 - u * u); small.setMatrixAt(i, M.compose(V(s2 * Math.cos(t), u, s2 * Math.sin(t)).multiplyScalar(0.372), q.identity(), S.setScalar(0.009))); }
+      g.add(stalk, lobe, small);
+      g.userData.tick = t => { g.rotation.y = t * 0.18; g.rotation.x = 0.25 * Math.sin(t * 0.31); };
       return g;
     },
     ecoli() {
-      // A rod 1 unit (2 µm) long and 0.5 units wide, with a few helical flagella trailing behind it.
-      const g = new THREE.Group(), body = new THREE.Group(), mat = std(0x7fc98a, { roughness: 0.5, emissive: 0x0c2410 });
-      const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.5, 48, 1, true), mat); tube.rotation.z = Math.PI / 2;
-      body.add(tube);
-      [-0.25, 0.25].forEach(x => { const c = new THREE.Mesh(sphereGeo, mat); c.scale.setScalar(0.5); c.position.x = x; body.add(c); });
-      const inner = [];
-      for (let i = 0; i < 900; i++) { const x = (rand() - 0.5) * 0.85, r = 0.19 * Math.sqrt(rand()), a = rand() * TAU; inner.push(x, r * Math.cos(a), r * Math.sin(a)); }
-      body.add(points(inner, null, 1.2, 0.35)); // the nucleoid and ribosomes, as a haze
+      // A rod 1 unit (2 µm) long and 0.5 wide, with a slightly uneven cell wall, hundreds of short pili, and long
+      // helical flagella that turn like propellers. Colour is a choice: bacteria are nearly transparent.
+      const g = new THREE.Group(), body = new THREE.Group();
+      const prof = []; for (let i = 0; i <= 48; i++) { const a = -Math.PI / 2 + (i / 48) * Math.PI; prof.push(new THREE.Vector2(0.25 * Math.cos(a), 0.25 * Math.sin(a) + (a > 0 ? 0.25 : a < 0 ? -0.25 : 0))); }
+      const geo = new THREE.LatheGeometry(prof, 64), pp = geo.attributes.position, v = V(0, 0, 0);
+      for (let i = 0; i < pp.count; i++) { v.fromBufferAttribute(pp, i); const k = 1 + 0.035 * (vnoise(v.x * 18, v.y * 9, v.z * 18) - 0.5); pp.setXYZ(i, v.x * k, v.y, v.z * k); }
+      geo.computeVertexNormals();
+      const cell = new THREE.Mesh(geo, std(0x4f6e3c, { roughness: 0.75, envMapIntensity: 0.12 })); cell.rotation.z = Math.PI / 2; body.add(cell);
+      const pil = [];
+      for (let i = 0; i < 260; i++) {
+        const x = (rand() - 0.5) * 0.85, a = rand() * TAU, ny = Math.cos(a), nz = Math.sin(a), L = 0.05 + 0.05 * rand();
+        const r0 = 0.25 * (Math.abs(x) > 0.25 ? Math.sqrt(Math.max(0, 1 - ((Math.abs(x) - 0.25) / 0.25) ** 2)) : 1);
+        pil.push(x, r0 * ny, r0 * nz, x + (rand() - 0.5) * 0.02, (r0 + L) * ny, (r0 + L) * nz);
+      }
+      const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.Float32BufferAttribute(pil, 3));
+      body.add(new THREE.LineSegments(pg, lineMat(0xd6e6c8, 0.45)));
       g.add(body);
-      const flag = [], N = 60;
-      for (let k = 0; k < 4; k++) {
-        const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(N * 3), 3));
-        const line = new THREE.Line(geo, lineMat(0xcfe8d2, 0.7)); g.add(line);
-        flag.push({ line, y: 0.12 * Math.cos(k * 1.6), z: 0.12 * Math.sin(k * 1.6), ph: k });
+      const flag = [], N = 120;
+      for (let k = 0; k < 5; k++) {
+        const geo2 = new THREE.BufferGeometry(); geo2.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(N * 3), 3));
+        const line = new THREE.Line(geo2, lineMat(0xe6f0dc, 0.75)); g.add(line);
+        const a = k * 1.4 + 0.3; flag.push({ line, y: 0.2 * Math.cos(a), z: 0.2 * Math.sin(a), x0: -0.1 - 0.07 * k, ph: k });
       }
       g.userData.tick = t => {
         flag.forEach(f => {
           const p = f.line.geometry.attributes.position;
-          for (let i = 0; i < N; i++) { const s = i / (N - 1), a = s * 14 - t * 12 + f.ph, amp = 0.05 * Math.min(1, s * 4);
-            p.setXYZ(i, -0.45 - s * 0.7, f.y * (1 - s * 0.3) + amp * Math.cos(a), f.z * (1 - s * 0.3) + amp * Math.sin(a)); }
+          for (let i = 0; i < N; i++) { const s = i / (N - 1), a = s * 22 - t * 14 + f.ph, amp = 0.045 * Math.min(1, s * 5);
+            p.setXYZ(i, f.x0 - s * 1.1 - 0.15 * Math.min(1, s * 4), f.y * (1 - Math.min(1, s * 3) * 0.6) + amp * Math.cos(a), f.z * (1 - Math.min(1, s * 3) * 0.6) + amp * Math.sin(a)); }
           p.needsUpdate = true;
         });
         g.position.x = 0.03 * Math.sin(t * 0.7); g.rotation.y = 0.5 * Math.sin(t * 0.18); g.rotation.z = 0.12 * Math.sin(t * 0.5);
@@ -749,13 +830,19 @@
       return g;
     },
     hair() {
-      // A strand 1 unit wide (70 µm), long enough to run off the screen, with overlapping cuticle scales.
-      const g = new THREE.Group(), mat = std(0x6b4a33, { roughness: 0.55, metalness: 0.1 }), scaleMat = std(0x7a5640, { roughness: 0.4 });
-      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.47, 4, 48), mat); core.rotation.z = Math.PI / 2; g.add(core);
-      const ring = new THREE.CylinderGeometry(0.5, 0.47, 0.16, 48, 1, true);
-      for (let k = 0; k < 28; k++) {
-        const s = new THREE.Mesh(ring, scaleMat);
-        s.rotation.z = Math.PI / 2; s.position.x = -1.9 + k * 0.14; s.rotation.x = 0.08 * (rand() - 0.5); g.add(s);
+      // A strand 1 unit wide (70 µm), running off the screen, as a scanning electron microscope shows it: the
+      // cuticle is a stack of thin, overlapping scales with ragged edges, all pointing toward the tip.
+      const g = new THREE.Group(), mat = std(0x24140c, { roughness: 0.55, envMapIntensity: 0.2 });
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 4, 64), mat); core.rotation.z = Math.PI / 2; g.add(core);
+      for (let k = 0; k < 30; k++) {
+        const geo = new THREE.CylinderGeometry(0.5, 0.465, 0.17, 72, 1, true), p = geo.attributes.position, v = V(0, 0, 0), salt = k * 13.7;
+        for (let i = 0; i < p.count; i++) {
+          v.fromBufferAttribute(p, i);
+          if (v.y > 0) { const a = Math.atan2(v.z, v.x), e = 0.05 * Math.sin(a * 3 + salt) + 0.04 * (vnoise(Math.cos(a) * 3 + salt, Math.sin(a) * 3, 0) - 0.5); p.setY(i, v.y + e); }
+        }
+        geo.computeVertexNormals();
+        const s2 = new THREE.Mesh(geo, std(0x2e1b11, { roughness: 0.5, side: THREE.DoubleSide, envMapIntensity: 0.2 }));
+        s2.rotation.z = -Math.PI / 2; s2.position.x = -1.95 + k * 0.135; s2.rotation.y = 0.04 * (rand() - 0.5); g.add(s2);
       }
       g.rotation.z = 0.35;
       g.userData.tick = t => { g.rotation.x = t * 0.25; g.rotation.y = 0.12 * Math.sin(t * 0.2); };
@@ -767,157 +854,306 @@
       const h = x => 0.5 * Math.sqrt(Math.max(0, 1 - x * x)) * (0.81 + 7.83 * x * x - 4.39 * x ** 4);
       for (let i = 0; i <= 40; i++) { const x = i / 40; pts.push(new THREE.Vector2(x * R * k, h(x) * k)); }
       for (let i = 40; i >= 0; i--) { const x = i / 40; pts.push(new THREE.Vector2(x * R * k, -h(x) * k)); }
-      const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), std(0xc8423c, { side: THREE.DoubleSide, roughness: 0.4, emissive: 0x2a0806 }));
+      const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 96), new THREE.MeshPhysicalMaterial({ color: 0xa0141a, side: THREE.DoubleSide, roughness: 0.42, clearcoat: 0.35, emissive: 0x2a0204, envMap: envTex, envMapIntensity: 0.35, transparent: true }));
       m.rotation.x = 0.35;
       const g = new THREE.Group(); g.add(m);
       g.userData.tick = t => { m.rotation.x = 0.35 + 0.35 * Math.sin(t * 0.27); g.rotation.y = t * 0.18; };
       return g;
     },
     ant() {
-      // Length 1 along x: gaster, petiole, thorax, head. The legs walk in a tripod gait.
-      const g = new THREE.Group(), mat = std(0x2a2522, { roughness: 0.35, metalness: 0.2 });
-      const part = (sx, sy, sz, x, y) => { const m = new THREE.Mesh(smallSphere, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, 0); g.add(m); };
-      part(0.17, 0.12, 0.12, -0.32, 0.02); part(0.03, 0.04, 0.03, -0.13, 0.04); part(0.13, 0.06, 0.06, 0.0, 0.06); part(0.08, 0.075, 0.075, 0.2, 0.08);
-      const leg = new THREE.CylinderGeometry(0.008, 0.008, 1, 5), legs = [], feelers = [];
-      [-0.06, 0.0, 0.06].forEach((x, i) => [-1, 1].forEach(side => {
-        const m = new THREE.Mesh(leg, mat); m.scale.y = 0.26;
-        m.position.set(x + (i - 1) * 0.05, -0.02, side * 0.1);
-        m.rotation.set(side * 1.0, 0, (i - 1) * 0.5); g.add(m);
-        legs.push({ m, side, rz: (i - 1) * 0.5, ph: ((i + (side > 0 ? 1 : 0)) % 2) * Math.PI });
+      // Length 1 along x: a worker of Lasius niger with glossy chitin. Head with compound eyes, mandibles and elbowed
+      // antennae; the mesosoma carries six jointed legs (femur, tibia, tarsus) that walk in a tripod gait; then the
+      // petiole node and the gaster, with its segment seams.
+      const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+      const phys = (color, rough, coat, env) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0.05, clearcoat: coat, clearcoatRoughness: 0.3, envMap: envTex, envMapIntensity: env, transparent: true });
+      const chitin = phys(0x110c0a, 0.38, 1, 0.55), leg = phys(0x241912, 0.5, 0.4, 0.4), eye = phys(0x050505, 0.12, 1, 1.3), seam = phys(0x0c0807, 0.6, 0, 0.2);
+      const ell = (sx, sy, sz, x, y, mat, rz) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), mat || chitin); m.scale.set(sx, sy, sz); m.position.set(x, y, 0); m.rotation.z = rz || 0; body.add(m); return m; };
+      ell(0.15, 0.105, 0.11, -0.19, 0.065, chitin, 0.15); // gaster
+      [-0.13, -0.2, -0.27].forEach((x, k) => { const t = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 8, 48), seam); const r = 0.107 - 0.011 * k * k; t.scale.set(r * 1.04, r, 1); t.rotation.y = Math.PI / 2; t.position.set(x, 0.06 + 0.01 * k, 0); body.add(t); });
+      ell(0.024, 0.042, 0.03, -0.02, 0.085, chitin, -0.2); // petiole scale
+      ell(0.03, 0.022, 0.022, -0.035, 0.06);
+      ell(0.12, 0.05, 0.048, 0.1, 0.085, chitin, 0.12); // mesosoma
+      ell(0.06, 0.05, 0.052, 0.18, 0.1); // pronotum
+      const head = new THREE.Group(); head.position.set(0.33, 0.12, 0); body.add(head);
+      const hm = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), chitin); hm.scale.set(0.1, 0.08, 0.088); head.add(hm);
+      [-1, 1].forEach(side => {
+        const e = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), eye); e.scale.set(0.024, 0.03, 0.014); e.position.set(0.02, 0.018, side * 0.079); head.add(e);
+        const md = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.07, 12), chitin); md.rotation.z = -Math.PI / 2; md.rotation.y = side * 0.45; md.position.set(0.1, -0.03, side * 0.025); head.add(md);
+      });
+      const seg = (len, r0, r1, mat) => { const geo = new THREE.CylinderGeometry(r1, r0, len, 12); geo.translate(0, -len / 2, 0); const m = new THREE.Mesh(geo, mat); const j = new THREE.Mesh(smallSphere, mat); j.scale.setScalar(r1 * 1.15); j.position.y = -len; m.add(j); return m; };
+      const feelers = [-1, 1].map(side => { // scape, then the funiculus bent at the "elbow"
+        const base = new THREE.Group(); base.position.set(0.07, 0.04, side * 0.035); head.add(base);
+        const scape = seg(0.2, 0.008, 0.006, leg); base.add(scape);
+        const elbow = new THREE.Group(); elbow.position.y = -0.2; scape.add(elbow);
+        elbow.add(seg(0.25, 0.006, 0.009, leg));
+        return { base, elbow, side };
+      });
+      const legs = [];
+      [[0.17, 0.6], [0.11, -0.05], [0.05, -0.75]].forEach(([x, swing], i) => [-1, 1].forEach(side => {
+        const hip = new THREE.Group(); hip.position.set(x, 0.06, side * 0.035); body.add(hip);
+        const lf = 0.16 + 0.03 * i, lt = 0.19 + 0.04 * i;
+        const femur = seg(lf, 0.012, 0.009, leg); hip.add(femur);
+        const knee = new THREE.Group(); knee.position.y = -lf; femur.add(knee);
+        const tibia = seg(lt, 0.008, 0.006, leg); knee.add(tibia);
+        const ankle = new THREE.Group(); ankle.position.y = -lt; tibia.add(ankle);
+        ankle.add(seg(0.11, 0.005, 0.003, leg));
+        knee.rotation.x = side * 1.46; ankle.rotation.x = side * -0.9;
+        legs.push({ hip, side, swing, ph: ((i + (side > 0 ? 1 : 0)) % 2) * Math.PI });
       }));
-      [-1, 1].forEach(side => { const m = new THREE.Mesh(leg, mat); m.scale.y = 0.22; m.position.set(0.32, 0.15, side * 0.05); m.rotation.set(side * 0.5, 0, -0.9); g.add(m); feelers.push(m); });
+      body.position.set(-0.07, 0.05, 0);
       g.userData.tick = t => {
-        legs.forEach(l => { const s = Math.sin(t * 9 + l.ph); l.m.rotation.z = l.rz + 0.35 * s; l.m.rotation.x = l.side * (1.0 + 0.15 * Math.max(0, s)); });
-        feelers.forEach((m, i) => { m.rotation.z = -0.9 + 0.18 * Math.sin(t * 3.1 + i * 1.7); });
+        legs.forEach(l => {
+          const c = t * 7 + l.ph, s = Math.sin(c), lift = Math.max(0, Math.cos(c));
+          l.hip.rotation.set(l.side * (-1.75 + 0.18 * lift), 0, l.swing + 0.28 * s);
+        });
+        feelers.forEach((f, i) => { f.base.rotation.set(f.side * -0.7, 0, -2.2 + 0.15 * Math.sin(t * 2.7 + i * 1.9)); f.elbow.rotation.set(0, 0, 1.7 + 0.2 * Math.sin(t * 3.3 + i)); });
+        head.rotation.z = 0.05 * Math.sin(t * 1.3);
+        body.position.y = 0.05 + 0.004 * Math.sin(t * 14);
+        g.rotation.y = 0.75 + 0.3 * Math.sin(t * 0.2); g.rotation.x = 0.12;
       };
+      g.userData.tick(0);
       return g;
     },
     human() {
-      // Height 1 along y. Every few seconds the figure waves.
-      const g = new THREE.Group(), skin = std(0xd9a37a), cloth = std(0x5a78c8), dark = std(0x2c3848);
-      const cyl = (r, l, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 14), mat); m.position.set(x, y, z || 0); g.add(m); return m; };
-      const head = new THREE.Mesh(smallSphere, skin); head.scale.setScalar(0.065); head.position.y = 0.43; g.add(head);
-      const torso = cyl(0.085, 0.32, cloth, 0, 0.19);
-      cyl(0.035, 0.46, dark, -0.045, -0.27); cyl(0.035, 0.46, dark, 0.045, -0.27);
-      const arm = side => {
-        const p = new THREE.Group(); p.position.set(side * 0.12, 0.33, 0);
-        const m = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.33, 14), cloth); m.position.y = -0.165;
-        p.add(m); p.rotation.z = side * 0.12; g.add(p); return p;
-      };
-      arm(-1); const right = arm(1);
-      g.userData.tick = t => {
-        const w = t % 7, lift = w < 2.4 ? Math.sin((Math.PI * w) / 2.4) : 0;
-        right.rotation.z = 0.12 + lift * (2.3 + 0.35 * Math.sin(t * 10));
-        torso.scale.x = torso.scale.z = 1 + 0.015 * Math.sin(t * 1.6);
-        head.rotation.z = 0.08 * lift;
-      };
+      // NASA's astronaut model (NASA 3D Resources), scaled to 1.7 m tall, drifting as if in orbit.
+      // A simple figure stands in until the model has loaded, or if it cannot load.
+      const g = new THREE.Group(), stand = new THREE.Group(), suit = std(0xe8ecf2), visor = std(0xd9a24a, { metalness: 0.6, roughness: 0.25 });
+      const cyl = (r, l, mat, x, y) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 14), mat); m.position.set(x, y, 0); stand.add(m); };
+      const head = new THREE.Mesh(smallSphere, visor); head.scale.setScalar(0.07); head.position.y = 0.42; stand.add(head);
+      cyl(0.09, 0.32, suit, 0, 0.19); cyl(0.04, 0.46, suit, -0.05, -0.27); cyl(0.04, 0.46, suit, 0.05, -0.27);
+      cyl(0.03, 0.34, suit, -0.14, 0.18); cyl(0.03, 0.34, suit, 0.14, 0.18);
+      g.add(stand);
+      loadModel("astronaut.glb", obj => {
+        const box = new THREE.Box3().setFromObject(obj), sz = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+        const s = 1 / sz.y; obj.scale.setScalar(s); obj.position.copy(c).multiplyScalar(-s);
+        obj.traverse(n => { if (n.material) { n.material.envMap = envTex; n.material.envMapIntensity = 0.6; } });
+        stand.visible = false; g.add(obj); adopt("human", obj);
+      });
+      g.userData.tick = t => { g.rotation.y = 0.4 * Math.sin(t * 0.25); g.rotation.z = 0.05 * Math.sin(t * 0.4); g.position.y = 0.015 * Math.sin(t * 0.8); };
       return g;
     },
     whale() {
-      // Length 1 along x: a streamlined body, flippers and flukes that beat up and down.
-      const g = new THREE.Group(), mat = std(0x5f7896, { roughness: 0.55 });
-      const pts = [];
-      for (let i = 0; i <= 40; i++) { const s = i / 40, r = 0.075 * Math.pow(Math.sin(Math.PI * Math.pow(s, 1.4)), 0.85) + 0.004; pts.push(new THREE.Vector2(r, s - 0.5)); }
-      const hull = new THREE.LatheGeometry(pts, 32);
-      const body = new THREE.Mesh(hull, mat); body.rotation.z = -Math.PI / 2; body.scale.set(0.9, 1, 1.05);
-      g.add(body);
-      [-1, 1].forEach(side => { const f = new THREE.Mesh(smallSphere, mat); f.scale.set(0.06, 0.006, 0.02); f.position.set(0.2, -0.04, side * 0.07); f.rotation.y = side * 0.5; f.rotation.x = side * 0.35; g.add(f); });
-      const tail = new THREE.Group(); tail.position.x = -0.47; g.add(tail);
-      [-1, 1].forEach(side => { const f = new THREE.Mesh(smallSphere, mat); f.scale.set(0.045, 0.006, 0.075); f.position.set(-0.03, 0, side * 0.065); f.rotation.y = side * 0.55; tail.add(f); });
-      g.userData.tick = t => { tail.rotation.z = 0.35 * Math.sin(t * 1.6); g.position.y = 0.015 * Math.sin(t * 1.6 - 1); g.rotation.z = 0.04 * Math.sin(t * 1.6 - 0.6); g.rotation.y = 0.25 * Math.sin(t * 0.15); g.rotation.x = 0.25; };
+      // Length 1 along x. A blue whale's long, slender body with a broad flat U-shaped head, throat grooves, a
+      // small dorsal fin far back, slim flippers and wide flukes. Mottled blue-grey skin, painted procedurally.
+      // The body flexes up and down from the tail, as whales swim.
+      const NU = 90, NV = 40, pos = [], uvs = [], idx = [];
+      const prof = s => { // s = 0 at the tail, 1 at the snout. Returns half-width and half-height.
+        const body = Math.pow(Math.sin(Math.PI * Math.pow(s, 1.25)), 0.7);
+        const peduncle = s < 0.25 ? 0.35 + 0.65 * Math.pow(s / 0.25, 1.6) : 1;
+        const w = 0.062 * body * peduncle * (s > 0.75 ? 1 + 0.25 * (s - 0.75) / 0.25 : 1); // the head is wide and flat
+        const hgt = 0.058 * body * peduncle * (s > 0.75 ? 1 - 0.35 * (s - 0.75) / 0.25 : 1);
+        return [w + 0.002, hgt + 0.002];
+      };
+      for (let i = 0; i <= NU; i++) {
+        const s = i / NU, [w, hh] = prof(s);
+        for (let j = 0; j <= NV; j++) {
+          const a = (j / NV) * TAU, c = Math.cos(a), sn = Math.sin(a);
+          const belly = sn < 0 ? 1.12 : 1; // a fuller belly
+          pos.push(s - 0.5, hh * sn * belly, w * c); uvs.push(s, j / NV);
+        }
+      }
+      for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const a = i * (NV + 1) + j, b = a + 1, c = a + NV + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(idx); geo.computeVertexNormals();
+      const base = Float32Array.from(pos);
+      // Skin: mottled blue-grey on top, paler under the throat, with throat grooves along the front half of the belly.
+      const skin = canvasTexture(512, (x, S) => {
+        const img = x.createImageData(S, S);
+        for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
+          const u = px / S, v = py / S, under = Math.max(0, -Math.sin(v * TAU)); // v runs around the body
+          const mot = vnoise(u * 60, v * 14, 3) * 0.6 + vnoise(u * 160, v * 40, 9) * 0.4;
+          let r = 0.2 + 0.1 * mot, gg = 0.27 + 0.11 * mot, b = 0.36 + 0.1 * mot;
+          r += 0.16 * under; gg += 0.15 * under; b += 0.12 * under;
+          if (u > 0.55 && under > 0.25 && Math.sin(v * 520) > 0.55) { r -= 0.12; gg -= 0.12; b -= 0.1; }
+          const k = (py * S + px) * 4; img.data[k] = r * 255; img.data[k + 1] = gg * 255; img.data[k + 2] = b * 255; img.data[k + 3] = 255;
+        }
+        x.putImageData(img, 0, 0);
+      });
+      const mat = std(0xffffff, { map: skin, roughness: 0.5, envMap: envTex, envMapIntensity: 0.25 });
+      const body = new THREE.Mesh(geo, mat);
+      const fin = (shape, depth) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelSegments: 2, curveSegments: 16 });
+      const flukeShape = new THREE.Shape(); // drawn in the x–z plane after rotation
+      flukeShape.moveTo(0, 0); flukeShape.bezierCurveTo(-0.03, 0.04, -0.07, 0.1, -0.06, 0.135);
+      flukeShape.bezierCurveTo(-0.035, 0.11, -0.02, 0.05, -0.012, 0.0);
+      flukeShape.bezierCurveTo(-0.02, -0.05, -0.035, -0.11, -0.06, -0.135);
+      flukeShape.bezierCurveTo(-0.07, -0.1, -0.03, -0.04, 0, 0);
+      const flukes = new THREE.Mesh(fin(flukeShape, 0.004), mat); flukes.rotation.x = Math.PI / 2; flukes.position.set(-0.49, 0.002, 0);
+      const dShape = new THREE.Shape(); dShape.moveTo(0, 0); dShape.quadraticCurveTo(-0.01, 0.012, -0.03, 0.02); dShape.lineTo(-0.035, 0); dShape.lineTo(0, 0);
+      const dorsal = new THREE.Mesh(fin(dShape, 0.002), mat); dorsal.position.set(-0.22, 0.038, -0.001);
+      const flippers = [-1, 1].map(side => {
+        const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(-0.02, side * 0.06, -0.05, side * 0.12); s.lineTo(-0.035, side * 0.11); s.quadraticCurveTo(-0.01, side * 0.05, 0.012, 0); s.lineTo(0, 0);
+        const m = new THREE.Mesh(fin(s, 0.003), mat); m.rotation.set(Math.PI / 2 + side * 0.6, side * 0.3, 0); m.position.set(0.24, -0.03, side * 0.045); return m;
+      });
+      const eyeMat = std(0x0b0d10, { roughness: 0.2 });
+      [-1, 1].forEach(side => { const e = new THREE.Mesh(smallSphere, eyeMat); e.scale.setScalar(0.0045); e.position.set(0.39, -0.012, side * 0.056); body.add(e); });
+      const g = new THREE.Group(), swim = new THREE.Group();
+      swim.add(body, flukes, dorsal, ...flippers); g.add(swim);
+      const p = geo.attributes.position;
+      const bend = s => 0.035 * Math.pow(Math.max(0, 0.6 - s) / 0.6, 2);
+      g.userData.tick = t => {
+        const ph = t * 1.5;
+        for (let i = 0; i <= NU; i++) {
+          const s = i / NU, dy = bend(s) * Math.sin(ph - s * 4);
+          for (let j = 0; j <= NV; j++) { const k = i * (NV + 1) + j; p.setY(k, base[3 * k + 1] + dy); }
+        }
+        p.needsUpdate = true; geo.computeVertexNormals();
+        flukes.position.y = 0.002 + bend(0) * Math.sin(ph); flukes.rotation.y = -0.6 * bend(0) * Math.cos(ph) * 8;
+        swim.position.y = 0.01 * Math.sin(ph - 1.2); swim.rotation.z = 0.02 * Math.sin(ph - 0.8);
+        g.rotation.y = 0.45 + 0.25 * Math.sin(t * 0.15); g.rotation.x = -0.25;
+      };
+      g.userData.tick(0);
       return g;
     },
     moon() {
-      // Grey sphere with illustrative dark maria and bright craters (not a real map).
-      const geo = new THREE.SphereGeometry(0.5, 96, 64), pos = geo.attributes.position, col = [], craters = [];
-      for (let i = 0; i < 60; i++) { const u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u); craters.push([V(s * Math.cos(t), u, s * Math.sin(t)), 0.03 + 0.12 * rand() ** 2, rand() < 0.15]); }
-      const tmp = V(0, 0, 0);
-      for (let i = 0; i < pos.count; i++) {
-        tmp.set(pos.getX(i), pos.getY(i), pos.getZ(i)).normalize();
-        let k = 0.62 + 0.06 * Math.sin(13 * tmp.x + 7 * tmp.y) * Math.sin(11 * tmp.z);
-        if (Math.sin(3.1 * tmp.x + 1.3) * Math.cos(2.7 * tmp.y - 0.8) + 0.6 * Math.sin(2.3 * tmp.z) > 0.55) k -= 0.2; // maria
-        craters.forEach(([c, r, ray]) => { const d = tmp.distanceTo(c) / r; if (d < 1) k += d > 0.8 ? 0.12 : -0.06; else if (ray && d < 2.2) k += 0.04; });
-        col.push(k, k, k * 1.02);
-      }
-      geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      const g = new THREE.Group(); g.add(new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, roughness: 0.95 })));
-      g.userData.tick = t => { g.rotation.y = t * 0.07; };
+      // NASA's CGI Moon Kit: the LRO camera colour map and LOLA laser-altimeter relief.
+      const geo = new THREE.SphereGeometry(0.5, 128, 96);
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex("moon-color.jpg"), bumpMap: tex("moon-bump.jpg"), bumpScale: 0.012, roughness: 1, metalness: 0 }));
+      m.rotation.y = -Math.PI / 2; // near side toward the camera at the start
+      const g = new THREE.Group(); g.add(m);
+      g.userData.tick = t => { g.rotation.y = t * 0.05; };
       return g;
     },
     everest() {
-      // Height 1 along y, a rough pyramid with a snow line, drifting clouds and a plume of snow off the summit.
-      const geo = new THREE.ConeGeometry(0.8, 1, 9, 10);
-      const pos = geo.attributes.position, col = [];
-      for (let i = 0; i < pos.count; i++) {
-        const y = pos.getY(i), top = y > 0.49;
-        if (!top && y > -0.49) { pos.setX(i, pos.getX(i) * (1 + 0.18 * (rand() - 0.5))); pos.setZ(i, pos.getZ(i) * (1 + 0.18 * (rand() - 0.5))); pos.setY(i, y + 0.03 * (rand() - 0.5)); }
-        const snow = y > 0.05 + 0.08 * rand();
-        col.push(...(snow ? [0.93, 0.95, 0.98] : [0.42, 0.38, 0.36]));
+      // Height 1 along y. A ridged-noise massif on a polar grid, with the summit at the centre, rock on steep
+      // faces, snow and ice on gentler slopes above the snow line, cloud drifting below the summit and a plume of
+      // snow streaming off the top. The terrain is illustrative, not a survey of the real mountain.
+      const R = 0.8, NR = 150, NA = 300, pos = [], col = [], idx = [];
+      const ridged = (x, z) => { let s = 0, a = 0.5, f = 3.2; for (let o = 0; o < 6; o++) { const v = 1 - Math.abs(vnoise(x * f + 11, 3.7 * o, z * f - 5) * 2 - 1); s += a * v * v; a *= 0.5; f *= 2.05; } return s; };
+      const peak = (x, z, cx, cz, h, w) => h * Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (w * w));
+      const height = (x, z) => {
+        const r = Math.hypot(x, z) / R, ang = Math.atan2(z, x);
+        const faces = Math.abs(Math.cos(1.5 * (ang + 0.4))); // three faces between three ridges
+        const pyramid = Math.max(0, 1 - r * (1.05 + 0.35 * faces)) ** 1.35;
+        const massif = Math.max(peak(x, z, 0, 0, 0.55, 0.42), peak(x, z, 0.22, 0.18, 0.62, 0.16), peak(x, z, -0.12, 0.3, 0.42, 0.13), peak(x, z, 0.35, -0.2, 0.3, 0.18));
+        const rough = ridged(x, z) * Math.min(1, (1 - r) * 3);
+        const rim = Math.min(1, (1 - r) * 4);
+        return Math.max(0, (Math.max(pyramid, massif) * (0.7 + 0.3 * rough) + 0.22 * rough * rough * (1 - r)) * rim);
+      };
+      for (let i = 0; i <= NR; i++) for (let j = 0; j < NA; j++) {
+        const r = (i / NR) * R, a = (j / NA) * TAU, x = r * Math.cos(a), z = r * Math.sin(a);
+        pos.push(x, height(x, z), z);
+      }
+      let max = 0; for (let k = 1; k < pos.length; k += 3) max = Math.max(max, pos[k]);
+      for (let k = 1; k < pos.length; k += 3) pos[k] = pos[k] / max - 0.5;
+      for (let i = 0; i < NR; i++) for (let j = 0; j < NA; j++) {
+        const a = i * NA + j, b = i * NA + (j + 1) % NA, c = (i + 1) * NA + j, d = (i + 1) * NA + (j + 1) % NA;
+        idx.push(a, c, b, b, c, d);
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+      const nrm = geo.attributes.normal;
+      for (let k = 0; k < pos.length / 3; k++) {
+        const y = pos[3 * k + 1] + 0.5, up = nrm.getY(k), jit = 0.06 * (vnoise(pos[3 * k] * 30, 0, pos[3 * k + 2] * 30) - 0.5);
+        const streak = vnoise(pos[3 * k] * 55, pos[3 * k + 1] * 9, pos[3 * k + 2] * 55); // snow lodged in gullies
+        const snow = Math.min(1, Math.max(0, (y - 0.26 + jit) * 5) * Math.min(1, Math.max(0, (up - 0.05) * 2.2 + (streak - 0.45) * 2.5)) + Math.max(0, (y - 0.85) * 6));
+        const grey = 0.23 + 0.1 * vnoise(pos[3 * k] * 12, 1, pos[3 * k + 2] * 12);
+        const rock = [grey + 0.03, grey + 0.01, grey], low = [0.3, 0.27, 0.22];
+        const base = y < 0.12 ? low.map((v, q) => v + (rock[q] - v) * (y / 0.12)) : rock;
+        col.push(...base.map((v, q) => v + ([0.93, 0.96, 1.0][q] - v) * Math.min(1, snow)));
       }
       geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      geo.computeVertexNormals();
       const g = new THREE.Group();
-      g.add(new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, flatShading: true })));
+      g.add(new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, roughness: 0.92, envMap: envTex, envMapIntensity: 0.25 })));
       const ring = new THREE.Group();
-      for (let k = 0; k < 8; k++) {
-        const s = glow("rgba(255,255,255,0.55)", "rgba(230,236,255,0.18)", 0.3 + 0.15 * rand(), true), a = (k / 8) * TAU + rand() * 0.4;
-        s.position.set(0.74 * Math.cos(a), -0.12 + 0.16 * rand(), 0.74 * Math.sin(a)); ring.add(s);
+      for (let k = 0; k < 14; k++) {
+        const s = glow("rgba(255,255,255,0.5)", "rgba(230,236,255,0.16)", 0.28 + 0.2 * rand(), true), a = (k / 14) * TAU + rand() * 0.4;
+        s.position.set(0.6 * Math.cos(a), -0.2 + 0.18 * rand(), 0.6 * Math.sin(a)); ring.add(s);
       }
       g.add(ring);
-      const N = 160, f0 = [], jy = [], jz = [], pp = new Float32Array(N * 3);
+      const N = 220, f0 = [], jy = [], jz = [], pp = new Float32Array(N * 3);
       for (let i = 0; i < N; i++) { f0.push(rand()); jy.push(gauss()); jz.push(gauss()); }
-      const plume = points(pp, null, 1.4, 0.7); g.add(plume);
+      const plume = points(pp, null, 1.4, 0.65); g.add(plume);
       const ppos = plume.geometry.attributes.position;
       g.userData.tick = t => {
-        ring.rotation.y = t * 0.1;
-        for (let i = 0; i < N; i++) {
-          const f = (f0[i] + t * 0.18) % 1;
-          ppos.setXYZ(i, f * 0.7, 0.48 + f * 0.06 + jy[i] * f * 0.05, jz[i] * f * 0.08);
-        }
-        ppos.needsUpdate = true;
-        plume.material.opacity *= 0.9;
+        ring.rotation.y = t * 0.08;
+        for (let i = 0; i < N; i++) { const f = (f0[i] + t * 0.18) % 1; ppos.setXYZ(i, f * 0.7, 0.49 + f * 0.05 + jy[i] * f * 0.05, jz[i] * f * 0.08); }
+        ppos.needsUpdate = true; plume.material.opacity *= 0.9;
       };
       return g;
     },
     earth() {
-      // Blue sphere with land made from smooth value noise (not a real map), tilted 23.4°, with clouds and air.
-      const geo = new THREE.SphereGeometry(0.5, 96, 64), pos = geo.attributes.position, col = [];
-      const f = (x, y, z) => Math.sin(4.1 * x + 1.7) * Math.cos(3.7 * y - 0.4) + Math.sin(3.3 * z + 2.9 * x + 0.5) * 0.9 + Math.cos(6.1 * y + 5.2 * z) * 0.45 + Math.sin(9.3 * x - 7.1 * z) * 0.25;
-      for (let i = 0; i < pos.count; i++) {
-        const x = pos.getX(i) * 2, y = pos.getY(i) * 2, z = pos.getZ(i) * 2, v = f(x, y, z);
-        if (Math.abs(y) > 0.93 + 0.04 * Math.sin(9 * x + 5 * z)) col.push(0.92, 0.95, 0.98); // ragged polar ice
-        else if (v > 0.55) col.push(0.25 + 0.15 * (v - 0.55), 0.48, 0.24);
-        else col.push(0.12, 0.32, 0.68);
-      }
-      geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      const globe = new THREE.Mesh(geo, std(0xffffff, { vertexColors: true, roughness: 0.75 }));
-      const cp = [];
-      for (let i = 0; i < 4000; i++) {
-        const u = rand() * 2 - 1, t = rand() * TAU, s = Math.sqrt(1 - u * u), x = s * Math.cos(t), y = u, z = s * Math.sin(t);
-        if (Math.sin(5.3 * x + 1) * Math.cos(4.1 * y + 2) + Math.sin(6.7 * z - 3 * x) * 0.8 > 0.5) cp.push(0.515 * x, 0.515 * y, 0.515 * z);
-      }
-      const clouds = points(cp, null, 1.5, 0.6);
-      const air = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, "rgba(0,0,0,0)"], [0.76, "rgba(80,140,255,0)"], [0.81, "rgba(130,180,255,0.8)"], [0.9, "rgba(90,150,255,0.25)"], [1, "rgba(0,0,0,0)"]]),
+      // NASA Blue Marble (day) and Black Marble (night lights) on a sphere tilted 23.4°. The Sun lights it from the
+      // key-light direction; city lights show only on the night side, oceans catch a specular glint, relief comes
+      // from a topography map, and a thin blue atmosphere glows at the limb. Clouds are procedural (not real weather).
+      const g = new THREE.Group();
+      const uniforms = {
+        day: { value: tex("earth-day.jpg") }, night: { value: tex("earth-night.jpg") },
+        water: { value: tex("earth-water.jpg") }, bump: { value: tex("earth-bump.jpg") },
+        sunDir: { value: new THREE.Vector3() }, opacity: { value: 1 }
+      };
+      const mat = new THREE.ShaderMaterial({
+        uniforms, transparent: true,
+        vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+          void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+        fragmentShader: `uniform sampler2D day, night, water, bump; uniform vec3 sunDir; uniform float opacity;
+          varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+          void main(){
+            vec3 N = normalize(vN);
+            vec3 T = normalize(cross(vec3(0.0,1.0,0.0), N) + 1e-5), B = cross(N, T);
+            float e = 1.0/1024.0;
+            float hx = texture2D(bump, vUv + vec2(e,0.0)).r - texture2D(bump, vUv - vec2(e,0.0)).r;
+            float hy = texture2D(bump, vUv + vec2(0.0,e)).r - texture2D(bump, vUv - vec2(0.0,e)).r;
+            vec3 Nb = normalize(N - 2.2*(hx*T + hy*B));
+            float ndl = dot(Nb, sunDir), lit = smoothstep(-0.12, 0.25, dot(N, sunDir));
+            vec3 d = texture2D(day, vUv).rgb, n = texture2D(night, vUv).rgb;
+            float sea = texture2D(water, vUv).r;
+            vec3 V = normalize(cameraPosition - vW), H = normalize(sunDir + V);
+            float spec = pow(max(dot(N, H), 0.0), 60.0) * sea * 0.9 * lit;
+            vec3 col = d * (0.04 + 1.15 * max(ndl, 0.0)) + vec3(1.0,0.93,0.8) * spec;
+            col += n * vec3(1.0,0.82,0.55) * 1.4 * (1.0 - lit);
+            float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+            col += vec3(0.32,0.55,1.0) * rim * (0.25 + 0.9 * lit);
+            gl_FragColor = vec4(col, opacity);
+          }`
+      });
+      const globe = new THREE.Mesh(new THREE.SphereGeometry(0.5, 128, 96), mat);
+      // Procedural clouds: 3D value noise sampled on the sphere so the map wraps without a seam.
+      const clouds = new THREE.Mesh(new THREE.SphereGeometry(0.506, 96, 64),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, alphaMap: noiseMap(512, 256, 5, 0.52, 0.9, 101), transparent: true, depthWrite: false, roughness: 1 }));
+      const air = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, "rgba(0,0,0,0)"], [0.78, "rgba(80,140,255,0)"], [0.805, "rgba(140,190,255,0.75)"], [0.86, "rgba(90,150,255,0.18)"], [1, "rgba(0,0,0,0)"]]),
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
       air.scale.setScalar(1.25);
-      const g = new THREE.Group(); g.add(globe, clouds, air); g.rotation.z = 0.409;
-      g.userData.tick = t => { globe.rotation.y = t * 0.08; clouds.rotation.y = t * 0.11; };
+      const spin = new THREE.Group(); spin.add(globe, clouds); spin.rotation.z = 0.409;
+      g.add(spin, air);
+      const sd = new THREE.Vector3();
+      g.userData.tick = t => { globe.rotation.y = t * 0.06; clouds.rotation.y = t * 0.075; };
+      g.userData.everyFrame = () => { uniforms.sunDir.value.copy(sd.copy(key.position).normalize()); };
       return g;
     },
     sun() {
-      const geo = new THREE.SphereGeometry(0.5, 96, 64), pos = geo.attributes.position, col = [];
-      for (let i = 0; i < pos.count; i++) { // a mottled surface, like granulation
-        const x = pos.getX(i) * 2, y = pos.getY(i) * 2, z = pos.getZ(i) * 2;
-        const k = 0.5 + 0.35 * Math.sin(23 * x) * Math.sin(19 * y + 1) * Math.sin(21 * z + 2) + 0.15 * Math.sin(41 * x + 37 * z) * Math.sin(43 * y);
-        col.push(1, 0.7 + 0.22 * k, 0.3 + 0.3 * k);
-      }
-      geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      const body = new THREE.Mesh(geo, basic(0xffffff, { vertexColors: true }));
-      const corona = glow("rgba(255,220,140,0.9)", "rgba(255,160,60,0.35)", 1.9);
-      const outer = glow("rgba(255,200,120,0.35)", "rgba(255,140,60,0.08)", 3.6);
+      // A shader Sun: boiling granulation from 3D noise, a few sunspots, and limb darkening
+      // I(μ) = 1 − 0.6(1 − μ), the standard linear law for visible light. Corona glow is added on top.
+      const uniforms = { time: { value: 0 }, opacity: { value: 1 } };
+      const mat = new THREE.ShaderMaterial({
+        uniforms, transparent: true,
+        vertexShader: `varying vec3 vP; varying vec3 vN; varying vec3 vW;
+          void main(){ vP = position * 2.0; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+        fragmentShader: `uniform float time, opacity; varying vec3 vP; varying vec3 vN; varying vec3 vW;
+          float h(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
+          float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+            return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x), mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x), f.y),
+                       mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x), mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x), f.y), f.z); }
+          float fbm(vec3 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ s += a * n3(p); p *= 2.03; a *= 0.5; } return s; }
+          void main(){
+            vec3 p = normalize(vP);
+            float gran = fbm(p * 26.0 + vec3(0.0, time * 0.15, time * 0.1));
+            float cells = 1.0 - abs(fbm(p * 60.0 - time * 0.2) * 2.0 - 1.0);
+            float spots = smoothstep(0.66, 0.74, fbm(p * 3.2 + 7.0)) * smoothstep(0.55, 0.2, abs(p.y));
+            float mu = max(dot(normalize(vN), normalize(cameraPosition - vW)), 0.0);
+            float limb = 1.0 - 0.6 * (1.0 - mu);
+            float b = (0.7 + 0.25 * gran + 0.15 * cells) * limb * (1.0 - 0.75 * spots);
+            vec3 col = mix(vec3(0.85,0.25,0.02), vec3(1.0,0.78,0.38), smoothstep(0.35, 0.8, b));
+            col = mix(col, vec3(1.0,0.97,0.86), smoothstep(0.82, 1.05, b));
+            gl_FragColor = vec4(col * (0.5 + 0.75 * b), opacity);
+          }`
+      });
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 96, 64), mat);
+      const corona = glow("rgba(255,214,140,0.85)", "rgba(255,150,50,0.3)", 1.9);
+      const outer = glow("rgba(255,200,120,0.32)", "rgba(255,140,60,0.07)", 3.6);
       const g = new THREE.Group(); g.add(body, corona, outer);
       g.userData.tick = t => {
-        body.rotation.y = t * 0.06;
+        uniforms.time.value = t;
         corona.scale.setScalar(1.9 * (1 + 0.03 * Math.sin(t * 1.4)));
         outer.material.opacity *= 0.75 + 0.25 * Math.sin(t * 0.9);
       };
@@ -1192,7 +1428,8 @@
       o.group.visible = a > 0.003;
       if (o.group.visible) {
         o.group.scale.setScalar((o.size / width) * vu);
-        o.mats.forEach(([m, base]) => { m.opacity = base * a; m.depthWrite = a > 0.98 && base >= 1 && !soft(m); });
+        o.mats.forEach(([m, base]) => { m.opacity = base * a; m.depthWrite = a > 0.98 && base >= 1 && !soft(m); if (m.uniforms && m.uniforms.opacity) m.uniforms.opacity.value = m.opacity; });
+        if (o.group.userData.everyFrame) o.group.userData.everyFrame();
       }
       const d = Math.abs(r - FOCUS);
       if (r > -2.2 && r < 0.2 && d < bestD) { bestD = d; best = i; }
