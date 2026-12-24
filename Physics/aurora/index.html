@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aurora &amp; Earth's Magnetic Field in 3D: Lorentz Force, Radiation Belts | Science</title>
+<meta name="description" content="Launch a proton into Earth's magnetic field and watch it spiral, bounce and drift. Then raise a solar storm and see the northern lights move south.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/aurora/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Aurora &amp; Earth's Magnetic Field in 3D: Lorentz Force, Radiation Belts | Science">
+<meta property="og:description" content="Launch a proton into Earth's magnetic field and watch it spiral, bounce and drift. Then raise a solar storm and see the northern lights move south.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/aurora/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/aurora.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Green and red aurora curtains glowing over the night side of Earth, seen from orbit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Aurora &amp; Earth's Magnetic Field in 3D: Lorentz Force, Radiation Belts | Science">
+<meta name="twitter:description" content="Launch a proton into Earth's magnetic field and watch it spiral, bounce and drift. Then raise a solar storm and see the northern lights move south.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/aurora.jpg">
+<meta name="twitter:image:alt" content="Green and red aurora curtains glowing over the night side of Earth, seen from orbit.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/aurora/#module","name":"Aurora & Earth's Magnetic Field in 3D: Lorentz Force, Radiation Belts","description":"Launch a proton into Earth's magnetic field and watch it spiral, bounce and drift. Then raise a solar storm and see the northern lights move south.","url":"https://ruhrbin.site/Science/Physics/aurora/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/aurora.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Aurora","item":"https://ruhrbin.site/Science/Physics/aurora/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of Earth at night with its magnetic field, a trapped particle and the aurora">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Aurora</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="charge">Particle</label>
+    <select id="charge"><option value="1">Proton (positive)</option><option value="-1">Antiproton (negative)</option></select>
+    <label for="energy">Energy: <output id="energy-out"></output></label>
+    <input id="energy" type="range" min="0" max="2.3" step="0.02" value="1.6">
+    <label for="shell">Start height above the equator: <output id="shell-out"></output></label>
+    <input id="shell" type="range" min="1.5" max="5" step="0.05" value="2.6">
+    <label for="pitch">Launch angle to the field: <output id="pitch-out"></output></label>
+    <input id="pitch" type="range" min="2" max="90" step="1" value="38">
+    <label for="slow">Time: <output id="slow-out"></output></label>
+    <input id="slow" type="range" min="-2" max="0.7" step="0.05" value="-0.9">
+    <label for="storm">Solar storm strength, Kp: <output id="storm-out"></output></label>
+    <input id="storm" type="range" min="0" max="9" step="1" value="3">
+    <label class="check"><input type="checkbox" id="lines" checked> Show field lines</label>
+    <div class="row"><button type="button" id="launch">Launch again</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-state" aria-live="polite"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-storm"></p>
+  </aside>
+  <p class="hint">Drag to orbit &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Earth is a giant magnet. Its field is made by liquid iron moving in the outer core, and outside the planet it has almost the same shape as the field of a bar magnet: lines that leave near one pole, arch over the equator and return near the other. This field steers electrically charged particles. Most of the stream of particles from the Sun is turned aside, some particles are trapped for months or years, and some are guided down into the air, where they make it glow. That glow is the <strong>aurora</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li>The proton never follows a straight line. It <strong>circles</strong> a field line, <strong>bounces</strong> between north and south, and slowly <strong>drifts</strong> around the whole planet.</li>
+    <li>Launch it at a small angle to the field and it is lost: it reaches the air before it can turn back.</li>
+    <li>A stronger solar storm pushes the ring of aurora towards the equator.</li>
+  </ul></div>
+
+  <h2>One force explains it</h2>
+  <p>A magnetic field pushes a moving charge sideways, at a right angle both to its motion and to the field:</p>
+  <p class="formula"><strong>F</strong> = <em>q</em> <strong>v</strong> &times; <strong>B</strong></p>
+  <p>A sideways push changes direction but never speed, so the particle runs in circles around the field line while sliding along it: a spiral. The page solves this equation step by step for a real proton in Earth's field, including the effect of relativity. Nothing about the size of the circles is exaggerated. At 40 MeV, a common energy in the inner radiation belt, they really are hundreds of kilometres wide.</p>
+
+  <h2>Why the particle bounces</h2>
+  <p>Near the poles the field lines crowd together and the field gets stronger. As the particle spirals into the stronger field, more and more of its speed goes into circling and less into moving forward, until the forward motion stops and turns around. Physicists call this a <strong>magnetic mirror</strong>. The two mirror points, north and south, hold the particle like a bottle.</p>
+  <p>If the particle starts almost parallel to the field, the mirror point lies inside the atmosphere and the particle hits the air first. All launch angles that end this way form the <strong>loss cone</strong>. The panel shows how wide it is for the height and energy you chose, found by flying test particles.</p>
+
+  <h2>The drift and the radiation belts</h2>
+  <p>The field is weaker further from Earth, so the outer half of each circle is a little wider than the inner half. The circles do not quite close, and the particle creeps sideways around the planet: protons to the west, electrons and antiprotons to the east. Together, trapped particles fill two doughnut-shaped regions, the <strong>Van Allen radiation belts</strong>, discovered with the first American satellite in 1958.</p>
+
+  <h2>What makes the aurora</h2>
+  <p>A common story says that particles from the Sun fall straight in at the poles. The truth is more interesting. The solar wind stretches Earth's field into a long tail on the night side. When stretched field lines in the tail snap and reconnect, they fling <strong>electrons</strong> back towards Earth. The electrons speed up along the field lines and hit the upper air in two rings around the magnetic poles, the <strong>auroral ovals</strong>.</p>
+  <p>The colour tells you which gas was hit, and how high up:</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Colour</th><th scope="col">Made by</th><th scope="col">Wavelength</th><th scope="col">Typical height</th></tr></thead>
+    <tbody>
+      <tr><td>Red</td><td>Oxygen atoms</td><td>630.0 nm</td><td>above about 200 km</td></tr>
+      <tr><td>Green, the most common</td><td>Oxygen atoms</td><td>557.7 nm</td><td>about 100 to 150 km</td></tr>
+      <tr><td>Blue and violet</td><td>Nitrogen molecules that lost an electron</td><td>427.8 nm</td><td>lower edge, near 100 km</td></tr>
+    </tbody>
+  </table></div>
+  <p>Red comes only from high up because an oxygen atom needs almost two minutes to give out red light. Lower down, the air is so crowded that another particle bumps into the atom first and takes the energy away.</p>
+
+  <h2>Storms bring it closer</h2>
+  <p>When the Sun throws a cloud of plasma at Earth, the ovals widen and move towards the equator. The <strong>Kp index</strong>, from 0 to 9, measures how disturbed the field is. On a quiet night the edge of the aurora lies near 66&deg; magnetic latitude, over northern Norway and Alaska. At Kp 9 it reaches about 48&deg;, and people in France or the northern United States can see it, as they did in May 2024.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The field is a <strong>perfect dipole</strong>. The real one is squashed on the day side and stretched into a long tail on the night side, mostly beyond about 6 Earth radii.</li>
+    <li>The bright dots drifting along with your proton are more protons, with random launch angles. Real belts hold many kinds of particle at many energies.</li>
+    <li>Protons are launched towards the west (antiprotons towards the east). For fast particles, the angle at which they are lost depends a little on this direction.</li>
+    <li>The aurora is drawn at its true height, but its folds and flickering are invented, and it is brighter than the eye would see next to city lights.</li>
+    <li>The page does not model the electrons that cause the aurora: their circles are only metres wide, far too small to draw.</li>
+    <li>Earth does not turn, because the particle's motion lasts seconds or minutes. The clouds are from one real day.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>M. Walt, <em>Introduction to Geomagnetically Trapped Radiation</em>, Cambridge University Press (1994), for the motion of trapped particles and the loss cone.</li>
+    <li>NOAA Space Weather Prediction Center, <a href="https://www.swpc.noaa.gov/content/tips-viewing-aurora">Tips on viewing the aurora</a>, for the edge of the aurora at each Kp level.</li>
+    <li>International Geomagnetic Reference Field, 14th generation (2024), for the direction and strength of the dipole: about 9&deg; from the rotation axis and 29.7 &micro;T at the equator.</li>
+    <li>J. A. Van Allen and L. A. Frank, &ldquo;Radiation around the Earth to a radial distance of 107,400 km&rdquo;, <em>Nature</em> 183 (1959).</li>
+    <li>Earth images: NASA Blue Marble and Black Marble; clouds: NOAA. See the <a href="https://github.com/RuHRabin/Science/blob/main/assets/scale/CREDITS.md">image credits</a>.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {};
+  Learn.story([
+    { title: "A magnet the size of a planet", text: "Liquid iron deep inside Earth makes a magnetic field that reaches far into space. The faint blue lines show its direction.", set: { lines: 1, storm: 2, energy: 1.6, shell: 2.6, pitch: 38, slow: -0.9, charge: 1 }, run: () => fly([-2.5, 1.7, 7.5], 0.1) },
+    { title: "Launch a proton", text: "A magnetic field pushes a moving charge sideways. So the proton cannot fly straight. It circles a field line and slides along it, in a spiral.", set: { slow: -1.4, pitch: 40 }, run: () => fly([1.6, 1.1, 4.6], 5) },
+    { title: "The invisible mirror", text: "Near the poles the lines crowd together and the field is stronger. The spiral gets tighter, slows, stops and turns back. The proton is caught between two mirrors.", set: { slow: -0.8 }, run: () => fly([-1, 2.6, 5], 5) },
+    { title: "Around the world", text: "Speed up time, and a third motion appears. The whole spiral drifts around Earth. Countless particles doing this fill the Van Allen radiation belts.", set: { slow: 0.3 }, run: () => fly([0.6, 6.2, 5.2], 6) },
+    { title: "Too steep, and it is lost", text: "Launch almost along the field, and the mirror point lies inside the atmosphere. The proton hits the air instead of turning back. Particles that come down like this are what light up the sky.", set: { slow: -1, pitch: 6 }, run: () => fly([-3, 1.6, 5], 5) },
+    { title: "The northern lights", text: "Electrons guided down along the field strike the air in a ring around the magnetic pole. Green is oxygen at about 100 to 150 kilometres. The red glow higher up is oxygen too.", set: { lines: 0, storm: 5, pitch: 38, slow: 0 }, run: () => fly("low", 7) },
+    { title: "A great storm", text: "When the Sun throws a cloud of plasma at us, the ring grows and moves towards the equator. In May 2024 people saw the aurora from places that wait decades for it.", set: { storm: 9 }, run: () => fly([-2.0, 3.4, -0.9], 7) },
+    { title: "Your turn", text: "Change the energy, the height and the launch angle. Can you find the smallest angle that still keeps the proton trapped?", set: { lines: 1, storm: 3, slow: -0.9 }, run: () => fly([-2.5, 1.7, 7], 5) },
+  ]);
+  Learn.intro({ title: "Lights at the edge of space", line: "Earth's magnetic field steers every charged particle that comes near. Launch one yourself, and see where the northern lights begin." });
+  Learn.quiz([
+    { q: "A magnetic field acts on a moving proton. What changes?", a: ["Its speed", "Its direction", "Both, equally"], right: 1, why: "The force is always sideways to the motion, so it turns the proton without speeding it up or slowing it down." },
+    { q: "Why does the proton turn back near the poles?", a: ["The field gets stronger there", "It bounces off the atmosphere", "It runs out of energy"], right: 0, why: "In a stronger field more of its speed goes into circling, until none is left for moving forward." },
+    { q: "What gives the aurora its common green colour?", a: ["Sunlight reflected by ice", "Nitrogen at 300 km", "Oxygen atoms at about 100 to 150 km"], right: 2, why: "Excited oxygen atoms give out green light at 557.7 nanometres." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  // Lengths are in Earth radii. The magnetic axis is the y axis; the planet itself is tilted under it.
+  const v = SceneKit.view(stage, { camera: [-2.5, 1.7, 7.5], fov: 42, tall: 62, min: 1.12, max: 25, near: 0.01, far: 900, lights: false, drift: 0.02 });
+  const { renderer, scene, camera } = v;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const SUN = new THREE.Vector3(0.80, 0.16, 0.58).normalize();
+  const KM = 1 / 6371;
+  fly = (p, s) => p === "low" ? v.fly([-0.55, 1.115, -0.42], [-0.02, 0.86, 0.10], s) : v.fly(p, [0, 0, 0], s);
+  SceneKit.sky(scene, { bright: 0.8 });
+
+  // ---- Earth
+  const POLE = [80.85, -72.8].map(x => x * Math.PI / 180); // north geomagnetic pole, IGRF-14 for 2025
+  const onGlobe = (lat, lon) => new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), new THREE.MeshBasicMaterial({ color: 0x0a1626 }));
+  earth.quaternion.setFromUnitVectors(onGlobe(...POLE), new THREE.Vector3(0, 1, 0));
+  earth.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.2));
+  scene.add(earth);
+  const load = f => new Promise((ok, no) => new THREE.TextureLoader().load(SceneKit.root + f, t => { t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8; ok(t); }, undefined, no));
+  Promise.all(["scale/earth-day.jpg", "scale/earth-night.jpg", "scale/earth-water.jpg", "solar/earth-clouds.webp"].map(load)).then(([day, night, water, clouds]) => {
+    earth.material = new THREE.ShaderMaterial({
+      uniforms: { day: { value: day }, night: { value: night }, water: { value: water }, clouds: { value: clouds }, sun: { value: SUN } },
+      vertexShader: "varying vec3 w; varying vec2 q; void main() { q = uv; vec4 p = modelMatrix * vec4(position, 1.0); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }",
+      fragmentShader: `varying vec3 w; varying vec2 q; uniform sampler2D day, night, water, clouds; uniform vec3 sun;
+        void main() {
+          vec3 n = normalize(w), e = normalize(cameraPosition - w);
+          float s = dot(n, sun), lit = max(s, 0.0), c = texture2D(clouds, q).r, sea = texture2D(water, q).r;
+          vec3 col = pow(texture2D(day, q).rgb, vec3(2.2)) * lit * 1.3;
+          col += sea * vec3(1.0, 0.9, 0.75) * 0.3 * pow(max(dot(n, normalize(sun + e)), 0.0), 200.0) * smoothstep(0.0, 0.15, s) * (1.0 - c);
+          col = mix(col, vec3(0.93, 0.95, 0.98) * lit, min(1.0, c * 1.08));
+          col *= mix(vec3(1.0, 0.6, 0.38), vec3(1.0), smoothstep(0.0, 0.22, s));
+          float dark = smoothstep(0.03, -0.12, s);
+          vec3 lamps = texture2D(night, q).rgb; // the map also shows moonlit ice in blue: keep only the warm city lights
+          col += pow(max(lamps.r - 0.75 * lamps.b, 0.0) * 2.4, 2.0) * vec3(1.0, 0.72, 0.38) * 1.6 * dark * (1.0 - 0.7 * c);
+          col += (vec3(0.0035, 0.0055, 0.010) + 0.010 * c + 0.012 * pow(texture2D(day, q).rgb, vec3(2.2))) * dark; // faint starlight, so continents can be made out
+          col += vec3(0.16, 0.36, 0.85) * pow(1.0 - max(dot(n, e), 0.0), 2.8) * (0.03 + 0.75 * smoothstep(-0.12, 0.4, s));
+          gl_FragColor = vec4(col, 1.0);
+          #include <tonemapping_fragment>
+          #include <encodings_fragment>
+        }`,
+    });
+  }).catch(() => {});
+  const air = new THREE.Mesh(new THREE.SphereGeometry(1.022, 128, 96), new THREE.ShaderMaterial({
+    side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { sun: { value: SUN } },
+    vertexShader: "varying vec3 w; void main() { vec4 p = modelMatrix * vec4(position, 1.0); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }",
+    fragmentShader: `varying vec3 w; uniform vec3 sun; void main() {
+      vec3 d = normalize(w - cameraPosition), c = cross(cameraPosition, d); float h = (length(c) - 1.0) / 0.022; // height of the line of sight above the ground
+      float a = exp(-max(h, 0.0) * 4.5) * smoothstep(1.0, 0.7, h), s = dot(normalize(w), sun);
+      gl_FragColor = vec4(mix(vec3(0.15, 0.45, 0.30) * 0.12, vec3(0.30, 0.58, 1.0) * 1.1, smoothstep(-0.22, 0.25, s)) * a, 1.0); }`,
+  }));
+  scene.add(air);
+
+  // ---- Field lines: r = L cos²(latitude)
+  const fieldPoint = (L, lat, lon) => { const r = L * Math.cos(lat) ** 2; return new THREE.Vector3(r * Math.cos(lat) * Math.cos(lon), r * Math.sin(lat), -r * Math.cos(lat) * Math.sin(lon)); };
+  const lineMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { time: { value: 0 }, strong: { value: 1 } },
+    vertexShader: "varying float k; varying vec3 n, e; void main() { k = uv.x; vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalMatrix * normal; e = -p.xyz; gl_Position = projectionMatrix * p; }",
+    fragmentShader: "varying float k; varying vec3 n, e; uniform float strong; void main() { float f = pow(max(dot(normalize(n), normalize(e)), 0.0), 1.5); gl_FragColor = vec4(vec3(0.30, 0.55, 1.0), strong * f * (0.16 + 0.5 * pow(abs(k * 2.0 - 1.0), 6.0))); }",
+  });
+  const lines = new THREE.Group();
+  scene.add(lines);
+  function fieldLine(L, lon, mat, thick) {
+    const top = Math.acos(Math.sqrt(1 / L)), pts = [];
+    for (let i = 0; i <= 60; i++) pts.push(fieldPoint(L, -top + 2 * top * i / 60, lon));
+    return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, thick, 6), mat);
+  }
+  [1.7, 2.6, 4, 6.2].forEach((L, j) => { for (let i = 0; i < 10; i++) lines.add(fieldLine(L, (i + j / 2) * Math.PI / 5, lineMat, 0.004 + 0.0022 * L)); });
+
+  // ---- Charged particles: the relativistic Lorentz force, solved with Boris rotations
+  const B0 = 29.7e-6, RE = 6.3712e6, REST = 938.272, QE = 1.602176634e-19, MP = 1.67262192e-27, LIGHT = 299792458, AIRTOP = 1 + 100 * KM;
+  function field(x, y, z, out) { // in tesla; north at the equator
+    const r2 = x * x + y * y + z * z, r = Math.sqrt(r2), k = B0 / (r2 * r), up = 3 * y / r2;
+    out[0] = -k * up * x; out[1] = -k * (up * y - 1); out[2] = -k * up * z;
+    return out;
+  }
+  const b = [0, 0, 0];
+  class Particle {
+    launch(L, lon, pitch, energy, sign) {
+      this.gamma = 1 + energy / REST;
+      this.speed = LIGHT * Math.sqrt(1 - 1 / this.gamma ** 2) / RE; // Earth radii per second
+      this.rate = sign * QE / (this.gamma * MP);                    // turning rate per tesla
+      this.alive = true;
+      const a = pitch * Math.PI / 180, c = Math.cos(lon), s = Math.sin(lon);
+      field(L * c, 0, -L * s, b);
+      const rho = this.speed * Math.sin(a) / Math.abs(this.rate * b[1]); // start on the outer side of the circle, so that its centre is on the field line
+      this.p = [(L + rho) * c, 0, -(L + rho) * s];
+      const west = sign * Math.sin(a) * this.speed; // on that side protons move west
+      this.u = [west * s, Math.cos(a) * this.speed, west * c];
+      return this;
+    }
+    step(dt) { // returns after dt seconds, or when the particle hits the air
+      const { p, u } = this;
+      while (dt > 0 && this.alive) {
+        field(p[0], p[1], p[2], b);
+        const B = Math.hypot(b[0], b[1], b[2]), h = Math.min(dt, 0.12 / (Math.abs(this.rate) * B));
+        p[0] += u[0] * h / 2; p[1] += u[1] * h / 2; p[2] += u[2] * h / 2;
+        field(p[0], p[1], p[2], b);
+        const k = this.rate * h / 2, tx = b[0] * k, ty = b[1] * k, tz = b[2] * k, f = 2 / (1 + tx * tx + ty * ty + tz * tz);
+        const wx = u[0] + u[1] * tz - u[2] * ty, wy = u[1] + u[2] * tx - u[0] * tz, wz = u[2] + u[0] * ty - u[1] * tx;
+        u[0] += f * (wy * tz - wz * ty); u[1] += f * (wz * tx - wx * tz); u[2] += f * (wx * ty - wy * tx);
+        p[0] += u[0] * h / 2; p[1] += u[1] * h / 2; p[2] += u[2] * h / 2;
+        dt -= h;
+        if (this.onstep) this.onstep(p);
+        if (p[0] ** 2 + p[1] ** 2 + p[2] ** 2 < AIRTOP * AIRTOP) this.alive = false;
+      }
+    }
+  }
+  const hero = new Particle(), crowd = [...Array(70)].map(() => new Particle());
+  const path = SceneKit.trail({ points: 5000, width: 0.022, min: 1.6, step: 0.015, from: 0xffb25a, opacity: 1 });
+  scene.add(path.mesh);
+  hero.onstep = p => path.push(p[0], p[1], p[2], 1);
+  function glowSprite(color, size) {
+    const c = document.createElement("canvas"); c.width = c.height = 64;
+    const g = c.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, "#fff"); r.addColorStop(0.22, color); r.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    s.scale.setScalar(size);
+    return s;
+  }
+  const spark = glowSprite("rgba(255,170,80,.9)", 0.3), flash = glowSprite("rgba(120,255,190,.8)", 0.5);
+  flash.visible = false;
+  scene.add(spark, flash);
+  const crowdGeo = new THREE.BufferGeometry(), crowdPos = new Float32Array(crowd.length * 3);
+  crowdGeo.setAttribute("position", new THREE.BufferAttribute(crowdPos, 3));
+  const crowdDots = new THREE.Points(crowdGeo, new THREE.PointsMaterial({ size: 0.055, map: spark.material.map, color: 0xffb070, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  crowdDots.frustumCulled = false;
+  scene.add(crowdDots);
+
+  // ---- Aurora: a soft ring on a shell, and folded curtains between 95 and 330 km
+  const GLSL = `
+    uniform float time, kp; uniform vec3 sun;
+    float h1(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+    float n1(float x) { float i = floor(x), f = fract(x); return mix(h1(i), h1(i + 1.0), f * f * (3.0 - 2.0 * f)); }
+    float night(float az) { vec2 s = normalize(sun.xz); return 0.5 - 0.5 * dot(vec2(cos(az), sin(az)), s); } // 1 at magnetic midnight
+    float ring(float az) { return radians(mix(12.0 + 1.0 * kp, 22.5 + 2.04 * kp, night(az))); }\n`; // ring: distance of the oval from the magnetic pole
+  const auroraU = { time: { value: 0 }, kp: { value: 3 }, sun: { value: SUN }, side: { value: 1 } };
+  const SEG = 1600, ROWS = 6, SHEETS = 5, cp = [], cq = [], ci = [];
+  for (let s = 0; s < SHEETS; s++) for (let i = 0; i <= SEG; i++) for (let j = 0; j <= ROWS; j++) {
+    cp.push(i / SEG * 2 * Math.PI, (j / ROWS) ** 1.5, s);
+    if (i < SEG && j < ROWS) { const a = s * (SEG + 1) * (ROWS + 1) + i * (ROWS + 1) + j, c = a + ROWS + 1; ci.push(a, c, a + 1, c, c + 1, a + 1); }
+  }
+  const curtainGeo = new THREE.BufferGeometry();
+  curtainGeo.setAttribute("position", new THREE.Float32BufferAttribute(cp, 3));
+  curtainGeo.setIndex(ci);
+  const curtains = side => {
+    const m = new THREE.Mesh(curtainGeo, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { ...auroraU, side: { value: side } },
+      vertexShader: `${GLSL} uniform float side; varying vec3 q; varying float on;
+        void main() {
+          float az = position.x, s = position.z, t = time * 0.05; q = position;
+          vec2 c = vec2(cos(az), sin(az));
+          float fold = 0.0, w = 7.0, amp = 0.024;
+          for (int i = 0; i < 3; i++) { fold += amp * sin(w * az + s * 17.0 + side * 2.0 + t * (1.0 + float(i)) * (mod(float(i), 2.0) * 2.0 - 1.0) * 1.7 + 2.5 * sin(3.0 * az + s)); w = floor(w * 2.4); amp *= 0.33; }
+          float colat = ring(az) + (s - 2.0) * 0.021 * (0.7 + 0.1 * kp) + fold * (0.55 + 0.08 * kp);
+          on = smoothstep(0.02, 0.62, night(az)) * (0.30 + 0.70 * smoothstep(0.30, 0.62, n1(az * 5.0 + s * 9.0 + t))) * (0.35 + 0.075 * kp);
+          float r = 1.0 + ${(95 * KM).toFixed(6)} + position.y * ${(235 * KM).toFixed(6)};
+          vec3 p = r * vec3(sin(colat) * c.x, side * cos(colat), sin(colat) * c.y);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }`,
+      fragmentShader: `${GLSL} varying vec3 q; varying float on;
+        void main() {
+          float a = q.x * 260.0 + q.z * 31.0, h = q.y;
+          float rays = 0.25 + 0.75 * n1(a + time * 0.7) * n1(a * 0.31 - time * 0.4) * 1.8;
+          float green = smoothstep(0.0, 0.05, h) * exp(-h * 5.2), red = smoothstep(0.22, 0.62, h) * exp(-(h - 0.4) * 2.4) * 0.16, violet = smoothstep(0.0, 0.02, h) * exp(-h * 26.0) * 0.55;
+          vec3 col = vec3(0.14, 1.0, 0.42) * green + vec3(1.0, 0.10, 0.16) * red * (0.6 + 0.12 * kp) + vec3(0.45, 0.25, 1.0) * violet;
+          gl_FragColor = vec4(col * rays * on * smoothstep(1.0, 0.8, h) * 1.15, 1.0);
+          #include <tonemapping_fragment>
+          #include <encodings_fragment>
+        }`,
+    }));
+    m.frustumCulled = false;
+    return m;
+  };
+  const haze = new THREE.Mesh(new THREE.SphereGeometry(1 + 110 * KM, 160, 120), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: auroraU,
+    vertexShader: "varying vec3 w; void main() { w = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: `${GLSL} varying vec3 w; void main() {
+      vec3 n = normalize(w); float az = atan(n.z, n.x), d = acos(abs(n.y)) - ring(az), width = 0.045 + 0.007 * kp;
+      float a = exp(-d * d / (width * width)) * smoothstep(0.02, 0.6, night(az)) * (0.65 + 0.35 * n1(az * 14.0 + time * 0.1));
+      gl_FragColor = vec4(vec3(0.05, 0.42, 0.20) * a * (0.16 + 0.05 * kp), 1.0);
+      #include <encodings_fragment>
+    }`,
+  }));
+  scene.add(haze, curtains(1), curtains(-1));
+
+  // ---- Panel
+  const state = { L: 2.6, pitch: 38, energy: 40, sign: 1 };
+  let wait = 0;
+  // Fly a test particle through one full bounce to learn its fate: where it turns back, or that it hits the air.
+  // The textbook formula for this is only exact for small circles, and at these energies the circles are large.
+  const scout = new Particle();
+  function fate(pitch) {
+    let top = 0, crossed = 0, below = false;
+    scout.launch(state.L, 1.2, pitch, state.energy, state.sign);
+    const dt = 0.05 * state.L * 2 / scout.speed;
+    for (let i = 0; i < 400 && scout.alive && crossed < 2; i++) {
+      scout.step(dt / 4);
+      const y = scout.p[1];
+      top = Math.max(top, Math.abs(Math.asin(y / Math.hypot(...scout.p))));
+      if (y < 0 !== below) { crossed++; below = y < 0; }
+    }
+    return scout.alive ? top : null;
+  }
+  const cones = {};
+  function lossCone() { // the smallest launch angle that keeps the particle
+    const key = [state.L, state.energy, state.sign].join();
+    if (cones[key] === undefined) { let lo = 0, hi = 60; for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; fate(m) === null ? lo = m : hi = m; } cones[key] = hi; }
+    return cones[key];
+  }
+  function relaunch() {
+    hero.launch(state.L, 1.2, state.pitch, state.energy, state.sign);
+    path.clear();
+    flash.visible = false;
+    wait = 0;
+    crowd.forEach((c, i) => { c.launch(state.L * (0.94 + 0.12 * Math.random()), Math.random() * 7, Math.min(88, lossCone() + 10 + Math.random() * 55), state.energy, state.sign); c.step(i * 0.03); });
+    facts();
+  }
+  function facts() {
+    const m = fate(state.pitch), lost = m === null, r = hero;
+    field(state.L, 0, 0, b);
+    const rho = r.speed * RE * Math.sin(state.pitch * Math.PI / 180) / Math.abs(r.rate * b[1]) / 1000;
+    $("c-state").textContent = lost ? "Lost to the atmosphere" : "Trapped";
+    $("c-data").innerHTML = [
+      ["Speed", `${(100 * r.speed * RE / LIGHT).toFixed(0)}% of light`], ["Circle radius", `${Number(rho.toPrecision(2)).toLocaleString("en")} km`],
+      ["One circle takes", `${(2000 * Math.PI / Math.abs(r.rate * b[1])).toFixed(0)} ms`],
+      ["Turns back at", lost ? "never, it hits the air" : `${(m * 180 / Math.PI).toFixed(0)}° magnetic latitude`],
+      ["Loss cone", `below about ${Math.round(lossCone())}°`],
+    ].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+  }
+  function read(e) {
+    state.energy = 10 ** +$("energy").value; state.L = +$("shell").value; state.pitch = +$("pitch").value; state.sign = +$("charge").value;
+    $("energy-out").textContent = `${Number(state.energy.toPrecision(2))} MeV`;
+    $("shell-out").textContent = `${Math.round((state.L - 1) * 6371 / 100) * 100 >= 0 ? (Math.round((state.L - 1) * 63.71) * 100).toLocaleString("en") : 0} km`;
+    $("pitch-out").textContent = `${state.pitch}°`;
+    if (!e || e.type) relaunch();
+  }
+  ["energy", "shell", "pitch", "charge"].forEach(id => $(id).addEventListener("input", read));
+  $("launch").addEventListener("click", relaunch);
+  function pace() { const k = 10 ** +$("slow").value; $("slow-out").textContent = Math.abs(k - 1) < 0.06 ? "real speed" : k < 1 ? `${Math.round(1 / k)} times slower` : `${k.toFixed(1)} times faster`; return k; }
+  $("slow").addEventListener("input", pace);
+  function storm() {
+    const kp = +$("storm").value, lat = 66.5 - 2.04 * kp;
+    auroraU.kp.value = kp;
+    $("storm-out").textContent = `${kp} (${kp < 4 ? "quiet" : kp < 5 ? "unsettled" : kp < 7 ? "storm" : kp < 9 ? "strong storm" : "extreme storm"})`;
+    $("c-storm").textContent = `At Kp ${kp} the edge of the aurora lies near ${lat.toFixed(0)}° magnetic latitude.`;
+  }
+  $("storm").addEventListener("input", storm);
+  $("lines").addEventListener("input", () => { lines.visible = $("lines").checked; });
+  read(); storm(); pace();
+
+  v.run((dt, time) => {
+    auroraU.time.value = v.calm ? 0 : time;
+    const real = dt * 10 ** +$("slow").value;
+    if (hero.alive) hero.step(real);
+    else if (!wait) { wait = 1; flash.position.set(...hero.p); flash.visible = true; }
+    if (wait) { wait += dt; flash.material.opacity = Math.max(0, 1 - (wait - 1) / 1.5); if (wait > 3.2) relaunch(); }
+    spark.position.set(...hero.p);
+    spark.visible = hero.alive;
+    path.commit();
+    crowd.forEach((c, i) => {
+      if (!c.alive) c.launch(state.L, Math.random() * 7, Math.min(88, lossCone() + 10 + Math.random() * 55), state.energy, state.sign);
+      c.step(real);
+      crowdPos.set(c.p, i * 3);
+    });
+    crowdGeo.attributes.position.needsUpdate = true;
+    const near = camera.position.length(), thin = Math.min(1, Math.max(0.12, (near - 1.05) / 2.5)); // smaller glows when you are close to the ground
+    spark.scale.setScalar(0.3 * thin);
+    crowdDots.visible = spark.visible && near > 1.6;
+  });
+})();
+</script>
+</body>
+</html>

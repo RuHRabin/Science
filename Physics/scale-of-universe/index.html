@@ -29,17 +29,17 @@
 <link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebApplication","LearningResource"],"@id":"https://ruhrbin.site/Science/Physics/scale-of-universe/#module","name":"The Scale of the Universe","description":"An interactive 3D zoom through 62 powers of ten, from the Planck length (1.616 × 10⁻³⁵ m) to the observable universe (about 8.8 × 10²⁶ m), with a cited size for every object and clear notes on what has been measured.","url":"https://ruhrbin.site/Science/Physics/scale-of-universe/","image":"https://ruhrbin.site/Science/assets/og/scale-of-universe.jpg","applicationCategory":"EducationalApplication","operatingSystem":"Any web browser with WebGL","isAccessibleForFree":true,"inLanguage":"en","learningResourceType":"Interactive simulation","audience":{"@type":"EducationalAudience","educationalRole":["student","teacher"]},"about":[{"@type":"Thing","name":"Orders of magnitude (length)"},{"@type":"Thing","name":"Planck length"},{"@type":"Thing","name":"Observable universe"}],"keywords":"scale of the universe, powers of ten, orders of magnitude, Planck length, size of a proton, size of an atom, light-year, observable universe, comoving distance","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/RuHRabin/Science","author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"}},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","jobTitle":"Python & Web Developer, AI Builder","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many powers of ten separate the Planck length from the observable universe?","acceptedAnswer":{"@type":"Answer","text":"About 62. The Planck length is 1.616 × 10⁻³⁵ m (CODATA 2022) and the observable universe is about 8.8 × 10²⁶ m across, so the ratio is about 5 × 10⁶¹."}},{"@type":"Question","name":"Is the Planck length the smallest possible length, or a pixel of space?","acceptedAnswer":{"@type":"Answer","text":"No experiment shows that. The Planck length is a length built from the constants G, ħ and c. It marks roughly where physicists expect quantum effects of gravity to matter, but nothing smaller than about 10⁻¹⁸ m has ever been probed, so whether space has a smallest size is an open question."}},{"@type":"Question","name":"Why is the observable universe 93 billion light-years across if it is only 13.8 billion years old?","acceptedAnswer":{"@type":"Answer","text":"Because space kept expanding while the light was travelling. The matter that sent us the oldest light we can see is now about 46 billion light-years away. This present-day distance is called the comoving distance."}}]}]}</script>
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
 <style>
-  :root {
+  .stage {
     --bg: #0b1018; --panel: rgba(14, 20, 30, 0.82); --ink: #e6ebf1; --mute: #93a1b3;
     --rule: #2c3848; --accent: #8ba6ee; --lb: min(11vh, 76px);
   }
-  * { box-sizing: border-box; }
-  html { color-scheme: dark; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .stage { position: relative; height: 88svh; min-height: 460px; overflow: hidden; background: #05070d; }
+  .stage { position: relative; height: 92svh; min-height: 460px; overflow: hidden; background: #05070d; }
   .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   .vignette { position: absolute; inset: 0; pointer-events: none;
               background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(0, 0, 0, .6) 100%); }
@@ -148,9 +148,6 @@
     @keyframes cap-still { 0% { opacity: 1; } 100% { opacity: 0; } }
   }
 
-  .article { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
-  .formula { font-family: Georgia, serif; font-size: 1.1rem; text-align: center; margin: 1rem 0; }
   .tablewrap { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; font-size: .88rem; }
   th, td { text-align: left; vertical-align: top; padding: .45rem .5rem; border-bottom: 1px solid var(--rule); }
@@ -168,7 +165,7 @@
 </style>
 <script src="../../assets/embed.js" defer></script>
 </head>
-<body>
+<body data-subject="physics">
 <section class="stage" id="stage" aria-label="3D zoom through the powers of ten, from the Planck length to the observable universe">
   <div class="vignette"></div>
   <div class="lb top"></div>
@@ -325,6 +322,16 @@
   </ul>
   <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
 </main>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+  // The guided story moves the controls of this page. See assets/learn.js.
+  Learn.quiz([
+    { q: "One step on the zoom slider means…", a: ["ten metres more", "ten times larger", "twice as large"], right: 1, why: "It is a logarithmic scale. Every step multiplies the size by ten." },
+    { q: "Which one is larger?", a: ["A virus", "A red blood cell", "A water molecule"], right: 1, why: "A red blood cell is about 7 to 8 micrometres wide, about 75 times the size of a coronavirus." },
+    { q: "Has anyone measured something as small as the Planck length?", a: ["Yes, with particle accelerators", "No, not even close"], right: 1, why: "Experiments reach down to about 10⁻¹⁸ metres. The Planck length is still about 17 powers of ten smaller." },
+  ]);
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>

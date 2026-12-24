@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mandelbrot Set Deep Zoom, Julia Sets &amp; a 3D Mandelbulb | Science</title>
+<meta name="description" content="Zoom a quadrillion times into the Mandelbrot set in your browser, see how each point decides its fate, make Julia sets and fly around the 3D Mandelbulb.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/fractals/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Mandelbrot Set Deep Zoom, Julia Sets &amp; a 3D Mandelbulb | Science">
+<meta property="og:description" content="Zoom a quadrillion times into the Mandelbrot set in your browser, see how each point decides its fate, make Julia sets and fly around the 3D Mandelbulb.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/fractals/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/fractals.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deep zoom into the Mandelbrot set: glowing spirals with embossed gold and blue detail.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Mandelbrot Set Deep Zoom, Julia Sets &amp; a 3D Mandelbulb | Science">
+<meta name="twitter:description" content="Zoom a quadrillion times into the Mandelbrot set in your browser, see how each point decides its fate, make Julia sets and fly around the 3D Mandelbulb.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/fractals.jpg">
+<meta name="twitter:image:alt" content="Deep zoom into the Mandelbrot set: glowing spirals with embossed gold and blue detail.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<style>
+  #over { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .card dd { overflow-wrap: anywhere; }
+</style>
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/fractals/#module","name":"Mandelbrot Set Deep Zoom, Julia Sets & a 3D Mandelbulb","description":"Zoom a quadrillion times into the Mandelbrot set in your browser, see how each point decides its fate, make Julia sets and fly around the 3D Mandelbulb.","url":"https://ruhrbin.site/Science/Math/fractals/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/fractals.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Fractals","item":"https://ruhrbin.site/Science/Math/fractals/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="Interactive picture of the Mandelbrot set">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Fractals</h1>
+  </header>
+  <canvas class="keep" id="over" aria-hidden="true"></canvas>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Fractal" id="kind"><button type="button" aria-pressed="true">Mandelbrot</button><button type="button" aria-pressed="false">Julia</button><button type="button" aria-pressed="false">3D bulb</button></div>
+    <div id="for-m">
+      <label for="place">Fly to</label>
+      <select id="place"></select>
+      <label class="check"><input type="checkbox" id="orbit" checked> Show the path of the point I touch</label>
+      <div class="row"><button type="button" id="dive" aria-pressed="false">Dive</button><button type="button" id="home">Whole set</button><button type="button" id="seed">Julia set of this spot</button></div>
+    </div>
+    <div id="for-j" hidden>
+      <label for="cr">Seed <em>c</em>, real part: <output id="cr-out"></output></label>
+      <input id="cr" type="range" min="-2" max="0.6" step="0.0005" value="-0.7885">
+      <label for="ci">Imaginary part: <output id="ci-out"></output></label>
+      <input id="ci" type="range" min="-1.2" max="1.2" step="0.0005" value="0.147">
+      <div class="row"><button type="button" id="morph" aria-pressed="false">Let it change</button><button type="button" id="home2">Whole set</button></div>
+    </div>
+    <div id="for-b" hidden>
+      <label for="power">Power: <output id="power-out"></output></label>
+      <input id="power" type="range" min="2" max="12" step="0.1" value="8">
+    </div>
+    <label for="colour">Colours</label>
+    <select id="colour"><option value="0">Gold and ink</option><option value="1">Ocean</option><option value="2">Ember</option><option value="3">Aurora</option><option value="4">Silver</option></select>
+    <div id="for-2d">
+      <label for="detail">Most steps before giving up: <output id="detail-out"></output></label>
+      <input id="detail" type="range" min="0" max="4" step="0.25" value="1">
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-name"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note" aria-live="polite"></p>
+  </aside>
+  <p class="hint">Drag to move &middot; scroll, pinch or double-click to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>This picture comes from one line of arithmetic. Take a number, square it, add a constant, and repeat:</p>
+  <p class="formula"><em>z</em> &rarr; <em>z</em>&sup2; + <em>c</em></p>
+  <p>Start with <em>z</em> = 0 and pick a value for <em>c</em>. Two things can happen. Either <em>z</em> stays small forever, or it grows without limit. The <strong>Mandelbrot set</strong>, the black shape, is made of all the values of <em>c</em> for which it stays small. That is the complete definition. Everything else you see, every spiral and every seahorse, was already in there.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Colour</strong> shows how many steps it takes until <em>z</em> escapes. Close to the edge, it takes longer.</li>
+    <li><strong>Touch any point</strong> to see the path of <em>z</em>. Inside the set it settles into a loop. Outside it spirals away.</li>
+    <li>Dive anywhere at the edge. You will never reach a smooth line, and you will find <strong>small copies</strong> of the whole set.</li>
+  </ul></div>
+
+  <h2>Numbers that are places</h2>
+  <p>The numbers here are <strong>complex numbers</strong>. Each has two parts, so it is a point on a flat map: the first part says how far left or right, the second how far up or down. Squaring such a number doubles its angle and squares its distance from the centre. Points further than 2 from the centre always escape, so the page can stop counting once <em>z</em> gets that far.</p>
+
+  <h2>Reading the shape</h2>
+  <p>Each round part of the set has its own rhythm. In the big heart-shaped body, <em>z</em> settles on a single value. In the large disc to the left it hops between two values. The bulbs on top and below have a rhythm of three. Touch them and count the corners of the path. The numbers of the bulbs follow a beautiful order: between the bulbs for 2 and 3 the largest is 5, between 3 and 5 it is 8. Those are Fibonacci numbers.</p>
+
+  <h2>Julia sets</h2>
+  <p>Keep <em>c</em> fixed and change the <em>starting</em> point instead, and you get a <strong>Julia set</strong>. There is one for every <em>c</em>. The Mandelbrot set is the map of them all: if <em>c</em> lies inside it, the Julia set is in one piece. If <em>c</em> lies outside, it falls apart into dust. Pick a spot in the Mandelbrot set and press <em>Julia set of this spot</em>.</p>
+
+  <h2>Rough shapes are everywhere</h2>
+  <p>Shapes that show detail at every scale are called <strong>fractals</strong>, a word Benoit Mandelbrot coined in 1975. Coastlines, clouds, lungs, rivers and trees have the same quality over a limited range of sizes. A coastline has no single true length: the shorter your ruler, the longer it gets. The edge of the Mandelbrot set is the extreme case. It is so rough that it has the same dimension as a surface: exactly 2.</p>
+
+  <h2>The 3D bulb</h2>
+  <p>There is no true three-dimensional version of complex numbers, so there is no true 3D Mandelbrot set. The <strong>Mandelbulb</strong>, found by Daniel White and Paul Nylander in 2009, is an inventive substitute. It uses the same rule with &ldquo;multiply the angles and raise the distance to a power&rdquo; in three dimensions. Power 8 gives the famous one.</p>
+
+  <h2>How the deep zoom works</h2>
+  <p>Ordinary computer numbers run out of digits after a zoom of about a hundred thousand on a graphics card. The page follows <strong>one</strong> point with 36 digits, and for every pixel calculates only the tiny difference from it. This trick, called <em>perturbation</em>, lets you go a quadrillion times deep.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>A computer cannot repeat forever. Points that have not escaped after the chosen number of steps are drawn black, even if they would escape later. Raise the limit if fine detail looks blocked in.</li>
+    <li>The colours and the raised, engraved look are decoration. They are based on the number of steps and the estimated distance to the edge.</li>
+    <li>The size comparison supposes that your screen is 30 cm tall.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>B. B. Mandelbrot, <em>The Fractal Geometry of Nature</em> (1982), and &ldquo;How Long Is the Coast of Britain?&rdquo;, <em>Science</em> 156 (1967).</li>
+    <li>A. Douady and J. H. Hubbard, <em>&Eacute;tude dynamique des polyn&ocirc;mes complexes</em> (1984&ndash;85), who proved that the set is in one piece.</li>
+    <li>M. Shishikura, &ldquo;The Hausdorff dimension of the boundary of the Mandelbrot set and Julia sets&rdquo;, <em>Annals of Mathematics</em> 147 (1998).</li>
+    <li>R. L. Devaney, &ldquo;The Mandelbrot Set, the Farey Tree, and the Fibonacci Sequence&rdquo;, <em>American Mathematical Monthly</em> 106 (1999).</li>
+    <li>K. I. Martin, <em>Superfractalthing Maths</em> (2013), for the perturbation method.</li>
+    <li>D. White, <a href="https://www.skytopia.com/project/fractal/mandelbulb.html">The Unravelling of the Real 3D Mandelbulb</a> (2009).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let go = () => {}, show = () => {}, dive = () => {}, view3 = () => {};
+  Learn.story([
+    { title: "One line of arithmetic", text: "Square a number, add a constant, repeat. Points where the result stays small forever are black. That rule, and nothing else, draws this shape.", tab: ["kind", 0], set: { colour: 0, detail: 1, orbit: 1 }, run: () => { dive(false); go(0, 0.1); show(null); } },
+    { title: "A point that stays", text: "Here is a point inside. Follow the line: each step is one round of the rule. It spirals in and settles down. So this point is painted black.", run: () => { go(0, 1); show([-0.35, 0.55]); } },
+    { title: "A point that escapes", text: "Move a little further out, and the path leaps away. The colour tells you how many steps that took.", run: () => show([0.36, 0.42]) },
+    { title: "Rhythms", text: "In the bulb on top, the path visits three places again and again. Every bulb has its own number.", run: () => show([-0.122, 0.745]) },
+    { title: "Now, dive", text: "This edge has no end. Under every spiral there are more spirals. We are heading for one exact point, whose neighbourhood looks the same at every depth.", set: { colour: 0 }, run: () => { show(null); go(3, 0.1, 2.6); dive(true); } },
+    { title: "Still the same rule", text: "Ordinary computer numbers would have run out of digits long ago. Nothing here was drawn by anyone. It has been there as long as arithmetic.", run: () => {} },
+    { title: "One set for every point", text: "Fix the constant and change the start, and each constant gives its own Julia set. Slide the constant, and the whole pattern breathes.", tab: ["kind", 1], set: { cr: -0.7885, ci: 0.147, colour: 1 }, run: () => dive(false) },
+    { title: "Into three dimensions", text: "The Mandelbulb takes the same idea into space. It is not a true 3D Mandelbrot set, because no such thing exists. But it is a wonderful place to visit.", tab: ["kind", 2], set: { power: 8, colour: 2 }, run: () => view3() },
+    { title: "Your turn", text: "Touch points, follow their paths, and dive where you like. Somewhere in there is a tiny copy of the whole set that nobody has ever seen.", tab: ["kind", 0], set: { colour: 0 }, run: () => { go(0, 0.1); show(null); } },
+  ], { end: () => dive(false) });
+  Learn.intro({ title: "Endless detail from one line", line: "Square a number, add another, repeat. Dive a quadrillion times deep into what comes out." });
+  Learn.quiz([
+    { q: "What does it mean when a point is black?", a: ["z stays small, however often you repeat the rule", "z is exactly zero", "The computer made an error"], right: 0, why: "Black points never escape, as far as the page has counted. They form the Mandelbrot set." },
+    { q: "In the big disc on the left of the heart shape, the path of z…", a: ["settles on one value", "hops between two values", "flies away"], right: 1, why: "That disc has period 2. Touch it and you will see the path jump back and forth." },
+    { q: "What do all fractals share?", a: ["They are made of triangles", "They are infinitely large", "They show detail at every scale"], right: 2, why: "Zoom in and they never become smooth, although the whole shape can fit on a page." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const v = SceneKit.view(stage, { camera: [1.75, 1.2, 2.5], fov: 42, tall: 58, min: 1.15, max: 6, lights: false, drift: 0.05 });
+  const { renderer, scene, camera, controls } = v;
+  if (!renderer.capabilities.isWebGL2) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This page needs WebGL 2, which this browser does not offer.</p>');
+    return;
+  }
+  renderer.floor = 0.5;
+
+  // ---- Exact coordinates: whole numbers that count steps of 2^-SHIFT (about 36 digits)
+  const SHIFT = 120n, W = 1024;
+  function big(x) { if (!x) return 0n; const k = 52 - Math.floor(Math.log2(Math.abs(x))); const n = BigInt(Math.round(x * 2 ** k)); return SHIFT >= BigInt(k) ? n << (SHIFT - BigInt(k)) : n >> (BigInt(k) - SHIFT); }
+  function parse(s) { const neg = s[0] === "-", [a, b = ""] = s.replace("-", "").split("."), n = (BigInt(a + b) << SHIFT) / 10n ** BigInt(b.length); return neg ? -n : n; }
+  const num = b => Number(b >> 50n) / 2 ** 70;
+  function digits(b, n) { const neg = b < 0n, x = ((neg ? -b : b) * 10n ** BigInt(n) >> (SHIFT - 1n)) + 1n >> 1n, s = x.toString().padStart(n + 1, "0"); return (neg ? "−" : "") + s.slice(0, -n) + "." + s.slice(-n); }
+  const PLACES = [
+    ["The whole set", "-0.6", "0", 2.7], ["Seahorse valley", "-0.7463", "0.1102", 0.012], ["Elephant valley", "0.2925", "0.0149", 0.026],
+    ["Endless spiral", "-0.7766105925997018565640395025529947493281703", "0.1346089616750281660567372702330578095411875", 1e-7],
+    ["A tiny copy on the needle", "-1.754877666246692760049508896358528691894606617772793143989", "0", 0.05],
+    ["Lightning", "-0.1010963638456221610257854457386225654638054428262534838769", "0.9562865108091415007710960577299774358098333365105291700343", 0.002],
+  ];
+  $("place").innerHTML = PLACES.map((p, i) => `<option value="${i}">${p[0]}</option>`).join("");
+  // Each kind of picture remembers where it was: centre and height of the view.
+  const tall = Math.max(1, 1.15 * stage.clientHeight / stage.clientWidth); // narrow screens need a wider view to fit the whole set
+  const cams = [{ x: parse(PLACES[0][1]), y: 0n, h: 2.7 * tall }, { x: 0n, y: 0n, h: 2.9 * tall }];
+  const DEEP = 2.7e-15;
+  let kind = 0, dirty = true;
+
+  // ---- One orbit in full precision; every pixel is followed as a small difference from it
+  const ROWS = 12, orbitData = new Float32Array(W * ROWS * 4), orbitTex = new THREE.DataTexture(orbitData, W, ROWS, THREE.RGBAFormat, THREE.FloatType);
+  orbitTex.minFilter = orbitTex.magFilter = THREE.NearestFilter;
+  let ref = null;
+  function reference(cam, limit) {
+    const max = Math.min(limit + 2, W * ROWS), julia = kind === 1, cx = julia ? big(+$("cr").value) : cam.x, cy = julia ? big(+$("ci").value) : cam.y;
+    let x = julia ? cam.x : 0n, y = julia ? cam.y : 0n, n = 0;
+    for (; n < max; n++) {
+      const a = num(x), b = num(y);
+      orbitData[n * 4] = a; orbitData[n * 4 + 1] = b;
+      if (a * a + b * b > 1e6) { n++; break; }
+      const xx = x * x >> SHIFT, yy = y * y >> SHIFT;
+      y = (x * y >> (SHIFT - 1n)) + cy; x = xx - yy + cx;
+    }
+    orbitTex.needsUpdate = true;
+    ref = { x: cam.x, y: cam.y, n, limit, c: `${julia ? cx + "," + cy : ""}` };
+  }
+
+  const U = {
+    orbit: { value: orbitTex }, len: { value: 1 }, steps: { value: 400 }, off: { value: new THREE.Vector2() }, high: { value: 2.7 }, view: { value: new THREE.Vector2(1, 1) },
+    jitter: { value: new THREE.Vector2() }, blend: { value: 1 }, julia: { value: 0 }, colour: { value: 0 }, drift: { value: 0 },
+    eye: { value: new THREE.Vector3() }, back: { value: new THREE.Matrix4() }, power: { value: 8 },
+  };
+  const PALETTE = `
+    uniform float colour;
+    vec3 ramp(float t) { // a loop of colours, in linear light
+      vec3 a, b, c, d, e;
+      if (colour < 0.5) { a = vec3(0.004, 0.010, 0.045); b = vec3(0.02, 0.10, 0.36); c = vec3(0.80, 0.86, 0.90); d = vec3(1.0, 0.52, 0.06); e = vec3(0.16, 0.025, 0.01); }
+      else if (colour < 1.5) { a = vec3(0.002, 0.02, 0.05); b = vec3(0.0, 0.15, 0.28); c = vec3(0.10, 0.62, 0.62); d = vec3(0.85, 0.96, 0.86); e = vec3(0.01, 0.09, 0.22); }
+      else if (colour < 2.5) { a = vec3(0.02, 0.003, 0.006); b = vec3(0.32, 0.02, 0.02); c = vec3(0.95, 0.24, 0.03); d = vec3(1.0, 0.80, 0.30); e = vec3(0.16, 0.02, 0.09); }
+      else if (colour < 3.5) { a = vec3(0.004, 0.010, 0.04); b = vec3(0.02, 0.30, 0.24); c = vec3(0.30, 0.95, 0.50); d = vec3(0.45, 0.22, 0.90); e = vec3(0.06, 0.02, 0.20); }
+      else { a = vec3(0.01); b = vec3(0.10, 0.11, 0.13); c = vec3(0.70, 0.72, 0.76); d = vec3(0.95); e = vec3(0.12, 0.12, 0.14); }
+      t = fract(t) * 5.0; float f = fract(t); f = f * f * (3.0 - 2.0 * f);
+      return t < 1.0 ? mix(a, b, f) : t < 2.0 ? mix(b, c, f) : t < 3.0 ? mix(c, d, f) : t < 4.0 ? mix(d, e, f) : mix(e, a, f);
+    }`;
+  const quadVert = "varying vec2 q; void main() { q = position.xy; gl_Position = vec4(position.xy, 0.0, 1.0); }";
+  const flat = new THREE.ShaderMaterial({
+    uniforms: U, depthTest: false, depthWrite: false, transparent: true, vertexShader: quadVert,
+    fragmentShader: `
+      precision highp sampler2D;
+      varying vec2 q; uniform sampler2D orbit; uniform int len, steps; uniform vec2 off, view, jitter; uniform float high, blend, julia, drift;
+      ${PALETTE}
+      vec2 mul(vec2 a, vec2 b) { return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
+      vec2 at(int m) { return texelFetch(orbit, ivec2(m % ${W}, m / ${W}), 0).xy; }
+      void main() {
+        vec2 d = (off + 0.5 * (q + jitter) * vec2(view.x / view.y, 1.0)) * high; // distance from the reference point
+        vec2 first = at(0), dz = julia > 0.5 ? d : vec2(0.0), dc = julia > 0.5 ? vec2(0.0) : d, z = first + dz;
+        float px = high / view.y; vec2 der = julia > 0.5 ? vec2(px, 0.0) : vec2(0.0), one = julia > 0.5 ? vec2(0.0) : vec2(px, 0.0);
+        int m = 0, n = 0; float r2 = 0.0, trap = 1e9;
+        for (int i = 0; i < 20000; i++) {
+          if (i >= steps) break;
+          der = 2.0 * mul(z, der) + one;
+          dz = 2.0 * mul(at(m), dz) + mul(dz, dz) + dc; m++; n++;
+          z = at(m) + dz; r2 = dot(z, z); trap = min(trap, r2);
+          if (r2 > 1e5) break;
+          vec2 e = z - first;
+          if (dot(e, e) < dot(dz, dz) || m >= len - 1) { dz = e; m = 0; } // go back to the start of the reference before precision is lost
+        }
+        vec3 col;
+        if (r2 <= 1e5) { float t = sqrt(trap); col = vec3(0.001, 0.0012, 0.0025) + 0.006 * ramp(0.30 + t * 0.5) * t; }
+        else {
+          float mu = float(n) + 1.0 - log2(0.5 * log(r2) / log(2.0)); // smooth count of steps
+          float dist = sqrt(r2 / max(dot(der, der), 1e-30)) * 0.5 * log(r2); // estimated distance to the edge, in pixels
+          vec2 u = normalize(vec2(dot(z, der), z.y * der.x - z.x * der.y));
+          float light = clamp((dot(u, vec2(-0.62, 0.78)) + 1.35) / 2.35, 0.0, 1.0);
+          col = ramp(0.16 * log2(max(mu, 1.0)) * (1.0 + 0.012 * mu / (1.0 + 0.004 * mu)) + 0.02 + drift);
+          col *= 0.30 + 1.05 * light;
+          col += vec3(1.0, 0.95, 0.85) * 0.35 * pow(light, 14.0);
+          col *= smoothstep(0.0, 1.6, dist);
+        }
+        gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), blend); // averaged on screen values
+      }`,
+  });
+  const bulb = new THREE.ShaderMaterial({
+    uniforms: U, depthTest: false, depthWrite: false, transparent: true, vertexShader: quadVert,
+    fragmentShader: `
+      varying vec2 q; uniform vec2 jitter; uniform vec3 eye; uniform mat4 back; uniform float power, blend;
+      ${PALETTE}
+      vec4 trap;
+      float map(vec3 p) { // estimated distance to the surface
+        vec3 z = p; float r = length(z), dr = 1.0; trap = vec4(abs(z), dot(z, z));
+        for (int i = 0; i < 7; i++) {
+          if (r > 2.0) break;
+          float th = acos(clamp(z.y / r, -1.0, 1.0)) * power, ph = atan(z.z, z.x) * power, rp = pow(r, power - 1.0);
+          dr = rp * power * dr + 1.0;
+          z = rp * r * vec3(sin(th) * cos(ph), cos(th), sin(th) * sin(ph)) + p;
+          r = length(z); trap = min(trap, vec4(abs(z), dot(z, z)));
+        }
+        return 0.5 * log(max(r, 1e-6)) * r / dr;
+      }
+      void main() {
+        vec4 far = back * vec4(q + jitter, 1.0, 1.0); vec3 d = normalize(far.xyz / far.w - eye), col;
+        float b = dot(eye, d), c = dot(eye, eye) - 1.5, h = b * b - c, t = 0.0, near = 1e9; bool hit = false;
+        vec3 back0 = mix(vec3(0.006, 0.008, 0.016), 0.10 * ramp(0.22), 0.5 + 0.5 * d.y) * (1.0 - 0.45 * dot(q, q) * 0.5);
+        if (h > 0.0) {
+          t = max(-b - sqrt(h), 0.0); float end = -b + sqrt(h);
+          for (int i = 0; i < 150; i++) { float s = map(eye + d * t); near = min(near, s / t); if (s < 0.0007 * t) { hit = true; break; } t += s; if (t > end) break; }
+        }
+        col = back0 + ramp(0.5) * 0.10 * exp(-near * 110.0);
+        if (hit) {
+          vec3 p = eye + d * t; float e = 0.0009 * t; vec2 k = vec2(1.0, -1.0);
+          map(p); vec4 tr = trap;
+          vec3 n = normalize(k.xyy * map(p + k.xyy * e) + k.yyx * map(p + k.yyx * e) + k.yxy * map(p + k.yxy * e) + k.xxx * map(p + k.xxx * e));
+          vec3 L = normalize(vec3(-0.6, 0.8, 0.45)); float sh = 1.0, s = 0.01;
+          for (int i = 0; i < 28; i++) { float x = map(p + n * 0.002 + L * s); sh = min(sh, 9.0 * x / s); s += clamp(x, 0.006, 0.08); if (sh < 0.01 || s > 1.6) break; }
+          sh = clamp(sh, 0.0, 1.0);
+          float ao = clamp(0.35 + 1.1 * sqrt(tr.w), 0.0, 1.0) * clamp(map(p + n * 0.05) / 0.05 * 0.8 + 0.25, 0.0, 1.0), dif = max(dot(n, L), 0.0) * sh;
+          vec3 base = mix(ramp(0.36 + 0.55 * tr.w), ramp(0.62), clamp(1.4 * tr.y, 0.0, 1.0)) * 0.9 + 0.04;
+          col = base * (dif * vec3(1.9, 1.75, 1.5) + ao * vec3(0.20, 0.26, 0.38) * (0.7 + 0.5 * n.y) + ao * 0.22 * max(dot(n, normalize(vec3(0.8, 0.1, -0.6))), 0.0));
+          col += vec3(1.0, 0.95, 0.85) * 0.5 * sh * pow(max(dot(n, normalize(L - d)), 0.0), 40.0);
+          col = mix(col, back0, smoothstep(2.0, 6.5, t) * 0.5);
+        }
+        col = col * (2.51 * col + 0.03) / (col * (2.43 * col + 0.59) + 0.14); // film-like highlights
+        gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), blend);
+      }`,
+  });
+  // Pictures are averaged from slightly shifted copies while nothing moves, which removes jagged edges.
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), flat), pass = new THREE.Scene(), eye = new THREE.Camera();
+  quad.frustumCulled = false; pass.add(quad);
+  const sum = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false }), size = new THREE.Vector2(), had = new THREE.Vector2();
+  const copy = new THREE.Mesh(quad.geometry, new THREE.ShaderMaterial({ uniforms: { map: { value: sum.texture } }, depthTest: false, depthWrite: false, vertexShader: "varying vec2 q; void main() { q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: "varying vec2 q; uniform sampler2D map; void main() { gl_FragColor = vec4(texture2D(map, q).rgb, 1.0); }" }));
+  copy.frustumCulled = false; scene.add(copy);
+
+  // ---- Moving around
+  let goal = null, diving = false, morphing = false, touch = null, layer = 0;
+  const cam = () => cams[kind], canvas = renderer.domElement;
+  const limit = () => Math.round((160 + 130 * Math.max(0, Math.log10(2.7 / cam().h)) ** 1.25) * 2 ** (+$("detail").value - 1) * 2);
+  function shift(dx, dy) { cam().x += big(dx); cam().y += big(dy); dirty = true; }
+  function zoomAt(k, sx, sy) { // sx, sy: position in view heights from the centre
+    const c = cam(), h = Math.max(kind ? 2e-5 : DEEP, Math.min(5 * tall, c.h * k)); shift(sx * (c.h - h), sy * (c.h - h)); c.h = h; dirty = true; }
+  const spot = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left - r.width / 2) / r.height, -(e.clientY - r.top - r.height / 2) / r.height]; };
+  const fingers = new Map(); let spread = 0, moved = 0;
+  const stop = () => { goal = null; if (diving) dive(false); };
+  canvas.addEventListener("pointerdown", e => { if (kind === 2) return; fingers.set(e.pointerId, spot(e)); canvas.setPointerCapture(e.pointerId); moved = 0; spread = 0; stop(); });
+  canvas.addEventListener("pointermove", e => {
+    if (kind === 2) return;
+    const p = spot(e), old = fingers.get(e.pointerId);
+    if (!old) { if (e.pointerType === "mouse" && !stage.classList.contains("telling")) touch = p; return; }
+    fingers.set(e.pointerId, p);
+    const c = cam();
+    if (fingers.size === 1) { moved += Math.hypot(p[0] - old[0], p[1] - old[1]); shift(-(p[0] - old[0]) * c.h, -(p[1] - old[1]) * c.h); touch = p; }
+    else {
+      const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (spread) zoomAt(spread / d, ...mid);
+      shift(-(p[0] - old[0]) / 2 * c.h, -(p[1] - old[1]) / 2 * c.h);
+      spread = d; moved = 1; touch = null;
+    }
+  });
+  const lift = e => { if (fingers.delete(e.pointerId)) { spread = 0; if (moved < 0.01) touch = spot(e); } };
+  canvas.addEventListener("pointerup", lift); canvas.addEventListener("pointercancel", lift);
+  canvas.addEventListener("pointerleave", () => { if (!fingers.size) touch = null; });
+  canvas.addEventListener("wheel", e => { if (kind === 2) return; e.preventDefault(); stop(); zoomAt(Math.exp(Math.max(-0.5, Math.min(0.5, e.deltaY * (e.deltaMode ? 0.05 : 0.0018)))), ...spot(e)); }, { passive: false });
+  canvas.addEventListener("dblclick", e => { if (kind === 2) return; const p = spot(e), c = cam(), h = Math.max(DEEP, c.h / 5); goal = { x: c.x + big(p[0] * c.h), y: c.y + big(p[1] * c.h), h }; });
+  addEventListener("keydown", e => {
+    if (kind === 2 || e.target.closest("input, select, textarea, button, summary, a") || stage.classList.contains("telling") || e.ctrlKey || e.metaKey) return;
+    const s = 0.12 * cam().h, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] }[e.key];
+    if (k) shift(...k); else if (e.key === "+" || e.key === "=") zoomAt(0.75, 0, 0); else if (e.key === "-") zoomAt(1 / 0.75, 0, 0); else return;
+    stop(); e.preventDefault();
+  });
+  go = (i, seconds, h) => { const p = PLACES[i]; $("place").value = i; goal = { x: parse(p[1]), y: parse(p[2]), h: h || p[3] * (i ? 1 : tall), fast: v.calm || seconds < 0.2 }; };
+  let shown = null;
+  show = p => { shown = p; };
+  dive = on => {
+    diving = on; $("dive").setAttribute("aria-pressed", String(on)); $("dive").textContent = on ? "Stop" : "Dive";
+    if (on) goal = null;
+  };
+  view3 = () => v.fly([1.35, 0.85, 1.7], [0, 0, 0], 5);
+
+  // ---- Panel
+  const tabs = [...$("kind").children];
+  function choose(i) {
+    kind = i; ref = null; dirty = true; goal = null; touch = shown = null; dive(false); morphing = false; $("morph").setAttribute("aria-pressed", "false"); $("morph").textContent = "Let it change";
+    tabs.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    [["for-m", 0], ["for-j", 1], ["for-b", 2]].forEach(([id, k]) => { $(id).hidden = k !== i; });
+    $("for-2d").hidden = i === 2;
+    controls.enabled = i === 2; quad.material = i === 2 ? bulb : flat;
+    labels();
+  }
+  function labels() {
+    dirty = true;
+    U.colour.value = +$("colour").value; U.power.value = +$("power").value;
+    $("power-out").textContent = (+$("power").value).toFixed(1);
+    ["cr", "ci"].forEach(k => { $(k + "-out").textContent = (+$(k).value).toFixed(4).replace("-", "−"); });
+  }
+  tabs.forEach((b, i) => b.addEventListener("click", () => choose(i)));
+  ["colour", "power", "cr", "ci", "detail"].forEach(id => $(id).addEventListener("input", labels));
+  $("place").addEventListener("input", () => { dive(false); go(+$("place").value); });
+  $("home").addEventListener("click", () => { dive(false); go(0); });
+  $("home2").addEventListener("click", () => { goal = { x: 0n, y: 0n, h: 2.9 * tall }; });
+  $("dive").addEventListener("click", () => {
+    if (diving) return dive(false);
+    if (cam().h > 0.5) { go(3, 0, 2.7); goal.fast = true; } // from far out, aim at a point worth visiting
+    const g = goal; dive(true); goal = g;
+  });
+  $("seed").addEventListener("click", () => { const c = cams[0], x = num(c.x), y = num(c.y); choose(1); $("cr").value = x; $("ci").value = y; cams[1] = { x: 0n, y: 0n, h: 2.9 * tall }; labels(); });
+  $("morph").addEventListener("click", () => { morphing = !morphing; $("morph").setAttribute("aria-pressed", String(morphing)); $("morph").textContent = morphing ? "Stop" : "Let it change"; });
+
+  const SIZES = [[9e12, "would be as wide as Neptune's orbit"], [3e11, "would be as wide as Earth's orbit"], [1.39e9, "would be as wide as the Sun"], [1.27e7, "would be as wide as Earth"], [1e6, "would be as wide as a large country"], [1e4, "would be as wide as a city"], [100, "would be as wide as a football pitch"], [3, "would fill a room"]];
+  function sizeNote() {
+    const wide = 0.30 * 2.5 / cam().h, hit = SIZES.find(s => wide >= s[0]);
+    if (!hit) return "Drag to move, scroll to zoom, and touch a point to see its path.";
+    const times = wide / hit[0], many = times >= 1.8 ? ` ${times < 10 ? times.toFixed(0) : Number(times.toPrecision(1)).toLocaleString("en")} times` : "";
+    return `At this zoom the whole set ${many ? hit[1].replace("would be", `would be${many}`) : hit[1]}.`;
+  }
+  function facts() {
+    if (kind === 2) { $("c-name").textContent = "Mandelbulb"; $("c-data").innerHTML = `<dt>Power</dt><dd>${(+$("power").value).toFixed(1)}</dd>`; $("c-note").textContent = "A 3D relative of the Mandelbrot set. Drag to fly around it, scroll to come closer."; return; }
+    const c = cam(), zoom = (kind ? 2.9 : 2.7) / c.h, d = Math.max(4, Math.min(20, Math.ceil(-Math.log10(c.h)) + 3));
+    const mag = zoom < 1e6 ? Math.max(1, zoom).toLocaleString("en", { maximumFractionDigits: zoom < 10 ? 1 : 0 }) : `${(zoom / 10 ** Math.floor(Math.log10(zoom))).toFixed(1)} × 10<sup>${Math.floor(Math.log10(zoom))}</sup>`;
+    $("c-name").textContent = kind ? "Julia set" : "Mandelbrot set";
+    $("c-data").innerHTML = [["Zoom", `${mag}×`], ["Real part", digits(c.x, d)], ["Imaginary", digits(c.y, d)], ["Most steps", limit().toLocaleString("en")]].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+    $("detail-out").textContent = limit().toLocaleString("en");
+    if (!path) $("c-note").textContent = kind ? inside(+$("cr").value, +$("ci").value) : sizeNote();
+  }
+  function inside(a, b) { let x = 0, y = 0, n = 0; for (; n < 3000 && x * x + y * y < 4; n++) [x, y] = [x * x - y * y + a, 2 * x * y + b]; return n >= 3000 ? "This seed lies inside the Mandelbrot set, so this Julia set is in one piece." : "This seed lies outside the Mandelbrot set, so this Julia set is dust: separate points, however solid it looks."; }
+
+  // ---- The path of one point, drawn over the picture
+  const over = $("over"), pen = over.getContext("2d"); let path = false;
+  function drawPath() {
+    const w = stage.clientWidth, h = stage.clientHeight, k = Math.min(devicePixelRatio || 1, 2), c = kind < 2 ? cam() : null;
+    if (over.width !== Math.round(w * k) || over.height !== Math.round(h * k)) { over.width = Math.round(w * k); over.height = Math.round(h * k); }
+    pen.setTransform(k, 0, 0, k, 0, 0); pen.clearRect(0, 0, w, h);
+    const p = shown || (touch && c && [num(c.x) + touch[0] * c.h, num(c.y) + touch[1] * c.h]), was = path;
+    path = !!p && kind === 0 && $("orbit").checked && c.h > 0.35;
+    if (!path) { if (was) facts(); return; }
+    const X = x => w / 2 + (x - num(c.x)) / c.h * h, Y = y => h / 2 - (y - num(c.y)) / c.h * h, pts = [[0, 0]];
+    let x = 0, y = 0, n = 0;
+    for (; n < 400 && x * x + y * y <= 4; n++) { [x, y] = [x * x - y * y + p[0], 2 * x * y + p[1]]; if (pts.length < 90) pts.push([x, y]); }
+    const out = x * x + y * y > 4;
+    pen.lineJoin = "round"; pen.lineWidth = 1.4; pen.strokeStyle = "rgba(255,255,255,.75)";
+    pen.beginPath(); pts.forEach((s, i) => i ? pen.lineTo(X(s[0]), Y(s[1])) : pen.moveTo(X(s[0]), Y(s[1]))); pen.stroke();
+    pts.forEach((s, i) => { if (!i) return; pen.beginPath(); pen.arc(X(s[0]), Y(s[1]), Math.max(2, 4.5 - i * 0.05), 0, 7); pen.fillStyle = out ? "#ff9b7a" : "#8ff0c8"; pen.fill(); });
+    pen.beginPath(); pen.arc(X(p[0]), Y(p[1]), 7, 0, 7); pen.lineWidth = 2; pen.strokeStyle = "#ffd166"; pen.stroke();
+    let per = 0;
+    if (!out) { // look for a loop once the path has settled
+      for (let i = 0; i < 20000; i++) [x, y] = [x * x - y * y + p[0], 2 * x * y + p[1]];
+      const x0 = x, y0 = y;
+      for (let i = 1; i <= 60 && !per; i++) { [x, y] = [x * x - y * y + p[0], 2 * x * y + p[1]]; if (Math.hypot(x - x0, y - y0) < 1e-6) per = i; }
+    }
+    const say = out ? `Escapes after ${n} step${n === 1 ? "" : "s"}, so this point is outside.` : per === 1 ? "Settles on one value. Inside the set." : per ? `Settles into a loop of ${per} values. Inside the set.` : "Has not escaped after 20,000 steps.";
+    if ($("c-note").textContent !== say) $("c-note").textContent = say;
+  }
+
+  labels(); choose(0);
+  let ticks = 0, swing = 0;
+  v.run((dt, time) => {
+    if (kind < 2) {
+      const c = cam();
+      if (goal) {
+        if (goal.fast) { c.x = goal.x; c.y = goal.y; c.h = goal.h; goal = null; }
+        else { // move and zoom so that the target stays in view: go wide first if it is far away
+          const far = Math.hypot(num(goal.x - c.x), num(goal.y - c.y)), k = 1 - Math.exp(-dt * 2.4), want = Math.max(goal.h, Math.min(3 * tall, far * 1.6));
+          c.h *= (want / c.h) ** Math.min(1, dt * 2.2);
+          c.x += (goal.x - c.x) * BigInt(Math.round(k * 4096)) >> 12n; c.y += (goal.y - c.y) * BigInt(Math.round(k * 4096)) >> 12n;
+          if (far < 0.002 * goal.h && Math.abs(Math.log(c.h / goal.h)) < 0.004) { c.x = goal.x; c.y = goal.y; c.h = goal.h; goal = null; }
+        }
+        dirty = true;
+      } else if (diving) { c.h = Math.max(DEEP, c.h * Math.exp(-dt * 0.75)); dirty = true; if (c.h <= DEEP) dive(false); }
+      if (morphing && kind === 1) { swing += dt * 0.12; $("cr").value = -0.7 + 0.1 * Math.cos(swing); $("ci").value = 0.27 * Math.sin(swing * 1.31); labels(); }
+    } else dirty = dirty || !camera.position.equals(U.eye.value) || !v.calm;
+    renderer.getDrawingBufferSize(size);
+    if (!size.equals(had)) { had.copy(size); sum.setSize(size.x, size.y); dirty = true; }
+    if (dirty) layer = 0;
+    if (ticks++ % 8 === 0) facts();
+    drawPath();
+  }, () => {
+    if (layer < 12) {
+      U.view.value.copy(size);
+      if (kind < 2) {
+        const c = cam(), n = limit(), key = kind === 1 ? big(+$("cr").value) + "," + big(+$("ci").value) : "";
+        const ox = ref ? num((c.x - ref.x) * 1048576n) / 1048576 / c.h : 9, oy = ref ? num((c.y - ref.y) * 1048576n) / 1048576 / c.h : 9;
+        if (!ref || Math.hypot(ox, oy) > 0.6 || n > ref.limit * 1.25 || ref.c !== key) { reference(c, Math.round(n * 1.25)); U.off.value.set(0, 0); }
+        else U.off.value.set(ox, oy);
+        U.len.value = ref.n; U.steps.value = n; U.high.value = c.h; U.julia.value = kind;
+      } else { U.eye.value.copy(camera.position); U.back.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse); }
+      const j = [(layer * 0.7548777) % 1 - 0.5, (layer * 0.5698403) % 1 - 0.5];
+      U.jitter.value.set(layer ? 2 * j[0] / size.x : 0, layer ? 2 * j[1] / size.y : 0);
+      U.blend.value = 1 / (layer + 1);
+      renderer.autoClear = false;
+      renderer.setRenderTarget(sum); renderer.render(pass, eye); renderer.setRenderTarget(null);
+      renderer.autoClear = true;
+      layer++; dirty = false;
+    }
+    renderer.render(scene, camera);
+  });
+})();
+</script>
+</body>
+</html>

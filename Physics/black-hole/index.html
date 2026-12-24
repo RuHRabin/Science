@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Black Hole Simulation in 3D: Light Bending &amp; Accretion Disk | Science</title>
+<meta name="description" content="Orbit a black hole in your browser. Every pixel follows a real light path through curved spacetime: shadow, photon ring, glowing disk and Doppler beaming.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/black-hole/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Black Hole Simulation in 3D: Light Bending &amp; Accretion Disk | Science">
+<meta property="og:description" content="Orbit a black hole in your browser. Every pixel follows a real light path through curved spacetime: shadow, photon ring, glowing disk and Doppler beaming.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/black-hole/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/black-hole.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A black hole with a glowing accretion disk whose far side is bent up and over the shadow by gravity.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Black Hole Simulation in 3D: Light Bending &amp; Accretion Disk | Science">
+<meta name="twitter:description" content="Orbit a black hole in your browser. Every pixel follows a real light path through curved spacetime: shadow, photon ring, glowing disk and Doppler beaming.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/black-hole.jpg">
+<meta name="twitter:image:alt" content="A black hole with a glowing accretion disk whose far side is bent up and over the shadow by gravity.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/black-hole/#module","name":"Black Hole Simulation in 3D: Light Bending & Accretion Disk","description":"Orbit a black hole in your browser. Every pixel follows a real light path through curved spacetime: shadow, photon ring, glowing disk and Doppler beaming.","url":"https://ruhrbin.site/Science/Physics/black-hole/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/black-hole.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Black Hole","item":"https://ruhrbin.site/Science/Physics/black-hole/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="Ray-traced view of a black hole with a glowing disk in front of the real night sky">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Black Hole</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="mass">Black hole</label>
+    <select id="mass">
+      <option value="0">M87*, first one photographed</option>
+      <option value="1">Sagittarius A*, centre of our galaxy</option>
+      <option value="2">Cygnus X-1, a collapsed star</option>
+      <option value="3">The Sun, if it were crushed</option>
+      <option value="4">Earth, if it were crushed</option>
+    </select>
+    <label for="heat">Disk colour: <output id="heat-out"></output></label>
+    <input id="heat" type="range" min="2500" max="12000" step="100" value="5200">
+    <label for="speed">Time speed: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="0" max="3" step="0.1" value="1">
+    <label class="check"><input type="checkbox" id="bend" checked> Gravity bends light</label>
+    <label class="check"><input type="checkbox" id="shift" checked> Doppler and gravity shifts</label>
+    <label class="check"><input type="checkbox" id="disk" checked> Show the disk</label>
+    <label for="aim">Aim a light ray, <em>b</em>: <output id="aim-out"></output></label>
+    <input id="aim" type="range" min="0" max="7" step="0.01" value="2.7">
+  </details>
+  <aside class="card" id="card" aria-live="off">
+    <h2 id="c-name"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="rays" height="150" role="img" aria-label="Path of one light ray passing the black hole, seen from above"></canvas>
+    <p class="cap" id="ray-text"></p>
+  </aside>
+  <p class="hint">Drag to orbit &middot; scroll or pinch to move closer &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A <strong>black hole</strong> is a region where gravity is so strong that nothing, not even light, can get back out. You cannot see the hole itself. What you see is a disk of hot gas falling towards it, and the way its light is bent on the journey to your eye.</p>
+  <p>The page works backwards. For every pixel it sends a ray of light out from your eye and follows it, step by step, through the curved space around the hole until it meets the disk, escapes to the stars, or falls in. The pixels whose rays fall in form the black <strong>shadow</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The arch over the top</strong> is the far side of the disk. Its light starts upwards and is bent down to you.</li>
+    <li><strong>The thin bright ring</strong> hugging the shadow is light that went part or all of the way around the hole first.</li>
+    <li><strong>One side is brighter</strong> because the gas there is moving towards you at up to half the speed of light.</li>
+  </ul></div>
+
+  <h2>Four distances that matter</h2>
+  <p>Distances are measured in <strong>Schwarzschild radii</strong>, written <em>r</em><sub>s</sub>. This is the size of the point of no return, and it depends only on the mass:</p>
+  <p class="formula"><em>r</em><sub>s</sub> = 2<em>GM</em> / <em>c</em>&sup2; &nbsp; (about 2.95 km for every solar mass)</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Distance from the centre</th><th scope="col">What happens there</th></tr></thead>
+    <tbody>
+      <tr><td>1 <em>r</em><sub>s</sub></td><td><strong>Event horizon.</strong> Inside it, every path leads further in.</td></tr>
+      <tr><td>1.5 <em>r</em><sub>s</sub></td><td><strong>Photon sphere.</strong> Light itself can circle the hole here, but the orbit is unstable, like a ball on top of a hill.</td></tr>
+      <tr><td>2.6 <em>r</em><sub>s</sub></td><td><strong>Edge of the shadow</strong> for someone far away. The exact value is &frac12;&radic;27. Light aimed closer than this is captured.</td></tr>
+      <tr><td>3 <em>r</em><sub>s</sub></td><td><strong>Last stable orbit.</strong> Gas further in cannot keep circling, so it plunges. This is why the disk has a hole in the middle.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Use the slider <em>Aim a light ray</em> to test the third row. Send the ray past at 2.7 and it is thrown around the hole and escapes. At 2.55 it never comes back.</p>
+
+  <h2>Why one side of the disk is brighter</h2>
+  <p>Two effects change the light of the gas. Climbing out of strong gravity costs light energy, so all of it is reddened (<strong>gravitational redshift</strong>). And the gas moves fast: at the inner edge a hovering observer would see it pass at half the speed of light. Light from the approaching side is squeezed to bluer colours and concentrated towards you, while the receding side fades (<strong>Doppler beaming</strong>). Turn <em>Doppler and gravity shifts</em> off to compare. The film <em>Interstellar</em> left this effect out on purpose, because its makers felt the lopsided picture would confuse the audience.</p>
+
+  <h2>We have photographs</h2>
+  <p>In 2019 the Event Horizon Telescope released the first picture of a black hole's shadow, in the galaxy M87. In 2022 came Sagittarius A*, at the centre of our own galaxy. Its bright ring appears about 52 millionths of an arcsecond wide, roughly the size of a doughnut on the Moon seen from Earth. Einstein's theory, using the mass measured from the stars that orbit it, predicts a shadow of about 53.</p>
+
+  <h2>Slow clocks</h2>
+  <p>Time runs slower deep in a gravitational field. The panel shows the rate of a clock hovering where your camera is, compared with one far away. Move closer and watch it drop. At the horizon the rate would reach zero.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>This black hole <strong>does not spin</strong> (Schwarzschild's solution of 1916). Real ones do, which drags space around, flattens one side of the shadow and lets the disk reach further in.</li>
+    <li>The disk is thin and its colours are <strong>shifted into the range we can see</strong>. The inner disk of a hole like Cygnus X-1 is millions of degrees hot and shines mostly in X-rays. The gas around M87* and Sagittarius A* is thicker and more transparent than drawn here.</li>
+    <li>The swirls in the gas are invented, but they turn at the correct speed for each distance. The brightness and temperature of the disk follow the standard thin-disk formula.</li>
+    <li>The brightness of the shifted light is compressed so that both sides stay visible on a screen. The real contrast is stronger.</li>
+    <li>The sky behind is the real one, but the hole is not placed at its true position in it, and the extra blueshift of starlight for a hovering observer is not drawn.</li>
+    <li>For the crushed Sun and Earth, the disk is only there for comparison.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>C. W. Misner, K. S. Thorne and J. A. Wheeler, <em>Gravitation</em> (1973), ch. 25, for light paths and orbits around a black hole.</li>
+    <li>J.-P. Luminet, &ldquo;Image of a spherical black hole with thin accretion disk&rdquo;, <em>Astronomy and Astrophysics</em> 75 (1979), for the first such picture and the shifts of the disk's light.</li>
+    <li>N. I. Shakura and R. A. Sunyaev, &ldquo;Black holes in binary systems. Observational appearance&rdquo;, <em>Astronomy and Astrophysics</em> 24 (1973), for the disk.</li>
+    <li>O. James et al., &ldquo;Gravitational lensing by spinning black holes in astrophysics, and in the movie <em>Interstellar</em>&rdquo;, <em>Classical and Quantum Gravity</em> 32 (2015).</li>
+    <li>Event Horizon Telescope Collaboration, <em>ApJ Letters</em> 875 (2019) for M87* (6.5 billion solar masses) and 930 (2022) for Sagittarius A* (ring 51.8 &plusmn; 2.3 microarcseconds).</li>
+    <li>J. C. A. Miller-Jones et al., <em>Science</em> 371 (2021), for Cygnus X-1 (21.2 solar masses).</li>
+    <li>Stars and Milky Way: see <a href="https://github.com/RuHRabin/Science/blob/main/assets/solar/CREDITS.md">image credits</a>.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {};
+  Learn.story([
+    { title: "The place light cannot leave", text: "This black disc is not an object. It is a shadow: every path of light from here leads into the hole and never comes back.", set: { bend: 1, shift: 1, disk: 1, mass: 0, speed: 1 }, run: () => fly([0, 1.6, 21], 0.1) },
+    { title: "First, imagine gravity did not bend light", text: "Then you would see a flat ring of hot gas with a small dark ball in the middle, a bit like Saturn. The far side would pass behind the ball.", set: { bend: 0, shift: 0 }, run: () => fly([0, 3.2, 19], 4) },
+    { title: "Now switch gravity on", text: "The far side of the ring leaps up. Its light set off upwards, over the hole, and was bent down towards your eye. You are looking over the top and at the back at the same time.", set: { bend: 1 }, run: () => fly([0, 1.7, 17], 5) },
+    { title: "The thin ring of light", text: "Come closer. The fine bright line around the shadow is light that travelled around the hole before it escaped. Closer in, light can even circle the hole, at one and a half times the radius of the horizon.", run: () => fly([2.4, 1.1, 8.5], 6) },
+    { title: "Why one side glows brighter", text: "The gas moves at up to half the speed of light. Where it rushes towards you, its light is bluer and stronger. Where it rushes away, it is redder and dimmer.", set: { shift: 1 }, run: () => fly([-3, 2.2, 13], 5) },
+    { title: "Seen from above", text: "From here the disk is a plain ring again. The gap in the middle is real: closer than three horizon radii, nothing can stay in orbit, so the gas falls in.", run: () => fly([0.5, 17, 5], 6) },
+    { title: "Only the sky", text: "Without the disk, the hole still gives itself away. It works like a lens and pushes the stars behind it aside, into arcs around the shadow.", set: { disk: 0 }, run: () => fly([0, 1, 12], 6) },
+    { title: "Your turn", text: "Drag to orbit, scroll to move closer, and aim a single ray of light in the panel. Can you find the aim where it only just escapes?", set: { disk: 1 }, run: () => fly([1, 1.8, 16], 5) },
+  ]);
+  Learn.intro({ title: "Where light turns back", line: "Orbit a black hole. Every pixel here follows a path of light through curved space, using Einstein's equations." });
+  Learn.quiz([
+    { q: "What is the bright arch above the shadow?", a: ["A second disk, at a right angle to the first", "The far side of the disk, its light bent over the hole", "Gas being thrown out of the hole"], right: 1, why: "There is only one flat disk. Light from behind the hole starts upwards and gravity bends it towards you." },
+    { q: "If the Sun were crushed into a black hole of the same mass, what would happen to Earth's orbit?", a: ["Earth would be sucked in", "Earth would fly away", "Almost nothing"], right: 2, why: "Far away, gravity depends only on the mass. Earth would keep its orbit, in the dark." },
+    { q: "Why is there a gap between the disk and the shadow?", a: ["Closer than 3 horizon radii no orbit is stable", "The gas there is too cold to glow", "Light from there is too fast to see"], right: 0, why: "Inside the last stable orbit gas spirals in so quickly that it hardly has time to shine." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  // Lengths are in units of the Schwarzschild radius, times in Schwarzschild radius / c.
+  const BENDS = "a = -1.5 * h2 * p / (r2 * r2 * sqrt(r2))"; // gives the exact shape of light paths: u'' + u = 1.5 u² with u = 1/r
+  const v = SceneKit.view(stage, { camera: [0, 1.9, 21], fov: 42, tall: 62, min: 2.4, max: 45, lights: false, drift: 0.025 });
+  const { renderer, scene, camera, controls } = v;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.floor = 0.5; // this page works hard on every pixel, so slow devices may go lower
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 1 : 1.5));
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+
+  const U = {
+    eye: { value: new THREE.Vector3() }, back: { value: new THREE.Matrix4() }, time: { value: 0 }, heat: { value: 5200 },
+    bend: { value: 1 }, shift: { value: 1 }, disk: { value: 1 }, sky: { value: null }, glow: { value: null }, hasSky: { value: 0 },
+  };
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: U, depthTest: false, depthWrite: false,
+    vertexShader: "varying vec2 q; void main() { q = position.xy; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+    fragmentShader: `
+      varying vec2 q;
+      uniform vec3 eye; uniform mat4 back; uniform float time, heat, bend, shift, disk, hasSky; uniform sampler2D sky, glow;
+      const float IN = 3.0, OUT = 12.0, PI = 3.14159265;
+      float hash(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+      float noise(vec3 p) {
+        vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
+                   mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+      }
+      // Streaks of gas. Inner gas laps outer gas and would wind the pattern up forever, so two copies take turns.
+      float gas(float r, float a, float seed) {
+        float sum = 0.0, amp = 0.55;
+        vec3 p = vec3(cos(a) * 2.2, sin(a) * 2.2, r * 2.6 + seed);
+        for (int i = 0; i < 4; i++) { sum += amp * noise(p); p = p * vec3(1.9, 1.9, 2.3) + 7.1; amp *= 0.5; }
+        return sum;
+      }
+      vec3 blackbody(float t) { // colour of a glowing body, 1000 to 40000 K, brightest channel near 1
+        t = clamp(t, 1000.0, 40000.0) / 100.0;
+        vec3 c = t <= 66.0 ? vec3(1.0, 0.39008 * log(t) - 0.63184, t <= 19.0 ? 0.0 : 0.54321 * log(t - 10.0) - 1.19625)
+                           : vec3(1.29294 * pow(t - 60.0, -0.13320), 1.12989 * pow(t - 60.0, -0.07551), 1.0);
+        c = clamp(c, 0.0, 1.0);
+        return c * c * (c * 0.305306 + 0.682171) + c * 0.012522; // sRGB to linear light
+      }
+      vec3 stars(vec3 d) {
+        vec2 u = vec2(0.5 + atan(d.z, d.x) / (2.0 * PI), 0.5 + asin(clamp(d.y, -1.0, 1.0)) / PI);
+        if (hasSky < 0.5) return vec3(0.0);
+        vec3 s = texture2DLodEXT(sky, u, 0.0).rgb; float g = texture2DLodEXT(glow, u, 1.0).r;
+        return s * s * 2.2 + vec3(0.62, 0.68, 0.85) * g * g * 0.05;
+      }
+      void main() {
+        vec4 far = back * vec4(q, 1.0, 1.0);
+        vec3 n = normalize(far.xyz / far.w - eye);
+        float r0 = length(eye), f0 = 1.0 - 1.0 / r0;
+        vec3 up = eye / r0, p = eye;
+        // From the direction a hovering observer sees to the direction in Schwarzschild coordinates.
+        float rad = dot(n, up);
+        vec3 vel = bend > 0.5 ? normalize(rad * sqrt(f0) * up + (n - rad * up)) : n;
+        vec3 h = cross(p, vel); float h2 = dot(h, h);
+        float turn = -cross(eye, n).y / sqrt(f0); // the photon's angular momentum about the disk's axis, per unit of energy
+        vec3 col = vec3(0.0); float left = 1.0; bool caught = false;
+        for (int i = 0; i < 190; i++) {
+          float r2 = dot(p, p), r = sqrt(r2);
+          if (r < 1.0) { caught = true; break; }
+          if (r > 60.0 && dot(p, vel) > 0.0) break;
+          float dt = r * mix(0.055, 0.30, smoothstep(3.0, 26.0, r));
+          vec3 a = vec3(0.0);
+          if (bend > 0.5) { ${BENDS}; }
+          vec3 half_ = vel + 0.5 * dt * a, next = p + dt * half_;
+          if (bend > 0.5) { r2 = dot(next, next); vec3 p0 = p; p = next; ${BENDS}; p = p0; }
+          vel = half_ + 0.5 * dt * a;
+          if (disk > 0.5 && p.y * next.y < 0.0) {
+            vec3 x = mix(p, next, p.y / (p.y - next.y)); float d = length(x.xz);
+            if (d > IN && d < OUT) {
+              float w = sqrt(0.5 / (d * d * d)), ang = atan(-x.z, x.x), T = 46.0; // w: Kepler's orbital rate, in time measured far away
+              float t1 = mod(time, T), t2 = mod(time + 0.5 * T, T), k = abs(t1 / T * 2.0 - 1.0);
+              float s = mix(gas(d, ang - w * t1, 3.0 + floor(time / T) * 5.3), gas(d, ang - w * t2, 40.0 + floor(time / T + 0.5) * 5.3), k);
+              float shape = pow(IN * 1.3611 / d, 0.75) * pow(max(1.0 - sqrt(IN / d), 0.0) / 0.14286, 0.25); // thin-disk temperature, 1 at its hottest
+              float g = shift > 0.5 ? sqrt(1.0 - 1.5 / d) / (1.0 - w * turn) / sqrt(f0) : 1.0; // Doppler and gravity together
+              float dens = smoothstep(0.22, 0.75, s) * smoothstep(IN, IN + 0.25, d) * (1.0 - smoothstep(OUT * 0.55, OUT, d));
+              float power = pow(shape, 4.0) * pow(g, 3.0); // the true power is g^4; softened so both sides fit on a screen
+              col += left * blackbody(heat * shape * g) * power * (0.35 + 1.9 * dens * dens) * 1.9 * smoothstep(0.0, 0.35, dens + 0.12);
+              left *= 1.0 - 0.93 * smoothstep(0.02, 0.5, dens + 0.10);
+            }
+          }
+          p = next;
+          if (left < 0.02) break;
+        }
+        if (!caught) col += left * stars(normalize(vel));
+        col += (hash(vec3(gl_FragCoord.xy, 1.0)) - 0.5) / 400.0;
+        gl_FragColor = vec4(max(col, 0.0), 1.0);
+        #include <tonemapping_fragment>
+        #include <encodings_fragment>
+      }`,
+    extensions: { shaderTextureLOD: true },
+  }));
+  screen.frustumCulled = false;
+  scene.add(screen);
+
+  // The real sky: 5,044 stars from a catalogue, drawn onto a map in the coordinates of assets/solar.
+  Promise.all([
+    fetch(SceneKit.root + "solar/stars.bin").then(r => r.arrayBuffer()),
+    new Promise((ok, no) => new THREE.TextureLoader().load(SceneKit.root + "solar/milky-way.webp", ok, undefined, no)),
+  ]).then(([buf, milky]) => {
+    const d = new DataView(buf), c = document.createElement("canvas"), g = c.getContext("2d"), rad = Math.PI / 180, tilt = 23.4393 * rad;
+    c.width = 4096; c.height = 2048;
+    g.fillStyle = "#000"; g.fillRect(0, 0, c.width, c.height);
+    g.globalCompositeOperation = "lighter";
+    for (let i = 0; i + 8 <= buf.byteLength; i += 8) {
+      const ra = d.getInt16(i, true) / 90 * rad, dec = d.getInt16(i + 2, true) / 180 * rad, mag = d.getInt16(i + 4, true) / 100, bv = d.getInt16(i + 6, true) / 1000;
+      const x = Math.cos(dec) * Math.cos(ra), y = Math.cos(dec) * Math.sin(ra), z = Math.sin(dec);
+      const X = x, Y = -y * Math.sin(tilt) + z * Math.cos(tilt), Z = -(y * Math.cos(tilt) + z * Math.sin(tilt)); // to ecliptic, y up
+      const px = (0.5 + Math.atan2(Z, X) / (2 * Math.PI)) * c.width, lat = Math.asin(Y), py = (0.5 - lat / Math.PI) * c.height;
+      const T = 4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62)), warm = Math.max(0, Math.min(1, (T - 3500) / 7500)); // Ballesteros (2012)
+      const power = Math.pow(10, -0.13 * mag), size = 1.2 + 2.6 * Math.max(0, power - 0.35), wide = 1 / Math.max(0.12, Math.cos(lat));
+      const col = `${255 - 70 * warm | 0},${205 + 15 * warm | 0},${165 + 90 * warm | 0}`;
+      for (const at of [px, px - c.width, px + c.width]) {
+        if (at < -30 || at > c.width + 30) continue;
+        g.save(); g.translate(at, py); g.scale(wide, 1);
+        const glow = g.createRadialGradient(0, 0, 0, 0, 0, size * 1.9);
+        glow.addColorStop(0, `rgba(${col},${Math.min(1, 0.35 + power * 0.8)})`); glow.addColorStop(0.35, `rgba(${col},${Math.min(1, power * 0.7)})`); glow.addColorStop(1, `rgba(${col},0)`);
+        g.fillStyle = glow; g.fillRect(-size * 2, -size * 2, size * 4, size * 4);
+        g.restore();
+      }
+    }
+    const map = new THREE.CanvasTexture(c);
+    map.wrapS = milky.wrapS = THREE.RepeatWrapping;
+    map.generateMipmaps = false; map.minFilter = THREE.LinearFilter;
+    U.sky.value = map; U.glow.value = milky; U.hasSky.value = 1;
+  }).catch(() => {}); // without the files the sky stays black
+
+  // ---- Panel
+  const G_SUN = 1.32712440018e20, G_EARTH = 3.986004418e14, C = 299792458, YEAR = 31557600;
+  const HOLES = [
+    { name: "M87*", mass: "6.5 billion Suns", gm: 6.5e9 * G_SUN }, { name: "Sagittarius A*", mass: "4.3 million Suns", gm: 4.30e6 * G_SUN },
+    { name: "Cygnus X-1", mass: "21 Suns", gm: 21.2 * G_SUN }, { name: "The Sun, crushed", mass: "1 Sun", gm: G_SUN }, { name: "Earth, crushed", mass: "1 Earth", gm: G_EARTH },
+  ];
+  const three = x => Number(x.toPrecision(3)).toLocaleString("en");
+  const length = m => m >= 1.495978707e11 ? `${three(m / 1.495978707e11)} AU` : m >= 1e9 ? `${three(m / 1e9)} million km` : m >= 1000 ? `${three(m / 1000)} km` : `${three(m * 1000)} mm`;
+  const span = s => s >= YEAR ? `${three(s / YEAR)} years` : s >= 172800 ? `${three(s / 86400)} days` : s >= 7200 ? `${three(s / 3600)} hours` : s >= 120 ? `${three(s / 60)} min` : s >= 1 ? `${three(s)} s` : s >= 1e-3 ? `${three(s * 1e3)} ms` : s >= 1e-6 ? `${three(s * 1e6)} µs` : `${three(s * 1e9)} ns`;
+  const PACE = 6; // Schwarzschild radii / c per second at speed 1
+  let clock = null;
+  function facts() {
+    const H = HOLES[+$("mass").value], rs = 2 * H.gm / (C * C), speed = +$("speed").value;
+    $("c-name").textContent = H.name;
+    $("heat-out").textContent = `${(+$("heat").value).toLocaleString("en")} K`;
+    $("speed-out").textContent = speed ? `1 s = ${span(PACE * speed * rs / C)}` : "paused";
+    $("c-data").innerHTML = [
+      ["Mass", H.mass], ["Horizon radius", length(rs)], ["Shadow, across", length(rs * Math.sqrt(27))],
+      ["Inner orbit takes", span(2 * Math.PI * Math.sqrt(27 / 0.5) * rs / C)], ["Your distance", '<span id="c-far"></span>'], ["Your clock", '<span id="c-clock"></span>'],
+    ].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+    clock = [$("c-far"), $("c-clock")];
+    U.heat.value = +$("heat").value;
+    U.bend.value = +$("bend").checked; U.shift.value = +$("shift").checked; U.disk.value = +$("disk").checked;
+  }
+  ["mass", "heat", "speed", "bend", "shift", "disk"].forEach(id => $(id).addEventListener("input", facts));
+  facts();
+
+  // One light ray in the plane: integrate u'' = 1.5 u² - u over the angle, starting far away.
+  function ray(b) {
+    const pts = [], dphi = 0.004, far = 60;
+    let u = 1 / far, du = Math.sqrt(Math.max(0, 1 / (b * b) - u * u * (1 - u))), phi = Math.PI - Math.asin(Math.min(1, b / far)); // b is conserved: (du/dφ)² = 1/b² - u²(1 - u)
+    for (let i = 0; i < 12000 && u > 1 / (far + 1) && u < 1; i++) {
+      pts.push([Math.cos(phi) / u, Math.sin(phi) / u]);
+      const f = x => 1.5 * x * x - x, k1 = f(u), k2 = f(u + dphi / 2 * du), k3 = f(u + dphi / 2 * du + dphi * dphi / 4 * k1), k4 = f(u + dphi * du + dphi * dphi / 2 * k2);
+      u += dphi * du + dphi * dphi / 6 * (k1 + k2 + k3);
+      du += dphi / 6 * (k1 + 2 * k2 + 2 * k3 + k4);
+      phi -= dphi;
+    }
+    return { pts, caught: u >= 1, swept: Math.PI - Math.asin(Math.min(1, b / far)) - phi };
+  }
+  function bent(b) { // total bending angle in radians, from the same path continued to infinity
+    const r = ray(b), last = r.pts[r.pts.length - 1], prev = r.pts[r.pts.length - 40];
+    const out = Math.atan2(last[1] - prev[1], last[0] - prev[0]);
+    return { ...r, turns: (r.swept - Math.PI + 2 * Math.asin(b / 60)) , out };
+  }
+  const rays = $("rays"), pen = rays.getContext("2d");
+  function drawRay() {
+    const b = +$("aim").value, w = rays.clientWidth, h = 150, k = Math.min(devicePixelRatio || 1, 2);
+    $("aim-out").innerHTML = `${b.toFixed(2)} r<sub>s</sub>`;
+    const r = b > 0.01 ? bent(b) : { pts: [[60, 0], [1, 0]].map(p => [-p[0], 0]), caught: true };
+    $("ray-text").textContent = r.caught ? "Captured. It crosses the horizon and is gone." : `Escapes, bent by ${three(r.turns * 180 / Math.PI)}°.`;
+    if (!w) return;
+    rays.width = w * k; rays.height = h * k;
+    pen.setTransform(k, 0, 0, k, 0, 0);
+    const z = h / 15, X = x => w / 2 + x * z, Y = y => h / 2 - y * z;
+    const circle = (rad, style, fill) => { pen.beginPath(); pen.arc(X(0), Y(0), rad * z, 0, 7); if (fill) { pen.fillStyle = style; pen.fill(); } else { pen.strokeStyle = style; pen.stroke(); } };
+    pen.lineWidth = 1;
+    pen.setLineDash([3, 4]); circle(1.5, "#f2b45c"); circle(3, "#5d6d83"); pen.setLineDash([]);
+    circle(1, "#000", true); circle(1, "#93a1b3");
+    pen.lineWidth = 2; pen.strokeStyle = r.caught ? "#ff8a7a" : "#ffe9a8"; pen.lineJoin = "round";
+    pen.beginPath(); r.pts.forEach((p, i) => i ? pen.lineTo(X(p[0]), Y(p[1])) : pen.moveTo(X(p[0]), Y(p[1]))); pen.stroke();
+  }
+  $("aim").addEventListener("input", drawRay);
+  new ResizeObserver(drawRay).observe(rays);
+
+  let ticks = 0;
+  v.run(dt => {
+    U.time.value += dt * PACE * +$("speed").value * (v.calm ? 0 : 1);
+    U.eye.value.copy(camera.position);
+    U.back.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
+    if (ticks++ % 10 === 0 && clock) {
+      const r = camera.position.length();
+      clock[0].textContent = `${r.toFixed(1)} horizon radii`;
+      clock[1].textContent = `${(100 * Math.sqrt(1 - 1 / r)).toFixed(1)}% of normal speed`;
+    }
+  });
+})();
+</script>
+</body>
+</html>

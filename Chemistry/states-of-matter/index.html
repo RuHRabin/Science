@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>States of Matter Simulation in 3D: Melting &amp; Boiling Argon Atoms | Science</title>
+<meta name="description" content="Heat 343 argon atoms from crystal to liquid to gas in a real molecular dynamics simulation. Watch melting, evaporation and the speeds of the atoms live.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/states-of-matter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="States of Matter Simulation in 3D: Melting &amp; Boiling Argon Atoms | Science">
+<meta property="og:description" content="Heat 343 argon atoms from crystal to liquid to gas in a real molecular dynamics simulation. Watch melting, evaporation and the speeds of the atoms live.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/states-of-matter/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/states-of-matter.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hundreds of glossy argon atoms in a glass box, a liquid drop at the bottom with single atoms flying above it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="States of Matter Simulation in 3D: Melting &amp; Boiling Argon Atoms | Science">
+<meta name="twitter:description" content="Heat 343 argon atoms from crystal to liquid to gas in a real molecular dynamics simulation. Watch melting, evaporation and the speeds of the atoms live.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/states-of-matter.jpg">
+<meta name="twitter:image:alt" content="Hundreds of glossy argon atoms in a glass box, a liquid drop at the bottom with single atoms flying above it.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/states-of-matter/#module","name":"States of Matter Simulation in 3D: Melting & Boiling Argon Atoms","description":"Heat 343 argon atoms from crystal to liquid to gas in a real molecular dynamics simulation. Watch melting, evaporation and the speeds of the atoms live.","url":"https://ruhrbin.site/Science/Chemistry/states-of-matter/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/states-of-matter.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"States of Matter","item":"https://ruhrbin.site/Science/Chemistry/states-of-matter/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D simulation of argon atoms in a glass box">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>States of Matter</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Start from" id="state">
+      <button type="button" aria-pressed="true">Solid</button><button type="button" aria-pressed="false">Liquid</button><button type="button" aria-pressed="false">Gas</button>
+    </div>
+    <label for="temp">Temperature: <output id="temp-out"></output></label>
+    <input id="temp" type="range" min="10" max="400" step="2" value="40">
+    <label for="pull">Attraction between atoms: <output id="pull-out"></output></label>
+    <input id="pull" type="range" min="0" max="1.5" step="0.1" value="1">
+    <label for="speed">Time speed: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="0" max="12" step="1" value="6">
+    <label class="check"><input type="checkbox" id="heat" checked> Colour by speed</label>
+    <label class="check"><input type="checkbox" id="trace"> Follow one atom</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-state" aria-live="polite"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="plot" height="120" role="img" aria-label="Bar chart of the speeds of the atoms with the curve predicted by theory"></canvas>
+    <p class="cap">Speeds of the atoms. Bars: this simulation. Line: Maxwell's prediction from 1860.</p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Ice, water and steam are the same molecule. So what is the difference between a solid, a liquid and a gas? Only how the particles move. This page puts 343 atoms of <strong>argon</strong>, a gas that makes up almost 1% of the air you breathe, into a tiny box and calculates every push and pull between them. Nothing about melting or boiling is programmed in. It simply happens.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Solid:</strong> the atoms tremble around fixed places in a neat pattern.</li>
+    <li><strong>Liquid:</strong> they still touch, but slide past each other and swap neighbours.</li>
+    <li><strong>Gas:</strong> they fly freely, fill the whole box and only meet when they collide.</li>
+  </ul></div>
+
+  <h2>Temperature is motion</h2>
+  <p>Heat is the disordered motion of particles, and temperature measures the average energy of that motion:</p>
+  <p class="formula">average energy of motion = <span style="font-style:normal">3/2</span> <em>k</em><sub>B</sub><em>T</em></p>
+  <p>But not every atom moves at the same speed. Some are slow, a few are very fast. The chart shows how the speeds are spread. James Clerk Maxwell worked out the curve in 1860 from pure thought, before anyone had proof that atoms exist. Watch the bars dance around his line.</p>
+
+  <h2>The tug of war</h2>
+  <p>Two argon atoms attract each other weakly when they are close and push apart strongly when they are squeezed. This is described well by a formula with just two numbers, the <strong>Lennard-Jones potential</strong>:</p>
+  <p class="formula"><em>V</em>(<em>r</em>) = 4&epsilon; [ (&sigma;/<em>r</em>)<sup>12</sup> &minus; (&sigma;/<em>r</em>)<sup>6</sup> ]</p>
+  <p>Here &sigma; is the size of the atom, 0.34 nanometres, and &epsilon; is the strength of the attraction. The state of matter is decided by a tug of war between this attraction, which wants the atoms together, and their motion, which wants them apart. Turn the attraction down to zero and argon cannot become liquid at any temperature.</p>
+
+  <h2>Melting, boiling and evaporating</h2>
+  <p>In your kitchen, argon would melt at 84 K (&minus;189 &deg;C) and boil at 87 K (&minus;186 &deg;C). In this box, things look slightly different, and for good reasons:</p>
+  <ul>
+    <li>The box is <strong>closed</strong>. Atoms that evaporate stay above the liquid and press on it, so the liquid survives far above 87 K. It fades into gas gradually, and beyond 151 K, argon's <strong>critical temperature</strong>, liquid and gas can no longer be told apart.</li>
+    <li>The crystal is <strong>tiny</strong>. Most of its atoms sit at the surface, where fewer neighbours hold them, so it begins to melt well below 84 K. Real nanoparticles do the same.</li>
+  </ul>
+  <p>Look at the liquid for a while at 100 K. Now and then a fast atom escapes from the surface. That is <strong>evaporation</strong>, and because the fastest atoms leave, the rest are left cooler. It is how sweat cools your skin.</p>
+
+  <h2>Things to try</h2>
+  <ul>
+    <li>Start from <em>Solid</em> and raise the temperature slowly. Watch the corners and edges go first.</li>
+    <li>Start from <em>Gas</em> and drop the temperature to 20 K at once. The atoms freeze where they are, in a jumble. Cool slowly and they find better places. Metalworkers use the same trick, called annealing.</li>
+    <li>Tick <em>Follow one atom</em> in each state and compare the paths.</li>
+  </ul>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>343 atoms is very few. A pinhead holds more than 10<sup>19</sup>. Expect the numbers to jump about.</li>
+    <li>Forces beyond 2.5 atom widths are ignored, and only pairs of atoms act on each other.</li>
+    <li><strong>Gravity is made enormously stronger</strong> than in reality, so that the liquid settles at the bottom of the box. On real atoms in such a small box it has no visible effect.</li>
+    <li>The temperature is held at your chosen value by gently nudging the speeds (a Langevin thermostat), which stands in for the warm walls of a real container.</li>
+    <li>The name of the state in the panel is a judgement from how many neighbours the atoms have and how freely they wander. In such a small sample there is no sharp line.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>A. Rahman, &ldquo;Correlations in the Motion of Atoms in Liquid Argon&rdquo;, <em>Physical Review</em> 136 (1964), the first simulation of this kind, for the size and attraction of argon atoms (0.34 nm and 120 K).</li>
+    <li>D. Frenkel and B. Smit, <em>Understanding Molecular Simulation</em>, 3rd ed. (2023), for the method.</li>
+    <li>J. C. Maxwell, &ldquo;Illustrations of the dynamical theory of gases&rdquo;, <em>Philosophical Magazine</em> 19 (1860).</li>
+    <li>NIST Chemistry WebBook, <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440371&amp;Mask=4">argon phase change data</a>, for the melting, boiling and critical temperatures.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {};
+  Learn.story([
+    { title: "A box of argon", text: "Here are 343 atoms of argon at 40 kelvin, colder than anywhere on Earth. They are locked in a crystal, but look closely: they never stop trembling.", tab: ["state", 0], set: { temp: 40, pull: 1, speed: 6, heat: 1, trace: 0 }, run: () => fly([9, 2.5, 16], 0.1) },
+    { title: "Temperature is motion", text: "Warm them up and they shake harder. Blue atoms are slow, orange ones are fast. Temperature is nothing more than the average energy of this motion.", set: { temp: 54 }, run: () => fly([5, -1, 10], 5) },
+    { title: "Melting", text: "At the edges, atoms have fewer neighbours to hold them. They break loose first. The pattern dissolves, but the atoms still cling together. This is a liquid.", set: { temp: 96 }, run: () => fly([-6, 1, 13], 6) },
+    { title: "Evaporation", text: "Now and then an atom at the surface gets a lucky kick and escapes. The fastest ones leave, and that is why evaporation cools what stays behind.", set: { temp: 115 }, run: () => fly([4, 0.5, 14], 5) },
+    { title: "Gas", text: "At room temperature the attraction is no match for the motion. The atoms fly apart and fill the box, at more than a thousand kilometres an hour.", set: { temp: 300 }, run: () => fly([11, 4, 20], 5) },
+    { title: "And back again", text: "Cool the gas suddenly and the attraction wins. Drops form, meet and grow, just as clouds form from invisible water vapour.", set: { temp: 70 }, run: () => fly([8, 2.5, 17], 5) },
+    { title: "Your turn", text: "Move the temperature yourself. Then switch the attraction off completely: can you still make a liquid?", tab: ["state", 0], set: { temp: 40 }, run: () => fly([9, 2.5, 16], 4) },
+  ]);
+  Learn.intro({ title: "Heat is only motion", line: "Solid, liquid, gas: the same atoms every time. Turn up the temperature and watch a crystal come apart, one atom at a time." });
+  Learn.quiz([
+    { q: "What is different when a liquid becomes a gas?", a: ["The atoms get bigger", "The atoms move fast enough to escape each other", "The atoms change into another element"], right: 1, why: "The atoms stay exactly the same. Only their motion wins over their attraction." },
+    { q: "Do all atoms in a gas have the same speed?", a: ["Yes, at one temperature they do", "No, speeds are spread over a wide range"], right: 1, why: "Collisions keep mixing the speeds. The temperature fixes only the average energy." },
+    { q: "Why does evaporation cool a liquid?", a: ["The fastest atoms leave first", "Gas is always cold", "Cold air rushes in"], right: 0, why: "When the fastest leave, the average energy of those that stay is lower." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const v = SceneKit.view(stage, { camera: [9, 3, 17], fov: 42, tall: 60, min: 5, max: 42, inner: 0x13232b, outer: 0x04090d, radius: 9, shadows: true, contact: 0.8, key: 1.4, rim: 0.8, drift: 0.03 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, -1.8, 0], s);
+  v.controls.target.set(0, -1.8, 0);
+
+  // ---- Molecular dynamics. Units: size σ = 0.3405 nm, energy ε = 119.8 K × k_B, mass of one argon atom.
+  // One unit of time is then 2.156 picoseconds and one unit of speed 157.9 m/s.
+  const SIDE = 7, N = SIDE ** 3, BOX = 14, HALF = BOX / 2, EPS = 119.8, V0 = 157.9, STEP = 0.005, CUT2 = 6.25, FALL = 0.12;
+  const pos = new Float64Array(N * 3), vel = new Float64Array(N * 3), force = new Float64Array(N * 3), near = new Uint8Array(N);
+  let T = 40 / EPS, pull = 1;
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  function forces() {
+    let pot = 0;
+    force.fill(0); near.fill(0);
+    for (let i = 0; i < N; i++) {
+      const i3 = i * 3, x = pos[i3], y = pos[i3 + 1], z = pos[i3 + 2];
+      let fx = 0, fy = 0, fz = 0;
+      for (let j = i + 1; j < N; j++) {
+        const j3 = j * 3, dx = x - pos[j3];
+        if (dx > 2.5 || dx < -2.5) continue;
+        const dy = y - pos[j3 + 1]; if (dy > 2.5 || dy < -2.5) continue;
+        const dz = z - pos[j3 + 2], r2 = dx * dx + dy * dy + dz * dz;
+        if (r2 >= CUT2) continue;
+        const i2 = 1 / Math.max(r2, 0.6), i6 = i2 * i2 * i2, f = (48 * i6 * i6 - 24 * pull * i6) * i2;
+        pot += 4 * (i6 * i6 - pull * i6);
+        fx += f * dx; fy += f * dy; fz += f * dz;
+        force[j3] -= f * dx; force[j3 + 1] -= f * dy; force[j3 + 2] -= f * dz;
+        if (r2 < 2.25) { near[i]++; near[j]++; }
+      }
+      force[i3] += fx; force[i3 + 1] += fy - FALL; force[i3 + 2] += fz;
+      pot += FALL * y;
+      for (let k = 0; k < 3; k++) { // soft walls, half an atom thick
+        const d = Math.abs(pos[i3 + k]) - (HALF - 0.5);
+        if (d > 0) { force[i3 + k] -= Math.sign(pos[i3 + k]) * 120 * d; pot += 60 * d * d; }
+      }
+    }
+    return pot;
+  }
+  function step(friction) { // velocity Verlet with a Langevin thermostat (friction 0 = none)
+    for (let i = 0; i < N * 3; i++) { vel[i] += force[i] * STEP / 2; pos[i] += vel[i] * STEP / 2; }
+    if (friction) { const c = Math.exp(-friction * STEP), s = Math.sqrt((1 - c * c) * T); for (let i = 0; i < N * 3; i++) vel[i] = c * vel[i] + s * gauss(); }
+    for (let i = 0; i < N * 3; i++) pos[i] += vel[i] * STEP / 2;
+    const pot = forces();
+    for (let i = 0; i < N * 3; i++) vel[i] += force[i] * STEP / 2;
+    return pot;
+  }
+  function setup(kind) {
+    if (kind === 2) { // gas: spread out on a loose grid
+      const gap = (BOX - 1.4) / (SIDE - 1);
+      for (let i = 0; i < N; i++) pos.set([i % SIDE, Math.floor(i / SIDE) % SIDE, Math.floor(i / SIDE / SIDE)].map(c => (c - (SIDE - 1) / 2) * gap + 0.1 * gauss()), i * 3);
+    } else { // face-centred cubic crystal, standing on the floor
+      const a = 1.56, spots = [];
+      for (let x = 0; x < 5; x++) for (let z = 0; z < 5; z++) for (let y = 0; y < 5; y++) for (const [i, j, k] of [[0, 0, 0], [0.5, 0.5, 0], [0.5, 0, 0.5], [0, 0.5, 0.5]]) spots.push([(x + i - 2.25) * a, (y + j) * a - HALF + 0.75, (z + k - 2.25) * a]);
+      spots.sort((p, q) => p[1] - q[1] || Math.hypot(p[0], p[2]) - Math.hypot(q[0], q[2]));
+      for (let i = 0; i < N; i++) pos.set(spots[i], i * 3);
+    }
+    for (let i = 0; i < N * 3; i++) vel[i] = Math.sqrt(T) * gauss();
+    forces();
+    if (kind === 1) for (let i = 0; i < 1500; i++) step(1); // let the crystal melt before it is shown
+    home.set(pos); clock = 0; wander = 0;
+  }
+  const home = new Float64Array(N * 3);
+  let clock = 0, wander = 0;
+
+  // ---- Drawing
+  const atoms = new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 32, 24), new THREE.MeshPhysicalMaterial({ roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.5 }), N);
+  atoms.castShadow = atoms.receiveShadow = true;
+  atoms.frustumCulled = false;
+  scene.add(atoms);
+  const edge = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x9fb3c8), metalness: 1, roughness: 0.25 }), C = [-HALF, HALF];
+  for (const a of C) for (const b of C) for (const [p, q] of [[[a, b, -HALF], [a, b, HALF]], [[a, -HALF, b], [a, HALF, b]], [[-HALF, a, b], [HALF, a, b]]]) scene.add(SceneKit.rod(new THREE.Vector3(...p), new THREE.Vector3(...q), 0.035, edge));
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(BOX, 0.12, BOX), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x223240), roughness: 0.4, clearcoat: 0.6, envMapIntensity: 0.5 }));
+  floor.position.y = -HALF - 0.08; floor.receiveShadow = true; scene.add(floor);
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(BOX, BOX, BOX), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+    vertexShader: "varying vec3 n, e; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalMatrix * normal; e = -p.xyz; gl_Position = projectionMatrix * p; }",
+    fragmentShader: "varying vec3 n, e; void main() { float f = pow(1.0 - abs(dot(normalize(n), normalize(e))), 4.0); gl_FragColor = vec4(vec3(0.30, 0.42, 0.5) * (0.012 + 0.10 * f), 1.0); }",
+  }));
+  scene.add(glass);
+  const path = SceneKit.trail({ points: 1600, width: 0.09, min: 1.5, step: 0.05, from: 0xffd166, opacity: 0.95, fade: true });
+  path.mesh.visible = false; scene.add(path.mesh);
+
+  const M = new THREE.Matrix4(), tint = new THREE.Color(), cold = SceneKit.color(0x2c6be0), warm = SceneKit.color(0xf3ead6), hot = SceneKit.color(0xff5a1f), plain = SceneKit.color(0x7fd3c4), star = SceneKit.color(0xffd166);
+  function draw() {
+    const byHeat = $("heat").checked, one = $("trace").checked;
+    for (let i = 0; i < N; i++) {
+      atoms.setMatrixAt(i, M.makeTranslation(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]));
+      if (one && i === 0) tint.copy(star);
+      else if (byHeat) {
+        const s = Math.hypot(vel[i * 3], vel[i * 3 + 1], vel[i * 3 + 2]) / 2.1; // 330 m/s is the middle of the colour range
+        s < 1 ? tint.copy(cold).lerp(warm, s) : tint.copy(warm).lerp(hot, Math.min(1, (s - 1) / 0.9));
+      } else tint.copy(plain);
+      if (one && i !== 0) tint.multiplyScalar(0.5);
+      atoms.setColorAt(i, tint);
+    }
+    atoms.instanceMatrix.needsUpdate = atoms.instanceColor.needsUpdate = true;
+  }
+
+  // ---- Panel: averages over the last moments, so the numbers are readable
+  const BINS = 24, bars = new Float64Array(BINS);
+  let kin = T * 1.5, bonds = 0, state = "", hold = 0;
+  function measure() {
+    let k = 0, b = 0, d = 0;
+    const count = new Float64Array(BINS), top = topSpeed();
+    for (let i = 0; i < N; i++) {
+      const s2 = vel[i * 3] ** 2 + vel[i * 3 + 1] ** 2 + vel[i * 3 + 2] ** 2; k += s2 / 2; b += near[i];
+      d += (pos[i * 3] - home[i * 3]) ** 2 + (pos[i * 3 + 1] - home[i * 3 + 1]) ** 2 + (pos[i * 3 + 2] - home[i * 3 + 2]) ** 2;
+      const n = Math.floor(Math.sqrt(s2) / top * BINS); if (n < BINS) count[n]++;
+    }
+    kin += (k / N - kin) * 0.12; bonds += (b / N - bonds) * 0.12;
+    for (let i = 0; i < BINS; i++) bars[i] += (count[i] / N - bars[i]) * 0.08;
+    if (clock > 4) { wander = d / N / clock / 6; home.set(pos); clock = 0; } // how fast the atoms wander, about every 9 ps
+  }
+  const topSpeed = () => 4.2 * Math.sqrt(T);
+  function facts() {
+    // σ²/unit of time = 5.38e-8 m²/s
+    const next = bonds < 2.6 ? "Gas" : bonds > 8.6 && wander < 0.015 ? "Solid" : bonds < 5.6 ? "Gas and liquid" : "Liquid";
+    if (next !== state && ++hold > 12) { state = next; hold = 0; $("c-state").textContent = next; } else if (next === state) hold = 0;
+    const K = kin * 2 / 3 * EPS, mean = Math.sqrt(8 * kin * 2 / 3 / Math.PI) * V0;
+    $("c-data").innerHTML = [["Temperature", `${K.toFixed(0)} K (${(K - 273.15).toFixed(0).replace("-", "−")} °C)`], ["Average speed", `${mean.toFixed(0)} m/s`], ["Neighbours each", bonds.toFixed(1)]].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+    const c = $("plot"), w = c.clientWidth, h = 120, k = Math.min(devicePixelRatio || 1, 2), g = c.getContext("2d");
+    if (!w) return;
+    if (c.width !== Math.round(w * k)) { c.width = Math.round(w * k); c.height = h * k; }
+    g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
+    const top = topSpeed(), dv = top / BINS, f = s => 4 * Math.PI * (1 / (2 * Math.PI * T)) ** 1.5 * s * s * Math.exp(-s * s / (2 * T)) * dv, peak = f(Math.sqrt(2 * T)) * 1.35, W = (w - 16) / BINS;
+    g.fillStyle = "rgba(111,208,189,.45)";
+    for (let i = 0; i < BINS; i++) { const y = Math.min(1, bars[i] / peak) * (h - 24); g.fillRect(8 + i * W + 1, h - 16 - y, W - 2, y); }
+    g.strokeStyle = "#ffd166"; g.lineWidth = 2; g.beginPath();
+    for (let i = 0; i <= 80; i++) { const s = i / 80 * top, y = h - 16 - f(s) / peak * (h - 24); i ? g.lineTo(8 + s / top * (w - 16), y) : g.moveTo(8, y); }
+    g.stroke();
+    g.fillStyle = "#a3b0c0"; g.font = "11px system-ui, sans-serif"; g.fillText("0", 8, h - 3); g.textAlign = "right"; g.fillText(`${(top * V0).toFixed(0)} m/s`, w - 8, h - 3); g.textAlign = "left";
+  }
+  const tabs = [...$("state").children], START = [40, 100, 300];
+  function labels() {
+    T = $("temp").value / EPS; pull = +$("pull").value;
+    $("temp-out").textContent = `${$("temp").value} K (${Math.round($("temp").value - 273.15)} °C)`.replace("-", "−");
+    $("pull-out").textContent = pull === 1 ? "real argon" : pull === 0 ? "none" : `${Math.round(pull * 100)}%`;
+    const s = +$("speed").value; $("speed-out").textContent = s ? `1 s = ${(s * STEP * 60 * 2.156).toFixed(1)} ps` : "paused";
+  }
+  function begin(kind) {
+    tabs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === kind)));
+    $("temp").value = START[kind]; labels();
+    setup(kind);
+    path.clear(); kin = T * 1.5; bonds = near.reduce((a, b) => a + b, 0) / N; wander = kind === 1 ? 0.05 : 0; bars.fill(0);
+    state = ""; hold = 99;
+    for (let i = 0; i < 40; i++) measure();
+    draw(); facts();
+  }
+  tabs.forEach((b, i) => b.addEventListener("click", () => begin(i)));
+  ["temp", "pull", "speed"].forEach(id => $(id).addEventListener("input", labels));
+  $("heat").addEventListener("input", draw);
+  $("trace").addEventListener("input", () => { path.clear(); path.mesh.visible = $("trace").checked; draw(); });
+  begin(0);
+
+  let owed = 0, ticks = 0;
+  v.run(dt => {
+    const speed = +$("speed").value;
+    owed += Math.min(dt, 1 / 24) * 60 * speed; // steps of 10.8 femtoseconds
+    let n = Math.floor(owed); owed -= n;
+    const t0 = performance.now();
+    for (; n > 0; n--) {
+      step(0.6); clock += STEP;
+      if (path.mesh.visible) path.push(pos[0], pos[1], pos[2], 0);
+      if (performance.now() - t0 > 14) { owed = 0; break; } // slow device: let time run slower instead of the picture
+    }
+    if (speed) { measure(); draw(); }
+    path.commit();
+    if (ticks++ % 6 === 0) facts();
+  });
+})();
+</script>
+</body>
+</html>

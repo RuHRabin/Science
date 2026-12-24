@@ -12,6 +12,7 @@ By taking part, you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 - [Repository layout](#repository-layout)
 - [Scientific accuracy](#scientific-accuracy)
 - [Guidelines for 3D modules](#guidelines-for-3d-modules)
+- [Guidelines for stories and quizzes](#guidelines-for-stories-and-quizzes)
 - [Guidelines for articles](#guidelines-for-articles)
 - [Commit messages](#commit-messages)
 - [Pull request checklist](#pull-request-checklist)
@@ -59,9 +60,14 @@ The repository is organised by subject. Put new work in the folder that fits bes
 ```text
 Science/
 ├── index.html                  # Book-style contents page
-├── style.css                   # Shared style for contents and subject pages
+├── style.css                   # Layout of contents, subject and gallery pages
 ├── assets/                     # Shared images and scripts
-│   └── scene-kit.js            # Shared 3D look: lighting, reflections, backdrop, labels
+│   ├── ui.css                  # Colour themes, theme menu, module cards
+│   ├── module.css              # Layout of module pages
+│   ├── catalog.js              # List of all modules and learning paths
+│   ├── learn.js                # Guided story, quiz, toolbar, "Up next"
+│   ├── scene-kit.js            # Shared 3D look: lighting, reflections, backdrop, trails, sky
+│   └── cover/                  # Pictures for cards and opening screens
 ├── templates/
 │   └── module-template.html    # Copy this to start a new module
 ├── Physics/
@@ -78,9 +84,9 @@ Science/
 ### Adding a new module
 
 1. Copy `templates/module-template.html` to `<Subject>/<module-name>/index.html`. Use a lowercase, hyphenated folder name.
-2. Replace every `TODO` in the copy: title, meta description, accent colour, scene code and article.
-3. Add an entry to `<Subject>/index.html`, and to `<Subject>/README.md` if the subject has one.
-4. Update the entry count for that subject on the root `index.html`.
+2. Replace every `TODO` in the copy: title, meta description, subject, scene code, story, quiz and article.
+3. Add a line to `assets/catalog.js` and a picture `assets/cover/<module-name>-s.webp` (720 × 405, without panels or text).
+4. Add a card to `<Subject>/index.html` and to the root `index.html` (copy one that is there), and a row to `<Subject>/README.md`.
 5. Serve the repository locally and check the module on a desktop and a phone-sized viewport.
 
 Keep a module and its article together in the same folder so the visual and the explanation stay in sync.
@@ -101,7 +107,7 @@ Scientific changes are reviewed by the maintainers, including Arbin, who helps v
 ## Guidelines for 3D modules
 
 - **Self-contained.** A module should open and run with no build step. A single HTML file is preferred where practical.
-- **Shared look.** Use `assets/scene-kit.js` (already set up in the template) for lighting, reflections, contact shading, backdrop and labels, so all modules look like one family.
+- **Shared look.** Use `assets/scene-kit.js` (already set up in the template) for lighting, reflections, contact shading, backdrop, labels, glowing trails and the star sky, so all modules look like one family.
 - **Mobile-friendly.** Support touch (drag to rotate, pinch to zoom, tap to select) and small screens. Avoid hover-only interactions.
 - **Performance.** Keep draw calls, texture sizes and geometry light enough for mid-range phones. Reuse geometries and materials, dispose of what you no longer need, and avoid creating new WebGL contexts repeatedly.
 - **Time-based animation.** Use elapsed time, not fixed per-frame steps, so speed is the same on 60 Hz and 120 Hz screens.
@@ -110,6 +116,15 @@ Scientific changes are reviewed by the maintainers, including Arbin, who helps v
 - **No secrets or tracking.** Do not add API keys, analytics or third-party trackers.
 - **Readable code.** Format your code (Prettier is fine) and use clear names. Long unformatted lines make reviews and diffs hard.
 - **Page basics.** Include a descriptive `<title>`, a meta description and `lang` attribute, and a short plain-text description of what the module shows.
+
+## Guidelines for stories and quizzes
+
+`assets/learn.js` gives every module a guided story and a quiz. Its first lines explain the format.
+
+- A **story** is five to nine short steps. Each step moves the page's real controls (`set`, `tab`), so the reader always sees the true simulation and can stop and play at any point.
+- Say one thing per step, in plain words, in two or three sentences. Start with what the reader sees, then say why. End with something to try.
+- A **quiz** has three questions about ideas, not about numbers to remember. Every answer explains itself (`why`).
+- Everything the story shows must also be in the article, with a source.
 
 ## Guidelines for articles
 

@@ -1,0 +1,126 @@
+/* Colour themes and the parts every page shares: theme menu, buttons and module cards.
+   Load it before style.css (contents, subject and gallery pages) or module.css (module pages).
+   "Auto" (no data-theme attribute) follows the system light/dark setting. */
+
+:root, [data-theme="paper"] {
+  color-scheme: light;
+  --paper: #eceff3; --ink: #16212f; --mute: #536274; --rule: #a9b4c0; --card: #f8fafc;
+  --physics: #2b4c9b; --chemistry: #1b7566; --math: #7d3a70; --artc: #a84d25;
+  --art-1: #2b4c9b; --art-2: #1b7566; --art-3: #7d3a70; --art-4: #c0612b; --art-5: #b8902a;
+  --bg-image: none; --bg-size: auto; --lift: 0 1px 2px rgba(22, 33, 47, .08), 0 10px 30px -12px rgba(22, 33, 47, .25);
+}
+[data-theme="night"] {
+  color-scheme: dark;
+  --paper: #101722; --ink: #e6ebf1; --mute: #9aa8b9; --rule: #3a4757; --card: #182333;
+  --physics: #8ba6ee; --chemistry: #6fd0bd; --math: #d99acb; --artc: #f2a35e;
+  --art-1: #8ba6ee; --art-2: #6fd0bd; --art-3: #d99acb; --art-4: #f2a35e; --art-5: #f4d27a;
+  --bg-image: none; --bg-size: auto; --lift: 0 10px 34px -10px rgba(0, 0, 0, .7);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #101722; --ink: #e6ebf1; --mute: #9aa8b9; --rule: #3a4757; --card: #182333;
+    --physics: #8ba6ee; --chemistry: #6fd0bd; --math: #d99acb; --artc: #f2a35e;
+    --art-1: #8ba6ee; --art-2: #6fd0bd; --art-3: #d99acb; --art-4: #f2a35e; --art-5: #f4d27a;
+    --lift: 0 10px 34px -10px rgba(0, 0, 0, .7);
+  }
+}
+[data-theme="book"] {
+  color-scheme: light;
+  --paper: #f4ead7; --ink: #38291a; --mute: #6d5a45; --rule: #c9b592; --card: #fbf4e6;
+  --physics: #2f4f7f; --chemistry: #3a6a45; --math: #7f3550; --artc: #9a4a1c;
+  --art-1: #2f4f7f; --art-2: #3a6a45; --art-3: #7f3550; --art-4: #a9551f; --art-5: #a37a1c;
+  --bg-image: none; --bg-size: auto; --lift: 0 1px 2px rgba(80, 55, 25, .1), 0 10px 30px -12px rgba(80, 55, 25, .35);
+}
+[data-theme="blueprint"] {
+  color-scheme: dark;
+  --paper: #123a64; --ink: #eef5ff; --mute: #b4cbe6; --rule: #4d7aab; --card: #174878;
+  --physics: #bfe2ff; --chemistry: #b8f2dc; --math: #ffd3ec; --artc: #ffe08a;
+  --art-1: #ffffff; --art-2: #9fd3ff; --art-3: #ffe08a; --art-4: #b8f2dc; --art-5: #ffb3c7;
+  --bg-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  --bg-size: 24px 24px; --lift: 0 10px 34px -10px rgba(3, 18, 38, .7);
+}
+[data-theme="chalk"] {
+  color-scheme: dark;
+  --paper: #243328; --ink: #f3f1e7; --mute: #bfc8b9; --rule: #5f7262; --card: #2d4033;
+  --physics: #acd6ff; --chemistry: #cdf1a6; --math: #ffc7df; --artc: #ffe08a;
+  --art-1: #f3f1e7; --art-2: #ffe08a; --art-3: #acd6ff; --art-4: #ffc7df; --art-5: #cdf1a6;
+  --bg-image: none; --bg-size: auto; --lift: 0 10px 34px -10px rgba(0, 0, 0, .55);
+}
+[data-theme="aurora"] {
+  color-scheme: dark;
+  --paper: #07131c; --ink: #e8f6f2; --mute: #98b5b6; --rule: #2a4a52; --card: #0e222d;
+  --physics: #86b8ff; --chemistry: #5ff0b8; --math: #d3a2ff; --artc: #ffc27a;
+  --art-1: #5ff0b8; --art-2: #57c7f2; --art-3: #a08bff; --art-4: #ef8fd8; --art-5: #d8ff9c;
+  --bg-image: radial-gradient(60rem 30rem at 12% -6rem, rgba(61, 224, 160, .20), transparent 70%), radial-gradient(52rem 34rem at 92% 4rem, rgba(138, 92, 246, .22), transparent 70%);
+  --bg-size: auto; --lift: 0 10px 34px -10px rgba(0, 0, 0, .8);
+}
+[data-theme="ember"] {
+  color-scheme: dark;
+  --paper: #18110f; --ink: #f8ebe0; --mute: #bfa797; --rule: #4c382f; --card: #251a16;
+  --physics: #9dbcf5; --chemistry: #8fd6a8; --math: #f4a3bd; --artc: #ffad5c;
+  --art-1: #ffcf70; --art-2: #ff8f4a; --art-3: #e6575f; --art-4: #b45a9c; --art-5: #fff0c4;
+  --bg-image: radial-gradient(56rem 28rem at 85% -4rem, rgba(255, 122, 48, .20), transparent 70%);
+  --bg-size: auto; --lift: 0 10px 34px -10px rgba(0, 0, 0, .8);
+}
+[data-theme="contrast"] {
+  color-scheme: dark;
+  --paper: #000000; --ink: #ffffff; --mute: #dcdcdc; --rule: #8c8c8c; --card: #101010;
+  --physics: #8ec5ff; --chemistry: #6dffcf; --math: #ffa8ec; --artc: #ffd84a;
+  --art-1: #ffffff; --art-2: #ffd84a; --art-3: #6dffcf; --art-4: #8ec5ff; --art-5: #ffa8ec;
+  --bg-image: none; --bg-size: auto; --lift: 0 0 0 1px #8c8c8c;
+}
+
+[hidden] { display: none !important; }
+
+/* Pages dissolve into each other in browsers that support it. */
+@view-transition { navigation: auto; }
+
+/* Theme menu (filled in by assets/theme.js) */
+.theme-picker { position: relative; font: .9rem/1.3 system-ui, "Segoe UI", Roboto, sans-serif; }
+.theme-open {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 2.4rem; padding: 0 .9rem 0 .7rem; font: inherit; cursor: pointer;
+  color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 999px;
+}
+.theme-open:hover { border-color: var(--ink); }
+.theme-dots { display: inline-flex; }
+.theme-dots i { width: .85rem; height: .85rem; border-radius: 50%; border: 1px solid rgba(127, 127, 127, .55); margin-left: -.3rem; }
+.theme-dots i:first-child { margin-left: 0; }
+.theme-menu {
+  position: absolute; z-index: 40; right: 0; top: calc(100% + .5rem); width: min(21rem, calc(100vw - 2rem)); padding: .6rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; color: var(--ink); background: var(--card);
+  border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--lift);
+}
+.theme-menu[hidden] { display: none; }
+.theme-menu button {
+  display: flex; align-items: center; gap: .55rem; min-height: 2.7rem; padding: .4rem .6rem; font: inherit; text-align: left; cursor: pointer;
+  color: inherit; background: none; border: 1px solid transparent; border-radius: 9px;
+}
+.theme-menu button:hover { border-color: var(--rule); }
+.theme-menu button[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
+
+/* Module cards: contents, subject pages and "Up next" */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.mcard {
+  position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; text-decoration: none; color: var(--ink);
+  background: var(--card); border: 1px solid var(--rule); border-radius: 14px; transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.mcard:hover, .mcard:focus-visible { transform: translateY(-3px); box-shadow: var(--lift); border-color: var(--c); }
+.mcard-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0b1018; }
+.mcard-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.mcard:hover img { transform: scale(1.05); }
+.mcard-text { display: flex; flex-direction: column; flex: 1; gap: .3rem; padding: .9rem 1.05rem 1rem; }
+.mcard strong { font-size: 1.22rem; font-weight: 600; line-height: 1.25; }
+.mcard-line { font-size: .98rem; line-height: 1.45; color: var(--mute); }
+.mcard-meta { margin-top: auto; padding-top: .45rem; font: .82rem/1.3 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--c); }
+.mcard .badge {
+  position: absolute; top: .6rem; left: .6rem; padding: .2rem .6rem; font: 600 .78rem/1.4 system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #0b1018; background: #ffd27a; border-radius: 999px;
+}
+.mcard .badge.done { left: auto; right: .6rem; color: #eafff6; background: rgba(12, 74, 58, .92); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .mcard, .mcard-pic img { transition: none; }
+  .mcard:hover, .mcard:hover img { transform: none; }
+}

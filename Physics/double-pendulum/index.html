@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Double Pendulum Simulation in 3D: Chaos &amp; the Butterfly Effect | Science</title>
+<meta name="description" content="Release 41 double pendulums that start almost exactly alike and watch them split apart. Change gravity and angles, check the energy and measure the chaos.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/double-pendulum/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Double Pendulum Simulation in 3D: Chaos &amp; the Butterfly Effect | Science">
+<meta property="og:description" content="Release 41 double pendulums that start almost exactly alike and watch them split apart. Change gravity and angles, check the energy and measure the chaos.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/double-pendulum/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/double-pendulum.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A steel double pendulum whose light trail stretches back in time like a glowing sculpture, with a fan of near-identical copies.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Double Pendulum Simulation in 3D: Chaos &amp; the Butterfly Effect | Science">
+<meta name="twitter:description" content="Release 41 double pendulums that start almost exactly alike and watch them split apart. Change gravity and angles, check the energy and measure the chaos.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/double-pendulum.jpg">
+<meta name="twitter:image:alt" content="A steel double pendulum whose light trail stretches back in time like a glowing sculpture, with a fan of near-identical copies.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/double-pendulum/#module","name":"Double Pendulum Simulation in 3D: Chaos & the Butterfly Effect","description":"Release 41 double pendulums that start almost exactly alike and watch them split apart. Change gravity and angles, check the energy and measure the chaos.","url":"https://ruhrbin.site/Science/Physics/double-pendulum/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/double-pendulum.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Double Pendulum","item":"https://ruhrbin.site/Science/Physics/double-pendulum/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D double pendulum with a glowing trail and forty near-identical copies">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Double Pendulum</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="a1">Upper arm starts at: <output id="a1-out"></output></label>
+    <input id="a1" type="range" min="-180" max="180" step="1" value="120">
+    <label for="a2">Lower arm starts at: <output id="a2-out"></output></label>
+    <input id="a2" type="range" min="-180" max="180" step="1" value="130">
+    <label for="gap">Difference between copies: <output id="gap-out"></output></label>
+    <input id="gap" type="range" min="1" max="9" step="1" value="4">
+    <label for="place">Gravity</label>
+    <select id="place"><option value="9.81">Earth, 9.81 m/s²</option><option value="1.62">Moon, 1.62 m/s²</option><option value="3.71">Mars, 3.71 m/s²</option><option value="24.79">Jupiter, 24.79 m/s²</option></select>
+    <label class="check"><input type="checkbox" id="crowd" checked> Show 40 copies</label>
+    <label class="check"><input type="checkbox" id="unroll" checked> Pull the trail back in time</label>
+    <div class="row"><button type="button" id="again">Release again</button><button type="button" id="pause" aria-pressed="false">Pause</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-state" aria-live="polite">Together</h2>
+    <dl id="c-data"></dl>
+    <canvas id="plot" height="130" role="img" aria-label="Graph of the distance between the first and last copy against time, on a logarithmic scale"></canvas>
+    <p class="cap">How far apart the copies are, on a scale where each line is 100 times more. A straight climb means exponential growth.</p>
+  </aside>
+  <p class="hint">Drag to orbit &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Hang a pendulum from the end of another pendulum. That is all a <strong>double pendulum</strong> is. A single pendulum is so regular that it kept the world's clocks for 300 years. Add one more joint and the motion becomes wild: it swings, stalls, whips over the top and never settles into a pattern.</p>
+  <p>The page releases 41 of them at once. Their starting angles differ by a tiny amount, far less than you could ever measure by eye. For a few seconds they move as one. Then they split into a fan, and soon each one is doing something completely different.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li>Nothing here is random. The same start always gives exactly the same motion.</li>
+    <li>Make the starting difference 100 times smaller and the split comes only a little later, not 100 times later.</li>
+    <li>With small starting angles, there is no chaos at all.</li>
+  </ul></div>
+
+  <h2>Chaos is not randomness</h2>
+  <p>The pendulum obeys Newton's laws without any element of chance. In that sense its future is fixed. But a tiny difference at the start grows <strong>exponentially</strong>: it doubles, doubles again and keeps doubling. In the graph, where equal steps upwards mean equal multiplication, this shows as a climbing line. It flattens at the top when the copies are as far apart as the arms allow.</p>
+  <p class="formula">gap(<em>t</em>) &asymp; gap(0) &times; e<sup>&lambda;<em>t</em></sup></p>
+  <p>The number &lambda; is called the <strong>Lyapunov exponent</strong>. When it is positive, the system is chaotic. The panel estimates it from the slope of the climb.</p>
+
+  <h2>Why better measurements do not help much</h2>
+  <p>Suppose the difference grows ten times larger every second. Measuring the start ten times more precisely buys you just one more second of good prediction. A hundred times more precisely, two seconds. This is why weather forecasts improve so slowly beyond a week or two, and why Edward Lorenz asked in 1972 whether the flap of a butterfly's wings in Brazil could set off a tornado in Texas.</p>
+
+  <h2>Order inside the chaos</h2>
+  <p>Try both arms at about 10&deg;. The motion is a calm mix of two simple swings, and the copies stay together for a very long time. The chaos needs energy. For large swings, the upper arm can hand its energy to the lower one in bursts, and whether the lower arm just makes it over the top, or just fails to, depends on differences too small to see.</p>
+  <p>One quantity never becomes chaotic: the <strong>total energy</strong>. The panel shows how much the calculated energy has drifted. It stays tiny, which is a good check that the wild motion is real and not an error of the computer.</p>
+
+  <h2>How it is computed</h2>
+  <p>The two arms are weightless rods 1 metre long, each with a 1 kilogram ball at its end. Their equations of motion have no solution that can be written as a formula, so the page takes small steps of half a millisecond with the fourth-order Runge&ndash;Kutta method. After the copies have parted, not even the best computer could tell you where a real pendulum with the same start would be: rounding errors in the sixteenth digit grow just like any other small difference.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>There is <strong>no friction</strong>, so it never stops. A real one slows down within a minute or so.</li>
+    <li>The rods have no mass and the balls are treated as points, although they are drawn with a size.</li>
+    <li>The arms can pass through each other. The motion stays in one flat plane.</li>
+    <li>The depth of the trail shows <strong>time</strong>, not space: older positions are drawn further back.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>T. Shinbrot, C. Grebogi, J. Wisdom and J. A. Yorke, &ldquo;Chaos in a double pendulum&rdquo;, <em>American Journal of Physics</em> 60 (1992).</li>
+    <li>S. H. Strogatz, <em>Nonlinear Dynamics and Chaos</em>, 2nd ed. (2015), for exponential divergence and the limits of prediction.</li>
+    <li>L. D. Landau and E. M. Lifshitz, <em>Mechanics</em>, 3rd ed. (1976), &sect;5, for the equations of the double pendulum.</li>
+    <li>E. N. Lorenz, &ldquo;Predictability: does the flap of a butterfly's wings in Brazil set off a tornado in Texas?&rdquo;, talk to the American Association for the Advancement of Science (1972).</li>
+    <li>Gravity on the Moon, Mars and Jupiter: NASA <em>Planetary Fact Sheet</em>.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, release = () => {};
+  Learn.story([
+    { title: "One joint more", text: "A pendulum with a single arm is perfectly predictable. This one has two. That is enough to break every forecast.", set: { a1: 120, a2: 130, gap: 4, crowd: 0, unroll: 0, place: "9.81" }, run: () => { fly([1.4, 0.4, 7.2], 0.1); release(); } },
+    { title: "Forty-one identical twins", text: "Now release 41 of them together. Their starting angles differ by about one ten-thousandth of a degree. For a while, you see only one.", set: { crowd: 1 }, run: () => { fly([0, 0, 6.2], 4); release(); } },
+    { title: "The split", text: "Wait for it. The tiny difference has been doubling all along. In a few seconds it grows from invisible to total, and the fan opens.", run: () => fly([-1.8, 0.5, 6], 6) },
+    { title: "Follow the graph", text: "Turn off the copies and look at one path. Here the trail is pulled back in time, so you can see the whole history at once, like a sculpture of the motion.", set: { crowd: 0, unroll: 1 }, run: () => fly([5.6, 2.0, 4.6], 6) },
+    { title: "Order returns", text: "With a gentle start, the chaos disappears. The same pendulum, the same laws, but now the copies stay together.", set: { a1: 12, a2: 14, crowd: 1 }, run: () => { fly([2.6, 0.6, 6.4], 5); release(); } },
+    { title: "Your turn", text: "Pick a start and release. Make the difference between the copies a thousand times smaller: how many more seconds do they stay together?", set: { a1: 120, a2: 130 }, run: () => { fly([1.6, 0.4, 7.4], 4); release(); } },
+  ]);
+  Learn.intro({ title: "Almost the same is not the same", line: "Forty-one pendulums start within a ten-thousandth of a degree of each other. Seconds later, they have nothing in common." });
+  Learn.quiz([
+    { q: "The double pendulum is chaotic. Does that mean it moves at random?", a: ["Yes, chance decides each swing", "No, the same start always gives the same motion"], right: 1, why: "Chaos means that tiny differences at the start grow quickly. The laws themselves contain no chance." },
+    { q: "The gap between copies grows ten times larger every second. You start them 100 times closer together. How much longer do they stay together?", a: ["About 2 seconds", "About 100 seconds", "Forever"], right: 0, why: "Growing by a factor of 100 takes only two steps of ten, so two extra seconds." },
+    { q: "Which start is not chaotic?", a: ["Both arms pointing almost straight up", "Both arms at 90°", "Both arms at 10°"], right: 2, why: "Small swings behave like two ordinary pendulums mixed together, and stay predictable." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const v = SceneKit.view(stage, { camera: [1.6, 0.4, 7.6], target: [0, -0.15, 0], fov: 40, tall: 58, min: 3, max: 25, inner: 0x182235, outer: 0x05080e, radius: 2.2, shadows: true, contact: 0.4, key: 1.5, rim: 0.8, drift: 0.04 });
+  const { renderer, scene, camera } = v;
+  fly = (p, s) => v.fly(p, [0, -0.15, 0], s);
+
+  // Two equal arms (1 m) and masses (1 kg). State: angle and turning rate of each arm, measured from straight down.
+  let G = 9.81;
+  function rates(s, o, d) {
+    const a = s[o], b = s[o + 1], u = s[o + 2], w = s[o + 3], D = a - b, sn = Math.sin(D), cs = Math.cos(D), den = 2 - cs * cs;
+    d[0] = u; d[1] = w;
+    d[2] = (-w * w * sn - u * u * sn * cs - 2 * G * Math.sin(a) + G * Math.sin(b) * cs) / den;
+    d[3] = (2 * u * u * sn + w * w * sn * cs + 2 * G * Math.sin(a) * cs - 2 * G * Math.sin(b)) / den;
+  }
+  const k1 = [0, 0, 0, 0], k2 = [0, 0, 0, 0], k3 = [0, 0, 0, 0], k4 = [0, 0, 0, 0], tmp = [0, 0, 0, 0];
+  function rk4(s, o, h) {
+    rates(s, o, k1);
+    for (let i = 0; i < 4; i++) tmp[i] = s[o + i] + h / 2 * k1[i]; rates(tmp, 0, k2);
+    for (let i = 0; i < 4; i++) tmp[i] = s[o + i] + h / 2 * k2[i]; rates(tmp, 0, k3);
+    for (let i = 0; i < 4; i++) tmp[i] = s[o + i] + h * k3[i]; rates(tmp, 0, k4);
+    for (let i = 0; i < 4; i++) s[o + i] += h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+  }
+  const energy = (s, o) => s[o + 2] ** 2 + 0.5 * s[o + 3] ** 2 + s[o + 2] * s[o + 3] * Math.cos(s[o] - s[o + 1]) - G * (2 * Math.cos(s[o]) + Math.cos(s[o + 1]));
+  const N = 41, S = new Float64Array(N * 4), H = 0.0005;
+  const elbow = (o, z = 0) => new THREE.Vector3(Math.sin(S[o]), -Math.cos(S[o]), z);
+
+  // ---- The steel pendulum
+  const steel = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xd5dae2), metalness: 1, roughness: 0.16, envMapIntensity: 1.35 });
+  const brass = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xf0bd62), metalness: 1, roughness: 0.2, envMapIntensity: 1.35 });
+  const dark = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x1b222d), metalness: 0.4, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.15 });
+  const add = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
+  const wall = add(new THREE.CylinderGeometry(0.34, 0.34, 0.12, 64), dark); wall.rotation.x = Math.PI / 2; wall.position.z = -0.26;
+  const axle = add(new THREE.CylinderGeometry(0.045, 0.045, 0.42, 32), brass); axle.rotation.x = Math.PI / 2; axle.position.z = -0.08;
+  const ball1 = add(new THREE.SphereGeometry(0.13, 64, 48), steel), ball2 = add(new THREE.SphereGeometry(0.13, 64, 48), brass);
+  const rod1 = add(SceneKit.rodGeo, steel), rod2 = add(SceneKit.rodGeo, steel);
+  const UP = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3();
+  function place(rod, a, b) {
+    dir.copy(b).sub(a);
+    rod.position.copy(a).addScaledVector(dir, 0.5);
+    rod.scale.set(0.022, dir.length(), 0.022);
+    rod.quaternion.setFromUnitVectors(UP, dir.normalize());
+  }
+
+  // ---- The copies: glowing lines, coloured from first to last
+  const fan = new THREE.BufferGeometry(), fanPos = new Float32Array((N - 1) * 4 * 3), fanCol = new Float32Array((N - 1) * 4 * 3);
+  fan.setAttribute("position", new THREE.BufferAttribute(fanPos, 3)); fan.setAttribute("color", new THREE.BufferAttribute(fanCol, 3));
+  const dots = new THREE.BufferGeometry(), dotPos = new Float32Array((N - 1) * 3), dotCol = new Float32Array((N - 1) * 3);
+  dots.setAttribute("position", new THREE.BufferAttribute(dotPos, 3)); dots.setAttribute("color", new THREE.BufferAttribute(dotCol, 3));
+  const hue = k => new THREE.Color().setHSL(0.93 - 0.42 * k, 0.9, 0.6);
+  for (let i = 1; i < N; i++) { const c = hue(i / (N - 1)); for (let j = 0; j < 4; j++) c.toArray(fanCol, ((i - 1) * 4 + j) * 3); c.toArray(dotCol, (i - 1) * 3); }
+  const disc = document.createElement("canvas"); disc.width = disc.height = 64;
+  { const g = disc.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "#fff"); r.addColorStop(0.35, "rgba(255,255,255,.8)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
+  const glow = { vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false };
+  const fanLines = new THREE.LineSegments(fan, new THREE.LineBasicMaterial({ ...glow, opacity: 0.55 }));
+  const fanDots = new THREE.Points(dots, new THREE.PointsMaterial({ ...glow, size: 0.17, map: new THREE.CanvasTexture(disc) }));
+  fanLines.frustumCulled = fanDots.frustumCulled = false;
+  const copies = new THREE.Group(); copies.add(fanLines, fanDots); scene.add(copies);
+
+  // ---- The trail of the lower ball. The shader pushes it back by its age.
+  const SPAN = 9, trail = SceneKit.trail({ points: 2700, width: 0.034, min: 1.5, step: 0.02, from: 0x7a35ff, to: 0xffb14a, opacity: 1 });
+  const depth = { value: 0.55 };
+  trail.material.uniforms.now = { value: 0 }; trail.material.uniforms.deep = depth;
+  trail.material.vertexShader = trail.material.vertexShader
+    .replace("void main()", "uniform float now, deep; vec4 back(vec4 p) { return vec4(p.xy, p.z - 0.02 - (now - p.w) * deep, 1.0); } void main()")
+    .replace("vec4(a.xyz, 1.0)", "back(a)").replace("vec4(b.xyz, 1.0)", "back(b)")
+    .replace("k = mix(a.w, b.w, position.x);", `k = 1.0 - (now - mix(a.w, b.w, position.x)) / ${SPAN.toFixed(1)};`);
+  scene.add(trail.mesh);
+
+  // ---- Release, panel and graph
+  let time = 0, start = 0, gaps = [], running = true, parted = 0;
+  const gapNow = () => { const p = (o, f, g) => f(S[o]) + f(S[o + 1]) * g, o = (N - 1) * 4; return Math.hypot(p(0, Math.sin, 1) - p(o, Math.sin, 1), p(0, Math.cos, 1) - p(o, Math.cos, 1)); };
+  release = () => {
+    G = +$("place").value;
+    const d = 10 ** -$("gap").value * Math.PI / 180;
+    for (let i = 0; i < N; i++) S.set([$("a1").value * Math.PI / 180 + d * i / (N - 1), $("a2").value * Math.PI / 180 + d * i / (N - 1), 0, 0], i * 4);
+    time = 0; parted = 0; gaps = []; start = energy(S, 0);
+    trail.clear();
+    running = true;
+    $("pause").textContent = "Pause"; $("pause").setAttribute("aria-pressed", "false");
+    if (v.calm) { for (let i = 0; i < 6; i++) advance(0.5); running = false; $("pause").textContent = "Play"; $("pause").setAttribute("aria-pressed", "true"); } // reduced motion: show a still after 3 seconds
+    draw(); facts();
+  };
+  function labels() {
+    $("a1-out").textContent = `${$("a1").value}°`; $("a2-out").textContent = `${$("a2").value}°`;
+    const n = +$("gap").value;
+    $("gap-out").textContent = n < 4 ? `${(10 ** -n).toFixed(n)}°` : n === 4 ? "0.0001°" : n === 6 ? "a millionth of a degree" : n === 9 ? "a billionth of a degree" : `10⁻${"⁰¹²³⁴⁵⁶⁷⁸⁹"[n]} degrees`;
+  }
+  function advance(dt) {
+    for (let left = Math.round(dt / H); left > 0; left--) {
+      for (let i = 0; i < N; i++) rk4(S, i * 4, H);
+      time += H;
+      if (left % 4 === 0) trail.push(Math.sin(S[0]) + Math.sin(S[1]), -Math.cos(S[0]) - Math.cos(S[1]), 0, time);
+      if (left % 40 === 0) {
+        const g = gapNow();
+        gaps.push(time, Math.log10(Math.max(g, 1e-13)));
+        if (!parted && g > 0.5) parted = time;
+      }
+    }
+    if (gaps.length > 6000) gaps.splice(0, 2000);
+  }
+  // Slope of the climb, from the start until the copies are 10 cm apart.
+  function lyapunov() {
+    let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (let i = 0; i < gaps.length; i += 2) {
+      if (gaps[i] < 0.5) continue;
+      if (gaps[i + 1] > -1) break;
+      const x = gaps[i], y = gaps[i + 1] * Math.LN10; n++; sx += x; sy += y; sxx += x * x; sxy += x * y;
+    }
+    return n < 60 ? null : (n * sxy - sx * sy) / (n * sxx - sx * sx);
+  }
+  function facts() {
+    const g = gapNow(), L = lyapunov(), scale = Math.max(1, Math.abs(start));
+    $("c-state").textContent = parted ? "Parted" : "Together";
+    $("c-data").innerHTML = [
+      ["Time", `${time.toFixed(1)} s`],
+      ["Copies parted at", parted ? `${parted.toFixed(1)} s` : "not yet"],
+      ["Widest gap", g >= 0.01 ? `${g.toFixed(2)} m` : g >= 1e-3 ? `${(g * 1e3).toFixed(1)} mm` : g >= 1e-6 ? `${(g * 1e6).toFixed(1)} µm` : `${(g * 1e9).toFixed(1)} nm`],
+      ["Growth rate λ", L === null ? "measuring" : `about ${L.toFixed(1)} per s`],
+      ["Energy drift", `${(100 * Math.abs(energy(S, 0) - start) / scale).toExponential(0).replace("e-", " × 10⁻").replace("e+0", "").replace(/⁻(\d+)$/, (m, d) => "⁻" + [...d].map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join(""))} %`],
+    ].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+    graph();
+  }
+  const plot = $("plot"), pen = plot.getContext("2d");
+  function graph() {
+    const w = plot.clientWidth, h = 130, k = Math.min(devicePixelRatio || 1, 2);
+    if (!w) return;
+    if (plot.width !== Math.round(w * k)) { plot.width = Math.round(w * k); plot.height = h * k; }
+    pen.setTransform(k, 0, 0, k, 0, 0);
+    pen.clearRect(0, 0, w, h);
+    const T = Math.max(12, time), t0 = Math.max(0, T - 40), X = t => 6 + (t - t0) / (T - t0) * (w - 12), Y = e => 8 + (1 - e) / 13 * (h - 16);
+    pen.lineWidth = 1; pen.strokeStyle = "#263243"; pen.beginPath();
+    for (let e = 0; e >= -12; e -= 2) { pen.moveTo(6, Y(e)); pen.lineTo(w - 6, Y(e)); }
+    pen.stroke();
+    pen.lineWidth = 2; pen.strokeStyle = "#ff9ad5"; pen.lineJoin = "round"; pen.beginPath();
+    let open = false;
+    for (let i = 0; i < gaps.length; i += 2) { if (gaps[i] < t0) continue; open ? pen.lineTo(X(gaps[i]), Y(gaps[i + 1])) : pen.moveTo(X(gaps[i]), Y(gaps[i + 1])); open = true; }
+    pen.stroke();
+  }
+  const O = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3();
+  function draw() {
+    A.copy(elbow(0)); B.set(A.x + Math.sin(S[1]), A.y - Math.cos(S[1]), 0);
+    ball1.position.copy(A); ball2.position.copy(B);
+    place(rod1, O, A); place(rod2, A, B);
+    for (let i = 1; i < N; i++) {
+      const o = i * 4, x = Math.sin(S[o]), y = -Math.cos(S[o]), x2 = x + Math.sin(S[o + 1]), y2 = y - Math.cos(S[o + 1]);
+      fanPos.set([0, 0, 0, x, y, 0, x, y, 0, x2, y2, 0], (i - 1) * 12); dotPos.set([x2, y2, 0], (i - 1) * 3);
+    }
+    fan.attributes.position.needsUpdate = dots.attributes.position.needsUpdate = true;
+    trail.material.uniforms.now.value = time;
+    trail.commit();
+  }
+  ["a1", "a2", "gap", "place"].forEach(id => $(id).addEventListener("input", () => { labels(); release(); }));
+  $("crowd").addEventListener("input", () => { copies.visible = $("crowd").checked; });
+  $("again").addEventListener("click", () => release());
+  $("pause").addEventListener("click", () => { running = !running; $("pause").textContent = running ? "Pause" : "Play"; $("pause").setAttribute("aria-pressed", String(!running)); });
+  labels(); release();
+
+  let ticks = 0, owed = 0;
+  v.run(dt => {
+    const want = $("unroll").checked ? 0.55 : 0.0004;
+    depth.value += (want - depth.value) * Math.min(1, dt * 3);
+    if (running) { owed += dt; const n = Math.floor(owed / H) * H; owed -= n; advance(n); draw(); }
+    if (running && ticks++ % 8 === 0) facts();
+  });
+})();
+</script>
+</body>
+</html>

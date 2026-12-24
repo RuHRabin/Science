@@ -3,7 +3,8 @@
 
 1. Every inline <script> in every HTML page parses (node --check).
 2. Every local link and asset (href/src) points to a file that exists.
-3. Every module folder (<Subject>/<module>/index.html) is listed on its subject page.
+3. Every module folder (<Subject>/<module>/index.html) is listed on its subject page,
+   on the home page and in assets/catalog.js.
 
 Standard library only. Exit code 1 if anything fails.
 """
@@ -107,7 +108,15 @@ def check_refs(path, page):
             errors.append(f'{rel(path)}:{line}: <{tag} {key}="{value}"> points to a missing file')
 
 
+def read(*parts):
+    with open(os.path.join(ROOT, *parts), encoding="utf-8") as f:
+        return f.read()
+
+
 def check_listing():
+    has_catalog = os.path.isfile(os.path.join(ROOT, "assets", "catalog.js"))
+    catalog = read("assets", "catalog.js") if has_catalog else ""
+    home = read("index.html") if has_catalog else ""
     for subject in SUBJECTS:
         subject_dir = os.path.join(ROOT, subject)
         index = os.path.join(subject_dir, "index.html")
@@ -119,6 +128,11 @@ def check_listing():
             module = os.path.join(subject_dir, name, "index.html")
             if os.path.isfile(module) and f'href="{name}/"' not in listing:
                 errors.append(f"{subject}/{name}/ is not listed on {subject}/index.html")
+            if os.path.isfile(module) and has_catalog:
+                if f'"{subject}/{name}": {{' not in catalog:
+                    errors.append(f"{subject}/{name}/ is not listed in assets/catalog.js")
+                if f'href="{subject}/{name}/"' not in home:
+                    errors.append(f"{subject}/{name}/ is not listed on index.html")
 
 
 def main():

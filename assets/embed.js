@@ -16,6 +16,7 @@
   function css(el, styles) { for (var k in styles) el.style[k] = styles[k]; return el; }
 
   function pageUrl() {
+    if (window.Learn && window.Learn.link && document.querySelector(".stage .panel")) return window.Learn.link(); // keeps the current settings
     var c = document.querySelector('link[rel="canonical"]');
     var u = c ? c.href : location.href;
     return u.split("#")[0].split("?")[0];
@@ -23,7 +24,7 @@
 
   function snippet() {
     var title = (document.title || "Science").replace(/"/g, "&quot;");
-    return '<iframe src="' + pageUrl() + '" title="' + title + '" width="960" height="600" ' +
+    return '<iframe src="' + pageUrl().replace(/&/g, "&amp;") + '" title="' + title + '" width="960" height="600" ' +
       'style="border:0;max-width:100%" loading="lazy" allow="fullscreen"></iframe>';
   }
 

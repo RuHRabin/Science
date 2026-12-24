@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Fourth Dimension in 3D: Tesseract &amp; the Six Regular 4D Shapes | Science</title>
+<meta name="description" content="Rotate a tesseract through the fourth dimension, slice it with our 3D space and explore all six regular 4D shapes, from the 5-cell to the 120-cell.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/fourth-dimension/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="The Fourth Dimension in 3D: Tesseract &amp; the Six Regular 4D Shapes | Science">
+<meta property="og:description" content="Rotate a tesseract through the fourth dimension, slice it with our 3D space and explore all six regular 4D shapes, from the 5-cell to the 120-cell.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/fourth-dimension/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/fourth-dimension.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The shadow of a 120-cell, a four-dimensional shape, as a web of curved gold and violet rods.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="The Fourth Dimension in 3D: Tesseract &amp; the Six Regular 4D Shapes | Science">
+<meta name="twitter:description" content="Rotate a tesseract through the fourth dimension, slice it with our 3D space and explore all six regular 4D shapes, from the 5-cell to the 120-cell.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/fourth-dimension.jpg">
+<meta name="twitter:image:alt" content="The shadow of a 120-cell, a four-dimensional shape, as a web of curved gold and violet rods.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<style>
+  .card .euler { padding: .4rem .6rem; text-align: center; color: var(--ink); background: #1a2433; border-radius: 8px; font-variant-numeric: tabular-nums; }
+</style>
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/fourth-dimension/#module","name":"The Fourth Dimension in 3D: Tesseract & the Six Regular 4D Shapes","description":"Rotate a tesseract through the fourth dimension, slice it with our 3D space and explore all six regular 4D shapes, from the 5-cell to the 120-cell.","url":"https://ruhrbin.site/Science/Math/fourth-dimension/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/fourth-dimension.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"The Fourth Dimension","item":"https://ruhrbin.site/Science/Math/fourth-dimension/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D shadow of a four-dimensional shape">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>The Fourth Dimension</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Way to see it" id="mode"><button type="button" aria-pressed="true">Shadow</button><button type="button" aria-pressed="false">Slice</button></div>
+    <label for="shape">Shape</label>
+    <select id="shape">
+      <option value="0">5-cell, 4D tetrahedron</option><option value="1" selected>Tesseract, 4D cube</option><option value="2">16-cell, 4D octahedron</option>
+      <option value="3">24-cell, no 3D relative</option><option value="4">120-cell, 4D dodecahedron</option><option value="5">600-cell, 4D icosahedron</option>
+    </select>
+    <label for="xw">Turn x into the 4th direction: <output id="xw-out"></output></label>
+    <input id="xw" type="range" min="-1" max="1" step="0.05" value="0.4">
+    <label for="zw">Turn z into the 4th direction: <output id="zw-out"></output></label>
+    <input id="zw" type="range" min="-1" max="1" step="0.05" value="0">
+    <div id="for-shadow">
+      <label class="check"><input type="checkbox" id="curve"> Curved shadow (from a sphere)</label>
+      <label class="check"><input type="checkbox" id="mark"> Highlight one cell</label>
+    </div>
+    <div id="for-slice" hidden>
+      <label for="w">Where our space cuts it: <output id="w-out"></output></label>
+      <input id="w" type="range" min="-1" max="1" step="0.01" value="0">
+    </div>
+    <div class="row"><button type="button" id="reset">Straighten up</button></div>
+  </details>
+  <aside class="card" id="card" aria-live="polite">
+    <h2 id="c-name"></h2>
+    <dl id="c-data"></dl>
+    <p class="euler" id="c-euler"></p>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate in 3D &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>You can move left and right, forwards and backwards, up and down. That is three directions, each at a right angle to the others. Now imagine a <strong>fourth direction</strong>, at a right angle to all three. You cannot point in it, and neither can anyone else. But mathematics does not care: it can describe shapes there exactly, and a computer can show us their shadows.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li>In the shadow, parts that look small are only <strong>further away in the 4th direction</strong>, like the far end of a corridor.</li>
+    <li>When the shape turns inside out, nothing is bending. It is a rigid object, turning in a way we have no word for.</li>
+    <li>In a slice, solids appear from nowhere, change and vanish. That is what a 4D object would look like passing through our room.</li>
+  </ul></div>
+
+  <h2>How to build a tesseract</h2>
+  <p>Start with a point. Move it sideways and it draws a line. Move the line at a right angle and it sweeps out a square. Move the square and you get a cube. Now move the cube in the fourth direction, at a right angle to everything so far. The result is a <strong>tesseract</strong>, or 4D cube. Each step doubles the number of corners: 1, 2, 4, 8, 16.</p>
+  <p>A cube is bounded by 6 squares. In the same way a tesseract is bounded by 8 cubes, called its <strong>cells</strong>. In the shadow only some of them look like cubes. Tick <em>Highlight one cell</em> and turn the shape: watch a perfect cube stretch, flatten and turn inside out, though all its edges always stay the same length in 4D.</p>
+
+  <h2>Shadows</h2>
+  <p>A photograph is flat, yet you have no trouble seeing depth in it. The same trick works one step up. Light from a point in 4D throws a <strong>3D shadow</strong> of the shape, and nearer parts come out larger. Colour helps too: gold parts are near in the 4th direction, violet parts are far.</p>
+  <p>For the <em>curved shadow</em>, the shape is first blown up onto a sphere in 4D and then projected from a point of the sphere. This is called a stereographic projection. Straight edges become arcs of circles, and no two of them cross.</p>
+
+  <h2>Slices</h2>
+  <p>In the story <em>Flatland</em> (1884) a sphere visits a flat world. The people there see a dot that grows into a circle, shrinks and disappears. They only ever see the slice of the sphere that lies in their plane. We would be in the same position with a visitor from 4D. Choose <em>Slice</em> and move the slider to pass the shape through our space.</p>
+
+  <h2>There are exactly six</h2>
+  <p>In 3D there are five <a href="../platonic-solids/">Platonic solids</a>. In 4D there are <strong>six</strong> regular shapes. Five are relatives of the solids. The sixth, the <strong>24-cell</strong>, has no relative in any other dimension. In five dimensions and in every higher one, only three remain: the relatives of the tetrahedron, the cube and the octahedron. The Swiss mathematician Ludwig Schl&auml;fli found all of this around 1850, before almost anyone took four dimensions seriously.</p>
+  <p>The counts in the panel are worked out by the page from the shape itself, and they obey a 4D version of Euler's formula: corners minus edges plus faces minus cells is always zero.</p>
+
+  <h2>Is the 4th dimension time?</h2>
+  <p>In Einstein's theory, time joins the three directions of space to make a four-dimensional spacetime. But time does not behave like a fourth direction of <em>space</em>: you cannot turn an object from &ldquo;north&rdquo; into &ldquo;yesterday&rdquo;. The shapes on this page live in a space with four equal directions. As far as we know our universe does not have one, though physicists have looked for tiny hidden directions and found none so far.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Edges and corners are drawn as rods and balls so you can see them. The real ones have no thickness.</li>
+    <li>The shadow is a 3D object drawn on a flat screen, so you are looking at a shadow of a shadow.</li>
+    <li>In the curved view the light sits just outside the sphere. A true stereographic projection would send some parts to infinity.</li>
+    <li>The colours of the slices only tell the cells apart.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>H. S. M. Coxeter, <em>Regular Polytopes</em>, 3rd ed. (1973), for the six shapes, their coordinates and the proof that there are no more.</li>
+    <li>L. Schl&auml;fli, <em>Theorie der vielfachen Kontinuit&auml;t</em> (written 1850&ndash;1852, published 1901).</li>
+    <li>E. A. Abbott, <em>Flatland: A Romance of Many Dimensions</em> (1884).</li>
+    <li>T. F. Banchoff, <em>Beyond the Third Dimension</em> (1990), for shadows and slices.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, straight = () => {}, sweep = () => {};
+  Learn.story([
+    { title: "Start with a cube", text: "This looks like a small cube inside a large one. It is really the shadow of a tesseract, a cube with one direction more. Both cubes are the same size. The small one is only further away.", tab: ["mode", 0], set: { shape: 1, xw: 0, zw: 0, curve: 0, mark: 0 }, run: () => { straight(); sweep(false); fly([2.4, 1.5, 4.4], 0.1); } },
+    { title: "Turn it through the fourth direction", text: "The inner cube seems to swell and swallow the outer one. But nothing stretches. The shape is as stiff as glass, and it is simply turning.", set: { zw: 0.6 }, run: () => fly([2.0, 1.3, 4.2], 4) },
+    { title: "Follow one room", text: "A tesseract is walled in by eight cubes. One is marked in gold. Watch it squash, flip and open again. In four dimensions it stays a perfect cube all the time.", set: { mark: 1, zw: 0.4 } },
+    { title: "A visitor passes through", text: "Now imagine the tesseract drifting through our space, corner first. All we could see is the slice. A small solid appears, changes shape, shrinks and is gone.", tab: ["mode", 1], set: { mark: 0, zw: 0, xw: 0 }, run: () => { straight(true); sweep(true); fly([1.8, 1.2, 3.4], 4); } },
+    { title: "The shape with no relative", text: "This is the 24-cell. Every other regular shape in 4D has a cousin among the five Platonic solids. This one exists in four dimensions and nowhere else.", tab: ["mode", 0], set: { shape: 3, xw: 0.3, zw: 0.2, curve: 1 }, run: () => { sweep(false); straight(); fly([2.6, 1.4, 4.6], 4); } },
+    { title: "One hundred and twenty dodecahedra", text: "And this is the 120-cell: 600 corners, 1,200 edges, and 120 dodecahedra fitted together without a gap. In four dimensions, it is a perfectly regular solid.", set: { shape: 4, xw: 0.15, zw: 0.1 }, run: () => fly([2.2, 1.2, 4.4], 5) },
+    { title: "Your turn", text: "Pick a shape and turn it. Then slice it. Can you find the cut through the tesseract that gives a perfect octahedron?", set: { shape: 1, curve: 0, xw: 0.4, zw: 0 }, run: () => fly([2.4, 1.5, 4.4], 4) },
+  ], { end: () => sweep(false) });
+  Learn.intro({ title: "A direction you cannot point in", line: "Turn a four-dimensional cube with your own hands, and slice it with our three-dimensional world." });
+  Learn.quiz([
+    { q: "A square has 4 corners and a cube has 8. How many has a tesseract?", a: ["12", "16", "24"], right: 1, why: "Moving a shape in a new direction doubles its corners: 4, 8, 16." },
+    { q: "Why does one cube look smaller in the tesseract's shadow?", a: ["It really is smaller", "It is further away in the 4th direction", "It is inside the other one"], right: 1, why: "It is perspective, one dimension up. All eight cubes are the same size." },
+    { q: "How many regular shapes are there in 4D?", a: ["5", "6", "Infinitely many"], right: 1, why: "Six: five relatives of the Platonic solids, and the 24-cell." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const v = SceneKit.view(stage, { camera: [2.4, 1.5, 4.4], fov: 40, tall: 58, min: 1.2, max: 16, inner: 0x261a33, outer: 0x08060e, radius: 1.8, key: 1.4, rim: 1.0, drift: 0.02 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+
+  // ---- The six shapes, all with corners at distance 1 from the centre
+  const dot4 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+  const unit = a => { const l = Math.sqrt(dot4(a, a)); return a.map(x => x / l); };
+  const signs = list => { let out = [[]]; list.forEach(x => { out = out.flatMap(o => x ? [[...o, x], [...o, -x]] : [[...o, 0]]); }); return out; };
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  const even = [[0, 1, 2, 3], [0, 2, 3, 1], [0, 3, 1, 2], [1, 0, 3, 2], [1, 2, 0, 3], [1, 3, 2, 0], [2, 0, 1, 3], [2, 1, 3, 0], [2, 3, 0, 1], [3, 0, 2, 1], [3, 1, 0, 2], [3, 2, 1, 0]];
+  const axes = [0, 1, 2, 3].flatMap(i => [1, -1].map(s => [0, 1, 2, 3].map(j => i === j ? s : 0)));
+  const halves = signs([0.5, 0.5, 0.5, 0.5]);
+  const q = 1 / Math.sqrt(5), five = [[1, 1, 1, -q], [1, -1, -1, -q], [-1, 1, -1, -q], [-1, -1, 1, -q], [0, 0, 0, 4 * q]].map(unit);
+  const pairs = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]].flatMap(([i, j]) => signs([1, 1]).map(([a, b]) => { const p = [0, 0, 0, 0]; p[i] = a; p[j] = b; return unit(p); }));
+  const six = [...axes, ...halves, ...signs([PHI / 2, 0.5, 1 / (2 * PHI), 0]).flatMap(p => even.map(e => e.map(i => p[i])))];
+  function edgesOf(V) { // nearest neighbours
+    let best = -2;
+    for (let j = 1; j < V.length; j++) best = Math.max(best, dot4(V[0], V[j]));
+    const E = [];
+    for (let i = 0; i < V.length; i++) for (let j = i + 1; j < V.length; j++) if (dot4(V[i], V[j]) > best - 1e-6) E.push([i, j]);
+    return E;
+  }
+  // The corners of the 120-cell are the centres of the 600 tetrahedra of the 600-cell.
+  const lazy = f => { let x; return () => x || (x = f()); };
+  const hundred = lazy(() => {
+    const E = edgesOf(six), near = six.map(() => new Set()), out = [];
+    E.forEach(([a, b]) => { near[a].add(b); near[b].add(a); });
+    E.forEach(([a, b]) => { for (const c of near[a]) if (c > b && near[b].has(c)) for (const d of near[a]) if (d > c && near[b].has(d) && near[c].has(d)) out.push(unit([0, 1, 2, 3].map(i => six[a][i] + six[b][i] + six[c][i] + six[d][i]))); });
+    return out;
+  });
+  const SHAPES = [
+    { name: "5-cell", V: () => five, dual: () => five.map(p => p.map(x => -x)), cell: "tetrahedron", many: "tetrahedra", note: "The simplest of all: five corners, each joined to every other." },
+    { name: "Tesseract", V: () => halves, dual: () => axes, cell: "cube", many: "cubes", note: "Also called the 8-cell or hypercube. It fills 4D space without gaps, as cubes fill ours." },
+    { name: "16-cell", V: () => axes, dual: () => halves, cell: "tetrahedron", many: "tetrahedra", note: "One corner on each side of every axis. It is the dual of the tesseract." },
+    { name: "24-cell", V: () => pairs, dual: () => [...axes, ...halves], cell: "octahedron", many: "octahedra", note: "It is its own dual and has no relative in any other dimension." },
+    { name: "120-cell", V: hundred, dual: () => six, cell: "dodecahedron", many: "dodecahedra", note: "Three dodecahedra meet around every edge." },
+    { name: "600-cell", V: () => six, dual: hundred, cell: "tetrahedron", many: "tetrahedra", note: "Twenty tetrahedra meet at every corner, and five around every edge." },
+  ].map(s => ({ ...s, data: lazy(() => {
+    const V = s.V(), D = s.dual(), E = edgesOf(V), F = edgesOf(D).length; // every face of a shape matches one edge of its dual
+    const cells = D.map(d => { let m = -2; V.forEach(p => { m = Math.max(m, dot4(p, d)); }); const on = new Set(V.map((p, i) => dot4(p, d) > m - 1e-6 ? i : -1).filter(i => i >= 0)); return E.map((e, k) => on.has(e[0]) && on.has(e[1]) ? k : -1).filter(k => k >= 0); });
+    return { V, E, F, C: D.length, cells };
+  }) }));
+
+  // ---- Shadow: rods and balls are placed in 4D by the graphics card
+  const turn4 = { value: new THREE.Matrix4() }, bend = { value: 0 }, eye4 = { value: 2.0 }, thick = { value: 0.03 }, glow = { value: 0 };
+  const COMMON = `
+    uniform mat4 turn4; uniform float bend, eye4, thick, glow; varying float vNear, vMark;
+    vec4 at4(vec4 p) { p = turn4 * p; float l = length(p); return p * mix(1.0, 1.0 / max(l, 1e-4), bend); }
+    vec3 shade3(vec4 p) { return p.xyz * eye4 / (eye4 - p.w) * mix(1.0, 0.62, bend); }
+    float big(vec4 p) { return min(thick * eye4 / (eye4 - p.w), thick * 5.0); }`;
+  function material(kind, own) {
+    const m = new THREE.MeshPhysicalMaterial({ metalness: 0.15, roughness: 0.34, clearcoat: 0.7, clearcoatRoughness: 0.12, envMapIntensity: 0.3 });
+    m.onBeforeCompile = s => {
+      Object.assign(s.uniforms, { turn4, bend, eye4, thick, glow });
+      s.vertexShader = "attribute vec4 a4, b4; attribute float mark;" + COMMON + "\n" + s.vertexShader
+        .replace("#include <beginnormal_vertex>", own)
+        .replace("#include <begin_vertex>", "vec3 transformed = place;");
+      s.fragmentShader = "varying float vNear, vMark; uniform float glow;\n" + s.fragmentShader.replace("#include <color_fragment>", `
+        float k = smoothstep(-1.0, 1.0, vNear);
+        vec3 far4 = vec3(0.20, 0.08, 0.75), mid4 = vec3(0.85, 0.12, 0.42), near4 = vec3(1.0, 0.44, 0.05);
+        diffuseColor.rgb = k < 0.5 ? mix(far4, mid4, k * 2.0) : mix(mid4, near4, k * 2.0 - 1.0);
+        if (glow > 0.5) diffuseColor.rgb = vMark > 0.5 ? vec3(1.0, 0.66, 0.12) : diffuseColor.rgb * 0.16;`)
+        .replace("#include <emissivemap_fragment>", "if (glow > 0.5 && vMark > 0.5) totalEmissiveRadiance += vec3(0.25, 0.13, 0.0);");
+    };
+    m.customProgramCacheKey = () => kind;
+    return m;
+  }
+  const RODS = `
+    float t = position.y + 0.5; vec4 p0 = at4(mix(a4, b4, t)); vNear = p0.w; vMark = mark;
+    vec3 c0 = shade3(p0), dir = shade3(at4(mix(a4, b4, min(t + 0.02, 1.0)))) - shade3(at4(mix(a4, b4, max(t - 0.02, 0.0))));
+    dir = normalize(dir + vec3(1e-6)); vec3 s0 = normalize(cross(dir, abs(dir.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))), s1 = cross(dir, s0);
+    vec3 objectNormal = s0 * position.x + s1 * position.z, place = c0 + objectNormal * big(p0) * (glow > 0.5 && mark > 0.5 ? 1.5 : 1.0);`;
+  const BALLS = "vec4 p0 = at4(a4); vNear = p0.w; vMark = mark; vec3 objectNormal = position, place = shade3(p0) + position * big(p0) * 1.75;";
+  let rods = null, balls = null;
+  const shadow = new THREE.Group(); scene.add(shadow);
+  const rodMat = material("rod4", RODS), ballMat = material("ball4", BALLS);
+  function instanced(base, a, b, mark, mat) {
+    const g = new THREE.InstancedBufferGeometry().copy(base);
+    g.setAttribute("a4", new THREE.InstancedBufferAttribute(new Float32Array(a.flat()), 4));
+    g.setAttribute("b4", new THREE.InstancedBufferAttribute(new Float32Array(b.flat()), 4));
+    g.setAttribute("mark", new THREE.InstancedBufferAttribute(new Float32Array(mark), 1));
+    g.instanceCount = a.length;
+    const m = new THREE.Mesh(g, mat);
+    m.frustumCulled = false;
+    return m;
+  }
+
+  // ---- Slice: each cell is cut into a flat polygon
+  const slice = new THREE.Group(); scene.add(slice);
+  const sliceGeo = new THREE.BufferGeometry(), MAXV = 9000, sp = new Float32Array(MAXV * 3), sn = new Float32Array(MAXV * 3), sc = new Float32Array(MAXV * 3);
+  [["position", sp], ["normal", sn], ["color", sc]].forEach(([n, a]) => { const b = new THREE.BufferAttribute(a, 3); b.setUsage(THREE.DynamicDrawUsage); sliceGeo.setAttribute(n, b); });
+  const skin = new THREE.Mesh(sliceGeo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.7, side: THREE.DoubleSide }));
+  skin.frustumCulled = false;
+  const seams = new THREE.InstancedMesh(SceneKit.rodGeo, new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xd9dee8), metalness: 1, roughness: 0.2, envMapIntensity: 1.2 }), 1500);
+  seams.frustumCulled = false;
+  slice.add(skin, seams);
+
+  const angles = { xw: 0, yw: 0, zw: 0 };
+  let current = null, mode = 0, sweeping = false, phase = 0, tilt = null;
+  // Rotations in the planes x–w, y–w and z–w, and an optional tilt that puts a corner first.
+  function matrix() {
+    const m = new THREE.Matrix4(), one = (i, a) => { const e = new THREE.Matrix4().elements, c = Math.cos(a), s = Math.sin(a), r = new THREE.Matrix4(); e.fill(0); for (let k = 0; k < 4; k++) e[k * 5] = 1; e[i * 5] = c; e[15] = c; e[12 + i] = -s; e[i * 4 + 3] = s; r.elements = e; return r; };
+    m.multiply(one(0, angles.xw)).multiply(one(1, angles.yw)).multiply(one(2, angles.zw));
+    if (tilt) m.multiply(tilt);
+    return m;
+  }
+  const cornerFirst = () => { // a rotation that takes the corner (½,½,½,½) to the 4th axis
+    const m = new THREE.Matrix4(), h = 0.5; m.set(h, -h, h, -h, h, h, -h, -h, h, -h, -h, h, h, h, h, h); return m; };
+  straight = corner => { angles.xw = angles.yw = angles.zw = 0; tilt = corner ? cornerFirst() : null; };
+  sweep = on => { sweeping = on; phase = -Math.PI / 2; };
+
+  function choose() {
+    const s = SHAPES[+$("shape").value], d = s.data(), marked = new Set(d.cells[0]);
+    current = d;
+    [rods, balls].forEach(m => { if (m) { shadow.remove(m); m.geometry.dispose(); } });
+    const many = d.E.length > 300, base = new THREE.CylinderGeometry(1, 1, 1, many ? 8 : 16, many ? 8 : 24, true), corners = new Set(); // the shader turns this into a tube
+    d.cells[0].forEach(k => d.E[k].forEach(i => corners.add(i)));
+    rods = instanced(base, d.E.map(e => d.V[e[0]]), d.E.map(e => d.V[e[1]]), d.E.map((_, k) => +marked.has(k)), rodMat);
+    balls = instanced(new THREE.SphereGeometry(1, many ? 14 : 28, many ? 10 : 20), d.V, d.V, d.V.map((_, i) => +corners.has(i)), ballMat);
+    base.dispose();
+    shadow.add(rods, balls);
+    thick.value = many ? 0.0085 : d.E.length > 50 ? 0.017 : 0.028;
+    const V = d.V.length, E = d.E.length;
+    $("c-name").textContent = s.name;
+    $("c-data").innerHTML = [["Corners", V], ["Edges", E], ["Faces", d.F], ["Cells", `${d.C} ${s.many}`]].map(([k, x]) => `<dt>${k}</dt><dd>${typeof x === "number" ? x.toLocaleString("en") : x}</dd>`).join("");
+    $("c-euler").textContent = `${V} − ${E} + ${d.F} − ${d.C} = ${V - E + d.F - d.C}`;
+    $("c-note").textContent = s.note;
+  }
+
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), D = new THREE.Vector3(), S = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), tint = new THREE.Color();
+  function cut(m, w0) {
+    const { V, E, cells } = current, e = m.elements, R = V.map(p => [0, 1, 2, 3].map(i => e[i] * p[0] + e[4 + i] * p[1] + e[8 + i] * p[2] + e[12 + i] * p[3]));
+    const hit = E.map(([a, b]) => { const u = R[a][3] - w0, x = R[b][3] - w0; if (u * x > 0 || u === x) return null; const t = u / (u - x); return [0, 1, 2].map(i => R[a][i] + t * (R[b][i] - R[a][i])); });
+    let n = 0, joints = 0; const seen = new Set();
+    cells.forEach((cell, c) => {
+      const pts = [];
+      cell.forEach(k => { if (hit[k] && !pts.some(p => Math.hypot(p[0] - hit[k][0], p[1] - hit[k][1], p[2] - hit[k][2]) < 1e-5)) pts.push(hit[k]); });
+      if (pts.length < 3) return;
+      const mid = [0, 1, 2].map(i => pts.reduce((s, p) => s + p[i], 0) / pts.length), a = pts[0].map((x, i) => x - mid[i]);
+      let normal = null, area = 1e-9;
+      for (let i = 1; i < pts.length; i++) { const b = pts[i].map((x, j) => x - mid[j]), x = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...x); if (l > area) { area = l; normal = x.map(y => y / l); } }
+      if (!normal) return;
+      if (normal[0] * mid[0] + normal[1] * mid[1] + normal[2] * mid[2] < 0) normal = normal.map(x => -x);
+      const la = Math.hypot(...a), ex = a.map(x => x / la), ey = [normal[1] * ex[2] - normal[2] * ex[1], normal[2] * ex[0] - normal[0] * ex[2], normal[0] * ex[1] - normal[1] * ex[0]];
+      const order = pts.map(p => { const d = p.map((x, i) => x - mid[i]); return [Math.atan2(d[0] * ey[0] + d[1] * ey[1] + d[2] * ey[2], d[0] * ex[0] + d[1] * ex[1] + d[2] * ex[2]), p]; }).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+      tint.setHSL((c * 0.381966) % 1, 0.62, 0.56).convertSRGBToLinear();
+      for (let i = 0; i < order.length && n + 3 <= MAXV; i++) {
+        const p = order[i], r = order[(i + 1) % order.length];
+        [mid, p, r].forEach(x => { sp.set(x, n * 3); sn.set(normal, n * 3); sc.set([tint.r, tint.g, tint.b], n * 3); n++; });
+        const key = [p, r].map(x => x.map(y => Math.round(y * 1e4)).join()).sort().join("|"); // neighbours share this seam
+        if (!seen.has(key) && joints < 1500) { seen.add(key); P.fromArray(p); D.fromArray(r).sub(P); const l = D.length(); if (l > 1e-5) seams.setMatrixAt(joints++, M.compose(P.addScaledVector(D, 0.5), Q.setFromUnitVectors(Y, D.divideScalar(l)), S.set(0.008, l, 0.008))); }
+      }
+    });
+    sliceGeo.setDrawRange(0, n);
+    for (const k of ["position", "normal", "color"]) sliceGeo.attributes[k].needsUpdate = true;
+    seams.count = joints; seams.instanceMatrix.needsUpdate = true;
+  }
+
+  const tabs = [...$("mode").children];
+  function setMode(i) {
+    mode = i;
+    tabs.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    shadow.visible = i === 0; slice.visible = i === 1;
+    $("for-shadow").hidden = i === 1; $("for-slice").hidden = i === 0;
+  }
+  tabs.forEach((b, i) => b.addEventListener("click", () => setMode(i)));
+  function labels() {
+    ["xw", "zw"].forEach(k => { const x = +$(k).value; $(k + "-out").textContent = Math.abs(x) < 0.03 ? "still" : `${Math.round(Math.abs(x) * 60)}° per s`; });
+    $("w-out").textContent = (+$("w").value).toFixed(2).replace("-", "−");
+    glow.value = +$("mark").checked;
+  }
+  ["xw", "zw", "w", "mark", "curve"].forEach(id => $(id).addEventListener("input", e => { if (id === "w" && e.isTrusted) sweeping = false; labels(); }));
+  $("shape").addEventListener("input", choose);
+  $("reset").addEventListener("click", () => { $("xw").value = $("zw").value = 0; straight(); labels(); });
+  if (v.calm) $("xw").value = 0;
+  angles.xw = 0.5; angles.zw = 0.35;
+  choose(); labels(); setMode(0);
+
+  v.run(dt => {
+    angles.xw += dt * $("xw").value * Math.PI / 3; angles.zw += dt * $("zw").value * Math.PI / 3;
+    const curve = $("curve").checked, k = v.calm ? 1 : Math.min(1, dt * 3);
+    bend.value += ((curve ? 1 : 0) - bend.value) * k;
+    eye4.value += ((curve ? 1.12 : 2.0) - eye4.value) * k;
+    const m = matrix();
+    turn4.value.copy(m);
+    if (mode === 1) {
+      if (sweeping && !v.calm) { phase += dt * 0.55; $("w").value = Math.sin(phase); labels(); }
+      cut(m, Math.max(-0.999, Math.min(0.999, +$("w").value)));
+    }
+  });
+})();
+</script>
+</body>
+</html>

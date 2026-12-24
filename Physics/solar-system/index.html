@@ -27,17 +27,17 @@
 <meta name="theme-color" content="#0b1018">
 <link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
 <style>
-  :root {
+  .stage {
     --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
     --rule: #2c3848; --accent: #8ba6ee;
   }
-  * { box-sizing: border-box; }
-  html { color-scheme: dark; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .stage { position: relative; height: 88svh; min-height: 460px; overflow: hidden; }
+  .stage { position: relative; height: 92svh; min-height: 460px; overflow: hidden; }
   .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
          background: linear-gradient(var(--bg), transparent); pointer-events: none; }
@@ -68,8 +68,6 @@
   .info .close { position: absolute; right: .5rem; top: .4rem; background: none; border: 0; color: var(--mute); font-size: 1.3rem; cursor: pointer; }
   .info p { font-size: .88rem; color: var(--mute); margin: .6rem 0 0; }
   .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
-  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
   .article table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
   .article th, .article td { border-bottom: 1px solid var(--rule); padding: .35rem .5rem; text-align: right; }
   .article th:first-child, .article td:first-child { text-align: left; }
@@ -80,7 +78,7 @@
 <script src="../../assets/embed.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/solar-system/#module","name":"Solar System in 3D: Kepler Orbits of the Planets","description":"An interactive 3D Solar System: the eight planets follow their real elliptical orbits from Kepler's equation. Speed up time, jump to a date, inspect planets.","url":"https://ruhrbin.site/Science/Physics/solar-system/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/solar-system.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Solar System","item":"https://ruhrbin.site/Science/Physics/solar-system/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
-<body>
+<body data-subject="physics">
 <section class="stage" id="stage" aria-label="3D model of the Sun and the eight planets moving on their orbits">
   <header class="bar">
     <a href="../">&larr; Physics</a>
@@ -161,6 +159,27 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
 <script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+  // The guided story moves the controls of this page. See assets/learn.js.
+  Learn.story([
+    { title: "The neighbourhood", text: "Eight planets, all circling the Sun in the same direction and almost in the same plane. Each one is where it really is on the date shown.", set: { focus: "", speed: 2, linear: 0, orbits: 1, labels: 1 } },
+    { title: "Close means fast", text: "Speed up time. Mercury races round in 88 days, while Neptune needs 165 years. The nearer a planet is to the Sun, the harder the Sun pulls, and the faster it must move.", set: { speed: 4 } },
+    { title: "Mercury", text: "The smallest planet, covered in craters. By day it is hot enough to melt lead, and by night it is colder than any place on Earth.", set: { speed: 1, focus: 0 } },
+    { title: "Home", text: "This is the only place in the universe where we know that life exists. The lights on the dark side are our cities.", set: { focus: 2 } },
+    { title: "Mars", text: "Iron rust gives Mars its colour. Its great volcano, Olympus Mons, is about two and a half times as high as Mount Everest.", set: { focus: 3 } },
+    { title: "Jupiter", text: "Jupiter has more than twice the mass of all the other planets together. Its stripes are bands of cloud, driven by winds in opposite directions.", set: { focus: 4 } },
+    { title: "Saturn", text: "The rings are countless pieces of ice, from grains to boulders. They are about 280,000 kilometres wide, but in most places only about ten metres thick.", set: { focus: 5 } },
+    { title: "How empty it really is", text: "Until now, the distances were squeezed so that you could see everything. These are the true ones. The four inner planets are lost in the glare of the Sun.", set: { focus: "", linear: 1, speed: 3 } },
+    { title: "Your turn", text: "Click a planet, or jump to the day you were born and see how the planets stood.", set: { linear: 0, speed: 2 } },
+  ]);
+  Learn.quiz([
+    { q: "When does a planet move fastest?", a: ["When it is closest to the Sun", "When it is furthest from the Sun", "Its speed never changes"], right: 0, why: "This is Kepler's second law. Close to the Sun, the pull is stronger and the planet speeds up." },
+    { q: "Jupiter is about 5.2 times as far from the Sun as Earth. How long is its year?", a: ["About 5 Earth years", "About 12 Earth years", "About 50 Earth years"], right: 1, why: "Kepler's third law: the square of the year grows like the cube of the distance. 5.2 cubed is about 141, and its square root is about 12." },
+    { q: "What shape is a planet's orbit?", a: ["A perfect circle", "An ellipse with the Sun at its centre", "An ellipse with the Sun at one focus"], right: 2, why: "Most orbits are nearly circular, but the Sun always sits a little to one side, at a focus." },
+  ]);
+</script>
 <script>
 (() => {
   "use strict";
