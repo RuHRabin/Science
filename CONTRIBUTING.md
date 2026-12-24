@@ -101,7 +101,7 @@ Scientific changes are reviewed by the maintainers, including Arbin, who helps v
 ## Guidelines for 3D modules
 
 - **Self-contained.** A module should open and run with no build step. A single HTML file is preferred where practical.
-- **Shared look.** Use `assets/scene-kit.js` (already set up in the template) for lighting, reflections, backdrop and labels, so all modules look like one family.
+- **Shared look.** Use `assets/scene-kit.js` (already set up in the template) for lighting, reflections, contact shading, backdrop and labels, so all modules look like one family.
 - **Mobile-friendly.** Support touch (drag to rotate, pinch to zoom, tap to select) and small screens. Avoid hover-only interactions.
 - **Performance.** Keep draw calls, texture sizes and geometry light enough for mid-range phones. Reuse geometries and materials, dispose of what you no longer need, and avoid creating new WebGL contexts repeatedly.
 - **Time-based animation.** Use elapsed time, not fixed per-frame steps, so speed is the same on 60 Hz and 120 Hz screens.

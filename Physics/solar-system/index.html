@@ -130,8 +130,10 @@
     <li>The orbital elements are fixed at their J2000 values. Planets tug on each other, so real orbits drift slowly. Positions are good to within a few degrees for dates between about 1800 and 2200.</li>
     <li>Moons, dwarf planets, asteroids and the faint rings of Jupiter, Uranus and Neptune are not shown.</li>
     <li>Each planet's axis points the right way in space, and Venus and Uranus spin backwards as they really do, but the <strong>speed of the spin is not to scale</strong>.</li>
-    <li>Earth is a NASA satellite map with invented clouds. The other planets are <strong>illustrations</strong> painted by the page to match their real colours and main features, not maps. Uranus and Neptune are shown in the similar pale blues found by a 2024 re-analysis, not the deep blue of older, contrast-enhanced Neptune pictures.</li>
-    <li>The background stars are decorative. Only the band of the Milky Way is in its real place.</li>
+    <li><strong>Planet faces.</strong> Mercury, Mars, Jupiter and Earth are maps made from spacecraft images. Earth's clouds are a real infrared satellite picture from 22 September 2025, so they do not change with the date; above about 72&deg; latitude, where those satellites cannot see, the clouds are filled in. Saturn and Venus are artist-processed maps, with Venus softened to look as it would to the eye. Uranus and Neptune are <strong>illustrations</strong> in the similar pale blues found by a 2024 re-analysis, not the deep blue of older, contrast-enhanced Neptune pictures.</li>
+    <li>The colours of Mercury and Mars were adjusted from contrast-enhanced maps toward their natural look. Heights on both are drawn <strong>four times too tall</strong> so that craters and mountains show.</li>
+    <li>The longitude facing the Sun is not calculated, so do not use the page to tell where it is day or night.</li>
+    <li>The stars are the 5,044 brightest in the real sky, in their true directions and approximate colours. The Milky Way follows a real map of its outline, but its fine grain is invented. A camera could not show stars and sunlit planets together like this: the stars are brightened.</li>
   </ul>
 
   <h2>Orbital data</h2>
@@ -146,7 +148,11 @@
     <li>NASA Goddard Space Flight Center, <em>Planetary Fact Sheet</em> (radii and orbital periods).</li>
     <li>B. A. Archinal et al., &ldquo;Report of the IAU Working Group on Cartographic Coordinates and Rotational Elements: 2015&rdquo;, <em>Celestial Mechanics and Dynamical Astronomy</em> 130 (2018), for the directions of the planets' poles.</li>
     <li>P. G. J. Irwin et al., &ldquo;Modelling the seasonal cycle of Uranus's colour and magnitude, and comparison with Neptune&rdquo;, <em>Monthly Notices of the Royal Astronomical Society</em> 527 (2024), for the colours of Uranus and Neptune.</li>
-    <li>NASA, <em>Blue Marble: Next Generation</em>, for the map of Earth (public domain).</li>
+    <li>NASA, <em>Blue Marble: Next Generation</em> and <em>Black Marble</em>, for Earth by day and night (public domain). NOAA, <em>Global Mosaic of Geostationary Satellite Imagery</em>, for the clouds (public domain).</li>
+    <li>USGS Astrogeology Science Center map archive: Mercury from MESSENGER images and heights, Mars from Viking images and Mars Global Surveyor heights, Jupiter from Cassini images (NASA/JPL).</li>
+    <li>Saturn and Venus maps by Oleg Pluton (&ldquo;Helleformer&rdquo;), distributed with <a href="https://stellarium.org">Stellarium</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; resized, and Venus reduced in contrast.</li>
+    <li>E. Anderson and C. Francis, <em>XHIP: An Extended Hipparcos Compilation</em> (2012), for the stars, and J. R. Vieira, <em>Milky Way Outline Catalogue</em>, both as prepared in <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>.</li>
+    <li>F. J. Ballesteros, &ldquo;New insights into black bodies&rdquo;, <em>EPL</em> 97 (2012), for the link between a star's colour index and its temperature.</li>
     <li>J. Kepler, <em>Astronomia Nova</em> (1609) and <em>Harmonices Mundi</em> (1619), for the three laws.</li>
   </ul>
   <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
@@ -248,7 +254,8 @@
     }
     float fbm(vec3 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 6; i++) { s += a * noise(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }`;
 
-  // Planet faces are painted once on the graphics card into 1024 x 512 maps, then lit like any other surface.
+  // Faces painted once on the graphics card. Uranus and Neptune use them as they are;
+  // the others only until their real map has loaded.
   const FACES = {
     mercury: `
       float h = fbm(p * 3.0), fine = fbm(p * 16.0);
@@ -282,22 +289,29 @@
       float s = fbm(vec3(p.x, p.y * 6.0, p.z));
       return mix(vec3(0.36, 0.66, 0.72), vec3(0.60, 0.82, 0.85), smoothstep(-0.2, 1.0, abs(p.y)) * 0.8 + 0.12 * s);`,
     neptune: `
-      float s = fbm(vec3(p.x * 2.0, p.y * 9.0, p.z * 2.0) + fbm(p * 3.0)), wisps = smoothstep(0.60, 0.75, fbm(vec3(p.x * 4.0, p.y * 24.0, p.z * 4.0)));
-      return mix(vec3(0.17, 0.40, 0.66), vec3(0.35, 0.62, 0.82), smoothstep(0.25, 0.7, s)) + 0.25 * wisps * smoothstep(0.75, 0.3, abs(p.y));`,
-    clouds: `
-      float c = fbm(p * 3.2 + vec3(1.6 * fbm(p * 2.5), 0.0, 1.6 * fbm(p * 2.5 + 9.0)));
-      return vec3(smoothstep(0.50, 0.74, c + 0.10 * fbm(p * 22.0)));`,
+      float lat = p.y + 0.05 * (fbm(p * 3.0) - 0.5), s = fbm(vec3(p.x * 1.5, lat * 7.0, p.z * 1.5));
+      vec3 c = mix(vec3(0.20, 0.45, 0.68), vec3(0.34, 0.61, 0.79), smoothstep(0.2, 0.75, s + 0.12 * cos(lat * 9.0)));
+      float wisps = smoothstep(0.62, 0.80, fbm(vec3(p.x * 3.0, lat * 34.0, p.z * 3.0))) * (band(p.y, -0.45, 0.16) + 0.6 * band(p.y, 0.42, 0.12));
+      return c + 0.28 * wisps;`,
+    // The Milky Way's brightness contours, given colour, dust and grain.
+    sky: `
+      float m = texture2D(map, q).r, warm = pow(max(dot(p, centre), 0.0), 3.0);
+      float grain = 0.55 + 0.9 * fbm(p * 14.0) * (0.5 + fbm(p * 34.0)), dust = smoothstep(0.50, 0.66, fbm(p * 8.0 + 3.0));
+      float glow = pow(m, 1.25) * grain * (1.0 - 0.45 * dust);
+      return vec3(0.010, 0.013, 0.021) + mix(vec3(0.25, 0.29, 0.38), vec3(0.46, 0.38, 0.29), warm) * glow * 1.7;`,
   };
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), quadScene = new THREE.Scene(), quadCam = new THREE.Camera();
   quad.frustumCulled = false;
   quadScene.add(quad);
-  function paint(face, options) {
-    const target = new THREE.WebGLRenderTarget(1024, 512, Object.assign({ generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, wrapS: THREE.RepeatWrapping, depthBuffer: false }, options));
+  function paint(face, options, uniforms = {}) {
+    const width = face === "sky" ? 2048 : 1024;
+    const target = new THREE.WebGLRenderTarget(width, width / 2, Object.assign({ generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, wrapS: THREE.RepeatWrapping, depthBuffer: false }, options));
     target.texture.encoding = face === "sky" ? THREE.LinearEncoding : THREE.sRGBEncoding; // 8-bit storage; sRGB keeps dark tones smooth
     target.texture.anisotropy = 4;
     quad.material = new THREE.ShaderMaterial({
+      uniforms,
       vertexShader: "varying vec2 q; void main(){ q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-      fragmentShader: `varying vec2 q; ${NOISE}
+      fragmentShader: `varying vec2 q; uniform sampler2D map; uniform vec3 centre; ${NOISE}
         float band(float x, float at, float w) { return smoothstep(w, w * 0.55, abs(x - at)); }
         float craters(vec3 x) { // dark floors with bright rims, scattered at random
           vec3 i = floor(x), f = fract(x); float d = 9.0;
@@ -320,21 +334,24 @@
     return target.texture;
   }
 
-  // Sky: the Milky Way glows along the real galactic plane; the stars themselves are decorative.
+  // Real maps. If one cannot be loaded, the page keeps what it already shows.
+  const loader = new THREE.TextureLoader();
+  function load(file, encoding = THREE.sRGBEncoding) {
+    return new Promise((done, fail) => loader.load(`../../assets/${file}`, tex => {
+      tex.encoding = encoding; tex.anisotropy = 8; tex.wrapS = THREE.RepeatWrapping;
+      done(tex);
+    }, undefined, fail));
+  }
+
+  // Sky: the real stars and the real Milky Way, seen from the Solar System.
   const sky = new THREE.Group();
   scene.add(sky);
-  {
-    const pole = ecl(180.02, 29.81), centre = ecl(266.84, -5.54);
-    const glsl = v => `vec3(${v.x.toFixed(5)}, ${v.y.toFixed(5)}, ${v.z.toFixed(5)})`;
-    FACES.sky = `
-      vec3 pole = ${glsl(pole)}, centre = ${glsl(centre)};
-      float b = dot(p, pole), c = max(dot(p, centre), 0.0);
-      float cloud = fbm(p * 5.0), dust = smoothstep(0.42, 0.62, fbm(p * 9.0 + 3.0)) * exp(-b * b / 0.004);
-      float glow = exp(-b * b / (0.018 + 0.03 * c * c)) * (0.45 + 0.55 * c) * (0.25 + 1.5 * cloud * cloud) * (1.0 - 0.7 * dust);
-      return vec3(0.014, 0.020, 0.036) + mix(vec3(0.17, 0.20, 0.29), vec3(0.34, 0.28, 0.23), c * c) * glow;`;
+  load("solar/milky-way.webp", THREE.LinearEncoding).then(tex => {
+    const map = paint("sky", { generateMipmaps: false, minFilter: THREE.LinearFilter }, { map: { value: tex }, centre: { value: ecl(266.84, -5.54) } });
+    tex.dispose();
     const band = new THREE.Mesh(new THREE.SphereGeometry(2200, 48, 32), new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false,
-      uniforms: { map: { value: paint("sky", { generateMipmaps: false, minFilter: THREE.LinearFilter }) } },
+      uniforms: { map: { value: map } },
       vertexShader: "varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
       fragmentShader: `varying vec3 d; uniform sampler2D map;
         void main() {
@@ -346,19 +363,22 @@
     }));
     band.renderOrder = -10;
     sky.add(band);
+  }).catch(() => {});
 
-    let seed = 7; // a fixed seed, so the sky looks the same on every visit
-    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    const n = 5000, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), size = new Float32Array(n), v = new THREE.Vector3(), c = new THREE.Color();
-    const tones = [0x9db4ff, 0xc3d1ff, 0xffffff, 0xfff1dc, 0xffd9a8, 0xffbf85]; // hot (blue) to cool (orange) stars
+  // Every star the naked eye can see. Each one is four 16-bit integers: right ascension x 90,
+  // declination x 180, magnitude x 100, colour index (B-V) x 1000.
+  fetch("../../assets/solar/stars.bin").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(buffer => {
+    const view = new DataView(buffer), n = Math.floor(buffer.byteLength / 8);
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), size = new Float32Array(n);
     for (let k = 0; k < n; k++) {
-      do { v.set(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1); } while (v.lengthSq() > 1 || v.lengthSq() < 0.01);
-      v.normalize();
-      if (k % 2) v.addScaledVector(pole, -v.dot(pole) * (0.75 + 0.2 * rnd())).normalize(); // half of them crowd toward the galactic plane
-      v.multiplyScalar(2000).toArray(pos, k * 3);
-      const m = Math.pow(rnd(), 9); // a few bright stars, many faint ones
-      size[k] = 1.1 + 2.6 * m;
-      c.set(tones[Math.floor(rnd() * tones.length)]).multiplyScalar(0.5 + 0.6 * rnd() + 0.6 * m).toArray(col, k * 3);
+      const at = i => view.getInt16(k * 8 + i * 2, true), mag = at(2) / 100, bv = Math.min(Math.max(at(3) / 1000, -0.4), 2);
+      equatorial(at(0) / 90, at(1) / 180).multiplyScalar(2000).toArray(pos, k * 3);
+      const T = 4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62)); // Ballesteros: colour index -> temperature
+      const x = Math.min(Math.max((T - 3000) / 9000, 0), 1), glow = Math.min(1.8, 1.6 * Math.pow(10, -0.17 * (mag - 2.4)));
+      // Orange below about 4,000 K, white near 6,500 K, blue-white above 10,000 K.
+      const tone = x < 0.39 ? [1, 0.70 + 0.28 * x / 0.39, 0.44 + 0.52 * x / 0.39] : [1 - 0.36 * (x - 0.39) / 0.61, 0.98 - 0.18 * (x - 0.39) / 0.61, 1];
+      tone.forEach((c, i) => { col[k * 3 + i] = c * glow; });
+      size[k] = 1.45 + 2.6 * Math.pow(Math.min(Math.max((4.2 - mag) / 5.6, 0), 1), 1.3);
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -368,11 +388,11 @@
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       uniforms: { dpr: { value: renderer.getPixelRatio() } },
       vertexShader: "attribute float size; attribute vec3 tone; uniform float dpr; varying vec3 c; void main(){ c = tone; gl_PointSize = size * dpr * 2.2; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-      fragmentShader: "varying vec3 c; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(c * pow(max(1.0 - r, 0.0), 1.4), 1.0); }",
+      fragmentShader: "varying vec3 c; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(c * pow(max(1.0 - r, 0.0), 1.8), 1.0); }",
     }));
     stars.renderOrder = -9;
     sky.add(stars);
-  }
+  }).catch(() => {});
 
   // Sun: slowly churning granulation, darker toward the limb as on the real Sun.
   const sunTime = { value: 0 };
@@ -383,10 +403,16 @@
       void main() {
         float mu = max(dot(normalize(n), normalize(e)), 0.0);
         vec3 drift = vec3(0.0, t * 0.03, t * 0.02);
-        float cells = fbm(p * 14.0 + drift + 1.5 * fbm(p * 5.0 - drift)), spots = smoothstep(0.30, 0.22, fbm(p * 3.2 + 11.0)) * smoothstep(0.6, 0.3, abs(p.y));
-        float heat = (0.62 + 0.75 * (cells - 0.3)) * (0.45 + 0.55 * mu) * (1.0 - 0.6 * spots);
-        vec3 col = mix(vec3(0.85, 0.22, 0.02), vec3(1.0, 0.62, 0.16), smoothstep(0.1, 0.5, heat));
-        col = mix(col, vec3(1.0, 0.93, 0.70), smoothstep(0.45, 0.85, heat));
+        float cells = fbm(p * 26.0 + drift + 1.2 * fbm(p * 9.0 - drift));
+        // Spots sit in two belts either side of the equator, dark core inside a lighter rim.
+        float belt = smoothstep(0.05, 0.14, abs(p.y)) * smoothstep(0.55, 0.36, abs(p.y)), s = fbm(p * 5.5 + 11.0) + 0.06 * (cells - 0.5);
+        float spot = belt * (0.45 * smoothstep(0.335, 0.315, s) + 0.45 * smoothstep(0.305, 0.285, s));
+        float limb = 1.0 - 0.62 * (1.0 - mu) - 0.10 * (1.0 - mu) * (1.0 - mu); // limb darkening: the edge is about a third as bright
+        float faculae = 0.10 * (1.0 - mu) * smoothstep(0.55, 0.70, fbm(p * 7.0 + 4.0));
+        float heat = limb * (0.90 + 0.42 * (cells - 0.45)) * (1.0 - spot) + faculae;
+        vec3 col = mix(vec3(0.62, 0.16, 0.02), vec3(1.0, 0.58, 0.18), smoothstep(0.05, 0.42, heat));
+        col = mix(col, vec3(1.0, 0.90, 0.64), smoothstep(0.38, 0.78, heat));
+        col = mix(col, vec3(1.0, 0.985, 0.94), smoothstep(0.74, 1.02, heat));
         gl_FragColor = vec4(col, 1.0);
       }`,
   }));
@@ -400,11 +426,12 @@
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthWrite: false, blending: THREE.AdditiveBlending }));
     s.scale.set(size, size, 1);
     scene.add(s);
+    return s;
   }
   glowSprite([[0, "rgba(255,190,90,.55)"], [.36, "rgba(255,170,70,.42)"], [.5, "rgba(255,130,40,.14)"], [1, "rgba(255,110,20,0)"]], 11);
-  glowSprite([[0, "rgba(255,170,80,.16)"], [.3, "rgba(255,140,60,.06)"], [1, "rgba(255,120,40,0)"]], 34);
+  const halo = glowSprite([[0, "rgba(255,170,80,.16)"], [.3, "rgba(255,140,60,.06)"], [1, "rgba(255,120,40,0)"]], 34);
   scene.add(new THREE.PointLight(0xfff6ea, 1.2, 0, 0));
-  scene.add(new THREE.AmbientLight(0x9db4dd, 0.045));
+  scene.add(new THREE.AmbientLight(0x9db4dd, 0.018));
 
   // A thin blue edge of air, brightest where sunlight falls.
   function atmosphere(size, tone, strength) {
@@ -422,7 +449,17 @@
   }
 
   // Saturn's rings to scale: C, B, Cassini Division, A and the Encke Gap, with the planet's shadow across them.
+  const FLAT = { Jupiter: 0.0649, Saturn: 0.0980, Uranus: 0.0229, Neptune: 0.0171 }; // polar flattening of the giants
   const RS = 60268; // Saturn's equatorial radius, km
+  const RINGS = `
+    // Opacity at a distance from Saturn's centre. px = kilometres per pixel: finer detail is blurred so it does not shimmer.
+    vec2 rings(float km, float px) {
+      float fine = mix(noise(vec3(km / 900.0, 0.0, 0.0)), 0.5, smoothstep(300.0, 1100.0, px)) * 0.6
+                 + mix(noise(vec3(km / 260.0, 5.0, 0.0)), 0.5, smoothstep(90.0, 320.0, px)) * 0.4;
+      float cRing = 0.06 + 0.20 * fine, bRing = 0.62 + 0.42 * fine, gap = 0.07 + 0.08 * fine, aRing = 0.46 + 0.22 * fine, e = 120.0 + px;
+      float a = mix(mix(mix(cRing, bRing, smoothstep(-e, e, km - 92000.0)), gap, smoothstep(-e, e, km - 117580.0)), aRing, smoothstep(-e, e, km - 122170.0));
+      return vec2(a * (1.0 - 0.9 * (1.0 - smoothstep(160.0, 420.0 + px, abs(km - 133589.0)))), fine);
+    }`;
   function saturnRings(size) {
     const inner = 74658 / RS, outer = 136775 / RS;
     const g = new THREE.RingGeometry(size * inner, size * outer, 160, 1);
@@ -431,20 +468,16 @@
       side: THREE.DoubleSide, transparent: true, depthWrite: false,
       uniforms: { size: { value: size } },
       vertexShader: "varying vec3 w, c; varying vec2 q; uniform float size; void main(){ q = position.xz / size; vec4 p = modelMatrix * vec4(position, 1.0); w = p.xyz; c = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * p; }",
-      fragmentShader: `varying vec3 w, c; varying vec2 q; uniform float size; ${NOISE}
+      fragmentShader: `varying vec3 w, c; varying vec2 q; uniform float size; ${NOISE}${RINGS}
         void main() {
           float km = length(q) * ${RS}.0;
-          float px = fwidth(km); // blur detail finer than a pixel, so the rings do not shimmer
-          float fine = mix(noise(vec3(km / 900.0, 0.0, 0.0)), 0.5, smoothstep(300.0, 1100.0, px)) * 0.6
-                     + mix(noise(vec3(km / 260.0, 5.0, 0.0)), 0.5, smoothstep(90.0, 320.0, px)) * 0.4;
-          float cRing = 0.10 + 0.14 * fine, bRing = 0.74 + 0.26 * fine, aRing = 0.52 + 0.16 * fine;
-          float a = km < 92000.0 ? cRing : km < 117580.0 ? bRing : km < 122170.0 ? 0.07 + 0.08 * fine : aRing;
-          a *= 1.0 - 0.9 * (1.0 - smoothstep(160.0, 420.0 + px, abs(km - 133589.0)));
+          vec2 ring = rings(km, fwidth(km));
+          float a = ring.x, fine = ring.y;
           vec3 L = normalize(-w), d = c - w; // the Sun is at the origin
           float t = dot(d, L), miss = length(d - L * t);
           float lit = t > 0.0 ? smoothstep(size * 0.95, size * 1.0, miss) : 1.0;
           vec3 tone = mix(vec3(0.50, 0.42, 0.32), vec3(0.92, 0.82, 0.66), smoothstep(0.1, 0.9, a));
-          gl_FragColor = vec4(tone * (0.80 + 0.25 * fine) * mix(0.05, 1.0, lit), a);
+          gl_FragColor = vec4(tone * (0.62 + 0.52 * fine) * mix(0.05, 1.0, lit), a);
         }`,
     }));
   }
@@ -459,8 +492,55 @@
     }));
   }
 
-  const FLAT = { Jupiter: 0.0649, Saturn: 0.0980, Uranus: 0.0229, Neptune: 0.0171 }; // polar flattening of the giants
-  const AIR = { Venus: [0xffe2a8, 0.5], Earth: [0x6fb2ff, 1.3], Mars: [0xffb48a, 0.3], Uranus: [0xb8f4ff, 0.45], Neptune: [0x8cc8ff, 0.6] };
+  // Saturn's globe also carries the shadow of its rings.
+  function ringShadow(mat, size, sunward) {
+    mat.onBeforeCompile = shader => {
+      shader.uniforms.sunward = { value: sunward };
+      shader.vertexShader = shader.vertexShader.replace("void main() {", "varying vec3 local; void main() { local = position;");
+      shader.fragmentShader = shader.fragmentShader
+        .replace("void main() {", `varying vec3 local; uniform vec3 sunward; ${NOISE}${RINGS} void main() {`)
+        .replace("#include <map_fragment>", `#include <map_fragment>
+          {
+            float t = -local.y * ${(1 - FLAT.Saturn).toFixed(3)} / sunward.y; // where the ray toward the Sun crosses the ring plane
+            float km = length(local.xz + sunward.xz * t) / ${size.toFixed(5)} * ${RS}.0;
+            float in_ = smoothstep(74200.0, 75200.0, km) * smoothstep(137300.0, 136300.0, km) * step(0.0, t);
+            diffuseColor.rgb *= 1.0 - 0.88 * in_ * rings(km, 700.0).x;
+          }`);
+    };
+  }
+
+  // Earth: NASA day and night maps, relief, sunlight glinting off the oceans, and real clouds with their shadows.
+  function earthMaterial([day, night, relief, water, clouds]) {
+    return new THREE.ShaderMaterial({
+      uniforms: { day: { value: day }, night: { value: night }, relief: { value: relief }, water: { value: water }, clouds: { value: clouds }, drift: { value: 0 } },
+      vertexShader: "varying vec3 w, n, axis; varying vec2 q; void main(){ q = uv; vec4 p = modelMatrix * vec4(position, 1.0); w = p.xyz; n = mat3(modelMatrix) * normal; axis = mat3(modelMatrix) * vec3(0.0, 1.0, 0.0); gl_Position = projectionMatrix * viewMatrix * p; }",
+      fragmentShader: `varying vec3 w, n, axis; varying vec2 q;
+        uniform sampler2D day, night, relief, water, clouds; uniform float drift;
+        void main() {
+          vec3 N = normalize(n), L = normalize(-w), V = normalize(cameraPosition - w); // the Sun is at the origin
+          vec3 E = normalize(cross(axis, N) + 1e-5), U = cross(N, E);
+          vec2 d = vec2(1.0 / 1024.0, 1.0 / 512.0), c = q + vec2(drift, 0.0);
+          float h = texture2D(relief, q).r;
+          vec3 slope = E * (texture2D(relief, q + vec2(d.x, 0.0)).r - h) + U * (texture2D(relief, q + vec2(0.0, d.y)).r - h);
+          float sea = texture2D(water, q).r, sun = dot(N, L), lit = max(dot(normalize(N - 2.2 * slope * (1.0 - sea)), L), 0.0) * smoothstep(-0.02, 0.06, sun);
+          float cloud = texture2D(clouds, c).r, shade = texture2D(clouds, c + vec2(dot(L, E), dot(L, U)) * vec2(0.0016, 0.0032)).r;
+          vec3 ground = pow(texture2D(day, q).rgb, vec3(2.2));
+          vec3 col = ground * 1.35 * lit * (1.0 - 0.6 * shade);
+          vec3 H = normalize(L + V);
+          col += sea * vec3(1.0, 0.90, 0.74) * smoothstep(0.0, 0.15, sun) * (0.34 * pow(max(dot(N, H), 0.0), 260.0) + 0.05 * pow(max(dot(N, H), 0.0), 40.0)) * (1.0 - cloud);
+          col = mix(col, vec3(0.93, 0.95, 0.98) * max(sun, 0.0) * 1.05, smoothstep(0.0, 1.0, cloud * 1.08));
+          col *= mix(vec3(1.0, 0.62, 0.40), vec3(1.0), smoothstep(0.0, 0.22, sun)); // low sun is reddened by the air
+          col += pow(texture2D(night, q).rgb, vec3(2.2)) * vec3(1.0, 0.82, 0.55) * 1.6 * smoothstep(0.03, -0.12, sun) * (1.0 - 0.75 * cloud);
+          col += vec3(0.16, 0.36, 0.85) * pow(1.0 - max(dot(N, V), 0.0), 2.6) * smoothstep(-0.10, 0.45, sun) * 0.75; // haze toward the edge
+          gl_FragColor = linearToOutputTexel(vec4(col, 1.0));
+        }`,
+    });
+  }
+
+  // Map, then height map if there is one. Heights are drawn four times too tall so that mountains and craters show.
+  const MAPS = { Mercury: ["mercury", 9.9 / 2440], Mars: ["mars", 29.5 / 3390], Venus: ["venus"], Jupiter: ["jupiter"], Saturn: ["saturn"] };
+
+  const AIR = { Venus: [0xffe2a8, 0.5], Earth: [0x6fb2ff, 0.9], Mars: [0xffb48a, 0.3], Uranus: [0xb8f4ff, 0.45], Neptune: [0x8cc8ff, 0.6] };
   const UP = new THREE.Vector3(0, 1, 0);
   for (const p of PLANETS) {
     const size = 0.28 + 0.13 * Math.sqrt(p.R / 1000);
@@ -468,19 +548,23 @@
     p.mesh = new THREE.Group(); // tilted so that its y axis is the planet's north pole
     p.mesh.quaternion.setFromUnitVectors(UP, equatorial(...p.pole));
     const mat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
-    p.globe = new THREE.Mesh(new THREE.SphereGeometry(size, 64, 48), mat);
+    p.globe = new THREE.Mesh(new THREE.SphereGeometry(size, 96, 64), mat);
     p.globe.scale.y = 1 - (FLAT[p.name] || 0);
     p.mesh.add(p.globe);
     if (p.name === "Earth") {
-      mat.color = SceneKit.color(0x3f7fc4); // shown until the map has loaded, and kept if it cannot be
-      new THREE.TextureLoader().load("../../assets/scale/earth-day.jpg", tex => {
-        tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
-        mat.map = tex; mat.color.set(0xffffff); mat.needsUpdate = true;
-      });
-      p.clouds = new THREE.Mesh(new THREE.SphereGeometry(size * 1.012, 64, 48), new THREE.MeshStandardMaterial({ alphaMap: paint("clouds"), transparent: true, depthWrite: false, roughness: 1 }));
-      p.mesh.add(p.clouds);
+      mat.color = SceneKit.color(0x2c5f96); // shown until the maps have loaded
+      Promise.all([...["day", "night", "bump", "water"].map(k => load(`scale/earth-${k}.jpg`, THREE.LinearEncoding)), load("solar/earth-clouds.webp", THREE.LinearEncoding)])
+        .then(maps => { p.globe.material = p.earth = earthMaterial(maps); mat.dispose(); }).catch(() => {});
     } else {
       mat.map = paint(p.name.toLowerCase());
+    }
+    if (p.ring) ringShadow(mat, size, p.sunward = new THREE.Vector3(0, 1, 0));
+    if (MAPS[p.name]) {
+      const [file, height] = MAPS[p.name];
+      load(`solar/${file}.webp`).then(tex => { mat.map.dispose(); mat.map = tex; }).catch(() => {});
+      if (height) load(`solar/${file}-relief.webp`, THREE.LinearEncoding).then(tex => {
+        mat.bumpMap = tex; mat.bumpScale = 4 * height * size; mat.needsUpdate = true;
+      }).catch(() => {});
     }
     if (AIR[p.name]) {
       const air = atmosphere(size * 1.025, ...AIR[p.name]);
@@ -548,7 +632,7 @@
     if (p) {
       // Arrive over the sunlit side, a little above the orbit plane.
       to.copy(p.mesh.position).negate().setY(0).normalize().applyAxisAngle(UP, 0.75).setY(p.ring ? 0.75 : 0.38)
-        .setLength(p.size * (p.ring ? 11 : 6.5) * (camera.aspect < 1 ? 1.5 : 1));
+        .setLength(p.size * (p.ring ? 8.5 : 5) * (camera.aspect < 1 ? 1.5 : 1));
       showInfo(p);
     } else {
       to.copy(HOME).multiplyScalar(linear ? 4 : 1);
@@ -642,7 +726,7 @@
 
   const clock = new THREE.Clock();
   let lastText = "", infoTimer = 0;
-  const prevFocusPos = new THREE.Vector3();
+  const prevFocusPos = new THREE.Vector3(), turn = new THREE.Quaternion();
   renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), 0.1);
     if (!paused) simTime += SPEEDS[speed.value] * DAY * dt;
@@ -652,8 +736,9 @@
       toScene(position(p, simTime), p.mesh.position);
       if (!paused) {
         p.globe.rotation.y += dt * 0.25 * p.spin;
-        if (p.clouds) p.clouds.rotation.y += dt * 0.27;
+        if (p.earth) p.earth.uniforms.drift.value = (p.earth.uniforms.drift.value - dt * 0.0006) % 1; // weather drifts slowly east
       }
+      if (p.sunward) p.sunward.copy(p.mesh.position).negate().normalize().applyQuaternion(turn.copy(p.mesh.quaternion).invert()).applyAxisAngle(UP, -p.globe.rotation.y);
       p.orbit.material.uniforms.head.value = turns(p, simTime) % 1;
     }
     if (focus) { // follow the focused planet
@@ -665,6 +750,7 @@
     if ((infoTimer += dt) > 0.2) { infoTimer = 0; updateInfo(); }
     if (!paused) sunTime.value += dt;
     fly(dt);
+    halo.material.opacity = Math.min(1, Math.max(0, (camera.position.length() - 12) / 25)); // up close it would only fog the view
     controls.update();
     camera.updateMatrixWorld();
     placeLabels();

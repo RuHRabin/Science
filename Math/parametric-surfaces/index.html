@@ -200,7 +200,7 @@
   if (matchMedia("(max-width: 640px)").matches) panel.open = false;
   const $ = id => document.getElementById(id);
 
-  const renderer = SceneKit.createRenderer(stage);
+  const renderer = SceneKit.createRenderer(stage, { shadows: true });
   const scene = new THREE.Scene();
   SceneKit.backdrop(scene, 0x2a2338, 0x090b13);
   SceneKit.studio(renderer, scene);
@@ -210,7 +210,8 @@
   controls.enableDamping = true;
   controls.minDistance = 2;
   controls.maxDistance = 20;
-  const lights = SceneKit.lights(scene, camera, controls.target, { key: 0.65, rim: 0.4 });
+  const lights = SceneKit.lights(scene, camera, controls.target, { key: 1.45, rim: 0.7, shadows: true });
+  const view = SceneKit.contact(renderer, scene, camera, { radius: 0.9 });
   lights.setRadius(2);
 
   // One reusable grid geometry; positions and colours are rewritten when the surface changes.
@@ -233,7 +234,7 @@
   // Lines of constant u and v are drawn in the shader, so they stay thin and smooth at any zoom.
   const lines = { value: 0 };
   function surfaceMaterial(side) {
-    const m = new THREE.MeshPhysicalMaterial({ side, vertexColors: true, roughness: 0.36, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.2, envMapIntensity: 0.8 });
+    const m = new THREE.MeshPhysicalMaterial({ side, vertexColors: true, roughness: 0.4, metalness: 0, clearcoat: 0.9, clearcoatRoughness: 0.08, envMapIntensity: 0.45 });
     m.onBeforeCompile = s => {
       s.uniforms.uLines = lines;
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec2 uvp; varying vec2 vUvp;")
@@ -249,7 +250,13 @@
     return m;
   }
   const front = surfaceMaterial(THREE.FrontSide), back = surfaceMaterial(THREE.BackSide);
-  scene.add(new THREE.Mesh(geo, front), new THREE.Mesh(geo, back));
+  [front, back].forEach(m => {
+    m.shadowSide = THREE.DoubleSide;
+    const mesh = new THREE.Mesh(geo, m);
+    mesh.castShadow = m === front; // one of the two is enough: they are the same sheet
+    mesh.receiveShadow = true;
+    scene.add(mesh);
+  });
 
   // The free edges of open surfaces, drawn as thin rods.
   const edgeMat = new THREE.MeshStandardMaterial({ color: SceneKit.color(0xf2f5fa), roughness: 0.25, metalness: 0.6, envMapIntensity: 1.3 });
@@ -435,7 +442,7 @@
     controls.update();
     camera.updateMatrixWorld();
     lights.update();
-    renderer.render(scene, camera);
+    view.render();
   });
 })();
 </script>

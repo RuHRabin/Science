@@ -268,7 +268,7 @@ Any static file server works (for example `npx serve`). The 3D modules load thre
 | **3D rendering** | [three.js](https://threejs.org/) r128 (WebGL), with OrbitControls for rotate, zoom and pan |
 | **Solar System** | Kepler's equation solved with Newton's method every frame, using J2000 orbital elements. The planets' axes follow the IAU pole directions, and their faces are painted by noise shaders (Earth is a NASA map) |
 | **Wave Interference** | The sum of two circular waves, with its slopes, evaluated on the graphics card for every vertex and pixel |
-| **Shared look** | `assets/scene-kit.js`: studio reflections, soft shadows, backdrop and labels, used by six of the 3D modules |
+| **Shared look** | `assets/scene-kit.js`: light and reflections from a photographed room, soft shadows, contact shading, backdrop and labels, used by six of the 3D modules |
 | **Scale of the Universe** | One logarithmic zoom value; each object is scaled by its size divided by the view width and fades out when it outgrows the screen. Earth and the Moon use NASA maps (Blue Marble, Black Marble, LRO) in custom shaders, the person is NASA's astronaut model (GLTFLoader), and the Sun is a granulation shader with limb darkening |
 | **Crystal Lattices** | `InstancedMesh`, one draw call per species, for up to hundreds of atoms |
 | **Platonic Solids** | A small exact convex hull, so V, E, F and the dual are computed rather than typed in |
@@ -346,6 +346,8 @@ Science/
 │   ├── embed.js                # The Embed button on module pages
 │   ├── scene-kit.js            # Shared 3D look: lighting, reflections, backdrop, labels
 │   ├── number-art.js           # Generative art engine (home page and Art/)
+│   ├── light/                  # 360° photographs of light for the 3D modules (see CREDITS.md)
+│   ├── solar/                  # Planet maps, clouds, stars and the Milky Way for the Solar System (see CREDITS.md)
 │   ├── scale/                  # NASA Earth and Moon maps and the NASA astronaut for Scale of the Universe (see CREDITS.md)
 │   ├── preview/                # README preview images (.webp)
 │   └── og/                     # Link-sharing images (1200×630 .jpg) and the GitHub social preview (.png)

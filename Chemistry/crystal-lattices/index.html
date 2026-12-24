@@ -130,6 +130,7 @@
     <li>Atoms are drawn as hard spheres. Real atoms have no sharp edge, and they vibrate about their lattice sites.</li>
     <li>Atom size starts small so you can see inside. At the largest setting, neighbouring spheres touch.</li>
     <li>Real crystals contain defects, impurities and grain boundaries. These models are perfect.</li>
+    <li>Single atoms have no colour. The metals are given the colour of the bulk metal and shown as polished balls; the colours of the ions and of carbon are only labels.</li>
     <li>Ion sizes in NaCl and CsCl are drawn in proportion to their Shannon ionic radii.</li>
   </ul>
 
@@ -162,16 +163,16 @@
   const FCC = [[0, 0, 0], [0.5, 0.5, 0], [0.5, 0, 0.5], [0, 0.5, 0.5]];
   const LATTICES = [
     { id: "sc", name: "Simple cubic", example: "Polonium (α-Po)", a: "3.35 Å", cn: 6, n: 1, pack: Math.PI / 6,
-      species: [{ name: "Po", color: "#a8b4c8", metal: true }], basis: [[0, 0, 0, 0]], rTouch: [0.5],
+      species: [{ name: "Po", color: "#c9ccd2", metal: true }], basis: [[0, 0, 0, 0]], rTouch: [0.5],
       note: "Atoms only at the corners. So inefficient that polonium is the only element that crystallises this way." },
     { id: "bcc", name: "Body-centred cubic", example: "Iron (α-Fe), chromium, tungsten, sodium", a: "2.87 Å (Fe)", cn: 8, n: 2, pack: Math.PI * S3 / 8,
-      species: [{ name: "Fe", color: "#d0a27a", metal: true }], basis: [[0, 0, 0, 0], [0.5, 0.5, 0.5, 0]], rTouch: [S3 / 4],
+      species: [{ name: "Fe", color: "#b9babd", metal: true }], basis: [[0, 0, 0, 0], [0.5, 0.5, 0.5, 0]], rTouch: [S3 / 4],
       note: "One extra atom in the very centre. The atoms touch along the body diagonal of the cube." },
     { id: "fcc", name: "Face-centred cubic", example: "Copper, aluminium, gold, silver", a: "3.61 Å (Cu)", cn: 12, n: 4, pack: Math.PI / (3 * S2),
-      species: [{ name: "Cu", color: "#e08a5a", metal: true }], basis: FCC.map(p => [...p, 0]), rTouch: [S2 / 4],
+      species: [{ name: "Cu", color: "#eda17d", metal: true }], basis: FCC.map(p => [...p, 0]), rTouch: [S2 / 4],
       note: "Atoms at the corners and the centre of every face: ABC stacking of close-packed layers, one of the two densest packings." },
     { id: "hcp", name: "Hexagonal close-packed", example: "Magnesium, zinc, titanium, cobalt", a: "a = 3.21 Å, c = 5.21 Å (Mg)", cn: 12, n: 6, pack: Math.PI / (3 * S2), hex: true,
-      species: [{ name: "Mg", color: "#b9c7a0", metal: true }], rTouch: [0.5],
+      species: [{ name: "Mg", color: "#e2e3e4", metal: true }], rTouch: [0.5],
       note: "ABAB stacking of close-packed layers. Shown as the hexagonal prism, which holds 6 atoms." },
     { id: "nacl", name: "Rock salt (sodium chloride)", example: "NaCl, MgO, KCl, LiF", a: "5.64 Å (NaCl)", cn: 6, n: "4 Na⁺ + 4 Cl⁻", pack: (4 / 3) * Math.PI * 4 * (1.02 ** 3 + 1.81 ** 3) / 5.64 ** 3,
       species: [{ name: "Na⁺", color: "#a98cf0" }, { name: "Cl⁻", color: "#5fe07a" }],
@@ -208,18 +209,19 @@
   camera.position.set(2.1, 1.7, 3.8);
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
-  const lights = SceneKit.lights(scene, camera, controls.target, { shadows: true, key: 0.75, rim: 0.4 });
+  const lights = SceneKit.lights(scene, camera, controls.target, { shadows: true, key: 1.5, rim: 0.7 });
+  const view = SceneKit.contact(renderer, scene, camera);
 
   const group = new THREE.Group();
   scene.add(group);
   const sphereGeo = new THREE.SphereGeometry(1, 40, 28);
-  const cellMat = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x6fd0bd), roughness: 0.35, metalness: 0.3 });
+  const cellMat = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x6fd0bd), roughness: 0.35, metalness: 0.3, envMapIntensity: 0.6 });
   const bondMat = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x8fa6b8), roughness: 0.35, clearcoat: 0.5 });
   const goldMat = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xffc65c), emissive: SceneKit.color(0x6a4408), roughness: 0.25, metalness: 0.35, clearcoat: 1 });
-  // Metals get a brushed-metal finish; ions and carbon a glossy enamel one.
+  // Metals reflect the room in their own colour; ions and carbon look like the plastic balls of a model kit.
   const atomMat = sp => new THREE.MeshPhysicalMaterial(sp.metal
-    ? { color: SceneKit.color(sp.color), roughness: 0.3, metalness: 0.75, clearcoat: 0.4, clearcoatRoughness: 0.2, envMapIntensity: 1.25 }
-    : { color: SceneKit.color(sp.color), roughness: 0.34, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.12, envMapIntensity: 0.75 });
+    ? { color: SceneKit.color(sp.color), roughness: 0.24, metalness: 1, envMapIntensity: 1.3 }
+    : { color: SceneKit.color(sp.color).multiplyScalar(0.72), roughness: 0.42, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.14, envMapIntensity: 0.42 });
   const EPS = 1e-6;
 
   // Generate atom positions (in units of a) for n×n×n cells, including atoms on the far faces.
@@ -290,6 +292,7 @@
     group.clear();
     const L = LATTICES[+sel.value], n = +cells.value, f = +size.value;
     $("cells-out").textContent = n === 1 ? "1 (one unit cell)" : `${n} (${n ** 3} cells)`;
+    view.radius = 0.55;
     $("size-out").textContent = f >= 0.999 ? "touching" : `${Math.round(f * 100)}% of touching`;
     const atoms = atomsFor(L, n);
     // Centre the structure at the origin.
@@ -386,7 +389,7 @@
     controls.update();
     camera.updateMatrixWorld();
     lights.update();
-    renderer.render(scene, camera);
+    view.render();
   });
 })();
 </script>

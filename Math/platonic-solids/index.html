@@ -96,7 +96,7 @@
     <label for="explode">Explode faces: <output id="explode-out"></output></label>
     <input id="explode" type="range" min="0" max="1" step="0.02" value="0">
     <label for="opacity">Face opacity: <output id="opacity-out"></output></label>
-    <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.75">
+    <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.6">
     <label class="check"><input type="checkbox" id="vertices" checked> Mark vertices</label>
     <label class="check"><input type="checkbox" id="dual"> Overlay the dual solid</label>
     <label class="check"><input type="checkbox" id="spin" checked> Slow spin</label>
@@ -113,6 +113,8 @@
 <main class="article" id="article">
   <h2>What you are looking at</h2>
   <p>A <strong>Platonic solid</strong> is a convex shape where every face is the same regular polygon and the same number of faces meet at every corner. There are exactly five: the tetrahedron, cube, octahedron, dodecahedron and icosahedron. They are named after Plato, who linked them to the classical elements around 360 BCE, and Euclid's <em>Elements</em> ends by constructing all five and proving there are no more.</p>
+
+  <p>By default each solid is a block of glass. The page follows light rays into it, bends them with the refractive index of crown glass (1.52) and bounces them around inside, so the far edges look shifted and broken, and some faces act as mirrors (total internal reflection). For an undistorted view of the far edges, move <em>Face opacity</em> to 0%. The rainbow fringes are real too, but made stronger than in ordinary glass.</p>
 
   <h2>Why there are only five</h2>
   <p>At each corner at least three faces must meet, and their angles must add up to <strong>less than 360&deg;</strong>, otherwise the corner would lie flat instead of folding into a point.</p>
@@ -232,6 +234,7 @@
   const $ = id => document.getElementById(id);
 
   const renderer = SceneKit.createRenderer(stage);
+  if (matchMedia("(pointer: coarse)").matches) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); // the glass is heavy work for a phone
   const scene = new THREE.Scene();
   SceneKit.backdrop(scene, 0x2a2338, 0x090b13);
   SceneKit.studio(renderer, scene);
@@ -241,14 +244,14 @@
   controls.enableDamping = true;
   controls.minDistance = 2;
   controls.maxDistance = 15;
-  const lights = SceneKit.lights(scene, camera, controls.target, { key: 0.6, rim: 0.5 });
+  const lights = SceneKit.lights(scene, camera, controls.target, { key: 1.1, rim: 0.7 });
   lights.setRadius(2);
 
   const group = new THREE.Group();
   scene.add(group);
   const dotGeo = new THREE.SphereGeometry(0.048, 32, 24);
-  const steel = new THREE.MeshStandardMaterial({ color: SceneKit.color(0xf2f5fa), roughness: 0.22, metalness: 0.7, envMapIntensity: 1.4 });
-  const gold = new THREE.MeshStandardMaterial({ color: SceneKit.color(0xffcf70), roughness: 0.25, metalness: 0.7, envMapIntensity: 1.4 });
+  const steel = new THREE.MeshStandardMaterial({ color: SceneKit.color(0xb9c0ca), roughness: 0.2, metalness: 1, envMapIntensity: 1.2 });
+  const gold = new THREE.MeshStandardMaterial({ color: SceneKit.color(0xf0b455), roughness: 0.22, metalness: 1, envMapIntensity: 1.2 });
 
   // Glass-like faces and solid edges. The far side is drawn before the near side,
   // so see-through faces always blend in the right order.
@@ -272,7 +275,7 @@
       [THREE.BackSide, THREE.FrontSide].forEach((side, k) => {
         const mat = new THREE.MeshPhysicalMaterial({
           color: SceneKit.color(color), side, transparent: opacity < 1, opacity, depthWrite: opacity >= 1, flatShading: true,
-          roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.9,
+          roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.6,
         });
         const m = new THREE.Mesh(geo, mat);
         m.userData.own = true;
@@ -281,6 +284,73 @@
       });
     }
     return g;
+  }
+
+  // A solid block of glass. Each pixel follows a ray of light through it: refraction on the way in, up to six
+  // internal reflections, colour absorbed along the path, and a slight split of colours on the way out.
+  const glassMat = new THREE.ShaderMaterial({
+    extensions: { shaderTextureLOD: true },
+    uniforms: {
+      planes: { value: [...Array(20)].map(() => new THREE.Vector4()) }, count: { value: 0 }, corners: { value: [...Array(20)].map(() => new THREE.Vector3()) }, points: { value: 0 },
+      room: { value: null }, tint: { value: new THREE.Color() }, depth: { value: 1 }, dots: { value: 0 },
+    },
+    vertexShader: `varying vec3 p, eye; void main() {
+      p = position; eye = (inverse(modelMatrix) * vec4(cameraPosition, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `${SceneKit.PHOTO}
+      varying vec3 p, eye;
+      uniform mat4 modelMatrix; uniform vec4 planes[20]; uniform vec3 corners[20]; uniform int count, points; uniform sampler2D room; uniform vec3 tint; uniform float depth, dots;
+      const float GLASS = 1.52; // crown glass
+      vec3 light(vec3 d) { return min(photo(room, normalize(mat3(modelMatrix) * d), 0.0), vec3(12.0)); }
+      float fresnel(float c, float a, float b) { // exact, unpolarised
+        float s = a / b * sqrt(max(1.0 - c * c, 0.0)); if (s >= 1.0) return 1.0;
+        float t = sqrt(1.0 - s * s), x = (a * c - b * t) / (a * c + b * t), y = (a * t - b * c) / (a * t + b * c);
+        return 0.5 * (x * x + y * y);
+      }
+      void main() {
+        vec3 d = normalize(p - eye), n = vec3(0.0); float best = -1e9;
+        for (int i = 0; i < 20; i++) { if (i >= count) break; float s = dot(planes[i].xyz, p) - planes[i].w; if (s > best) { best = s; n = planes[i].xyz; } }
+        float c = max(-dot(d, n), 1e-3), f = fresnel(c, 1.0, GLASS);
+        vec3 col = light(reflect(d, n)) * f, left = vec3(1.0 - f), at = p, dir = refract(d, n, 1.0 / GLASS), fade = -log(max(tint, 0.02)) * depth;
+        for (int k = 0; k < 6; k++) {
+          float t = 1e9, s1 = 1e9; vec3 m = vec3(0.0); int hit = 0;
+          for (int i = 0; i < 20; i++) { if (i >= count) break;
+            float v = dot(planes[i].xyz, dir); if (v < 1e-5) continue;
+            float q = (planes[i].w - dot(planes[i].xyz, at)) / v; if (q < t) { t = q; m = planes[i].xyz; hit = i; } }
+          at += dir * max(t, 0.0);
+          left *= exp(-fade * max(t, 0.0));
+          for (int i = 0; i < 20; i++) { if (i >= count) break; if (i != hit) { // distance to the nearest edge
+            float g = dot(planes[i].xyz, m); if (g > -0.999) s1 = min(s1, (planes[i].w - dot(planes[i].xyz, at)) / sqrt(max(1.0 - g * g, 1e-4))); } }
+          float bar = 1.0 - smoothstep(0.012, 0.020, s1);
+          if (dots > 0.5) for (int i = 0; i < 20; i++) { if (i >= points) break; bar = max(bar, 1.0 - smoothstep(0.042, 0.050, distance(at, corners[i]))); }
+          if (bar > 0.0) { col += left * bar * (0.10 + 0.55 * light(reflect(dir, m))); left *= 1.0 - bar; } // the steel frame, seen through the glass
+          float cc = max(dot(dir, m), 0.0), r = fresnel(cc, GLASS, 1.0);
+          if (r < 1.0) col += left * (1.0 - r) * vec3(light(refract(dir, -m, GLASS - 0.012)).r, light(refract(dir, -m, GLASS)).g, light(refract(dir, -m, GLASS + 0.014)).b);
+          left *= r;
+          dir = reflect(dir, m);
+        }
+        col += left * tint * 0.35; // what is left after six bounces
+        gl_FragColor = vec4(col * 1.75, 1.0);
+        #include <tonemapping_fragment>
+        #include <encodings_fragment>
+      }`,
+  });
+  let glassReady = false;
+  SceneKit.photo("warehouse").then(map => { glassMat.uniforms.room.value = map; glassReady = renderer.capabilities.isWebGL2; build(); }).catch(() => {}); // without it, thin see-through panes are drawn
+  function glass(S, opacity) {
+    const u = glassMat.uniforms;
+    S.h.faces.forEach((f, i) => u.planes.value[i].set(...f.normal, f.dist));
+    S.h.P.forEach((q, i) => u.corners.value[i].set(...q));
+    u.count.value = S.F; u.points.value = S.V;
+    u.tint.value.copy(SceneKit.color(S.color));
+    u.depth.value = 1.1 * opacity * opacity;
+    u.dots.value = $("vertices").checked ? 1 : 0;
+    const pos = [];
+    S.h.faces.forEach(f => { for (let t = 1; t < f.idx.length - 1; t++) [0, t, t + 1].forEach(q => pos.push(...S.h.P[f.idx[q]])); });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    const m = new THREE.Mesh(geo, glassMat);
+    m.userData.shape = true;
+    return m;
   }
 
   let current = 4;
@@ -293,13 +363,16 @@
   });
 
   function build() {
-    group.traverse(o => { if (o.userData.own) { o.geometry.dispose(); o.material.dispose(); } }); // the rest is shared
+    group.traverse(o => { if (o.userData.own) { o.geometry.dispose(); o.material.dispose(); } else if (o.userData.shape) o.geometry.dispose(); }); // the rest is shared
     group.clear();
     const S = SOLIDS[current], ex = +$("explode").value, op = +$("opacity").value;
     $("explode-out").textContent = ex ? `${Math.round(ex * 100)}%` : "off";
     $("opacity-out").textContent = `${Math.round(op * 100)}%`;
     [...tabs.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === current)));
-    group.add(polyMeshes(S, 1, S.color, op, ex, steel, 2));
+    // Whole and see-through: a solid block of glass. Taken apart, opaque, or holding its dual: separate faces.
+    const solid = glassReady && !ex && op > 0 && op < 1 && !$("dual").checked;
+    group.add(polyMeshes(S, 1, S.color, solid ? 0 : op, ex, steel, 2));
+    if (solid) group.add(glass(S, op));
     if ($("vertices").checked && ex === 0) {
       S.h.P.forEach(p => { const d = new THREE.Mesh(dotGeo, steel); d.position.set(...p); group.add(d); });
     }
