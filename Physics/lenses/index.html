@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lenses in 3D: Magnifying Glass, Camera and the Human Eye | Science</title>
+<meta name="description" content="Move a candle in front of a lens and watch its picture turn over, grow and vanish. Then step into an eye and find out what glasses really do.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/lenses/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Lenses in 3D: Magnifying Glass, Camera and the Human Eye | Science">
+<meta property="og:description" content="Move a candle in front of a lens and watch its picture turn over, grow and vanish. Then step into an eye and find out what glasses really do.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/lenses/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/lenses.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Light rays from a candle that pass through a glass lens and meet on the other side.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Lenses in 3D: Magnifying Glass, Camera and the Human Eye | Science">
+<meta name="twitter:description" content="Move a candle in front of a lens and watch its picture turn over, grow and vanish. Then step into an eye and find out what glasses really do.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/lenses.jpg">
+<meta name="twitter:image:alt" content="Light rays from a candle that pass through a glass lens and meet on the other side.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/lenses/#module","name":"Lenses in 3D: Magnifying Glass, Camera and the Human Eye","description":"Move a candle in front of a lens and watch its picture turn over, grow and vanish. Then step into an eye and find out what glasses really do.","url":"https://ruhrbin.site/Science/Physics/lenses/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/lenses.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Lenses","item":"https://ruhrbin.site/Science/Physics/lenses/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of light rays through a lens or an eye">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Lenses</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">One lens</button><button type="button" aria-pressed="false">The eye</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="kind">Lens</label>
+      <select id="kind"><option value="1">Thick in the middle (collects light)</option><option value="-1">Thin in the middle (spreads light)</option></select>
+      <label for="far">Distance of the candle: <output id="far-out"></output></label>
+      <input id="far" type="range" min="4" max="60" step="0.5" value="30">
+      <label for="focal">Focal length: <output id="focal-out"></output></label>
+      <input id="focal" type="range" min="5" max="20" step="0.5" value="10">
+      <label class="check"><input type="checkbox" id="many"> Many rays from the flame</label>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="eye">Eye</label>
+      <select id="eye"><option value="0">Healthy eye</option><option value="1">Short-sighted (3 dioptres)</option><option value="2">Long-sighted (3 dioptres)</option></select>
+      <label for="look">Looks at something: <output id="look-out"></output></label>
+      <input id="look" type="range" min="0" max="100" step="1" value="100">
+      <label for="age">Age: <output id="age-out"></output></label>
+      <input id="age" type="range" min="10" max="70" step="1" value="20">
+      <label for="glasses">Glasses: <output id="glasses-out"></output></label>
+      <input id="glasses" type="range" min="-5" max="5" step="0.25" value="0">
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Every point of the candle sends light in all directions. A lens bends this light. If it is thicker in the middle, it brings all the rays from one point together again in another point. Do this for every point of the candle, and you have a <strong>picture</strong> of it, made of nothing but light. That is all a camera, a projector or an eye does.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Candle far away:</strong> a small picture, upside down. This is a camera.</li>
+    <li><strong>Candle at twice the focal length:</strong> the picture is exactly as large as the candle.</li>
+    <li><strong>Candle very close:</strong> the rays never meet. Your eye traces them back and sees a large, upright picture. This is a magnifying glass.</li>
+  </ul></div>
+  <h2>Three rays are enough</h2>
+  <p>You can find the picture with three special rays. One arrives parallel to the axis and leaves through the <strong>focal point</strong> on the other side. One goes straight through the centre. One passes the focal point in front and leaves parallel. Where they cross is the picture of the flame's tip.</p>
+  <p class="formula">1 / <em>f</em> = 1 / <em>distance of the thing</em> + 1 / <em>distance of the picture</em></p>
+  <p>The shorter the focal length <em>f</em>, the stronger the lens. Opticians use its reverse, the <strong>dioptre</strong>: a lens with a focal length of half a metre has 2 dioptres.</p>
+  <h2>Your eye</h2>
+  <p>Most of the bending happens at the clear front of the eye, the cornea. A soft lens behind it does the fine work. When you look at something near, a muscle lets this lens become rounder. With age it gets stiff. That is why most people need reading glasses from about 45.</p>
+  <p>If the eye is a little too long, the picture of distant things forms in front of the retina. This is <strong>short-sightedness</strong>. A lens that spreads light moves the picture back. If the eye is too short, a lens that collects light helps. The picture on your retina is upside down, by the way. Your brain has learned to deal with it.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The lenses are treated as thin, and rays stay close to the axis. Real lenses blur the edges and split colours, so good cameras use many lenses.</li>
+    <li>The eye is reduced to a single lens 17 mm in front of the retina. Eye, lens and rays are not drawn to the same scale as the distances.</li>
+    <li>How far the lens can adapt at each age is a rough average.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>E. Hecht, <em>Optics</em>, 5th ed. (2017), chapters 5 and 6.</li>
+    <li>D. A. Atchison and G. Smith, <em>Optics of the Human Eye</em> (2000), for the reduced eye.</li>
+    <li>A. Duane, &ldquo;Normal values of the accommodation at all ages&rdquo;, <em>JAMA</em> 59 (1912).</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "Light meets again", text: "A candle, a lens. The flame's light spreads out, the lens bends it, and behind the lens it comes together: a picture made of light, upside down.", tab: ["mode", 0], set: { kind: "1", far: 30, focal: 10, many: 1 }, run: () => { glide(); fly([1.4, 2.4, 9.4], 3); } },
+    { title: "Three rays tell all", text: "You do not need all the rays. The one that arrives level goes through the focal point. The one through the centre goes straight on. Where they cross, there is the picture.", set: { many: 0 } },
+    { title: "Come closer", text: "Bring the candle nearer. The picture moves away and grows. At twice the focal length, it is exactly as large as the candle itself.", run: () => glide("far", 30, 14, 7) },
+    { title: "The magnifying glass", text: "Closer than the focal length, the rays do not meet any more. But if you look through the lens, they seem to come from a big, upright candle further back.", run: () => glide("far", 14, 6, 6) },
+    { title: "Your own lens", text: "This is an eye. Its lens throws a small, upside-down picture onto the back wall, the retina. When something comes near, the lens gets rounder.", tab: ["mode", 1], set: { eye: 0, age: 20, glasses: 0, look: 100 }, run: () => { fly([0.6, 1.4, 7.6], 3); glide("look", 100, 15, 7); } },
+    { title: "Why some people need glasses", text: "This eye is a little too long. The rays meet too early, and far things are blurred. A lens of minus 3 dioptres in front of it puts everything right.", set: { eye: 1, look: 100 }, run: () => glide("glasses", 0, -3, 6) },
+    { title: "Your turn", text: "Make the healthy eye 60 years old and let it read a book. Which glasses does it need?", set: { eye: 0, age: 60, glasses: 0, look: 10 }, run: () => glide() },
+  ]);
+  Learn.intro({ title: "How to bend light", line: "A curved piece of glass can make a picture out of nothing but light. You carry two of them in your head." });
+  Learn.quiz([
+    { q: "A candle stands exactly at twice the focal length of a lens. Its picture is…", a: ["larger", "smaller", "just as large"], right: 2, why: "The picture is then also at twice the focal length, on the other side, so both have the same size." },
+    { q: "The picture on your retina is…", a: ["upright", "upside down", "only black and white"], right: 1, why: "Like in a camera. Your brain turns it into the world as you know it." },
+    { q: "Short-sighted people need lenses that…", a: ["spread the light a little", "collect the light a little", "darken the light"], right: 0, why: "Their eye is too long or too strong, so the rays meet too early. Spreading them first moves the picture back." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, lamp, solid, table, bag, words } = Workshop;
+  const v = SceneKit.view(stage, { camera: [1.4, 2.4, 9.4], target: [0.4, 0.2, 0], fov: 42, tall: 66, min: 3, max: 20, lift: true, inner: 0x1f2534, outer: 0x05060a, radius: 5, shadows: true, contact: 0.3, key: 1.1, rim: 0.8 });
+  const { scene } = v, steel = metal(0x9ba7b6, 0.3), dark = metal(0x3a424e, 0.4);
+  fly = (p, s) => v.fly(p, [0.4, 0.2, 0], s);
+  let mode = 0;
+  const glassM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xbfe4ff), roughness: 0.03, clearcoat: 1, transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false });
+  // A lens turned around the x axis. bulge > 0: thick in the middle
+  const lensGeo = (R, bulge, rim) => { const p = [], n = 30, half = y => rim + (bulge > 0 ? bulge * (1 - (y / R) ** 2) : -bulge * (y / R) ** 2); for (let i = 0; i <= n; i++) { const y = R * i / n; p.push(new THREE.Vector2(y, half(y))); } for (let i = n; i >= 0; i--) { const y = R * i / n; p.push(new THREE.Vector2(y, -half(y))); } return new THREE.LatheGeometry(p, 96).rotateZ(-Math.PI / 2); };
+  const bench = bag(scene), beams = bag(scene), RAY = [0xffd34f, 0x7fd6ff, 0xf07fc0].map(c => lamp(c)), ghost = new THREE.MeshBasicMaterial({ color: 0x9fb2c8, transparent: true, opacity: 0.4, toneMapped: false });
+  const ray = (a, b, m, r = 0.013) => { const o = SceneKit.rod(a, b, r, m); beams.add(o); };
+  const dashed = (a, b) => { const n = Math.ceil(a.distanceTo(b) / 0.22); for (let i = 0; i < n; i++) ray(a.clone().lerp(b, i / n), a.clone().lerp(b, (i + 0.5) / n), ghost, 0.009); };
+  const spotG = new THREE.SphereGeometry(0.055, 24, 16); spotG.shared = true;
+  function candle(h, faint) { // foot on the axis, h tall (negative: upside down)
+    const g = new THREE.Group(), s = Math.abs(h), k = faint ? { transparent: true, opacity: 0.42, depthWrite: false } : {}, wax = faint ? new THREE.MeshBasicMaterial({ color: 0xe8dfc8, ...k }) : gloss(0xf3ead2, { roughness: 0.6 });
+    g.add(solid(new THREE.CylinderGeometry(0.17, 0.17, 0.62, 32).translate(0, 0.31, 0), wax), solid(new THREE.CylinderGeometry(0.012, 0.012, 0.09, 8).translate(0, 0.66, 0), dark));
+    const f = solid(new THREE.SphereGeometry(0.09, 24, 20).scale(1, 1.9, 1).translate(0, 0.83, 0), new THREE.MeshBasicMaterial({ color: 0xffb347, toneMapped: false, ...k })); f.castShadow = false; g.add(f);
+    g.scale.set(s, h, s); return g;
+  }
+  // ---- One lens: 10 cm = 1 unit; the lens is at x = 0
+  const S = 0.1;
+  function lens() {
+    const sign = +$("kind").value, f = sign * $("focal").value, a = +$("far").value, H = 1, b = Math.abs(a - f) < 1e-6 ? Infinity : a * f / (a - f), m = -b / a; // distances in cm
+    bench.empty(); beams.empty();
+    bench.add(table(4.6, -1.75), solid(new THREE.BoxGeometry(12.4, 0.06, 0.16), dark, [0, -1.25, 0]));
+    bench.add(solid(lensGeo(1.5, sign * (0.62 - $("focal").value * 0.02), sign > 0 ? 0.03 : 0.05), glassM), solid(new THREE.TorusGeometry(1.52, 0.05, 20, 96).rotateY(Math.PI / 2), steel), solid(new THREE.CylinderGeometry(0.04, 0.04, 0.3, 16), steel, [0, -1.65, 0]));
+    bench.add(SceneKit.rod(V(-6.2, 0, 0), V(6.2, 0, 0), 0.006, ghost));
+    [-1, 1].forEach(s => { bench.add(solid(spotG, lamp(0xffffff), [s * Math.abs(f) * S, 0, 0])); const l = words("F", 0.22); l.position.set(s * Math.abs(f) * S, -0.24, 0); bench.add(l); });
+    const X = -a * S, tip = V(X, H * 0.83, 0), Y = tip.y, real = b > 0 && isFinite(b), bx = b * S, by = Y * m, END = 6.2, c = candle(H); c.position.x = X; bench.add(c);
+    const near = Math.abs(bx) < 9 && Math.abs(by) < 5;
+    const heights = $("many").checked ? Array.from({ length: 11 }, (_, i) => -1.3 + 0.26 * i) : [Y, 0, Math.abs(a - f) > 0.8 ? Y * f / (f - a) : 9]; // where each ray meets the lens
+    heights.forEach((h, i) => {
+      if (Math.abs(h) > 1.5) return;
+      const mat = $("many").checked ? RAY[0] : RAY[i], hit = V(0, h, 0), slope = (h - Y) / a - h / f; // after the lens, height per cm
+      ray(tip, hit, mat); ray(hit, V(END, h + slope * END / S, 0), mat);
+      if (!real && isFinite(b) && near) dashed(hit, V(bx, by, 0));
+    });
+    if (isFinite(b) && near) { const p = candle(H * m, !real); p.position.x = bx; bench.add(p); beams.add(solid(spotG, lamp(0xffffff), [bx, by, 0])); }
+    $("far-out").textContent = `${num(a, 1)} cm`; $("focal-out").textContent = `${num(+$("focal").value, 1)} cm (${num(100 / f, 1)} dioptres)`;
+    say("c-title", !isFinite(b) ? "No picture" : real ? m < -1.02 ? "Real picture, larger" : m > -0.98 ? "Real picture, smaller" : "Real picture, same size" : sign > 0 ? "Magnifying glass" : "Seen through the lens");
+    rows($("c-data"), [["Candle", `${num(a, 1)} cm away`], ["Picture", isFinite(b) ? `${num(Math.abs(b), 1)} cm, ${real ? "behind the lens" : "on the candle's side"}` : "infinitely far"], ["Size", isFinite(m) ? `${num(Math.abs(m), 2)} times` : "–"], ["It stands", !isFinite(b) ? "–" : m < 0 ? "upside down" : "upright"]]);
+    say("c-note", !isFinite(b) ? "The candle is exactly at the focal point. The rays leave parallel and never meet." : real ? near ? "Put a sheet of paper there, and you would see the candle on it." : "The picture is too far away to be shown here." : "The rays only seem to come from there. You can see this picture through the lens, but not catch it on paper.");
+  }
+  // ---- The eye: all powers in dioptres, retina at x = 1.55
+  const EYEX = -0.9, RET = 1.55, L0 = 0.017;
+  function eyeView() {
+    const type = +$("eye").value, s = +$("look").value / 100, dist = s > 0.995 ? Infinity : 0.1 * Math.pow(100, s), age = +$("age").value, add = +$("glasses").value; // 10 cm to 10 m, then far away
+    const base = 1 / L0 + [0, 3, -3][type], reserve = Math.max(0.5, (18.5 - 0.3 * age) * 0.8), arrive = (isFinite(dist) ? -1 / dist : 0) + add, need = 1 / L0 - arrive, extra = Math.min(reserve, Math.max(0, need - base)), off = base + extra - need; // off > 0: the rays meet too early
+    bench.empty(); beams.empty();
+    bench.add(table(4.6, -1.9));
+    const ball = solid(new THREE.SphereGeometry(1.32, 72, 52, 0, Math.PI * 2, 0, Math.PI), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xf4efe8), roughness: 0.25, clearcoat: 1, transparent: true, opacity: 0.17, depthWrite: false, side: THREE.DoubleSide }), [0.26, 0, 0]); bench.add(ball);
+    const back = solid(new THREE.SphereGeometry(1.3, 64, 40, 0, Math.PI * 2, 0, 0.95).rotateZ(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xd0563e), roughness: 0.55, side: THREE.DoubleSide, transparent: true, opacity: 0.55, depthWrite: false }), [0.26, 0, 0]); bench.add(back);
+    const front = solid(new THREE.SphereGeometry(0.74, 56, 30, 0, Math.PI * 2, 0, 0.95).rotateZ(Math.PI / 2), glassM, [-0.62, 0, 0]); bench.add(front);
+    bench.add(solid(new THREE.RingGeometry(0.27, 0.6, 72).rotateY(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x3f7fb8), roughness: 0.5, side: THREE.DoubleSide }), [EYEX - 0.06, 0, 0]));
+    const l = solid(lensGeo(0.5, 0.13 + 0.013 * extra, 0.02), glassM, [EYEX + 0.12, 0, 0]); bench.add(l);
+    const GX = -2.35; if (add) { bench.add(solid(lensGeo(0.72, add * 0.045, add > 0 ? 0.02 : 0.03), glassM, [GX, 0, 0]), solid(new THREE.TorusGeometry(0.74, 0.03, 16, 80).rotateY(Math.PI / 2), dark, [GX, 0, 0])); }
+    // rays from one point on the axis; slopes are exaggerated so that they can be seen
+    const FROM = -5.6, focus = EYEX + (RET - EYEX) * (1 - Math.max(-0.8, Math.min(0.8, off * 0.085)));
+    const wide = 0.27, spread = isFinite(dist) ? Math.min(1, 0.16 / dist) : 0;
+    [-1, -0.5, 0, 0.5, 1].forEach(k => {
+      const yE = wide * k, atG = yE * (1 + add * 0.05), y0 = isFinite(dist) ? yE * (1 - spread) : atG, a = V(FROM, y0, 0), g = V(GX, atG, 0), e = V(EYEX + 0.12, yE, 0), t = (RET - EYEX - 0.12) / (focus - EYEX - 0.12);
+      ray(a, add ? g : e, RAY[0], 0.011); if (add) ray(g, e, RAY[0], 0.011); ray(e, V(RET, yE * (1 - t), 0), RAY[0], 0.011);
+    });
+    const blur = wide * Math.abs(1 - (RET - EYEX - 0.12) / (focus - EYEX - 0.12)), sharp = Math.abs(off) < 0.3, d = solid(new THREE.CircleGeometry(Math.max(0.035, blur), 40).rotateY(-Math.PI / 2), lamp(sharp ? 0xffffff : 0xffb347), [RET - 0.012, 0, 0]); d.material.side = THREE.DoubleSide; beams.add(d);
+    if (isFinite(dist)) { const book = solid(new THREE.BoxGeometry(0.06, 0.9, 0.7), gloss(0x3f6fd0), [FROM - 0.06, 0, 0]); bench.add(book, solid(new THREE.BoxGeometry(0.02, 0.8, 0.62), gloss(0xf6f2e6, { roughness: 0.8 }), [FROM - 0.02, 0, 0])); } else { const t = words("from far away", 0.2); t.position.set(FROM + 0.8, 0.55, 0); bench.add(t); }
+    $("look-out").textContent = isFinite(dist) ? dist < 1 ? `${num(dist * 100, 0)} cm away` : `${num(dist, 1)} m away` : "far away"; $("age-out").textContent = `${age} years`; $("glasses-out").textContent = add ? `${add > 0 ? "+" : "−"}${num(Math.abs(add), 2)} dioptres` : "none";
+    const nearest = 1 / Math.max(1e-6, base + reserve + add - 1 / L0);
+    say("c-title", sharp ? "Sharp" : "Blurred");
+    rows($("c-data"), [["Rays meet", sharp ? "on the retina" : off > 0 ? "before the retina" : "behind the retina"], ["Lens works by", `${num(extra, 1)} of ${num(reserve, 1)} dioptres`], ["Error", `${num(Math.abs(off), 1)} dioptres`], ["Nearest sharp point", base + reserve + add - 1 / L0 > 0 ? nearest < 1 ? `${num(nearest * 100, 0)} cm` : `${num(nearest, 1)} m` : "none"]]);
+    say("c-note", sharp ? extra > 0.3 ? "The lens has become rounder to focus on something near." : "The lens is relaxed." : off > 0 ? "The rays meet too early. A lens that spreads light (minus) would help." : "The lens cannot become round enough. A lens that collects light (plus) would help.");
+  }
+  const draw = () => mode ? eyeView() : lens();
+  tabs("mode", i => { mode = i; draw(); if (!stage.classList.contains("telling")) fly(i ? [0.6, 1.4, 7.6] : [1.4, 2.4, 9.4], 1.2); });
+  on("kind far focal many eye look age glasses", draw);
+  glide = Workshop.glide(v); draw();
+  v.run(dt => glide.step(dt));
+})();
+</script>
+</body>
+</html>

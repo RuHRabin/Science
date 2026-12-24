@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gas Laws in 3D: Pressure, Volume &amp; Temperature of 400 Molecules | Science</title>
+<meta name="description" content="Push the piston, turn up the heat, add more gas. Count the hits on the wall and discover the one law that links pressure, volume and temperature.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/gas-laws/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Gas Laws in 3D: Pressure, Volume &amp; Temperature of 400 Molecules | Science">
+<meta property="og:description" content="Push the piston, turn up the heat, add more gas. Count the hits on the wall and discover the one law that links pressure, volume and temperature.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/gas-laws/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/gas-laws.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glass cylinder full of flying molecules under a steel piston.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Gas Laws in 3D: Pressure, Volume &amp; Temperature of 400 Molecules | Science">
+<meta name="twitter:description" content="Push the piston, turn up the heat, add more gas. Count the hits on the wall and discover the one law that links pressure, volume and temperature.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/gas-laws.jpg">
+<meta name="twitter:image:alt" content="A glass cylinder full of flying molecules under a steel piston.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/gas-laws/#module","name":"Gas Laws in 3D: Pressure, Volume & Temperature of 400 Molecules","description":"Push the piston, turn up the heat, add more gas. Count the hits on the wall and discover the one law that links pressure, volume and temperature.","url":"https://ruhrbin.site/Science/Chemistry/gas-laws/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/gas-laws.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Gas Laws","item":"https://ruhrbin.site/Science/Chemistry/gas-laws/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of gas molecules in a cylinder with a piston">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Gas Laws</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="hold">What stays the same</label>
+    <select id="hold"><option value="0">Volume (the piston is fixed)</option><option value="1">Pressure (the piston moves freely)</option></select>
+    <div id="for-volume"><label for="vol">Volume: <output id="vol-out"></output></label>
+    <input id="vol" type="range" min="5" max="30" step="0.5" value="24"></div>
+    <div id="for-press" hidden><label for="press">Weight on the piston: <output id="press-out"></output></label>
+    <input id="press" type="range" min="0.5" max="4" step="0.1" value="1"></div>
+    <label for="temp">Temperature: <output id="temp-out"></output></label>
+    <input id="temp" type="range" min="50" max="900" step="1" value="293">
+    <label for="count">Amount of gas: <output id="count-out"></output></label>
+    <input id="count" type="range" min="50" max="400" step="10" value="200">
+    <label for="gas">Gas</label>
+    <select id="gas"><option value="4.003">Helium</option><option value="28.01" selected>Nitrogen</option><option value="44.01">Carbon dioxide</option><option value="146.06">Sulfur hexafluoride</option></select>
+    <label class="check"><input type="checkbox" id="hits" checked> Flash where a molecule hits</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="230" role="img" aria-label="Speeds of the molecules"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A gas is mostly nothing. Tiny molecules race through empty space and bounce off everything in their way. Each hit gives the wall a little push. There are so many of them that you feel only a steady force: the <strong>pressure</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Half the volume, double the pressure:</strong> the molecules reach the walls twice as often.</li>
+    <li><strong>Hotter means faster:</strong> they hit more often, and harder.</li>
+    <li><strong>Swap the gas:</strong> helium is much faster than nitrogen, but the pressure stays the same.</li>
+  </ul></div>
+  <h2>One law for all</h2>
+  <p>Robert Boyle found in 1662 that pressure times volume stays the same if the temperature does. Jacques Charles, Joseph Gay-Lussac and Amedeo Avogadro added the rest. Together it makes one line:</p>
+  <p class="formula"><em>p V</em> = <em>n R T</em></p>
+  <p><em>n</em> is the amount of gas in moles, <em>R</em> is a constant of nature, 8.314 joules per mole and kelvin, and <em>T</em> is the temperature counted from absolute zero, in kelvin. It does not matter which gas it is. That is surprising, and very useful: 1 mole of <em>any</em> gas fills about 24 litres at room temperature.</p>
+  <h2>Absolute zero</h2>
+  <p>Fix the pressure and cool the gas. The volume shrinks in a perfectly straight line, and this line points to zero at &minus;273.15&nbsp;&deg;C. Colder is not possible: temperature <em>is</em> motion, and less than none cannot be. Real gases turn into liquids long before that.</p>
+  <h2>How fast are they?</h2>
+  <p>In the air around you, nitrogen molecules fly at about 500 metres per second, faster than sound. But they do not get far: after less than a ten-thousandth of a millimetre each one hits another. The curve in the panel shows that not all have the same speed. It was predicted by James Clerk Maxwell and Ludwig Boltzmann in the 19th century.</p>
+  <h2>You use it every day</h2>
+  <p>A bicycle pump gets warm. A bag of crisps swells in an aeroplane. Your lungs make themselves larger, the pressure inside drops, and air flows in.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>This is an <strong>ideal gas</strong>: the molecules are points that do not attract or hit each other. Real gases follow the law well unless they are very dense or very cold.</li>
+    <li>In the picture there are up to 400 molecules. One litre of air has about 25,000,000,000,000,000,000,000 of them. The numbers for pressure are scaled as if 200 molecules were one mole.</li>
+    <li>The pressure from counted hits jumps around the value of the law, because there are so few molecules.</li>
+    <li>Molecules are drawn as balls, and their speed is slowed down by more than a hundred times.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>P. Atkins and L. Jones, <em>Chemical Principles</em>, chapter on the properties of gases.</li>
+    <li>R. Boyle, <em>New Experiments Physico-Mechanicall</em>, 2nd ed. (1662).</li>
+    <li>D. Halliday, R. Resnick and J. Walker, <em>Fundamentals of Physics</em>, chapter 19, for the speeds of molecules.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A box of flying molecules", text: "Two hundred molecules of nitrogen race around in a cylinder. Each flash is a hit on the wall. All the hits together are what we call pressure.", set: { hold: 0, vol: 24, temp: 293, count: 200, gas: "28.01", hits: 1 }, run: () => { glide(); fly([2.8, 1.8, 8.4], 3); } },
+    { title: "Push the piston", text: "Squeeze the gas into half the space. Now the molecules reach the walls twice as often. The pressure doubles.", run: () => glide("vol", 24, 12, 7) },
+    { title: "Turn up the heat", text: "Hotter gas is faster gas. The molecules hit more often and harder. The volume is fixed, so the pressure climbs.", set: { vol: 12 }, run: () => glide("temp", 293, 800, 7) },
+    { title: "Let the piston go", text: "Now the piston can move, and a constant weight lies on it. Heat the gas, and it lifts the piston. That is how an engine works.", set: { hold: 1, press: 1, temp: 293 }, run: () => glide("temp", 293, 700, 8) },
+    { title: "Towards absolute zero", text: "Cool it down. The volume shrinks in a straight line. If you follow the line to the end, you reach zero at minus 273 degrees. Nothing can be colder.", run: () => glide("temp", 700, 50, 9) },
+    { title: "Your turn", text: "Swap nitrogen for helium. The molecules are much faster now, but look at the pressure. Then try the heavy sulfur hexafluoride.", set: { hold: 0, vol: 24, temp: 293, gas: "4.003" }, run: () => glide() },
+  ]);
+  Learn.intro({ title: "What is pressure?", line: "Billions of tiny hits, too many to count. Here you can see every single one." });
+  Learn.quiz([
+    { q: "You press a gas into one third of its space at the same temperature. The pressure is now…", a: ["one third", "three times as high", "nine times as high"], right: 1, why: "Pressure times volume stays the same." },
+    { q: "Helium and nitrogen are equally warm. Which molecules are faster on average?", a: ["Helium", "Nitrogen", "Both are the same"], right: 0, why: "At the same temperature they have the same energy of motion, so the light ones must be faster." },
+    { q: "A gas at 300 K is heated to 600 K in a closed tin. The pressure…", a: ["stays the same", "doubles", "becomes four times as high"], right: 1, why: "At a fixed volume, pressure grows in step with the temperature in kelvin." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, metal, solid, table, crowd, clear } = Workshop;
+  const v = SceneKit.view(stage, { camera: [2.6, 1.6, 7.2], target: [0, 0.1, 0], fov: 42, tall: 62, min: 3, max: 14, lift: true, inner: 0x1c2f38, outer: 0x05090b, radius: 3.4, shadows: true, contact: 0.3, key: 1.2, rim: 0.8 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0.1, 0], s);
+  const RAD = 1.25, FLOOR = -1.75, PER = 3.6 / 30, GASR = 8.314462; // drawn height per litre
+  const steel = metal(0xc2cad4, 0.22), dark = metal(0x5a6573, 0.4);
+  scene.add(table(3.4, FLOOR - 0.12), solid(new THREE.CylinderGeometry(RAD + 0.16, RAD + 0.2, 0.12, 88), dark, [0, FLOOR - 0.06, 0]));
+  const tubeG = solid(new THREE.CylinderGeometry(RAD + 0.05, RAD + 0.05, 4.1, 88, 1, true), clear(0xd5e8f2, 0.12), [0, FLOOR + 2.05, 0]); tubeG.renderOrder = 6; scene.add(tubeG, solid(new THREE.TorusGeometry(RAD + 0.06, 0.04, 16, 96).rotateX(Math.PI / 2), steel, [0, FLOOR + 4.1, 0]));
+  const piston = new THREE.Group(); piston.add(solid(new THREE.CylinderGeometry(RAD, RAD, 0.2, 88).translate(0, 0.1, 0), steel), solid(new THREE.CylinderGeometry(0.09, 0.09, 1.6, 32).translate(0, 0.95, 0), steel)); scene.add(piston);
+  const load = solid(new THREE.CylinderGeometry(0.62, 0.62, 1, 64).translate(0, 0.5, 0), metal(0xd9a441, 0.28)); load.position.y = 0.2; piston.add(load);
+  const clampM = gloss(0xe0483a), clampG = new THREE.Group(); [-1, 1].forEach(s => clampG.add(solid(new THREE.BoxGeometry(0.3, 0.12, 0.3), clampM, [s * (RAD + 0.2), 0.1, 0]))); piston.add(clampG);
+  const MAX = 400, mol = crowd(new THREE.SphereGeometry(0.055, 24, 18), gloss(0xffffff), MAX), sparkM = new THREE.MeshBasicMaterial({ color: 0xffd890, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }), spark = crowd(new THREE.CircleGeometry(0.1, 20), sparkM, 90); scene.add(mol, spark);
+  const flame = new THREE.PointLight(0xff7a30, 0, 5, 2); flame.position.set(0, FLOOR - 0.3, 1.2); scene.add(flame);
+  const R = Workshop.random(3), gauss = () => Math.sqrt(-2 * Math.log(R() + 1e-12)) * Math.cos(6.283185 * R());
+  // x, z within the round wall, y from 0 to 1 of the height; velocities in units of the thermal speed
+  const P = Array.from({ length: MAX }, () => { const r = Math.sqrt(R()) * RAD * 0.95, a = R() * 6.283; return { x: r * Math.cos(a), z: r * Math.sin(a), y: R(), vx: gauss(), vy: gauss(), vz: gauss() }; });
+  let sparks = [], push = 0, clock = 0, seen = 0, meter = null, shownV = 24, pen = $("graph").getContext("2d");
+  const law = () => { const n = $("count").value / 200, T = +$("temp").value; if ($("hold").value === "0") { const L = +$("vol").value; return { n, T, L, p: n * GASR * T / (L * 1e-3) / 101325 }; } const p = +$("press").value; return { n, T, p, L: n * GASR * T / (p * 101325) * 1000 }; };
+  function step(dt, S) {
+    const n = +$("count").value, H = S.L * PER, speed = 1.35 * Math.sqrt(S.T / 293 * 28.01 / $("gas").value), wall = RAD - 0.055, top = Math.max(0.12, H - 0.11);
+    const u = 1.35 * Math.sqrt(S.T / 293); // the push of a hit goes with mass times speed; drawn speeds are ~ sqrt(T / mass)
+    for (let i = 0; i < n; i++) {
+      const q = P[i]; let y = q.y * top + q.vy * speed * dt; q.x += q.vx * speed * dt; q.z += q.vz * speed * dt;
+      if (y < 0 || y > top) { push += 2 * Math.abs(q.vy) * u; if ($("hits").checked) sparks.push([q.x, y < 0 ? 0.004 : H - 0.004, q.z, 0, y < 0 ? 1 : 2, 0]); q.vy = -q.vy; y = y < 0 ? -y : 2 * top - y; }
+      const r = Math.hypot(q.x, q.z); if (r > wall) { const nx = q.x / r, nz = q.z / r, vn = q.vx * nx + q.vz * nz; if (vn > 0) { q.vx -= 2 * vn * nx; q.vz -= 2 * vn * nz; push += 2 * vn * u; if ($("hits").checked) sparks.push([nx * RAD, y + 0.055, nz * RAD, 0, 0, Math.atan2(nx, nz)]); } q.x = nx * wall; q.z = nz * wall; }
+      q.y = Math.max(0, Math.min(1, y / top));
+    }
+    // the exchange with the warm walls keeps the mix of speeds right
+    for (let k = 0; k < 3; k++) { const q = P[Math.floor(R() * n)]; q.vx = gauss(); q.vy = gauss(); q.vz = gauss(); }
+    // pressure from the hits: average push per time and area; the balls keep 0.055 away from the walls
+    clock += dt * speed; seen += dt; if (seen > 1.2) { const A = 2 * Math.PI * wall * wall + 2 * Math.PI * wall * top, hit = push / (clock / speed) / A, free = Math.PI * wall * wall * top, full = Math.PI * RAD * RAD * H; meter = hit * free / full / (n * 1.35 * 1.35 / (Math.PI * RAD * RAD)); push = clock = seen = 0; meter = meter * PER * GASR * 293 / 200 * n / (1e-3 * 101325) * Math.sqrt($("gas").value / 28.01); }
+  }
+  const tone = new THREE.Color(), qf = new THREE.Quaternion(), ex = new THREE.Euler();
+  function show(S) {
+    const n = +$("count").value, H = S.L * PER, top = Math.max(0.12, H - 0.11), fixed = $("hold").value === "0"; piston.position.y = FLOOR + H; load.scale.y = Math.max(0.06, S.p * 0.14); load.visible = !fixed; clampG.visible = fixed; load.scale.x = load.scale.z = 1; $("for-volume").hidden = !fixed; $("for-press").hidden = fixed;
+    const size = { "4.003": 0.75, "28.01": 1, "44.01": 1.1, "146.06": 1.4 }[$("gas").value];
+    for (let i = 0; i < n; i++) { const q = P[i], s = Math.hypot(q.vx, q.vy, q.vz) * Math.sqrt(S.T / 293); mol.put(i, q.x, FLOOR + 0.055 + q.y * top, q.z, size); mol.tint(i, tone.setHSL(Math.max(0, 0.6 - 0.2 * s), 0.85, 0.58)); } mol.done(n);
+    sparks = sparks.filter(s => s[3] < 0.22).slice(-90); sparks.forEach((s, i) => { ex.set(s[4] ? Math.PI / 2 : 0, s[4] ? 0 : s[5], 0, "YXZ"); qf.setFromEuler(ex); spark.put(i, s[0], FLOOR + s[1], s[2], 1 - s[3] / 0.22, qf); }); spark.done(sparks.length);
+    flame.intensity = Math.max(0, (S.T - 293) / 400);
+    $("vol-out").textContent = `${num(S.L, 1)} litres`; $("press-out").textContent = `${num(S.p, 1)} atm`; $("temp-out").textContent = `${S.T} K (${num(S.T - 273.15, 0)} °C)`; $("count-out").textContent = `${num(S.n, 2)} mol`;
+    const M = +$("gas").value, mean = Math.sqrt(8 * GASR * S.T / (Math.PI * M / 1000));
+    say("c-title", "p V = n R T");
+    rows($("c-data"), [["Pressure (law)", `${num(S.p, 2)} atm`], ["From counted hits", meter === null ? "counting…" : `${num(meter, 2)} atm`], ["Volume", `${num(S.L, 1)} litres`], ["p × V", `${num(S.p * S.L, 1)} atm litres`], ["Average speed", `${num(mean, 0)} m/s`]]);
+    say("c-note", fixed ? "Red clamps hold the piston. Change the volume or the temperature and watch the pressure." : S.L > 33 ? "The gas needs more room than the cylinder has." : "The piston floats: it rises until the push from below equals the weight on top.");
+  }
+  function plot(S) {
+    const W = 560, H = 230, M = $("gas").value / 1000, top = 3000 * Math.sqrt(28.01 / $("gas").value) * 0.62 + 300, bins = new Array(24).fill(0), n = +$("count").value, unit = Math.sqrt(GASR * S.T / M); for (let i = 0; i < n; i++) { const q = P[i], b = Math.floor(Math.hypot(q.vx, q.vy, q.vz) * unit / top * 24); if (b < 24) bins[b]++; }
+    const f = s => 4 * Math.PI * (M / (2 * Math.PI * GASR * S.T)) ** 1.5 * s * s * Math.exp(-M * s * s / (2 * GASR * S.T)), peak = f(Math.sqrt(2 * GASR * S.T / M)) * 1.35; pen.clearRect(0, 0, W, H);
+    bins.forEach((b, i) => { const y = b / n / (top / 24) / peak * (H - 40); pen.fillStyle = "rgba(111,208,189,.45)"; pen.fillRect(i * W / 24 + 2, H - 26 - y, W / 24 - 4, y); }); pen.strokeStyle = "#ffd34f"; pen.lineWidth = 4; pen.beginPath(); for (let x = 0; x <= W; x += 6) { const y = H - 26 - f(x / W * top) / peak * (H - 40); if (x) pen.lineTo(x, y); else pen.moveTo(x, y); } pen.stroke(); pen.fillStyle = "#93a1b3"; pen.font = "20px system-ui, sans-serif"; pen.fillText("speed", W - 62, H - 5); pen.fillText("0", 4, H - 5); pen.fillText(`${num(top, 0)} m/s`, W - 180, H - 5);
+  }
+  const reset = () => { push = clock = seen = 0; meter = null; };
+  on("vol press temp count gas hold", () => { reset(); if (v.calm) { shownV = law().L; const S = law(); for (let i = 0; i < 400; i++) step(1 / 60, S); sparks = []; show(S); plot(S); } }); on("hits", () => { sparks = []; });
+  glide = Workshop.glide(v); shownV = law().L; { const S = law(); for (let i = 0; i < 120; i++) step(1 / 60, S); sparks = []; show(S); plot(S); }
+  let frames = 0;
+  v.run(dt => { glide.step(dt); if (v.calm) return; const S = law(); shownV += (Math.min(33.5, S.L) - shownV) * Math.min(1, dt * 6); const D = { ...S, L: shownV }; step(Math.min(dt, 0.03), D); sparks.forEach(s => { s[3] += dt; }); show({ ...S, L: shownV }); if (frames++ % 6 === 0) plot(S); });
+})();
+</script>
+</body>
+</html>

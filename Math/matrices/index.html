@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matrices in 3D: How Nine Numbers Bend, Turn and Flatten Space | Science</title>
+<meta name="description" content="A matrix is a machine that moves all of space at once. Turn, stretch, shear or flatten a cube and see what the determinant and eigenvectors mean.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/matrices/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Matrices in 3D: How Nine Numbers Bend, Turn and Flatten Space | Science">
+<meta property="og:description" content="A matrix is a machine that moves all of space at once. Turn, stretch, shear or flatten a cube and see what the determinant and eigenvectors mean.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/matrices/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/matrices.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A colourful cube inside a grid that is being sheared by a matrix.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Matrices in 3D: How Nine Numbers Bend, Turn and Flatten Space | Science">
+<meta name="twitter:description" content="A matrix is a machine that moves all of space at once. Turn, stretch, shear or flatten a cube and see what the determinant and eigenvectors mean.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/matrices.jpg">
+<meta name="twitter:image:alt" content="A colourful cube inside a grid that is being sheared by a matrix.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<style>
+.mat { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; margin: .6rem 0; padding: 0 .5rem; border-left: 2px solid var(--mute); border-right: 2px solid var(--mute); border-radius: 8px; }
+.stage .panel .mat input { text-align: center; padding: .35rem .2rem; }
+</style>
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/matrices/#module","name":"Matrices in 3D: How Nine Numbers Bend, Turn and Flatten Space","description":"A matrix is a machine that moves all of space at once. Turn, stretch, shear or flatten a cube and see what the determinant and eigenvectors mean.","url":"https://ruhrbin.site/Science/Math/matrices/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/matrices.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Matrices","item":"https://ruhrbin.site/Science/Math/matrices/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a cube and a grid that are transformed by a matrix">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Matrices</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="what">What it does</label>
+    <select id="what"><option value="0">Nothing (identity)</option><option value="1">Turn by 45°</option><option value="2" selected>Shear</option><option value="3">Stretch and squeeze</option><option value="4">Mirror</option><option value="5">Flatten into a plane</option><option value="6">Swap the axes</option><option value="7">Pull along a slant</option><option value="8">My own numbers</option></select>
+    <div class="mat" role="group" aria-label="The nine numbers"><input type="text" inputmode="decimal" id="m0" aria-label="Row 1, column 1"><input type="text" inputmode="decimal" id="m1" aria-label="Row 1, column 2"><input type="text" inputmode="decimal" id="m2" aria-label="Row 1, column 3"><input type="text" inputmode="decimal" id="m3" aria-label="Row 2, column 1"><input type="text" inputmode="decimal" id="m4" aria-label="Row 2, column 2"><input type="text" inputmode="decimal" id="m5" aria-label="Row 2, column 3"><input type="text" inputmode="decimal" id="m6" aria-label="Row 3, column 1"><input type="text" inputmode="decimal" id="m7" aria-label="Row 3, column 2"><input type="text" inputmode="decimal" id="m8" aria-label="Row 3, column 3"></div>
+    <label for="part">How far: <output id="part-out"></output></label>
+    <input id="part" type="range" min="0" max="100" step="1" value="100">
+    <label for="times">Do it again: <output id="times-out"></output></label>
+    <input id="times" type="range" min="1" max="6" step="1" value="1">
+    <label class="check"><input type="checkbox" id="grid" checked> Show the grid of space</label>
+    <label class="check"><input type="checkbox" id="eigen"> Show directions that stay</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A matrix is a table of numbers. But that is like saying that a book is a pile of letters. What matters is what it <em>does</em>: it takes every point of space and moves it somewhere else, all at the same time. Straight lines stay straight, parallel lines stay parallel, and the centre stays where it is.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The three coloured arrows:</strong> the columns of the matrix tell where they end up. This is the whole secret.</li>
+    <li><strong>The determinant:</strong> how many times larger the cube becomes. Zero means that it is squashed flat.</li>
+    <li><strong>Directions that stay:</strong> a few special arrows are only stretched, not turned. Everything else is.</li>
+  </ul></div>
+  <h2>Read the columns</h2>
+  <p>Take the three arrows of length one: red to the right, green up, blue forward. The matrix sends the red one to its first column, the green one to its second and the blue one to its third. If you know where these three go, you know where everything goes, because every point is just so many steps right, so many up and so many forward.</p>
+  <h2>One after the other</h2>
+  <p>Do two such moves in a row, and the result is again one single move. Its matrix is the <strong>product</strong> of the two. Now it is clear why the order matters: first turning and then stretching is not the same as first stretching and then turning.</p>
+  <h2>The determinant</h2>
+  <p>The cube has volume 1. The volume of its image is the <strong>determinant</strong>. If it is negative, space has been turned inside out, as in a mirror. If it is zero, everything has been pressed into a plane, a line or a point. Then there is no way back: nobody can tell from a shadow how thick the thing was. Such a matrix has no inverse.</p>
+  <h2>Directions that stay</h2>
+  <p>In most moves there are special directions that are not turned but only made longer or shorter. They are called <strong>eigenvectors</strong>, and the factor is the <strong>eigenvalue</strong>. In a turn it is the axis. Do the move again and again, and in the end everything lines up with the strongest of these directions. Google's first way to sort web pages was exactly such a direction, in a space with billions of dimensions.</p>
+  <h2>Where they are used</h2>
+  <p>Every 3D game turns its world with matrices, and so does this page. Neural networks are, for the most part, long chains of very large matrices.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Half-way pictures are made by mixing the matrix with the identity. For a turn, this is shown as a real turn instead.</li>
+    <li>Only real eigenvectors are shown. A turn has two more that are complex numbers.</li>
+    <li>Very large results are drawn smaller, so that they fit into the picture.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>G. Strang, <em>Introduction to Linear Algebra</em>, 6th ed. (2023).</li>
+    <li>G. Sanderson (3Blue1Brown), <a href="https://www.3blue1brown.com/topics/linear-algebra"><em>Essence of Linear Algebra</em></a>, the video series that made this view popular.</li>
+    <li>S. Brin and L. Page, &ldquo;The Anatomy of a Large-Scale Hypertextual Web Search Engine&rdquo;, <em>Computer Networks</em> 30 (1998).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A cube in space", text: "Three arrows, each one step long: red to the right, green up, blue forward. Between them a cube, and around it the grid of space. The matrix does nothing yet.", set: { what: 0, part: 100, times: 1, grid: 1, eigen: 0 }, run: () => { glide(); fly([4.2, 3.0, 6.2], 3); } },
+    { title: "Everything moves at once", text: "This matrix pushes the upper layers to the side. The cube leans, and all of space leans with it. Lines stay straight, and parallel lines stay parallel.", set: { what: 2 }, run: () => glide("part", 0, 100, 6) },
+    { title: "Read it like a map", text: "Look at the nine numbers. The first column is the place where the red arrow ends. The second belongs to the green one, the third to the blue one. That is all a matrix says.", set: { part: 100 }, run: () => glide() },
+    { title: "Bigger or smaller?", text: "This one stretches and squeezes. The determinant tells how much larger the cube becomes. Here it stays the same size: what it gains in one direction, it loses in another.", set: { what: 3 }, run: () => glide("part", 0, 100, 6) },
+    { title: "Squashed flat", text: "Determinant zero. All of space is pressed into one plane, like a shadow. There is no way back from here.", set: { what: 5 }, run: () => { glide("part", 0, 100, 6); fly([5.2, 1.6, 5.4], 4); } },
+    { title: "Directions that stay", text: "The yellow lines are special. The matrix stretches them, but does not turn them. Repeat the move, and the cube is pulled out along the strongest one.", set: { what: 7, part: 100, eigen: 1 }, run: () => { glide("times", 1, 4, 6); fly([4.2, 3.0, 6.2], 3); } },
+    { title: "Your turn", text: "Type your own nine numbers. Can you find a matrix that turns the cube upside down without changing its size?", set: { what: 8, times: 1, eigen: 0 }, run: () => glide() },
+  ]);
+  Learn.intro({ title: "Nine numbers that move the world", line: "Not a table, but a machine. Put space in, turn the handle, and see what comes out." });
+  Learn.quiz([
+    { q: "What does the first column of a matrix tell you?", a: ["Where the first arrow ends up", "How large the matrix is", "The volume of the cube"], right: 0, why: "Each column is the new place of one of the three basic arrows." },
+    { q: "The determinant of a matrix is zero. The cube is…", a: ["unchanged", "pressed flat", "turned inside out"], right: 1, why: "Its volume is zero, so it lies in a plane, a line or a point." },
+    { q: "An eigenvector is an arrow that the matrix…", a: ["does not turn", "always makes shorter", "deletes"], right: 0, why: "It may be stretched, shrunk or flipped, but it stays on its own line." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, lamp, bag, words, arrow } = Workshop;
+  const v = SceneKit.view(stage, { camera: [4.2, 3.0, 6.2], target: [0, 0.2, 0], fov: 42, tall: 64, min: 3, max: 18, lift: true, inner: 0x2a1b33, outer: 0x07050b, radius: 4, shadows: true, key: 1.2, rim: 0.9 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0.2, 0], s);
+  const h = Math.SQRT1_2, SET = [[1, 0, 0, 0, 1, 0, 0, 0, 1], [h, 0, h, 0, 1, 0, -h, 0, h], [1, 0.8, 0, 0, 1, 0, 0, 0, 1], [2, 0, 0, 0, 0.5, 0, 0, 0, 1], [-1, 0, 0, 0, 1, 0, 0, 0, 1], [1, 0, 0.5, 0, 0, 0, 0, 0, 1], [0, 0, 1, 1, 0, 0, 0, 1, 0], [1.3, 0.4, 0, 0.4, 0.8, 0.2, 0, 0.2, 0.7]];
+  const NOTE = ["Every point stays where it is.", "A turn around the green axis. Lengths and angles stay the same.", "The higher a point, the further it moves to the right. The volume does not change.", "Twice as wide, half as high. The volume stays the same.", "Right and left are swapped. The determinant is −1: space is turned inside out.", "Heights are thrown away. Everything lands on the floor, and nobody can undo it.", "Right becomes up, up becomes forward, forward becomes right: a turn around the slanted axis.", "It pulls space along one slanted direction and squeezes it along the others.", "Your own machine."];
+  const cell = id => { const x = parseFloat(String($(id).value).replace(",", ".").replace("−", "-")); return isFinite(x) ? Math.max(-9, Math.min(9, x)) : 0; }, IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `m${i}`);
+  const mul = (a, b) => { const o = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) o.push(a[3 * r] * b[c] + a[3 * r + 1] * b[3 + c] + a[3 * r + 2] * b[6 + c]); return o; }, det = m => m[0] * (m[4] * m[8] - m[5] * m[7]) - m[1] * (m[3] * m[8] - m[5] * m[6]) + m[2] * (m[3] * m[7] - m[4] * m[6]), I = SET[0], put = (m, p) => V(m[0] * p.x + m[1] * p.y + m[2] * p.z, m[3] * p.x + m[4] * p.y + m[5] * p.z, m[6] * p.x + m[7] * p.y + m[8] * p.z);
+  // A turn that is half done should look like a turn: use the angle and axis
+  const isTurn = m => { const t = [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]], p = mul(t, m); return Math.abs(det(m) - 1) < 1e-6 && p.every((x, i) => Math.abs(x - I[i]) < 1e-6); };
+  const between = (m, t) => { if (t >= 1) return m; if (isTurn(m)) { const M4 = new THREE.Matrix4().set(m[0], m[1], m[2], 0, m[3], m[4], m[5], 0, m[6], m[7], m[8], 0, 0, 0, 0, 1), q = new THREE.Quaternion().slerp(new THREE.Quaternion().setFromRotationMatrix(M4), t), e = new THREE.Matrix4().makeRotationFromQuaternion(q).elements; return [e[0], e[4], e[8], e[1], e[5], e[9], e[2], e[6], e[10]]; } return m.map((x, i) => x * t + I[i] * (1 - t)); };
+  // Real eigenvalues: zeros of the cubic det(M − x·1); the directions follow from cross products of the rows
+  function eigen(m) {
+    const b = -(m[0] + m[4] + m[8]), c = m[0] * m[4] - m[1] * m[3] + m[0] * m[8] - m[2] * m[6] + m[4] * m[8] - m[5] * m[7], d = -det(m), p = c - b * b / 3, q = 2 * b ** 3 / 27 - b * c / 3 + d, D = q * q / 4 + p ** 3 / 27, xs = [];
+    if (D > 1e-10) xs.push(Math.cbrt(-q / 2 + Math.sqrt(D)) + Math.cbrt(-q / 2 - Math.sqrt(D))); else if (Math.abs(p) < 1e-9) xs.push(0); else for (let k = 0; k < 3; k++) xs.push(2 * Math.sqrt(-p / 3) * Math.cos((Math.acos(Math.max(-1, Math.min(1, 3 * q / (2 * p) * Math.sqrt(-3 / p)))) - 2 * Math.PI * k) / 3));
+    const out = []; xs.map(x => x - b / 3).forEach(x => { if (out.some(o => Math.abs(o[0] - x) < 1e-4)) return; const r = [V(m[0] - x, m[1], m[2]), V(m[3], m[4] - x, m[5]), V(m[6], m[7], m[8] - x)], n = [r[0].clone().cross(r[1]), r[0].clone().cross(r[2]), r[1].clone().cross(r[2])].sort((s, t) => t.length() - s.length())[0]; if (n.length() > 1e-4) out.push([x, [n.normalize()]]); else { const k = r.slice().sort((s, t) => t.length() - s.length())[0]; if (k.length() < 1e-4) out.push([x, []]); else { k.normalize(); const u = Math.abs(k.x) < 0.9 ? V(1, 0, 0) : V(0, 1, 0), e = u.clone().cross(k).normalize(); out.push([x, [e, k.clone().cross(e)]]); } } }); return out;
+  }
+  const made = bag(scene), COL = [0xff5a5a, 0x5ad07a, 0x5a9cff], glow = COL.map(c => gloss(c, { emissive: SceneKit.color(c), emissiveIntensity: 0.25 })), faceM = COL.map(c => new THREE.MeshPhysicalMaterial({ color: SceneKit.color(c), roughness: 0.25, clearcoat: 1, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false })), lineA = new THREE.LineBasicMaterial({ color: 0x9a86c0, transparent: true, opacity: 0.5 }), lineB = new THREE.LineBasicMaterial({ color: 0x4a4060, transparent: true, opacity: 0.55 }), white = gloss(0xffffff), yellow = lamp(0xffd34f);
+  const pts = []; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) pts.push(V(a, b, -2), V(a, b, 2), V(a, -2, b), V(a, 2, b), V(-2, a, b), V(2, a, b)); scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), lineB));
+  function draw() {
+    const k = +$("what").value; if (k < 8) IDS.forEach((id, i) => { const t = String(Math.round(SET[k][i] * 1000) / 1000); if (document.activeElement !== $(id)) $(id).value = t; });
+    const base = k < 8 ? SET[k] : IDS.map(cell), n = +$("times").value; let whole = base; for (let i = 1; i < n; i++) whole = mul(base, whole); const t = $("part").value / 100, m = between(whole, t), D = det(m); made.empty();
+    const far = Math.max(...[V(1, 0, 0), V(0, 1, 0), V(0, 0, 1), V(1, 1, 1), V(1, 1, 0)].map(p => put(m, p).length())), z = far > 3.4 ? 3.4 / far : 1, P = p => put(m, p).multiplyScalar(z);
+    if ($("grid").checked) made.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts.map(P)), lineA));
+    const E = [V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)], quad = l => { const g = new THREE.BufferGeometry().setFromPoints([l[0], l[1], l[2], l[0], l[2], l[3]]); g.computeVertexNormals(); return g; };
+    E.forEach((e, i) => { const u = E[(i + 1) % 3], w = E[(i + 2) % 3]; [0, 1].forEach(s => { const o = e.clone().multiplyScalar(s), f = new THREE.Mesh(quad([o, o.clone().add(u), o.clone().add(u).add(w), o.clone().add(w)].map(P)), faceM[i]); f.castShadow = true; f.renderOrder = 4; made.add(f); }); const a = arrow(glow[i], 0.045), tip = P(e); a.set(V(), tip); made.add(a); if (tip.length() > 0.3) { const l = words(`(${[0, 3, 6].map(r => num(m[r + i], 1)).join(", ")})`, 0.24, ["#ffb3b3", "#b3efc2", "#b3d4ff"][i]); l.position.copy(tip).multiplyScalar(1 + 0.28 / tip.length()); made.add(l); } });
+    for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) [[V(0, a, b), V(1, a, b)], [V(a, 0, b), V(a, 1, b)], [V(a, b, 0), V(a, b, 1)]].forEach(([p, q]) => { const x = P(p), y = P(q); if (x.distanceTo(y) > 0.01) made.add(SceneKit.rod(x, y, 0.012, white)); });
+    const ei = eigen(base), real = ei.filter(e => e[1].length); if ($("eigen").checked) real.forEach(([, l]) => l.forEach(d => made.add(SceneKit.rod(d.clone().multiplyScalar(-3.4), d.clone().multiplyScalar(3.4), 0.018, yellow))));
+    $("part-out").textContent = `${$("part").value}%`; $("times-out").textContent = n === 1 ? "once" : `${n} times`;
+    say("c-title", $("what").selectedOptions[0].textContent); rows($("c-data"), [["Determinant", num(D, 2)], ["Volume of the cube", `${num(Math.abs(D), 2)} times`], ["Can be undone", Math.abs(det(whole)) < 1e-9 ? "no" : "yes"], ["Stretch factors", real.length || ei.length ? ei.map(e => num(e[0], 2)).join(", ") : "–"]]);
+    say("c-note", z < 1 ? "The result is drawn smaller than it is, so that it fits." : $("eigen").checked && ei.some(e => !e[1].length) ? "Here every direction stays: all arrows are stretched by the same factor." : NOTE[k]);
+  }
+  on("what part times grid eigen", draw); IDS.forEach(id => $(id).addEventListener("input", e => { if (e.isTrusted || $("what").value === "8") { $("what").value = "8"; draw(); } }));
+  glide = Workshop.glide(v); draw();
+  v.run(dt => glide.step(dt));
+})();
+</script>
+</body>
+</html>

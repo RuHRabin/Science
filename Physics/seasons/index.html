@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seasons, Moon Phases &amp; Eclipses in 3D: The Tilted Earth | Science</title>
+<meta name="description" content="Travel through a year and see why summer is warm. Follow the Moon through its phases and find out why there is no eclipse every month.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/seasons/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Seasons, Moon Phases &amp; Eclipses in 3D: The Tilted Earth | Science">
+<meta property="og:description" content="Travel through a year and see why summer is warm. Follow the Moon through its phases and find out why there is no eclipse every month.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/seasons/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/seasons.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Earth with a tilted axis, half in sunlight, half in the dark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Seasons, Moon Phases &amp; Eclipses in 3D: The Tilted Earth | Science">
+<meta name="twitter:description" content="Travel through a year and see why summer is warm. Follow the Moon through its phases and find out why there is no eclipse every month.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/seasons.jpg">
+<meta name="twitter:image:alt" content="Earth with a tilted axis, half in sunlight, half in the dark.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/seasons/#module","name":"Seasons, Moon Phases & Eclipses in 3D: The Tilted Earth","description":"Travel through a year and see why summer is warm. Follow the Moon through its phases and find out why there is no eclipse every month.","url":"https://ruhrbin.site/Science/Physics/seasons/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/seasons.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Seasons and the Moon","item":"https://ruhrbin.site/Science/Physics/seasons/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of Earth on its way around the Sun, or of the Moon around Earth">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Seasons and the Moon</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Seasons</button><button type="button" aria-pressed="false">Moon</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="day">Date: <output id="day-out"></output></label>
+      <input id="day" type="range" min="0" max="364" step="1" value="171">
+      <label for="lat">Place on Earth: <output id="lat-out"></output></label>
+      <input id="lat" type="range" min="-90" max="90" step="1" value="50">
+      <label for="tilt">Tilt of the axis: <output id="tilt-out"></output></label>
+      <input id="tilt" type="range" min="0" max="60" step="0.1" value="23.4">
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="moon">Days since new moon: <output id="moon-out"></output></label>
+      <input id="moon" type="range" min="0" max="29.5" step="0.1" value="7.4">
+      <label class="check"><input type="checkbox" id="flat"> Put the Moon's path exactly in line</label>
+    </div>
+    <div class="row"><button type="button" id="play">Play</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Earth circles the Sun once a year. Its axis is not upright but tilted by 23.4&deg;, and it always points in the same direction in space, towards the Pole Star. That single fact makes summer and winter.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>June:</strong> the north leans towards the Sun. The gold line shows how much of the day your place spends in the light.</li>
+    <li><strong>December:</strong> the same place, the same axis, but now it leans away.</li>
+    <li><strong>Set the tilt to zero:</strong> day and night are equal everywhere, all year. No seasons.</li>
+  </ul></div>
+  <h2>It is not the distance</h2>
+  <p>Many people think that it is warmer in summer because Earth is closer to the Sun. It is the other way round: Earth is closest in early January, in the middle of the northern winter. And when it is summer in Europe, it is winter in Australia. The distance could not do that.</p>
+  <p>Two things make summer warm. The Sun is above the horizon for longer. And it stands higher, so its light falls more directly and is not spread over so much ground.</p>
+  <h2>The phases of the Moon</h2>
+  <p>The Sun always lights one half of the Moon. As the Moon goes around Earth, we see this bright half from different sides: first none of it, then a crescent, a half, all of it, and back again. One round of phases takes 29.5 days. The dark part is <em>not</em> the shadow of Earth.</p>
+  <h2>Eclipses</h2>
+  <p>Sometimes the Moon passes exactly between the Sun and Earth, and its shadow touches us: a <strong>solar eclipse</strong>. Or the full moon passes through Earth's shadow and turns dark red: a <strong>lunar eclipse</strong>. Why does this not happen every month? The path of the Moon is tilted by about 5&deg;. Usually it passes a little above or below the line. Only about twice a year do Sun, Earth and Moon line up well enough.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Sizes and distances are not to scale. If Earth were this big, the Sun would be a hundred times wider and far outside the picture.</li>
+    <li>The length of the day is calculated for sea level, from the first to the last ray of the Sun, with the usual bending of light by the air.</li>
+    <li>The tilt of the Moon's path is drawn larger than it is, and in this picture it always leans in the same way towards the Sun. In reality this changes over the year.</li>
+    <li>Pictures of the Moon show it as seen from the north. In the south it is upside down.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>U.S. Naval Observatory, <a href="https://aa.usno.navy.mil/faq/sun_approx">Approximate solar coordinates</a>, for the position of the Sun.</li>
+    <li>J. Meeus, <em>Astronomical Algorithms</em>, 2nd ed. (1998).</li>
+    <li>NASA, <a href="https://science.nasa.gov/moon/moon-phases/">Moon phases</a> and <a href="https://eclipse.gsfc.nasa.gov/">Eclipse web site</a>. Maps of Earth and Moon: NASA, see <a href="../../assets/scale/CREDITS.md">credits</a>.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {}, follow = () => {}, auto = () => {};
+  Learn.story([
+    { title: "A tilted planet", text: "This is the 21st of June. Earth leans over, and its northern half leans towards the Sun. The gold line marks a place at 50 degrees north. Most of its circle lies in the light: 16 hours of day.", tab: ["mode", 0], set: { day: 171, lat: 50, tilt: 23.4 }, run: () => { auto(false); glide(); follow(1.6, 5.2); } },
+    { title: "Half a year later", text: "Earth has moved to the other side of the Sun. The axis still points the same way. But now the north leans away from the light. The same place gets only 8 hours of day.", run: () => { follow(3.4, 9.5); glide("day", 171, 355, 10); } },
+    { title: "The other half of the world", text: "The southern half has its summer now. At the South Pole, the Sun does not set for months.", set: { day: 355 }, run: () => { follow(1.4, 5); glide("lat", 50, -80, 6); } },
+    { title: "Without the tilt", text: "Set the axis upright. Now every place has 12 hours of day, every day of the year. No spring, no autumn. The tilt is the reason for it all.", set: { lat: 50 }, run: () => glide("tilt", 23.4, 0, 5) },
+    { title: "The face of the Moon", text: "The Sun shines from the right. One half of the Moon is always bright. The large Moon above shows how much of it we can see from Earth.", tab: ["mode", 1], set: { moon: 0, flat: 0 }, run: () => { fly([0, 5.2, 10], 3); glide("moon", 0, 29.5, 16); } },
+    { title: "Why no eclipse?", text: "At new moon, the Moon stands between us and the Sun. But its path is tilted, so its shadow passes above Earth. Put the path in line, and the shadow hits: an eclipse.", set: { moon: 0 }, run: () => { glide(); fly([-0.5, 1.6, 8.4], 3); setTimeout(() => { const f = document.getElementById("flat"); if (stage.classList.contains("telling") && !f.checked) f.click(); }, 4200); } },
+    { title: "Your turn", text: "Go back to the seasons and choose your own birthday and your own latitude. How long is your day?", tab: ["mode", 0], set: { flat: 0, tilt: 23.4, day: 80 }, run: () => { glide(); follow(1.6, 5.6); } },
+  ], { end: () => glide() });
+  Learn.intro({ title: "Why is there summer?", line: "Not because we are closer to the Sun. The reason is a lean of 23 degrees, and it never changes direction." });
+  Learn.quiz([
+    { q: "In the northern summer, Earth is…", a: ["closest to the Sun", "farthest from the Sun", "exactly in between"], right: 1, why: "It is farthest in early July. The seasons come from the tilt, not from the distance." },
+    { q: "Why does the Moon have phases?", a: ["Earth's shadow falls on it", "We see its bright half from different sides", "Clouds cover it"], right: 1, why: "Earth's shadow only plays a part in a lunar eclipse." },
+    { q: "A solar eclipse can only happen at…", a: ["full moon", "half moon", "new moon"], right: 2, why: "Only then is the Moon between the Sun and Earth." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, metal, lamp, solid, bag, words } = Workshop, RAD = Math.PI / 180;
+  const v = SceneKit.view(stage, { camera: [-3.6, 5, 10.4], target: [0, 0, 0], fov: 42, tall: 64, min: 2, max: 30, lift: true, lights: false });
+  const { scene } = v; SceneKit.sky(scene, { radius: 90, bright: 0.7 });
+  const seasons = new THREE.Group(), lunar = new THREE.Group(); scene.add(seasons, lunar); lunar.visible = false;
+  const load = n => new Promise((ok, no) => new THREE.TextureLoader().load(`../../assets/scale/${n}`, t => { t.anisotropy = 8; ok(t); }, undefined, no));
+  // A ball lit only by the Sun, with soft dawn and city lights; `shade` is the Moon (centre and radius) that may cover the Sun
+  const EV = "varying vec2 q; varying vec3 n, w; void main() { q = uv; n = normalize(mat3(modelMatrix) * normal); vec4 p = modelMatrix * vec4(position, 1.0); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }";
+  const earthM = () => new THREE.ShaderMaterial({ uniforms: { day: { value: null }, night: { value: null }, on: { value: 0 }, sun: { value: V(1, 0, 0) }, moon: { value: new THREE.Vector4(0, 0, 0, 0) } }, vertexShader: EV,
+    fragmentShader: "varying vec2 q; varying vec3 n, w; uniform sampler2D day, night; uniform float on; uniform vec3 sun; uniform vec4 moon; void main() { vec3 N = normalize(n), S = normalize(sun), V = normalize(cameraPosition - w); float d = dot(N, S), l = smoothstep(-0.06, 0.16, d); vec3 a = mix(vec3(0.05, 0.16, 0.34), pow(texture2D(day, q).rgb, vec3(2.2)) * 1.5, on), b = pow(texture2D(night, q).rgb, vec3(2.2)) * on;" +
+      "float cover = 0.0; if (moon.w > 0.0) { vec3 m = moon.xyz - w; float along = dot(m, S); float off = length(m - S * along); if (along > 0.0) cover = smoothstep(moon.w * 1.6, moon.w * 0.25, off); } vec3 c = a * (0.012 + 1.25 * l * (0.25 + 0.75 * max(0.0, d)) * (1.0 - 0.97 * cover)) + b * vec3(1.2, 0.95, 0.6) * (1.0 - l) * 1.3; c += vec3(0.25, 0.5, 1.0) * pow(1.0 - max(0.0, dot(N, V)), 3.0) * (0.05 + 0.8 * l); gl_FragColor = vec4(c, 1.0);\n#include <encodings_fragment>\n}" });
+  const moonM = () => new THREE.ShaderMaterial({ uniforms: { map: { value: null }, on: { value: 0 }, sun: { value: V(1, 0, 0) }, view: { value: 0 }, red: { value: 0 }, inv: { value: new THREE.Matrix3() } }, vertexShader: EV,
+    fragmentShader: "varying vec2 q; varying vec3 n, w; uniform sampler2D map; uniform float on, view, red; uniform vec3 sun; uniform mat3 inv; void main() { vec3 S = view > 0.5 ? normalize(inv * sun) : normalize(sun); float l = smoothstep(-0.02, 0.12, dot(normalize(n), S)) * (0.35 + 0.65 * max(0.0, dot(normalize(n), S))); vec3 a = mix(vec3(0.5), pow(texture2D(map, q).rgb, vec3(2.2)) * 1.9, on); gl_FragColor = vec4(a * mix(vec3(0.012 + 1.1 * l), vec3(0.3, 0.06, 0.02) * (0.4 + l), red), 1.0);\n#include <encodings_fragment>\n}" });
+  const ball = new THREE.SphereGeometry(1, 128, 96), sunM = lamp(0xfff1c4), LIGHT = V();
+  const glow = (parent, s) => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 8, 64, 64, 64); g.addColorStop(0, "rgba(255,235,180,1)"); g.addColorStop(0.25, "rgba(255,190,90,.45)"); g.addColorStop(1, "rgba(255,150,40,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); o.scale.setScalar(s); parent.add(o); return o; };
+  // ---- Seasons
+  const ORB = 5.2; seasons.add(new THREE.Mesh(new THREE.SphereGeometry(0.62, 64, 48), sunM)); glow(seasons, 4.4);
+  seasons.add(new THREE.Mesh(new THREE.TorusGeometry(ORB, 0.008, 8, 256).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x5b6c86 })));
+  [["21 June", 90], ["21 December", 270], ["20 March", 0], ["23 September", 180]].forEach(([t, l]) => { const a = (l + 180) * RAD, s = words(t, 0.3, "#a9b7ca"); s.position.set(Math.cos(a) * ORB * 0.68, 0, -Math.sin(a) * ORB * 0.68); seasons.add(s); });
+  const earth = new THREE.Group(), globe = new THREE.Mesh(ball, earthM()), circle = bag(earth); earth.add(globe, solid(new THREE.CylinderGeometry(0.018, 0.018, 2.9, 16), metal(0xffffff, 0.3))); earth.scale.setScalar(0.95); seasons.add(earth);
+  const gold = lamp(0xffc44a), blue = lamp(0x4f7fd6), pin = new THREE.Mesh(new THREE.SphereGeometry(0.04, 24, 16), lamp(0xff5a4a));
+  let mode = 0, playing = false, spin = 0, keep = null, acc = 0;
+  const FACE = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -Math.PI / 2); // turns the near side of the Moon map towards the viewer
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], LEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const date = d => { let m = 0; while (d >= LEN[m]) d -= LEN[m++]; return `${d + 1} ${MONTHS[m]}`; };
+  // Ecliptic longitude of the Sun at noon, for 2025 (USNO approximation), in degrees
+  const sunLong = d => { const D = 9131 + d + 0.5, g = (357.529 + 0.98560028 * D) * RAD; return (280.459 + 0.98564736 * D + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) % 360; };
+  const distance = d => { const g = (357.529 + 0.98560028 * (9131 + d + 0.5)) * RAD; return 1.00014 - 0.01671 * Math.cos(g) - 0.00014 * Math.cos(2 * g); };
+  function daylight(lat, dec, edge) { const f = lat * RAD, c = (Math.sin(edge * RAD) - Math.sin(f) * Math.sin(dec)) / (Math.cos(f) * Math.cos(dec)); return c <= -1 ? 24 : c >= 1 ? 0 : 2 * Math.acos(c) / RAD / 15; }
+  function showSeason() {
+    const d = +$("day").value, eps = +$("tilt").value * RAD, lam = sunLong(d) * RAD, dec = Math.asin(Math.sin(eps) * Math.sin(lam)), lat = +$("lat").value, a = lam + Math.PI;
+    earth.position.set(Math.cos(a) * ORB, 0, -Math.sin(a) * ORB);
+    earth.quaternion.setFromUnitVectors(V(0, 1, 0), V(0, Math.cos(eps), -Math.sin(eps))); // leans towards longitude 90 degrees, always
+    LIGHT.copy(earth.position).negate().normalize(); globe.material.uniforms.sun.value.copy(LIGHT); globe.rotation.y = spin;
+    // the circle of the chosen place: gold by day, blue by night
+    circle.empty(); const f = lat * RAD, r = Math.cos(f) * 1.012, y = Math.sin(f) * 1.012, local = LIGHT.clone().applyQuaternion(earth.quaternion.clone().invert()), noon = Math.atan2(-local.z, local.x), half = daylight(lat, dec, 0) * 7.5 * RAD;
+    const arc = (from, to, m) => { if (to - from < 0.02 || r < 0.02) return; const n = 80, p = []; for (let i = 0; i <= n; i++) { const t = from + (to - from) * i / n; p.push(V(Math.cos(t) * r, y, -Math.sin(t) * r)); } circle.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 120, 0.016, 8), m)); };
+    arc(noon - half, noon + half, gold); arc(noon + half, noon + 2 * Math.PI - half, blue); pin.position.set(Math.cos(noon) * r, y, -Math.sin(noon) * r); if (pin.parent !== earth) earth.add(pin);
+    const h = daylight(lat, dec, -0.833), high = 90 - Math.abs(lat - dec / RAD), hours = `${Math.floor(h)} h ${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")} min`, power = Math.max(0, Math.sin(high * RAD)) * 100;
+    $("day-out").textContent = date(d); $("lat-out").textContent = lat === 0 ? "equator" : `${Math.abs(lat)}° ${lat > 0 ? "north" : "south"}`; $("tilt-out").textContent = `${num(+$("tilt").value, 1)}°`;
+    say("c-title", date(d));
+    rows($("c-data"), [["Daylight", h === 24 ? "24 h, the Sun never sets" : h === 0 ? "none, the Sun never rises" : hours], ["Sun at noon", high > 0 ? `${num(high, 0)}° high` : "below the horizon"], ["Strength of its light", `${num(power, 0)}% of straight down`], ["Distance to the Sun", `${num(distance(d) * 149.598, 1)} million km`]]);
+    const lean = dec / RAD * Math.sign(lat || 1);
+    say("c-note", +$("tilt").value < 1 ? "Without a tilt, every day of the year is the same." : Math.abs(lat) < 8 ? "Near the equator, days are about equally long all year." : lean > 8 ? "This half of Earth leans towards the Sun: long days, high Sun, summer." : lean < -8 ? "This half of Earth leans away from the Sun: short days, low Sun, winter." : "Neither half leans towards the Sun: spring or autumn.");
+    if (keep) { const [ht, far] = keep, dir = earth.position.clone().normalize(), side = V(-dir.z, 0, dir.x); v.controls.target.copy(earth.position); v.camera.position.copy(earth.position).addScaledVector(side, far * 0.86).addScaledVector(dir, -far * 0.3).add(V(0, ht, 0)); }
+  }
+  follow = (h, far) => { keep = [h, far]; showSeason(); };
+  // ---- Moon: sunlight from the right (+x)
+  const e2 = new THREE.Mesh(ball, earthM()), m2 = new THREE.Mesh(ball, moonM()), big = new THREE.Mesh(ball, moonM()), R2 = 3.4, TILT = 9 * RAD; e2.scale.setScalar(0.85); m2.scale.setScalar(0.24); big.scale.setScalar(1.0); big.position.set(0, 2.75, -1.6); lunar.add(e2, m2, big); big.material.uniforms.view.value = 1;
+  const path = new THREE.Group(); path.add(new THREE.Mesh(new THREE.TorusGeometry(R2, 0.008, 8, 200).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x7c8da6 }))); lunar.add(path);
+  const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.9, 48, 36), sunM); s2.position.set(9.5, 0, 0); lunar.add(s2); glow(lunar, 6).position.set(9.5, 0, 0);
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.24, 1, 40, 1, true).translate(0, 0.5, 0).rotateZ(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x05070c, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide })); lunar.add(cone);
+  const names = [words("the Moon as we see it", 0.26, "#cdd6e2"), words("Sun", 0.3, "#ffe2a0"), words("Earth", 0.24)]; names[0].position.set(0, 4.0, -1.6); names[1].position.set(8, 1.2, 0); names[2].position.set(0, -1.15, 0); lunar.add(...names);
+  function showMoon() {
+    const d = +$("moon").value, E = d / 29.53 * 2 * Math.PI, inc = $("flat").checked ? 0 : TILT; // E: angle between Sun and Moon, seen from Earth
+    path.rotation.z = inc; m2.position.set(Math.cos(E) * R2, 0, -Math.sin(E) * R2).applyAxisAngle(V(0, 0, 1), inc);
+    m2.rotation.y = E + Math.PI; // always the same side towards Earth
+    m2.material.uniforms.sun.value.set(1, 0, 0); e2.material.uniforms.sun.value.set(1, 0, 0); e2.rotation.set(0, spin, 0.41);
+    const near = m2.position.x > 0 && Math.hypot(m2.position.y, m2.position.z) < 0.95, shadow = m2.position.x < 0 && Math.hypot(m2.position.y, m2.position.z) < 0.55;
+    e2.material.uniforms.moon.value.set(m2.position.x, m2.position.y, m2.position.z, 0.24); m2.material.uniforms.red.value = big.material.uniforms.red.value = shadow ? 1 : 0;
+    big.material.uniforms.sun.value.set(Math.sin(E), 0, -Math.cos(E));
+    cone.position.copy(m2.position); cone.scale.x = 3.4; cone.visible = m2.position.x > 0;
+    const lit = (1 - Math.cos(E)) / 2 * 100, name = lit < 2 ? "New moon" : lit > 98 ? "Full moon" : d < 14.76 ? lit < 46 ? "Waxing crescent" : lit < 54 ? "First quarter" : "Waxing gibbous" : lit < 46 ? "Waning crescent" : lit < 54 ? "Last quarter" : "Waning gibbous";
+    $("moon-out").textContent = num(d, 1);
+    say("c-title", near && !inc ? "Solar eclipse" : shadow && !inc ? "Lunar eclipse" : name);
+    rows($("c-data"), [["We see lit", `${num(lit, 0)}% of the disc`], ["Highest in the sky", `about ${["noon", "3 p.m.", "6 p.m.", "9 p.m.", "midnight", "3 a.m.", "6 a.m.", "9 a.m."][Math.round(d / 29.53 * 8) % 8]}`], ["Next full moon", `in ${num((14.77 - d + 29.53) % 29.53, 0)} days`]]);
+    say("c-note", near && !inc ? "The shadow of the Moon falls on Earth. People inside it see the Sun go dark." : shadow && !inc ? "The Moon is in Earth's shadow. Only red light, bent through our air, still reaches it." : near ? "New moon, but the Moon passes above the line to the Sun. Its shadow misses Earth." : lit > 97 ? "Full moon, but the Moon passes below Earth's shadow." : "The Sun lights half of the Moon. We see only a part of that half.");
+  }
+  const show = () => { if (mode) showMoon(); else showSeason(); };
+  fly = (p, s) => { keep = null; v.fly(p, [0, mode ? 1.0 : 0, 0], s); };
+  auto = yes => { playing = yes; $("play").textContent = yes ? "Pause" : "Play"; };
+  tabs("mode", i => { mode = i; seasons.visible = !i; lunar.visible = !!i; keep = null; auto(false); show(); if (!stage.classList.contains("telling")) { if (i) fly([0, 5.2, 10], 1.4); else { fly([-3.6, 5, 10.4], 1.4); } } });
+  on("day lat tilt moon flat", show); on("play", () => auto(!playing));
+  v.controls.addEventListener("start", () => { keep = null; });
+  Promise.all(["earth-day.jpg", "earth-night.jpg", "moon-color.jpg"].map(load)).then(([a, b, c]) => { [globe, e2].forEach(m => { const u = m.material.uniforms; u.day.value = a; u.night.value = b; u.on.value = 1; }); [m2, big].forEach(m => { m.material.uniforms.map.value = c; m.material.uniforms.on.value = 1; }); }).catch(() => {});
+  glide = Workshop.glide(v); show(); v.camera.position.set(-3.6, 5, 10.4);
+  v.run(dt => {
+    glide.step(dt); if (!v.calm) spin += dt * 0.35;
+    if (playing) { const id = mode ? "moon" : "day", top = mode ? 29.5 : 365; let q = +$(id).value; acc += dt * (mode ? 2.2 : 24); const st = mode ? 0.1 : 1; while (acc >= st) { q += st; acc -= st; } $(id).value = q >= top ? q - top : q; }
+    big.quaternion.copy(v.camera.quaternion).multiply(FACE); big.material.uniforms.inv.value.setFromMatrix4(v.camera.matrixWorld);
+    show();
+  });
+})();
+</script>
+</body>
+</html>

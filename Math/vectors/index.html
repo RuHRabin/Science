@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vectors in 3D: Add Them, Dot Product &amp; Cross Product | Science</title>
+<meta name="description" content="Grab two arrows and drag them through space. Add them, let one cast its shadow on the other, and find the arrow that stands upright on both.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/vectors/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Vectors in 3D: Add Them, Dot Product &amp; Cross Product | Science">
+<meta property="og:description" content="Grab two arrows and drag them through space. Add them, let one cast its shadow on the other, and find the arrow that stands upright on both.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/vectors/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/vectors.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two arrows in space, with a third one that stands upright on the area between them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Vectors in 3D: Add Them, Dot Product &amp; Cross Product | Science">
+<meta name="twitter:description" content="Grab two arrows and drag them through space. Add them, let one cast its shadow on the other, and find the arrow that stands upright on both.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/vectors.jpg">
+<meta name="twitter:image:alt" content="Two arrows in space, with a third one that stands upright on the area between them.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/vectors/#module","name":"Vectors in 3D: Add Them, Dot Product & Cross Product","description":"Grab two arrows and drag them through space. Add them, let one cast its shadow on the other, and find the arrow that stands upright on both.","url":"https://ruhrbin.site/Science/Math/vectors/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/vectors.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Vectors","item":"https://ruhrbin.site/Science/Math/vectors/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of two arrows in space that can be moved">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Vectors</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="What to do" id="mode"><button type="button" aria-pressed="true">Add</button><button type="button" aria-pressed="false">Dot</button><button type="button" aria-pressed="false">Cross</button></div>
+    <label for="ax">Arrow a: right <output id="ax-out"></output></label><input id="ax" type="range" min="-3" max="3" step="0.1" value="2">
+    <label for="ay">up <output id="ay-out"></output></label><input id="ay" type="range" min="-3" max="3" step="0.1" value="0.5">
+    <label for="az">forward <output id="az-out"></output></label><input id="az" type="range" min="-3" max="3" step="0.1" value="1">
+    <label for="bx">Arrow b: right <output id="bx-out"></output></label><input id="bx" type="range" min="-3" max="3" step="0.1" value="-1">
+    <label for="by">up <output id="by-out"></output></label><input id="by" type="range" min="-3" max="3" step="0.1" value="1.5">
+    <label for="bz">forward <output id="bz-out"></output></label><input id="bz" type="range" min="-3" max="3" step="0.1" value="1">
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag the arrow tips &middot; drag elsewhere to rotate &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>&ldquo;Walk 200 metres&rdquo; is not enough to find a treasure. You also need to know in which direction. A <strong>vector</strong> is a number with a direction: an arrow. Forces, speeds, winds and steps in a computer game are all vectors. In space, each one can be written as three numbers: how far to the right, how far up, how far forward.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Add:</strong> it does not matter which arrow you walk first. You always end at the same point.</li>
+    <li><strong>Dot:</strong> set the arrows at a right angle, and the result is zero.</li>
+    <li><strong>Cross:</strong> the result is a new arrow, upright on both. Its length is the area between them.</li>
+  </ul></div>
+  <h2>Adding: one after the other</h2>
+  <p>Put the second arrow at the tip of the first. The sum goes from the start to the end. With numbers it is even simpler: add the three parts one by one. A boat that heads across a river while the current pushes it sideways moves along the sum of the two.</p>
+  <h2>The dot product: how much do they agree?</h2>
+  <p>Let the light fall at a right angle onto arrow <em>a</em>. Arrow <em>b</em> then casts a shadow on it. The length of the shadow times the length of <em>a</em> is the <strong>dot product</strong>. The result is a plain number:</p>
+  <p class="formula"><em>a</em> &middot; <em>b</em> = <em>a</em><sub>x</sub><em>b</em><sub>x</sub> + <em>a</em><sub>y</sub><em>b</em><sub>y</sub> + <em>a</em><sub>z</sub><em>b</em><sub>z</sub> = |<em>a</em>| |<em>b</em>| cos <em>&theta;</em></p>
+  <p>It is large if both point the same way, zero at a right angle, and negative if they point against each other. Computer graphics use it millions of times for each picture: the brightness of a surface is the dot product of its direction and the direction of the light. Search engines and language models use it to measure how similar two texts are.</p>
+  <h2>The cross product: upright on both</h2>
+  <p>Two arrows span a slanted four-sided shape. The <strong>cross product</strong> is an arrow that stands upright on it, and its length is the area of the shape. Which of the two upright directions? Point the fingers of your right hand along <em>a</em> and curl them towards <em>b</em>. Your thumb shows the way. Swap the two arrows, and it flips over.</p>
+  <p>This is how a push at the end of a spanner becomes a twist, and how a magnet pushes a moving charge sideways.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The arrows start at the same point here. A vector itself has no fixed place, only a length and a direction.</li>
+    <li>The numbers can be read as any unit you like. For a force they would be newtons, for a speed metres per second.</li>
+    <li>In the picture, the arrow of the cross product is shortened to fit if it is very long.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>G. Strang and E. Herman, <a href="https://openstax.org/details/books/calculus-volume-3"><em>Calculus</em>, Volume 3</a>, OpenStax (2016), chapter 2, free to read.</li>
+    <li>M. J. Crowe, <em>A History of Vector Analysis</em> (1967).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A number with a direction", text: "This orange arrow says: go two steps to the right, a little up and one forward. The thin lines show the three parts. Such an arrow is called a vector.", tab: ["mode", 0], set: { ax: 2, ay: 0.5, az: 1, bx: 0, by: 0, bz: 0 }, run: () => { glide(); fly([4.4, 3.2, 6.6], 3); } },
+    { title: "One after the other", text: "Add a second arrow by putting it at the tip of the first. The white arrow goes straight from start to end: this is the sum. Both ways around lead to the same point.", set: { bx: -1, by: 1.5, bz: 1 } },
+    { title: "How much do they agree?", text: "Now let arrow b cast its shadow on arrow a. The longer the shadow, the more they point the same way. Shadow times length of a: that is the dot product.", tab: ["mode", 1], set: { ax: 2.5, ay: 0, az: 0, bx: 2, by: 1.5, bz: 0 }, run: () => fly([0.6, 1.6, 8], 3) },
+    { title: "Zero means: right angle", text: "Turn b until it stands upright on a. The shadow vanishes, and the dot product is zero. Further on, it becomes negative.", run: () => glide("bx", 2, -2, 8) },
+    { title: "Upright on both", text: "The cross product gives an arrow that is at a right angle to both. Its length is the area of the slanted shape between them.", tab: ["mode", 2], set: { ax: 2, ay: 0, az: 0, bx: 0.8, by: 0, bz: -1.6 }, run: () => { glide(); fly([4.2, 3.4, 6.2], 3); } },
+    { title: "Your turn", text: "Grab the tip of an arrow and drag it. Can you make the cross product vanish? What must the two arrows look like?", set: { ax: 1.5, ay: 1, az: 0.5, bx: -1, by: 0.8, bz: 1.4 }, run: () => glide() },
+  ]);
+  Learn.intro({ title: "Arrows that can count", line: "A number tells how much. An arrow also tells which way. With two arrows you can do surprising things." });
+  Learn.quiz([
+    { q: "Two arrows are at a right angle. Their dot product is…", a: ["zero", "one", "as large as possible"], right: 0, why: "Neither casts a shadow on the other." },
+    { q: "The cross product of two arrows in the same direction is…", a: ["twice as long", "zero", "a plain number"], right: 1, why: "They span no area at all." },
+    { q: "What do you get from a dot product?", a: ["A new arrow", "A plain number", "An angle"], right: 1, why: "The cross product gives an arrow, the dot product a number." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, lamp, solid, bag, words, arrow, drag } = Workshop;
+  const v = SceneKit.view(stage, { camera: [4.4, 3.2, 6.6], target: [0, 0.3, 0], fov: 42, tall: 64, min: 3, max: 18, lift: true, inner: 0x2a1b33, outer: 0x07050b, radius: 4, shadows: true, key: 1.2, rim: 0.9 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0.3, 0], s);
+  const grid = new THREE.MeshBasicMaterial({ color: 0x4c4060 }), steel = metal(0x9d94ad, 0.35), M = { a: gloss(0xff8a4a, { emissive: SceneKit.color(0xff6a2a), emissiveIntensity: 0.25 }), b: gloss(0x4fb4ff, { emissive: SceneKit.color(0x2f8fe8), emissiveIntensity: 0.25 }), s: gloss(0xffffff, { emissive: new THREE.Color(0.25, 0.25, 0.25) }), c: gloss(0xf07fd0, { emissive: SceneKit.color(0xe04fb0), emissiveIntensity: 0.3 }), pale: new THREE.MeshBasicMaterial({ color: 0x9c93ad, transparent: true, opacity: 0.5 }) };
+  for (let i = -4; i <= 4; i++) scene.add(SceneKit.rod(V(i, 0, -4), V(i, 0, 4), i ? 0.006 : 0.014, grid), SceneKit.rod(V(-4, 0, i), V(4, 0, i), i ? 0.006 : 0.014, grid));
+  const up = arrow(steel, 0.014); up.set(V(0, -2.2, 0), V(0, 3.6, 0)); scene.add(up); [["right", 4.3, 0, 0], ["up", 0, 3.85, 0], ["forward", 0, 0, 4.4]].forEach(([t, x, y, z]) => { const l = words(t, 0.24, "#a89dbd"); l.position.set(x, y, z); scene.add(l); });
+  // "forward" is towards the viewer (+z), so right, up, forward form a right-handed set
+  const O = V(), made = bag(scene), a = arrow(M.a, 0.045), b = arrow(M.b, 0.045), grip = [M.a, M.b].map(m => { const o = solid(new THREE.SphereGeometry(0.2, 24, 18), new THREE.MeshBasicMaterial({ color: m === M.a ? 0xffb58a : 0x9fd6ff, transparent: true, opacity: 0.28, depthWrite: false })); scene.add(o); return o; }); scene.add(a, b);
+  const get = k => V(+$(`${k}x`).value, +$(`${k}y`).value, +$(`${k}z`).value), put = (k, p) => ["x", "y", "z"].forEach(q => { $(k + q).value = Math.max(-3, Math.min(3, p[q])); });
+  let mode = 0; const seg = (p, q, r, m) => { if (p.distanceTo(q) > 0.01) made.add(SceneKit.rod(p, q, r, m)); }, tag = (t, p, c) => { const l = words(t, 0.34, c); l.position.copy(p); made.add(l); }, face = (l, c, o) => { const g = new THREE.BufferGeometry().setFromPoints(l.length === 4 ? [l[0], l[1], l[2], l[0], l[2], l[3]] : l); g.computeVertexNormals(); made.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }))); }, box = p => { seg(O, V(p.x, 0, 0), 0.012, M.pale); seg(V(p.x, 0, 0), V(p.x, 0, p.z), 0.012, M.pale); seg(V(p.x, 0, p.z), p, 0.012, M.pale); };
+  const text = p => `(${num(p.x, 1)}, ${num(p.y, 1)}, ${num(p.z, 1)})`;
+  function draw() {
+    const A = get("a"), B = get("b"), la = A.length(), lb = B.length(), dot = A.dot(B), ang = la && lb ? Math.acos(Math.max(-1, Math.min(1, dot / la / lb))) * 180 / Math.PI : 0; made.empty();
+    ["ax", "ay", "az", "bx", "by", "bz"].forEach(k => { $(`${k}-out`).textContent = num(+$(k).value, 1); }); a.set(O, A); b.set(O, B); grip[0].position.copy(A); grip[1].position.copy(B); grip[1].visible = lb > 0.01;
+    if (la > 0.2) tag("a", A.clone().multiplyScalar(0.55).add(V(0, 0.3, 0)), "#ffc29a"); if (lb > 0.2) tag("b", B.clone().multiplyScalar(0.55).add(V(0, 0.3, 0)), "#a8dcff");
+    if (mode === 0) {
+      const S = A.clone().add(B); if (lb < 0.01) box(A); else { const w = arrow(M.s, 0.05); w.set(O, S); made.add(w); const p = arrow(M.pale, 0.03), q = arrow(M.pale, 0.03); p.set(A, S); q.set(B, S); made.add(p, q); tag("a + b", S.clone().multiplyScalar(0.55).add(V(0, 0.34, 0)), "#ffffff"); face([O, A, S, B], 0xffffff, 0.06); }
+      say("c-title", "Adding two arrows"); rows($("c-data"), [["a", text(A)], ["b", text(B)], ["a + b", text(S)], ["Lengths", `${num(la, 2)} and ${num(lb, 2)}`], ["Length of the sum", num(S.length(), 2)]]);
+      say("c-note", lb < 0.01 ? "Three numbers are enough for any arrow in space." : S.length() < la + lb - 0.01 ? "The direct way is shorter than walking along both arrows." : "Both point the same way, so the lengths simply add up.");
+    } else if (mode === 1) {
+      const f = la ? dot / (la * la) : 0, F = A.clone().multiplyScalar(f); seg(O, F, 0.075, lamp(dot < 0 ? 0xff5a4a : 0xffd34f)); seg(B, F, 0.012, M.pale); if (f > 1 || f < 0) seg(O, A.clone().multiplyScalar(f), 0.01, M.pale);
+      const n = 26, p = []; if (la > 0.1 && lb > 0.1) { const u = A.clone().divideScalar(la), w = B.clone().addScaledVector(u, -B.dot(u)); if (w.length() > 1e-3) { w.normalize(); for (let i = 0; i <= n; i++) { const t = ang * Math.PI / 180 * i / n; p.push(u.clone().multiplyScalar(0.7 * Math.cos(t)).addScaledVector(w, 0.7 * Math.sin(t))); } for (let i = 0; i < n; i++) seg(p[i], p[i + 1], 0.014, M.s); tag(`${num(ang, 0)}°`, p[n >> 1].clone().multiplyScalar(1.45), "#ffffff"); } }
+      say("c-title", "The dot product"); rows($("c-data"), [["a · b", num(dot, 2)], ["Angle", `${num(ang, 0)}°`], ["Shadow of b on a", num(la ? dot / la : 0, 2)], ["Part by part", `${num(A.x * B.x, 2)} + ${num(A.y * B.y, 2)} + ${num(A.z * B.z, 2)}`]]);
+      say("c-note", Math.abs(dot) < 0.05 ? "A right angle: no shadow, and the result is zero." : dot > 0 ? "Positive: the two arrows point roughly the same way." : "Negative: the arrows point against each other. The shadow falls backwards.");
+    } else {
+      const C = A.clone().cross(B), l = C.length(), k = l > 3.6 ? 3.6 / l : 1, S = A.clone().add(B); face([O, A, S, B], 0xf07fd0, 0.28); seg(A, S, 0.012, M.pale); seg(B, S, 0.012, M.pale); const w = arrow(M.c, 0.05); w.set(O, C.clone().multiplyScalar(k)); made.add(w); if (l > 0.3) tag("a × b", C.clone().multiplyScalar(k).add(V(0, 0.3, 0)), "#ffc2ea");
+      if (l > 0.05) { const q = 0.25, u = C.clone().normalize().multiplyScalar(q); [A, B].forEach(x => { const e = x.clone().normalize().multiplyScalar(q); seg(u, u.clone().add(e), 0.01, M.s); seg(e, u.clone().add(e), 0.01, M.s); }); }
+      say("c-title", "The cross product"); rows($("c-data"), [["a × b", text(C)], ["Its length", num(l, 2)], ["Area of the shape", num(l, 2)], ["Angle to a and b", l > 0.01 ? "90° and 90°" : "–"]]);
+      say("c-note", l < 0.05 ? "The arrows lie on one line. They span no area, so the result is zero." : k < 1 ? "The pink arrow is drawn shorter than it is, so that it fits." : "Right hand: fingers along a, curl them towards b. The thumb shows the pink arrow.");
+    }
+  }
+  drag(v, () => grip.filter(g => g.visible), { down: m => ({ point: m.position.clone() }), move: (m, p) => { const k = m === grip[0] ? "a" : "b"; put(k, p); glide(); draw(); } });
+  tabs("mode", i => { mode = i; draw(); }); on("ax ay az bx by bz", draw); glide = Workshop.glide(v); draw();
+  v.run(dt => glide.step(dt));
+})();
+</script>
+</body>
+</html>

@@ -16,6 +16,16 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [Solar System: Kepler orbits in 3D](https://ruhrbin.site/Science/Physics/solar-system/): The eight planets on their real elliptical orbits, positioned by solving Kepler's equation from NASA JPL J2000 orbital elements. Time controls, date jump (1800 to 2200), true or compressed distance scale, and per-planet distance, orbital speed, period and eccentricity.
 - [Wave Interference: a 3D ripple tank](https://ruhrbin.site/Science/Physics/wave-interference/): Two point sources produce circular waves that superpose into an interference pattern. Controls for wavelength, source separation and phase difference, with nodal lines highlighted and counted. Explains path difference and d sin θ = mλ.
 - [The Scale of the Universe: 62 powers of ten](https://ruhrbin.site/Science/Physics/scale-of-universe/): A 3D logarithmic zoom from the Planck length (1.616255 × 10⁻³⁵ m, CODATA 2022) to the observable universe (about 8.8 × 10²⁶ m, comoving). Objects: proton (1.68 fm, twice the CODATA 2022 charge radius), gold-197 nucleus (10.9 fm), hydrogen atom (twice the Bohr radius), water molecule (about 0.28 nm), DNA (2 nm), SARS-CoV-2 (60–140 nm), E. coli (about 2 µm), red blood cell (7–8 µm), human hair (about 70 µm), ant, human, blue whale (about 25 m), Mount Everest (8848.86 m), the Moon (3 475 km), Earth, Sun, 1 AU (149 597 870 700 m), Neptune's orbit (30.07 AU), light-year, Proxima Centauri (4.2465 light-years, Gaia DR3), Omega Centauri (about 150 light-years), Milky Way (about 100 000 light-years), Local Group (about 10 million light-years), Laniakea (about 160 Mpc). States that nothing below about 10⁻¹⁸ m has been probed and that the Planck length is not a pixel of space.
+- [Projectiles](https://ruhrbin.site/Science/Physics/projectiles/): Throws on Earth, the Moon, Mars, Titan and Venus, with or without air drag, compared with a fan of other angles.
+- [Collisions](https://ruhrbin.site/Science/Physics/collisions/): Newton's cradle with 2 to 9 balls, and two carts of any mass, speed and bounce. Momentum and energy are counted before and after.
+- [Pendulum Waves](https://ruhrbin.site/Science/Physics/pendulum-waves/): 3 to 31 pendulums whose lengths make them fall out of step and meet again. Works on Earth, Mars and the Moon.
+- [Gyroscope](https://ruhrbin.site/Science/Physics/gyroscope/): A heavy symmetrical top, solved with its full equations: precession, nodding, friction, and the arrows that explain it.
+- [Floating and Sinking](https://ruhrbin.site/Science/Physics/floating/): Eight materials in five liquids, solid or hollow, with weight and buoyancy as arrows and a real bobbing motion.
+- [Doppler Effect](https://ruhrbin.site/Science/Physics/doppler/): A flying source of sound from standing still to twice the speed of sound, with its wave rings, the Mach cone and the tone that the listener hears.
+- [Lenses](https://ruhrbin.site/Science/Physics/lenses/): A thin lens with its three classic rays, or a grown cluster of rays, and an eye with short or long sight, ageing and glasses.
+- [Electric Motor](https://ruhrbin.site/Science/Physics/electric-motor/): A coil between two magnets, as a motor with a commutator, load and back voltage, or as a generator turned by hand.
+- [Special Relativity](https://ruhrbin.site/Science/Physics/relativity/): Light clocks at up to 99.5% of the speed of light, a rocket that shrinks, and the twins on a trip to four real stars.
+- [Seasons and the Moon](https://ruhrbin.site/Science/Physics/seasons/): Earth through the year at any tilt, with daylight and the height of the Sun for any latitude, and the Moon's phases and eclipses.
 
 ## Chemistry
 
@@ -26,6 +36,16 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [Elementum 3D: interactive 3D periodic table](https://ruhrbin.site/Science/Chemistry/periodic-table/): What all 118 elements look like: a realistic 3D sample of each, shown solid, liquid and gas with its atoms, as a Bohr-style atom, weighed against water, and in an everyday use. State of every element at any temperature, height charts (density, melting point, atom size, electronegativity, abundance), search, a game, a full data table and deep links such as #Fe.
 - [Molecular Shapes: 3D VSEPR viewer](https://ruhrbin.site/Science/Chemistry/molecules/): Eleven molecules (H2O, NH3, CH4, CO2, BF3, PCl5, SF6, XeF4, C2H4, C2H2, C6H6) built from measured bond lengths and angles (NIST CCCBDB). Ball-and-stick or space-filling, lone pairs, molecular shape, bond angle and dipole moment.
 - [Crystal Lattices: unit cells in 3D](https://ruhrbin.site/Science/Chemistry/crystal-lattices/): Simple cubic, BCC, FCC, HCP, rock salt (NaCl), caesium chloride and diamond. Coordination number, atoms per unit cell, packing efficiency (34% to 74%) and lattice constants.
+- [Chemical Bonds](https://ruhrbin.site/Science/Chemistry/bonding/): Seven pairs of atoms from salt to nitrogen as shell diagrams, and a hammer test for a salt crystal and a metal.
+- [Acids and Bases](https://ruhrbin.site/Science/Chemistry/acids-bases/): Fourteen everyday liquids on the pH scale, four indicators, and the exact titration curves of a strong and a weak acid.
+- [Battery](https://ruhrbin.site/Science/Chemistry/battery/): A galvanic cell from any two of six metals, with electrons, ions, a salt bridge and the voltage as it runs down.
+- [Dissolving](https://ruhrbin.site/Science/Chemistry/dissolving/): A salt crystal taken apart by water molecules, and how much of five substances fits into water between 0 and 100 °C.
+- [Gas Laws](https://ruhrbin.site/Science/Chemistry/gas-laws/): Up to 400 flying molecules under a piston. The pressure is counted from their hits and compared with pV = nRT.
+- [Water and Ice](https://ruhrbin.site/Science/Chemistry/water-ice/): Ice Ih built by the ice rules, melted molecule by molecule, with hydrogen bonds and the measured density of water.
+- [The Faces of Carbon](https://ruhrbin.site/Science/Chemistry/carbon/): Diamond, graphite, graphene, nanotubes of any type and C₆₀, all with measured bond lengths.
+- [Plastics and Rubber](https://ruhrbin.site/Science/Chemistry/polymers/): Four plastics built link by link, and a tangle of chains that can be pulled, warmed and cross-linked into rubber.
+- [Soap](https://ruhrbin.site/Science/Chemistry/soap/): Soap molecules gather at the surface and in micelles, lift grease, and form a bubble with physically computed film colours.
+- [Radioactivity](https://ruhrbin.site/Science/Chemistry/radioactivity/): A thousand atoms decay by chance against the exact law for five isotopes, and a chain reaction with size and control rods.
 
 ## Mathematics
 
@@ -36,11 +56,21 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [The Five Platonic Solids](https://ruhrbin.site/Science/Math/platonic-solids/): Tetrahedron, cube, octahedron, dodecahedron and icosahedron, with vertex, edge and face counts computed from the model to verify Euler's formula V − E + F = 2, exploded faces, dual solids and the proof that there are exactly five.
 - [Surfaces: from the torus to the Klein bottle](https://ruhrbin.site/Science/Math/parametric-surfaces/): Sphere, torus, saddle, Möbius strip, Klein bottle and the helicoid–catenoid morph, coloured by Gaussian curvature or by side, with a normal vector walked around to show orientability.
 - [Fourier Series: draw anything with circles](https://ruhrbin.site/Science/Math/fourier-series/): Draw any shape and watch a chain of spinning circles (a discrete Fourier transform) redraw it, build a square wave from odd harmonics, see the Gibbs overshoot settle near 9%, and hear the harmonics as tones.
+- [Pythagoras](https://ruhrbin.site/Science/Math/pythagoras/): The theorem as pouring water, as a puzzle proof for any right triangle, and as the diagonal of a box.
+- [Sine and Cosine](https://ruhrbin.site/Science/Math/trigonometry/): The unit circle unrolled into a helix. Its two shadows are the sine and the cosine wave.
+- [Vectors](https://ruhrbin.site/Science/Math/vectors/): Two arrows to drag in space, with their sum, their dot product as a shadow and their cross product as an area.
+- [Matrices](https://ruhrbin.site/Science/Math/matrices/): Turn, stretch, shear, mirror or flatten a cube with any 3 × 3 matrix, with its determinant and eigenvectors.
+- [Conic Sections](https://ruhrbin.site/Science/Math/conic-sections/): A blade cuts a double cone at any tilt and height. The curve, its eccentricity and its focal points are shown.
+- [The Golden Angle](https://ruhrbin.site/Science/Math/golden-spiral/): Seeds, scales or leaves placed at any angle to a thousandth of a degree, with the Fibonacci spirals coloured.
+- [Prime Numbers](https://ruhrbin.site/Science/Math/primes/): The sieve up to 120, the Ulam spiral up to 10,201 numbers, the count of primes up to a million, and a prime tester.
+- [Strange Attractors](https://ruhrbin.site/Science/Math/strange-attractors/): Lorenz, Rössler, Thomas, Aizawa and Halvorsen, with two close starts drifting apart or a cloud of 300 points.
+- [Game of Life](https://ruhrbin.site/Science/Math/game-of-life/): Conway's game and three related rules, with the past stacked into a tower, seven starting patterns and free drawing.
+- [Pi](https://ruhrbin.site/Science/Math/pi/): A rolling wheel, a circle cut into slices, the polygons of Archimedes and a rain of random drops, all leading to π.
 
 ## For teachers and readers
 
-- [Classroom activities](https://ruhrbin.site/Science/Teach/): Twenty-two short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
-- [Glossary](https://ruhrbin.site/Science/Glossary/): About eighty scientific words in one or two plain sentences.
+- [Classroom activities](https://ruhrbin.site/Science/Teach/): Fifty-three short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
+- [Glossary](https://ruhrbin.site/Science/Glossary/): About 120 scientific words in one or two plain sentences.
 
 ## Number Art
 

@@ -70,6 +70,7 @@ Science/
 │   ├── activities.js           # Classroom activities
 │   ├── vendor/, fonts/         # Libraries and typeface, with licences
 │   ├── learn.js                # Guided story, quiz, toolbar, "Up next"
+│   ├── workshop.js             # Toolbox: materials, arrows, labels, tabs, dragging, many objects at once
 │   ├── scene-kit.js            # Shared 3D look: lighting, reflections, backdrop, trails, sky
 │   └── cover/                  # Pictures for cards and opening screens
 ├── templates/
@@ -117,6 +118,7 @@ Scientific changes are reviewed by the maintainers, including Arbin, who helps v
 
 - **Self-contained.** A module should open and run with no build step. A single HTML file is preferred where practical.
 - **Shared look.** Use `assets/scene-kit.js` (already set up in the template) for lighting, reflections, contact shading, backdrop, labels, glowing trails and the star sky, so all modules look like one family.
+- **Shared tools.** `assets/workshop.js` has short helpers for things that most modules need: materials, arrows, labels, tabs, draggable objects and thousands of equal objects at once. Its first lines list them all. `Physics/collisions/` is a good example of a page that uses it.
 - **Mobile-friendly.** Support touch (drag to rotate, pinch to zoom, tap to select) and small screens. Avoid hover-only interactions.
 - **Performance.** Keep draw calls, texture sizes and geometry light enough for mid-range phones. Reuse geometries and materials, dispose of what you no longer need, and avoid creating new WebGL contexts repeatedly.
 - **Time-based animation.** Use elapsed time, not fixed per-frame steps, so speed is the same on 60 Hz and 120 Hz screens.

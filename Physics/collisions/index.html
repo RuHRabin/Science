@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Collisions in 3D: Newton's Cradle, Momentum &amp; Energy | Science</title>
+<meta name="description" content="Lift one ball of a Newton's cradle, or two. Then crash carts of any weight into each other and see what never changes: the total momentum.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/collisions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Collisions in 3D: Newton's Cradle, Momentum &amp; Energy | Science">
+<meta property="og:description" content="Lift one ball of a Newton's cradle, or two. Then crash carts of any weight into each other and see what never changes: the total momentum.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/collisions/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/collisions.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five steel balls on strings, the last one flying up after a hit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Collisions in 3D: Newton's Cradle, Momentum &amp; Energy | Science">
+<meta name="twitter:description" content="Lift one ball of a Newton's cradle, or two. Then crash carts of any weight into each other and see what never changes: the total momentum.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/collisions.jpg">
+<meta name="twitter:image:alt" content="Five steel balls on strings, the last one flying up after a hit.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/collisions/#module","name":"Collisions in 3D: Newton's Cradle, Momentum & Energy","description":"Lift one ball of a Newton's cradle, or two. Then crash carts of any weight into each other and see what never changes: the total momentum.","url":"https://ruhrbin.site/Science/Physics/collisions/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/collisions.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Collisions","item":"https://ruhrbin.site/Science/Physics/collisions/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a Newton&#x27;s cradle or of two carts that crash on a track">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Collisions</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Experiment" id="mode"><button type="button" aria-pressed="true">Newton's cradle</button><button type="button" aria-pressed="false">Two carts</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="balls">Balls: <output id="balls-out"></output></label>
+      <input id="balls" type="range" min="2" max="9" step="1" value="5">
+      <label for="lift">Lift this many: <output id="lift-out"></output></label>
+      <input id="lift" type="range" min="1" max="4" step="1" value="1">
+      <label for="loss">Lost at each hit: <output id="loss-out"></output></label>
+      <input id="loss" type="range" min="0" max="10" step="0.5" value="0">
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="m1">Mass of the blue cart: <output id="m1-out"></output></label>
+      <input id="m1" type="range" min="1" max="10" step="1" value="2">
+      <label for="m2">Mass of the orange cart: <output id="m2-out"></output></label>
+      <input id="m2" type="range" min="1" max="10" step="1" value="2">
+      <label for="u1">Speed of the blue cart: <output id="u1-out"></output></label>
+      <input id="u1" type="range" min="0" max="4" step="0.1" value="2">
+      <label for="u2">Speed of the orange cart: <output id="u2-out"></output></label>
+      <input id="u2" type="range" min="-4" max="1.5" step="0.1" value="0">
+      <label for="bounce">Bounce: <output id="bounce-out"></output></label>
+      <input id="bounce" type="range" min="0" max="100" step="5" value="100">
+    </div>
+    <div class="row"><button type="button" id="again">Start again</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>When things crash, forces are huge and last only milliseconds. Trying to follow them is hopeless. But you do not have to. Two quantities can be added up before and after, like money in two pockets, and one of them <strong>never changes</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Lift two balls:</strong> two fly off on the other side, not one ball with double speed.</li>
+    <li><strong>Equal carts, one at rest:</strong> they simply swap speeds.</li>
+    <li><strong>Turn the bounce down to zero:</strong> the carts stick together. Momentum is still the same, but energy is missing.</li>
+  </ul></div>
+  <h2>Momentum</h2>
+  <p><strong>Momentum</strong> is mass times velocity. It has a direction: to the right counts as plus, to the left as minus. When two things push on each other, the pushes are equally strong and opposite, so what one gains, the other loses. The total stays the same in every collision, soft or hard:</p>
+  <p class="formula"><em>m</em>&#8321;<em>u</em>&#8321; + <em>m</em>&#8322;<em>u</em>&#8322; = <em>m</em>&#8321;<em>v</em>&#8321; + <em>m</em>&#8322;<em>v</em>&#8322;</p>
+  <h2>Energy of motion</h2>
+  <p>The energy of motion is &frac12;<em>mv</em>&sup2;. In a perfectly springy (<em>elastic</em>) crash this total is also kept. In a soft crash part of it turns into heat, sound and bent metal. Car makers use this on purpose: the front of a car crumples so that it takes up the energy, not the people.</p>
+  <h2>Why two balls and not one?</h2>
+  <p>Drop two balls of a cradle. Why does not one ball fly off with double speed? That would keep the momentum: 1 &times; 2 is the same as 2 &times; 1. But the energy would be twice as large, because speed counts squared. Only &ldquo;as many out as in, at the same speed&rdquo; keeps both.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>In the cradle, each hit is treated as a chain of hits between two neighbours. Real balls squeeze a little and all touch at once, so after a while the middle balls start to move too.</li>
+    <li>Swings are treated as small, so all balls keep the same rhythm. Air is left out.</li>
+    <li>The carts roll without friction and move along one line only.</li>
+    <li>&ldquo;Bounce&rdquo; is the coefficient of restitution: the speed at which the carts separate, compared with the speed at which they met.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>D. Halliday, R. Resnick and J. Walker, <em>Fundamentals of Physics</em>, chapter 9.</li>
+    <li>F. Herrmann and P. Schm&auml;lzle, &ldquo;Simple explanation of a well-known collision experiment&rdquo;, <em>American Journal of Physics</em> 49 (1981).</li>
+    <li>S. Hutzler et al., &ldquo;Rocking Newton's cradle&rdquo;, <em>American Journal of Physics</em> 72 (2004).</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, again = () => {};
+  Learn.story([
+    { title: "One in, one out", text: "Lift one ball and let it go. It stops dead, and the ball at the far end flies off with the same speed. The three in the middle hardly move.", tab: ["mode", 0], set: { balls: 5, lift: 1, loss: 0 }, run: () => { fly([1.6, 1.0, 6.4], 3); again(); } },
+    { title: "Two in, two out", text: "Lift two, and two fly off. How do the balls know? They follow two rules at once: total momentum stays the same, and so does the energy.", set: { lift: 2 }, run: again },
+    { title: "Two carts", text: "Now a simpler crash. A moving cart hits an equal cart at rest. They swap: the first one stops, the second one leaves with the full speed.", tab: ["mode", 1], set: { m1: 2, m2: 2, u1: 2, u2: 0, bounce: 100 }, run: () => { fly([0, 2.4, 7.6], 2); again(); } },
+    { title: "Heavy hits light", text: "Make the first cart five times heavier. It hardly slows down, and the light one shoots away faster than the heavy one ever moved.", set: { m1: 10, m2: 2 }, run: again },
+    { title: "Stuck together", text: "Now without any bounce. The carts stay together. The bars show it: the momentum is all still there, but part of the energy has become heat.", set: { m1: 3, m2: 3, u1: 3, u2: 0, bounce: 0 }, run: again },
+    { title: "Your turn", text: "Can you make both carts stop dead after the crash? Try equal momentum from both sides and no bounce.", set: { m1: 4, m2: 2, u1: 1.5, u2: -3, bounce: 0 }, run: again },
+  ]);
+  Learn.intro({ title: "What a crash cannot change", line: "Balls click, carts crash, metal bends. And yet one number is exactly the same before and after." });
+  Learn.quiz([
+    { q: "You drop three balls of a cradle with five balls. On the other side…", a: ["one ball flies off very fast", "two balls fly off", "three balls fly off"], right: 2, why: "Three in, three out at the same speed. The ball in the middle takes part on both sides." },
+    { q: "Two equal carts crash head-on at the same speed and stick together. Afterwards they…", a: ["stand still", "roll on slowly", "bounce back"], right: 0, why: "Their momenta are equal and opposite, so the total was zero all along." },
+    { q: "In a soft crash, what is lost?", a: ["Momentum", "Energy of motion", "Mass"], right: 1, why: "It is not destroyed, but it turns into heat, sound and bending. Momentum always stays." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, lamp, solid, crowd, table, arrow, bag, words } = Workshop;
+  const v = SceneKit.view(stage, { camera: [1.6, 1.0, 6.4], target: [0, 0, 0], fov: 42, tall: 64, min: 2.5, max: 16, inner: 0x20283a, outer: 0x05060b, radius: 3.6, lift: true, shadows: true, contact: 0.35, key: 1.3, rim: 0.8 });
+  const { scene } = v, steel = metal(0xd3dae3, 0.08), dark = metal(0x596372, 0.35);
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  scene.add(table(4.4, -1.5));
+  let mode = 0;
+  // ---- Newton's cradle
+  const cradle = new THREE.Group(); scene.add(cradle);
+  const R = 0.28, L = 2.2, TOP = 1.45, MAXB = 9, G = 9.81, w0 = Math.sqrt(G / L) * 1.15;
+  const ballsM = crowd(new THREE.SphereGeometry(R, 56, 40), steel, MAXB), wires = crowd(new THREE.CylinderGeometry(0.007, 0.007, 1, 6).translate(0, -0.5, 0), new THREE.MeshBasicMaterial({ color: 0xaab6c6 }), MAXB * 2);
+  const frame = bag(cradle); cradle.add(ballsM, wires);
+  let n = 5, ang = [], vel = [], hits = 0;
+  function hang() {
+    n = +$("balls").value; $("lift").max = n - 1; const k = +$("lift").value;
+    ang = Array.from({ length: n }, (_, i) => i < k ? -0.72 : 0); vel = ang.map(() => 0); hits = 0;
+    frame.empty(); const w = n * R + 0.75;
+    [-1, 1].forEach(z => { const p = [V(-w, -1.44, z * 0.8), V(-w, TOP, z * 0.8), V(w, TOP, z * 0.8), V(w, -1.44, z * 0.8)]; for (let i = 0; i < 3; i++) { const r = SceneKit.rod(p[i], p[i + 1], 0.045, dark); r.castShadow = true; frame.add(r); } p.slice(1, 3).forEach(c => frame.add(solid(new THREE.SphereGeometry(0.045, 20, 14), dark, c.toArray()))); });
+    frame.add(solid(new THREE.BoxGeometry(2 * w + 0.3, 0.12, 2.0), gloss(0x2a1d15, { roughness: 0.45 }), [0, -1.45, 0]));
+    $("balls-out").textContent = n; $("lift-out").textContent = k; $("loss-out").textContent = `${num(+$("loss").value, 1)}% of the energy`;
+  }
+  // Balls hang at rest just touching: position = rest + L·angle (small swings). A hit swaps the speeds of two equal balls.
+  function swing(dt) {
+    const e = Math.sqrt(1 - $("loss").value / 100), steps = 6, h = dt / steps;
+    for (let s = 0; s < steps; s++) {
+      for (let i = 0; i < n; i++) { const a = ang[i], b = vel[i], c = Math.cos(w0 * h), d = Math.sin(w0 * h); ang[i] = a * c + b / w0 * d; vel[i] = b * c - a * w0 * d; } // exact for a small swing
+      for (let pass = 0; pass < n; pass++) for (let i = 0; i < n - 1; i++) if (ang[i] >= ang[i + 1] - 1e-9 && vel[i] > vel[i + 1] + 1e-7) {
+        const a = vel[i], b = vel[i + 1], m = (a + b) / 2, r = (a - b) / 2 * e; vel[i] = m - r; vel[i + 1] = m + r; hits++;
+        const mid = (ang[i] + ang[i + 1]) / 2; ang[i] = ang[i + 1] = mid;
+      }
+    }
+  }
+  const q = new THREE.Quaternion(), down = V(0, -1, 0), d3 = V(), s3 = V();
+  function showCradle() {
+    for (let i = 0; i < n; i++) {
+      const x0 = (i - (n - 1) / 2) * 2 * R, x = x0 + L * Math.sin(ang[i]), y = TOP - L * Math.cos(ang[i]);
+      ballsM.put(i, x, y, 0);
+      [-1, 1].forEach((z, j) => { d3.set(x - x0, y - TOP, -z * 0.8); const l = d3.length(); q.setFromUnitVectors(down, d3.divideScalar(l)); s3.set(1, l, 1); wires.put(2 * i + j, x0, TOP, z * 0.8, s3, q); });
+    }
+    ballsM.done(n); wires.done(2 * n);
+    const E = ang.reduce((s, a, i) => s + 0.5 * (L * vel[i]) ** 2 + 0.5 * (L * w0 * a) ** 2, 0), E0 = 0.5 * (L * w0 * 0.72) ** 2 * $("lift").value, up = vel.map((b, i) => Math.abs(ang[i]) > 0.04 ? 1 : 0).reduce((a, b) => a + b, 0);
+    say("c-title", `Newton's cradle, ${n} balls`);
+    rows($("c-data"), [["Lifted", `${$("lift").value}`], ["In the air now", `${up}`], ["Energy left", `${num(100 * E / E0, 0)}%`]]);
+    say("c-note", +$("loss").value ? "Each hit turns a little energy into heat and sound. In the end, all balls swing together gently." : "As many balls leave as arrive. Only this keeps both momentum and energy.");
+  }
+  // ---- Two carts
+  const track = new THREE.Group(); scene.add(track);
+  track.add(solid(new THREE.BoxGeometry(8.4, 0.1, 0.5), metal(0x8d98a8, 0.35), [0, -1.38, 0]), solid(new THREE.BoxGeometry(8.4, 0.05, 0.06), dark, [0, -1.31, 0.18]), solid(new THREE.BoxGeometry(8.4, 0.05, 0.06), dark, [0, -1.31, -0.18]));
+  const wheel = new THREE.CylinderGeometry(0.09, 0.09, 0.06, 32).rotateX(Math.PI / 2), paint = [gloss(0x3f8cff), gloss(0xff8a3c)], bars = bag(track), arrows = [arrow(lamp(0x9cc4ff), 0.03), arrow(lamp(0xffc79a), 0.03)];
+  const carts = paint.map(m => { const g = new THREE.Group(), b = solid(new THREE.BoxGeometry(0.8, 1, 0.55), m), wh = [-0.27, 0.27].flatMap(x => [-0.18, 0.18].map(z => solid(wheel, dark, [x, 0.09, z]))); g.add(b, ...wh); g.box = b; track.add(g); return g; });
+  track.add(...arrows);
+  let x = [-3, 0.5], u = [2, 0], after = null, wait = 0, M = [2, 2], drawnBars = "";
+  const size = m => 0.28 + 0.075 * m;
+  function park() {
+    M = [+$("m1").value, +$("m2").value]; u = [+$("u1").value, +$("u2").value]; after = null; wait = 0; drawnBars = "";
+    x = [u[1] < 0 ? -2.6 : -2.9, u[1] < 0 ? 2.6 : u[1] > 0 ? -0.6 : 0.4];
+    carts.forEach((c, i) => { c.box.scale.y = size(M[i]); c.box.position.y = 0.16 + size(M[i]) / 2; });
+    ["m1", "m2"].forEach((k, i) => { $(`${k}-out`).textContent = `${M[i]} kg`; }); ["u1", "u2"].forEach((k, i) => { $(`${k}-out`).textContent = `${num(u[i], 1)} m/s`; }); $("bounce-out").textContent = `${$("bounce").value}%`;
+  }
+  const crash = () => { const e = $("bounce").value / 100, [a, b] = u, [m, k] = M, c = (m * a + k * b) / (m + k); return [c + k * e * (b - a) / (m + k), c + m * e * (a - b) / (m + k)]; };
+  function drive(dt) {
+    const now = after || u;
+    let left = dt;
+    if (!after && u[0] > u[1]) { const hit = (x[1] - x[0] - 0.8) / (u[0] - u[1]); if (hit <= dt) { x = x.map((p, i) => p + u[i] * Math.max(0, hit)); after = crash(); left = dt - Math.max(0, hit); x = x.map((p, i) => p + after[i] * left); return; } }
+    x = x.map((p, i) => p + now[i] * dt);
+    if (Math.abs(x[0]) > 5 && Math.abs(x[1]) > 5 || (wait += dt) > 9) park();
+  }
+  function showCarts() {
+    const now = after || u, p = M.map((m, i) => m * now[i]), P0 = M[0] * u[0] + M[1] * u[1], E = M.map((m, i) => 0.5 * m * now[i] ** 2), E0 = 0.5 * M[0] * u[0] ** 2 + 0.5 * M[1] * u[1] ** 2;
+    carts.forEach((c, i) => { const s = Math.max(-4.6, Math.min(4.6, x[i])); c.position.set(s, -1.3, 0); c.visible = Math.abs(x[i]) < 4.6; const y = -1.3 + 0.16 + size(M[i]) + 0.25; arrows[i].set(V(s, y, 0), V(s + now[i] * 0.45, y, 0)); if (!c.visible) arrows[i].visible = false; });
+    const key = JSON.stringify([now, M]);
+    if (key !== drawnBars) { // momentum as two bars laid end to end, energy below
+      drawnBars = key; bars.empty();
+      const f = 3.4 / Math.max(6, M[0] * Math.abs(u[0]) + M[1] * Math.abs(u[1]), Math.abs(p[0]) + Math.abs(p[1])), g = 3.6 / Math.max(1, E0);
+      let a = 0; p.forEach((q1, i) => { if (Math.abs(q1) > 1e-3) bars.add(solid(new THREE.BoxGeometry(Math.abs(q1) * f, 0.13, 0.13), paint[i], [a + q1 * f / 2, 1.42 - i * 0.16, -0.6])); a += q1 * f; });
+      bars.add(solid(new THREE.BoxGeometry(0.02, 0.5, 0.16), lamp(0xffffff), [a, 1.34, -0.6]));
+      let b = -1.8; E.forEach((q1, i) => { if (q1 * g > 1e-3) bars.add(solid(new THREE.BoxGeometry(q1 * g, 0.13, 0.13), paint[i], [b + q1 * g / 2, 0.62, -0.6])); b += q1 * g; });
+      const lost = E0 - E[0] - E[1]; if (lost > 1e-3 * E0 && lost * g > 1e-3) bars.add(solid(new THREE.BoxGeometry(lost * g, 0.13, 0.13), lamp(0xff5040), [b + lost * g / 2, 0.62, -0.6]));
+      [["Momentum: the white mark never moves", 1.78], [lost > 1e-3 * Math.max(E0, 1e-9) ? "Energy of motion (red: now heat)" : "Energy of motion", 0.88]].forEach(([t, y]) => { const l = words(t, 0.2); l.position.set(0, y, -0.6); bars.add(l); });
+    }
+    say("c-title", after ? "After the crash" : "Before the crash");
+    rows($("c-data"), [["Blue", `${num(now[0], 2)} m/s`], ["Orange", `${num(now[1], 2)} m/s`], ["Total momentum", `${num(p[0] + p[1], 2)} kg m/s`], ["Energy of motion", `${num(E[0] + E[1], 2)} J`], ["Turned into heat", `${num(E0 - E[0] - E[1], 2)} J`]]);
+    say("c-note", !after ? `The total momentum is ${num(P0, 2)} kg m/s. Watch it during the crash.` : $("bounce").value === "0" ? "The carts stay together." : $("bounce").value === "100" ? "A perfect bounce: momentum and energy are both the same as before." : "The momentum is the same as before. Some energy has turned into heat.");
+  }
+  tabs("mode", i => { mode = i; cradle.visible = i === 0; track.visible = i === 1; if (i) park(); else hang(); if (!stage.classList.contains("telling")) fly(i ? [0, 2.4, 7.6] : [1.6, 1.0, 6.4], 1.2); show(); });
+  const show = () => mode ? showCarts() : showCradle();
+  again = () => { if (mode) park(); else hang(); if (v.calm) { if (mode) { x = [-1.4, 1.4]; after = crash(); } } show(); };
+  on("balls lift m1 m2 u1 u2 bounce again", again); on("loss", () => { $("loss-out").textContent = `${num(+$("loss").value, 1)}% of the energy`; });
+  track.visible = false; hang(); park(); show();
+  v.run(dt => { if (v.calm) return; if (mode) drive(dt); else swing(dt); show(); });
+})();
+</script>
+</body>
+</html>

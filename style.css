@@ -63,6 +63,8 @@ footer { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--rule);
 .none { padding: 2rem 0; color: var(--mute); }
 .resume { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin: 0 0 clamp(2.5rem, 7vw, 4rem); padding: .9rem 1.2rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; }
 .resume p { margin: 0 auto 0 0; }
+.more { margin: 1.6rem 0 0; text-align: center; }
+.more:has([hidden]) { display: none; }
 .paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 2.2rem 2rem; }
 .path h3 { margin: 0; font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
 .path > p { margin: .2rem 0 .8rem; color: var(--mute); }

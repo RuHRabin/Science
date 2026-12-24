@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Game of Life in 3D: Conway's Cells Grow Through Time | Science</title>
+<meta name="description" content="Two simple rules, no player, endless surprises. Watch gliders fly and guns fire, and see the whole history of each pattern grow as a tower.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/game-of-life/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Game of Life in 3D: Conway's Cells Grow Through Time | Science">
+<meta property="og:description" content="Two simple rules, no player, endless surprises. Watch gliders fly and guns fire, and see the whole history of each pattern grow as a tower.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/game-of-life/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/game-of-life.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A tower of glowing cells that shows how a pattern changed from layer to layer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Game of Life in 3D: Conway's Cells Grow Through Time | Science">
+<meta name="twitter:description" content="Two simple rules, no player, endless surprises. Watch gliders fly and guns fire, and see the whole history of each pattern grow as a tower.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/game-of-life.jpg">
+<meta name="twitter:image:alt" content="A tower of glowing cells that shows how a pattern changed from layer to layer.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/game-of-life/#module","name":"Game of Life in 3D: Conway's Cells Grow Through Time","description":"Two simple rules, no player, endless surprises. Watch gliders fly and guns fire, and see the whole history of each pattern grow as a tower.","url":"https://ruhrbin.site/Science/Math/game-of-life/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/game-of-life.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Game of Life","item":"https://ruhrbin.site/Science/Math/game-of-life/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a cellular automaton, with older generations below">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Game of Life</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="start">Start with</label>
+    <select id="start"><option value="glider">A glider</option><option value="rpent" selected>Five cells (R-pentomino)</option><option value="gun">Glider gun</option><option value="pulsar">Pulsar</option><option value="lwss">Spaceships</option><option value="acorn">Acorn</option><option value="random">Random cells</option><option value="empty">Empty: draw your own</option></select>
+    <label for="speed">Generations per second: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="1" max="30" step="1" value="8">
+    <label for="depth">Show the past: <output id="depth-out"></output></label>
+    <input id="depth" type="range" min="0" max="60" step="1" value="30">
+    <label for="rule">Rule</label>
+    <select id="rule"><option value="3/23">Life: born with 3, survive with 2 or 3</option><option value="36/23">HighLife: also born with 6</option><option value="2/">Seeds: born with 2, never survive</option><option value="3678/34678">Day and Night</option></select>
+    <div class="row"><button type="button" id="play">Pause</button><button type="button" id="next">One step</button><button type="button" id="again">Start again</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Click the top layer to draw cells &middot; drag to rotate &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A board of squares. Each one is either alive or dead. In every step, all squares look at their eight neighbours and follow two rules:</p>
+  <ul>
+    <li>A <strong>dead</strong> cell with exactly three living neighbours comes to life.</li>
+    <li>A <strong>living</strong> cell with two or three living neighbours stays alive. With fewer it dies of loneliness, with more of crowding.</li>
+  </ul>
+  <p>That is all. Nobody plays this game. You choose the start, and then you watch. The tower below the board shows the past: each layer is one earlier generation.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The glider:</strong> five cells that walk across the board. In the tower they leave a slanted beam.</li>
+    <li><strong>The pulsar:</strong> it beats with a rhythm of three. Its tower looks like a carved column.</li>
+    <li><strong>Five cells</strong> can keep the board busy for more than a thousand generations.</li>
+  </ul></div>
+  <h2>Simple rules, rich world</h2>
+  <p>The mathematician John Conway invented the game in 1970 with a Go board and a lot of patience. He was looking for rules that are as simple as possible but whose future nobody can guess. He promised 50 dollars to anyone who could show a pattern that grows forever. A group led by Bill Gosper won it the same year with the <strong>glider gun</strong>, which fires a new glider every 30 generations.</p>
+  <h2>A computer made of dots</h2>
+  <p>Beams of gliders can carry signals. They can cross, block and switch each other. From this people have built counters, clocks and even complete computers inside the Game of Life. It can calculate anything that any computer can. That has a strange consequence: there is no short cut to find out whether a pattern will ever die out. In general, you have to let it run and see.</p>
+  <h2>Why does it matter?</h2>
+  <p>It shows how something complicated can grow out of something simple, with no plan and no leader. Scientists call this <strong>emergence</strong>. Flocks of birds, traffic jams, crystals and perhaps life itself work in a similar way.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The real board has no edge. Here cells that leave the visible area run on a little further and are then removed, so that gliders can fly away.</li>
+    <li>Because of this edge, the patterns that live longest may end a little differently than on an endless board.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>M. Gardner, &ldquo;The fantastic combinations of John Conway's new solitaire game &lsquo;life&rsquo;&rdquo;, <em>Scientific American</em> 223 (October 1970).</li>
+    <li>E. R. Berlekamp, J. H. Conway and R. K. Guy, <em>Winning Ways for Your Mathematical Plays</em>, vol. 2 (1982), chapter 25.</li>
+    <li>N. Johnston and D. Greene, <a href="https://conwaylife.com/book/"><em>Conway's Game of Life: Mathematics and Construction</em></a> (2022), free to read.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, begin = () => {};
+  Learn.story([
+    { title: "Five cells that can walk", text: "Every square looks at its eight neighbours. Three living ones: a new cell is born. Two or three: a living cell stays. Everything else dies. And look, this shape begins to walk.", set: { start: "glider", rule: "3/23", speed: 6, depth: 0 }, run: () => { begin(); fly([0.2, 7.4, 5.6], 3); } },
+    { title: "The past as a tower", text: "Now we stack the generations. The newest is on top, the older ones below. The walking glider leaves a slanted beam.", set: { depth: 40 }, run: () => { begin(); fly([5.4, 3.6, 6.0], 4); } },
+    { title: "A beating heart", text: "The pulsar repeats every three steps. In the tower, its rhythm becomes a carved column.", set: { start: "pulsar", speed: 6 }, run: () => begin() },
+    { title: "The gun", text: "For a while, people thought that every pattern stops growing. Then this one was found. It fires a new glider every 30 generations, forever.", set: { start: "gun", speed: 20, depth: 24 }, run: () => { begin(); fly([3.4, 6.0, 6.0], 4); } },
+    { title: "Chaos from five cells", text: "Just five cells again, but in another shape. It takes 1,103 generations until they come to rest. Nobody could have guessed that from looking at them.", set: { start: "rpent", speed: 20, depth: 30 }, run: () => { begin(); fly([5.0, 4.4, 5.8], 4); } },
+    { title: "Your turn", text: "Stop the game, click on the top layer and draw your own pattern. Then press play. Can you find one that lives forever?", set: { start: "empty", depth: 20, speed: 6 }, run: () => { begin(false); fly([0.2, 7.4, 5.6], 3); } },
+  ]);
+  Learn.intro({ title: "A universe with two rules", line: "No player, no chance, no plan. Just squares that look at their neighbours. And then something begins to walk." });
+  Learn.quiz([
+    { q: "A dead cell has exactly three living neighbours. In the next step it…", a: ["stays dead", "comes to life", "it depends on chance"], right: 1, why: "Three is the only number that leads to a birth. There is no chance in this game." },
+    { q: "Four living cells form a 2 × 2 square. What happens?", a: ["It grows", "It dies", "It stays as it is"], right: 2, why: "Each of the four has three living neighbours, and no dead cell nearby has three." },
+    { q: "What does the slanted beam of a glider in the tower show?", a: ["Its path through time", "Its weight", "An error"], right: 0, why: "Each layer is one moment. The glider is a little further along in each of them." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, solid, crowd, table } = Workshop;
+  const v = SceneKit.view(stage, { camera: [5.0, 4.4, 5.8], target: [0, 0.2, 0], fov: 42, tall: 60, min: 2.4, max: 18, lift: true, inner: 0x1d1a38, outer: 0x05040b, radius: 4, shadows: true, contact: 0.16, key: 1.3, rim: 0.9 });
+  const { scene } = v, W = 56, H = 56, E = 14, NX = W + 2 * E, NY = H + 2 * E, G = 6 / W, LIFT = 0.95; // E: hidden border around the visible board
+  fly = (p, s) => v.fly(p, [0, 0.2, 0], s);
+  const cells = crowd(new THREE.BoxGeometry(G * 0.9, G * 0.9, G * 0.9), gloss(0xffffff, { roughness: 0.35 }), 26000); scene.add(cells);
+  const board = solid(new THREE.BoxGeometry(6.2, 0.05, 6.2), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x6a5aa8), transparent: true, opacity: 0.16, roughness: 0.2, clearcoat: 1, depthWrite: false })); board.castShadow = false; scene.add(board); { const p = []; for (let i = 0; i <= W; i += 4) { const x = (i / W - 0.5) * 6; p.push(V(x, 0, -3), V(x, 0, 3), V(-3, 0, x), V(3, 0, x)); } const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p), new THREE.LineBasicMaterial({ color: 0x8f7fd0, transparent: true, opacity: 0.35 })); l.position.y = 0.03; board.add(l); } scene.add(table(4.7, -2.4));
+  const SHAPE = {
+    glider: [["010", "001", "111"], -14, -14], rpent: [["011", "110", "010"], -1, -1], pulsar: [["0011100011100", "0000000000000", "1000010100001", "1000010100001", "1000010100001", "0011100011100", "0000000000000", "0011100011100", "1000010100001", "1000010100001", "1000010100001", "0000000000000", "0011100011100"], -6, -6],
+    lwss: [["10010", "00001", "10001", "01111"], -26, -14], acorn: [["0100000", "0001000", "1100111"], -3, 0],
+    gun: [["000000000000000000000000100000000000", "000000000000000000000010100000000000", "000000000000110000001100000000000011", "000000000001000100001100000000000011", "110000000010000010001100000000000000", "110000000010001011000010100000000000", "000000000010000010000000100000000000", "000000000001000100000000000000000000", "000000000000110000000000000000000000"], -27, -25], empty: [[], 0, 0],
+  };
+  let A = new Uint8Array(NX * NY), B = new Uint8Array(NX * NY), gen = 0, past = [], going = true, wait = 0, born = [], keep = [], seed = 5;
+  const id = (x, y) => (y + E) * NX + x + E;
+  const rule = () => { const [b, s] = $("rule").value.split("/"); born = Array.from({ length: 9 }, (_, i) => b.includes(String(i)) ? 1 : 0); keep = Array.from({ length: 9 }, (_, i) => s.includes(String(i)) ? 1 : 0); };
+  const snap = () => { const l = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (A[id(x, y)]) l.push(y * W + x); return l; };
+  function setup() { A.fill(0); gen = 0; const k = $("start").value; if (k === "random") { const R = Workshop.random(seed++); for (let y = 8; y < H - 8; y++) for (let x = 8; x < W - 8; x++) A[id(x, y)] = R() < 0.32 ? 1 : 0; } else { const [l, ox, oy] = SHAPE[k]; const put = (dx, dy) => l.forEach((r, j) => [...r].forEach((c, i) => { if (c === "1") A[id(W / 2 + ox + i + dx, H / 2 + oy + j + dy)] = 1; })); put(0, 0); if (k === "lwss") { put(6, 12); put(-2, 24); } } past = [snap()]; }
+  function step() {
+    B.fill(0); for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) { const i = y * NX + x, n = A[i - NX - 1] + A[i - NX] + A[i - NX + 1] + A[i - 1] + A[i + 1] + A[i + NX - 1] + A[i + NX] + A[i + NX + 1]; B[i] = A[i] ? keep[n] : born[n]; }
+    for (let x = 0; x < NX; x++) for (let k = 0; k < 3; k++) B[k * NX + x] = B[(NY - 1 - k) * NX + x] = 0; for (let y = 0; y < NY; y++) for (let k = 0; k < 3; k++) B[y * NX + k] = B[y * NX + NX - 1 - k] = 0; // whatever reaches the outer edge is removed
+    [A, B] = [B, A]; gen++; past.unshift(snap()); if (past.length > 61) past.pop();
+  }
+  const shades = Array.from({ length: 61 }, (_, a) => a ? new THREE.Color().setHSL(0.86 - 0.32 * a / 60, 0.62, 0.58 - 0.3 * a / 60).convertSRGBToLinear() : new THREE.Color().setHSL(0.12, 0.95, 0.62).convertSRGBToLinear());
+  function show() {
+    const d = +$("depth").value, thick = Math.min(G * 0.62, 3.1 / Math.max(1, d)); let k = 0; for (let a = 0; a <= d && a < past.length; a++) { const l = past[a], y = LIFT - a * thick + G / 2; for (let i = 0; i < l.length && k < 26000; i++) { const c = l[i]; cells.put(k, ((c % W) + 0.5) / W * 6 - 3, y, (Math.floor(c / W) + 0.5) / H * 6 - 3, 1); cells.tint(k++, shades[a]); } } cells.done(k); board.position.y = LIFT - 0.03;
+    const n = past[0].length, same = q => past.length > q && past[0].length === past[q].length && past[0].every((c, i) => c === past[q][i]), beat = n && [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 30].find(same);
+    $("speed-out").textContent = $("speed").value; $("depth-out").textContent = d ? `${d} layers` : "off"; say("c-title", n ? beat === 1 ? "It has come to rest" : beat ? `It repeats every ${beat} steps` : "It is alive" : gen ? "Everything has died" : "An empty board"); rows($("c-data"), [["Generation", num(gen, 0)], ["Living cells", num(n, 0)], ["Most so far", num(Math.max(...past.map(l => l.length)), 0)]]);
+    say("c-note", !n && !gen ? "Click on the board to bring cells to life, then press play." : { glider: "After four steps the glider has the same shape again, one square further along the diagonal.", rpent: "On an endless board it would take 1,103 generations to settle.", gun: "A new glider leaves every 30 generations.", pulsar: "It beats with a period of three.", lwss: "Spaceships fly straight, twice as fast as a glider moves along each axis.", acorn: "Seven cells. On an endless board they need 5,206 generations to settle.", random: "Most of the chaos soon calms down to small, quiet pieces.", empty: "Your own pattern." }[$("start").value]);
+  }
+  const go = yes => { going = yes; $("play").textContent = yes ? "Pause" : "Play"; }; begin = yes => { rule(); setup(); go(yes !== false && !v.calm); if (v.calm && yes !== false) for (let i = 0; i < 40; i++) step(); show(); };
+  // Clicking (without dragging) switches a cell
+  const ray = new THREE.Raycaster(), plane = new THREE.Plane(V(0, 1, 0), -LIFT), hit = V(), el = v.renderer.domElement; let down = null; el.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; }); el.addEventListener("pointerup", e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const r = el.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), v.camera); if (!ray.ray.intersectPlane(plane, hit)) return; const x = Math.floor((hit.x + 3) / 6 * W), y = Math.floor((hit.z + 3) / 6 * H); if (x < 0 || y < 0 || x >= W || y >= H) return; A[id(x, y)] ^= 1; past[0] = snap(); show(); });
+  on("start", () => begin($("start").value !== "empty")); on("again", () => begin($("start").value !== "empty")); on("rule", () => { rule(); }); on("speed depth", show); on("play", () => go(!going)); on("next", () => { go(false); step(); show(); });
+  begin();
+  v.run(dt => { if (!going) return; wait += dt * $("speed").value; let n = 0; while (wait >= 1 && n < 4) { wait -= 1; step(); n++; } if (wait > 1) wait = 0; if (n) show(); });
+})();
+</script>
+</body>
+</html>

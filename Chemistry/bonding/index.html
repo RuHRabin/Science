@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemical Bonds in 3D: Ionic, Covalent, Metallic &amp; Hydrogen | Science</title>
+<meta name="description" content="Bring two atoms together and watch them give, share or pool their electrons. Then hit a salt crystal and a piece of metal with a hammer and see why one shatters.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/bonding/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Chemical Bonds in 3D: Ionic, Covalent, Metallic &amp; Hydrogen | Science">
+<meta property="og:description" content="Bring two atoms together and watch them give, share or pool their electrons. Then hit a salt crystal and a piece of metal with a hammer and see why one shatters.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/bonding/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/bonding.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two glowing atoms that share a cloud of electrons between them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Chemical Bonds in 3D: Ionic, Covalent, Metallic &amp; Hydrogen | Science">
+<meta name="twitter:description" content="Bring two atoms together and watch them give, share or pool their electrons. Then hit a salt crystal and a piece of metal with a hammer and see why one shatters.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/bonding.jpg">
+<meta name="twitter:image:alt" content="Two glowing atoms that share a cloud of electrons between them.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/bonding/#module","name":"Chemical Bonds in 3D: Ionic, Covalent, Metallic & Hydrogen","description":"Bring two atoms together and watch them give, share or pool their electrons. Then hit a salt crystal and a piece of metal with a hammer and see why one shatters.","url":"https://ruhrbin.site/Science/Chemistry/bonding/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/bonding.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Chemical Bonds","item":"https://ruhrbin.site/Science/Chemistry/bonding/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of atoms that form a chemical bond">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Chemical Bonds</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Two atoms</button><button type="button" aria-pressed="false">Hammer test</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="pair">Atoms</label>
+      <select id="pair"><option value="0">Sodium + chlorine</option><option value="1">Lithium + fluorine</option><option value="2">Hydrogen + chlorine</option><option value="3">Hydrogen + hydrogen</option><option value="4">Fluorine + fluorine</option><option value="5">Oxygen + oxygen</option><option value="6">Nitrogen + nitrogen</option></select>
+      <label for="gap">Distance: <output id="gap-out"></output></label>
+      <input id="gap" type="range" min="0" max="100" step="1" value="100">
+      <label class="check"><input type="checkbox" id="inner"> Show the inner electrons</label>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="solid">Material</label>
+      <select id="solid"><option value="0">Salt (ionic)</option><option value="1">Metal</option></select>
+      <label for="push">Push the upper half: <output id="push-out"></output></label>
+      <input id="push" type="range" min="0" max="100" step="1" value="0">
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Atoms hold on to each other with their outermost electrons, and with nothing else. An atom is most at ease when its outer shell is full. For most of the atoms here that means eight electrons, for hydrogen two. There are three ways to get there: <strong>give</strong> electrons away, <strong>share</strong> them with a neighbour, or put them all into a <strong>common pool</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Sodium and chlorine:</strong> one electron jumps across. Now one atom is positive and the other negative, and they attract.</li>
+    <li><strong>Two equal atoms:</strong> neither gives in, so they share. The shared electrons spend their time between the atoms.</li>
+    <li><strong>Hammer test:</strong> the salt cracks, the metal bends. The reason is hidden in the bond.</li>
+  </ul></div>
+  <h2>Ionic: give and take</h2>
+  <p>Sodium has a single electron in its outer shell, chlorine has seven. Sodium lets go of its one, chlorine takes it, and both have full shells. They are now charged: such atoms are called <strong>ions</strong>. Opposite charges attract from all sides, so the ions pile up into a crystal with millions of millions of neighbours. A grain of table salt is one of them.</p>
+  <h2>Covalent: sharing</h2>
+  <p>Two hydrogen atoms both need one more electron. They share their two, and each can count both. Oxygen shares two pairs, a double bond, and nitrogen three. The triple bond of nitrogen is so strong that the air around you hardly reacts with anything.</p>
+  <p>Sharing is not always fair. Chlorine pulls harder on electrons than hydrogen does. So in HCl the shared pair sits closer to the chlorine, which becomes slightly negative. Such a bond is called <strong>polar</strong>. How hard an atom pulls is its <strong>electronegativity</strong>. The larger the difference, the more a bond looks like an ionic one. There is no sharp border.</p>
+  <h2>Metallic: a common pool</h2>
+  <p>In a metal, every atom gives its outer electrons to everybody. They move freely between the atoms. That is why metals conduct electricity and shine. It also explains the hammer test. Shift a layer of a salt crystal by one step, and equal charges come face to face. They repel, and the crystal splits. Shift a layer of metal, and the pool of electrons still holds everything together. So metals can be beaten into foil.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Electrons are drawn as dots on circles so that you can count them. Really they are blurred clouds, as in <a href="../atomic-orbitals/">Atomic Orbitals</a>.</li>
+    <li>In the picture of O<sub>2</sub>, all electrons are paired. Real oxygen has two unpaired electrons, which makes it slightly magnetic. Simple dot pictures cannot show this.</li>
+    <li>Distances in the panel are measured values for the finished bond. The sizes of the atoms are not to scale with them.</li>
+    <li>Real cracks and bends start at small faults in the crystal, not in a whole layer at once.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>L. Pauling, <em>The Nature of the Chemical Bond</em>, 3rd ed. (1960).</li>
+    <li>G. N. Lewis, &ldquo;The Atom and the Molecule&rdquo;, <em>Journal of the American Chemical Society</em> 38 (1916).</li>
+    <li>P. Atkins and L. Jones, <em>Chemical Principles</em>, chapters 2 and 3.</li>
+    <li>NIST, <a href="https://webbook.nist.gov/chemistry/">Chemistry WebBook</a>, and <em>CRC Handbook of Chemistry and Physics</em>, for bond lengths and energies.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "Two unhappy atoms", text: "Sodium on the left has one electron in its outer shell. Chlorine on the right has seven and wants eight. Bring them together.", tab: ["mode", 0], set: { pair: 0, gap: 100, inner: 0 }, run: () => { fly([0, 1.2, 8.4], 3); glide("gap", 100, 0, 9); } },
+    { title: "Give and take", text: "The electron has jumped. Sodium is now positive, chlorine negative. Opposite charges attract, and the two stick together. This is an ionic bond.", set: { gap: 0 }, run: () => glide() },
+    { title: "Sharing", text: "Two fluorine atoms both have seven. Neither will give one away. So they share a pair, and both can count to eight. This is a covalent bond.", set: { pair: 4 }, run: () => glide("gap", 100, 0, 7) },
+    { title: "Three at once", text: "Nitrogen is short of three electrons. Two nitrogen atoms share three pairs. It is one of the strongest bonds there are.", set: { pair: 6 }, run: () => glide("gap", 100, 0, 7) },
+    { title: "Unfair sharing", text: "Hydrogen and chlorine share too, but chlorine pulls harder. The pair sits closer to it. One end of the molecule is a little positive, the other a little negative.", set: { pair: 2 }, run: () => glide("gap", 100, 0, 6) },
+    { title: "Hit the salt", text: "A salt crystal: plus next to minus everywhere. Push one layer by one step, and plus meets plus. The crystal splits.", tab: ["mode", 1], set: { solid: 0, push: 0 }, run: () => { fly([3.2, 2.4, 7.4], 3); glide("push", 0, 100, 7); } },
+    { title: "Hit the metal", text: "In a metal the outer electrons belong to everybody. Push a layer, and the pool simply flows along. The metal bends but holds.", set: { solid: 1, push: 0 }, run: () => glide("push", 0, 100, 7) },
+  ]);
+  Learn.intro({ title: "How atoms hold hands", line: "Give an electron, share it, or throw it into a common pool. Everything you can touch is held together this way." });
+  Learn.quiz([
+    { q: "Sodium gives its outer electron to chlorine. Sodium is now…", a: ["positive", "negative", "neutral"], right: 0, why: "It has lost one negative electron but still has all its protons." },
+    { q: "Which atoms share three pairs of electrons?", a: ["Two hydrogen atoms", "Two nitrogen atoms", "Sodium and chlorine"], right: 1, why: "Nitrogen has five outer electrons and needs three more to reach eight." },
+    { q: "Why does a salt crystal crack when you hit it?", a: ["Its atoms are too heavy", "A small shift brings equal charges together", "It has no electrons"], right: 1, why: "Equal charges repel each other, and the layers fly apart." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, lamp, solid, table, bag, words, crowd, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 1.2, 8.4], target: [0, 0, 0], fov: 42, tall: 70, min: 3, max: 18, lift: true, inner: 0x1b2f33, outer: 0x05090b, radius: 4, shadows: true, contact: 0.3, key: 1.2, rim: 0.8 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  // name, symbol, outer electrons, inner shells, colour, radius of the outer circle, electronegativity
+  const AT = { Na: ["sodium", 1, [2, 8], 0xb58cf0, 1.35, 0.93], Cl: ["chlorine", 7, [2, 8], 0x55d66a, 1.15, 3.16], Li: ["lithium", 1, [2], 0xc884e8, 1.2, 0.98], F: ["fluorine", 7, [2], 0x8fe07a, 0.95, 3.98], H: ["hydrogen", 1, [], 0xf2f4f7, 0.75, 2.2], O: ["oxygen", 6, [2], 0xff5a4a, 0.98, 3.44], N: ["nitrogen", 5, [2], 0x5a86ff, 1.02, 3.04] };
+  // atoms, shared pairs (0: one electron is handed over), bond length in pm, energy in kJ/mol, name
+  const PAIRS = [["Na", "Cl", 0, 236, 412, "NaCl"], ["Li", "F", 0, 156, 577, "LiF"], ["H", "Cl", 1, 127, 431, "HCl"], ["H", "H", 1, 74, 436, "H₂"], ["F", "F", 1, 141, 158, "F₂"], ["O", "O", 2, 121, 498, "O₂"], ["N", "N", 3, 110, 945, "N₂"]];
+  const two = new THREE.Group(), block = new THREE.Group(); scene.add(two, block); block.visible = false;
+  const parts = bag(two), eG = new THREE.SphereGeometry(0.085, 28, 20); eG.shared = true;
+  const mine = [lamp(0xffd34f), lamp(0x7fd6ff)], cloudM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, uniforms: { c: { value: new THREE.Color(0xffe08a) }, a: { value: 0 } }, vertexShader: "varying vec3 n, v; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalMatrix * normal; v = -p.xyz; gl_Position = projectionMatrix * p; }", fragmentShader: "varying vec3 n, v; uniform vec3 c; uniform float a; void main() { gl_FragColor = vec4(c, a * pow(abs(dot(normalize(n), normalize(v))), 2.2)); }" });
+  const cloud = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), cloudM); two.add(cloud);
+  let mode = 0, time = 0, el = [], S = null, tags = "";
+  const smooth = (a, b, x) => ease((x - a) / (b - a));
+  function build() {
+    const [A, B, shared] = PAIRS[+$("pair").value], a = AT[A], b = AT[B]; parts.empty(); el = []; tags = "";
+    S = { a, b, A, B, shared, nuc: [], rings: [] };
+    [[a, 0], [b, 1]].forEach(([q, k]) => {
+      const g = new THREE.Group(); g.add(solid(new THREE.SphereGeometry(q[2].length ? 0.36 : 0.26, 48, 36), gloss(q[3])));
+      const l = words(k ? B : A, 0.34, "#0c1118"); l.material.depthTest = false; g.add(l);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(q[4], 0.012, 10, 120), new THREE.MeshBasicMaterial({ color: k ? 0x7fd6ff : 0xffd34f, transparent: true, opacity: 0.45 })); g.add(ring); S.rings.push(ring);
+      q[2].forEach((n, s) => { const r = 0.46 + s * 0.2; const o = new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 8, 80), new THREE.MeshBasicMaterial({ color: 0x7c8da6, transparent: true, opacity: 0.6 })); o.userData.inner = 1; g.add(o); for (let i = 0; i < n; i++) { const e = new THREE.Mesh(eG, new THREE.MeshBasicMaterial({ color: 0x8ea0b8 })); e.scale.setScalar(0.45); e.userData.inner = 1; e.position.set(Math.cos(i / n * 6.283) * r, Math.sin(i / n * 6.283) * r, 0); g.add(e); } });
+      parts.add(g); S.nuc.push(g);
+    });
+    // which of the outer electrons take part: they sit closest to the other atom
+    [[a, 0], [b, 1]].forEach(([q, k]) => { for (let i = 0; i < q[1]; i++) { const m = new THREE.Mesh(eG, mine[k]); parts.add(m); el.push({ m, k, i, n: q[1], r: q[4] }); } });
+  }
+  function showPair() {
+    const [A, B, shared, pm, kj, name] = PAIRS[+$("pair").value], c = 1 - $("gap").value / 100, { a, b } = S, handed = !shared;
+    const touch = handed ? a[4] * 0.62 + b[4] + 0.12 : (a[4] + b[4]) * 0.72, d = touch + (1 - smooth(0, 0.55, c)) * 3.2, xa = -d / 2, xb = d / 2, join = smooth(0.5, 0.95, c);
+    S.nuc[0].position.x = xa; S.nuc[1].position.x = xb;
+    const pull = shared ? Math.max(-0.3, Math.min(0.3, (b[5] - a[5]) * 0.3)) : 0, mid = xa + (xb - xa) * (0.5 + pull);
+    S.rings[0].material.opacity = 0.45 * (handed ? 1 - join : 1); // sodium loses its outer shell
+    [0, 1].forEach(k => S.nuc[k].traverse(o => { if (o.userData.inner) o.visible = $("inner").checked; }));
+    const seat = (cx, r, ang) => V(cx + Math.cos(ang) * r, Math.sin(ang) * r, 0);
+    // seats on a circle: `n` places, those from `skip` on towards the partner are left for the shared pairs
+    el.forEach(e => {
+      const own = e.k ? xb : xa, r = e.r, free = V(), far = V(), turn = time * 0.35 * (e.k ? -1 : 1);
+      free.copy(seat(own, r, turn + e.i / Math.max(1, e.n) * 6.283 ));
+      if (handed) {
+        if (!e.k) far.copy(seat(xb, b[4], turn * -1 + 7 / 8 * 6.283)); else far.copy(seat(xb, b[4], turn + e.i / 8 * 6.283));
+      } else if (e.i < shared) { const y = (e.i - (shared - 1) / 2) * 0.42, w = 0.13; far.set(mid + (e.k ? w : -w) + 0.05 * Math.sin(time * 2.1 + e.i * 2 + e.k), y + 0.05 * Math.cos(time * 1.7 + e.i + e.k * 2), 0); }
+      else { const rest = e.n - shared, i = e.i - shared, from = e.k ? 0 : Math.PI, wide = Math.min(2.2, 0.55 * rest); far.copy(seat(own, r, from + (rest > 1 ? -wide / 2 * 1.4 + wide * 1.4 * i / (rest - 1) : 0) + 0.05 * Math.sin(time + i))); }
+      e.m.position.lerpVectors(free, far, handed && !e.k ? smooth(0.55, 0.9, c) : join); if (handed && !e.k) e.m.position.y += 0.9 * Math.sin(Math.PI * smooth(0.55, 0.9, c));
+      e.m.scale.setScalar(1);
+    });
+    cloud.visible = !!shared && join > 0.02; cloudM.uniforms.a.value = 0.5 * join; cloud.position.x = mid; cloud.scale.set((xb - xa) * 0.62, 0.42 + 0.2 * shared, 0.42 + 0.2 * shared);
+    const t = join > 0.9 ? handed ? "+|−" : Math.abs(pull) > 0.05 ? "δ+|δ−" : "" : ""; if (t !== tags) { tags = t; parts.children.filter(o => o.userData.tag).forEach(o => { o.material.map.dispose(); o.material.dispose(); parts.remove(o); }); if (t) t.split("|").forEach((s, k) => { const l = words(s, 0.5, k ? "#8fd0ff" : "#ffb3a6"); l.userData.tag = k + 1; parts.add(l); }); }
+    parts.children.forEach(o => { if (o.userData.tag) o.position.set(o.userData.tag === 1 ? xa : xb, (o.userData.tag === 1 ? a[4] : b[4]) + 0.45, 0); });
+    const diff = Math.abs(a[5] - b[5]), kind = handed ? "Ionic bond" : diff > 0.4 ? "Polar covalent bond" : "Covalent bond", big = a[0][0].toUpperCase() + a[0].slice(1);
+    $("gap-out").textContent = c > 0.95 ? "bonded" : c < 0.1 ? "far apart" : "closer";
+    say("c-title", c > 0.95 ? `${kind}: ${name}` : A === B ? `Two ${a[0]} atoms` : `${big} and ${b[0]}`);
+    rows($("c-data"), [["Outer electrons", `${a[1]} and ${b[1]}`], ["Pull on electrons", `${num(a[5], 2)} and ${num(b[5], 2)}`], ["Difference", num(diff, 2)], ["Bond length", c > 0.95 ? `${pm} pm` : "–"], ["Energy to break it", c > 0.95 ? `${kj} kJ/mol` : "–"]]);
+    say("c-note", c < 0.95 ? "Move the slider to bring the atoms together." : handed ? `One electron has moved from ${a[0]} to ${b[0]}. Both now have full outer shells.` : `They share ${["", "one pair", "two pairs", "three pairs"][shared]}. ${diff > 0.4 ? `The pair sits closer to ${b[0]}.` : "Both pull equally, so the pair is in the middle."}`);
+  }
+  // ---- Hammer test: two halves of a crystal, 6 x 4 x 4
+  const NX = 8, NY = 6, NZ = 4, D = 0.62, bigG = new THREE.SphereGeometry(0.31, 40, 28), smallG = new THREE.SphereGeometry(0.2, 36, 26), plus = crowd(smallG, gloss(0xb58cf0), 200), minus = crowd(bigG, gloss(0x55d66a), 200), ions = crowd(new THREE.SphereGeometry(0.27, 36, 26), gloss(0xe6a15a, { metalness: 0.6 }), 200), sea = crowd(new THREE.SphereGeometry(0.045, 12, 8), lamp(0xffe08a), 260); block.add(plus, minus, ions, sea, table(3.8, -2.05));
+  const R = Workshop.random(5), pool = Array.from({ length: 260 }, () => [R(), R(), R(), R() * 6]), signs = bag(block); [["+", "#d9c2ff"], ["−", "#b9f5c4"]].forEach(([s, c], i) => { const l = words(s, 0.34, c); signs.add(l); l.userData.i = i; });
+  function showBlock() {
+    const metal = $("solid").value === "1", p = $("push").value / 100; let a = 0, b = 0, c = 0;
+    const slide = metal ? 2 * D * p : D * smooth(0, 0.6, p), open = metal ? 0 : 1.1 * smooth(0.6, 1, p) + 0.09 * smooth(0.3, 0.6, p), tip = metal ? 0 : 0.18 * smooth(0.6, 1, p), bump = metal ? 0.05 * (1 - Math.cos(slide / D * 6.283)) / 2 : 0;
+    for (let x = 0; x < NX; x++) for (let y = 0; y < NY; y++) for (let z = 0; z < NZ; z++) {
+      const up = y >= NY / 2 ? 1 : 0, sx = up * slide; let X = (x - (NX - 1) / 2) * D + sx - slide / 2, Y = (y - (NY - 1) / 2) * D + up * (open + bump), Z = (z - (NZ - 1) / 2) * D;
+      if (up && tip) { const cx = X, cy = Y - 0.3; X = cx * Math.cos(tip) - cy * Math.sin(tip); Y = cx * Math.sin(tip) + cy * Math.cos(tip) + 0.3 + 0.35 * tip; }
+      const w = 0.008 * Math.sin(time * 9 + x * 3 + y * 5 + z * 7);
+      if (metal) ions.put(c++, X + w, Y + w, Z, 1); else if ((x + y + z) % 2) plus.put(a++, X + w, Y, Z, 1); else minus.put(b++, X, Y + w, Z, 1);
+    }
+    plus.done(a); minus.done(b); ions.done(c); sea.visible = metal;
+    if (metal) { pool.forEach((q, i) => { const y = q[1] * NY - 0.5, up = y > NY / 2 - 0.5; const x = ((q[0] * NX + 0.7 * Math.sin(time * 0.9 + q[3]) + time * 0.5 * (q[3] > 3 ? 1 : -1)) % NX + NX) % NX; sea.put(i, (x - NX / 2) * D + (up ? slide : 0) - slide / 2, (y - (NY - 1) / 2) * D + 0.12 * Math.sin(time * 3 + q[3]), (q[2] * NZ - NZ / 2) * D + 0.1 * Math.cos(time * 2.6 + q[3]), 1); }); sea.done(260); }
+    signs.visible = !metal; signs.children.forEach(l => { const x = l.userData.i ? 2 : 1; l.position.set((x - (NX - 1) / 2) * D - slide / 2, (NY / 2 - 1 - (NY - 1) / 2) * D, NZ / 2 * D + 0.12); });
+    $("push-out").textContent = `${$("push").value}%`;
+    say("c-title", metal ? p > 0.9 ? "It bends and holds" : "A piece of metal" : p > 0.85 ? "It cracks" : p > 0.4 ? "Equal charges meet" : "A crystal of salt");
+    rows($("c-data"), [["Held together by", metal ? "a pool of free electrons" : "plus and minus charges"], ["When a layer slips", metal ? "the pool still holds" : "plus meets plus"], ["Conducts electricity", metal ? "yes" : "not as a solid"], ["Example", metal ? "copper, gold, iron" : "table salt"]]);
+    say("c-note", metal ? "Yellow dots: electrons that belong to no single atom." : p > 0.4 ? "The layers now push each other away." : "Violet: positive sodium. Green: negative chlorine. Every neighbour has the opposite charge.");
+  }
+  const show = () => mode ? showBlock() : showPair();
+  tabs("mode", i => { mode = i; two.visible = !i; block.visible = !!i; show(); if (!stage.classList.contains("telling")) fly(i ? [3.2, 2.4, 7.4] : [0, 1.2, 8.4], 1.2); });
+  on("pair", () => { build(); show(); }); on("gap inner solid push", show);
+  glide = Workshop.glide(v); build(); $("gap").value = 0; show();
+  v.run(dt => { glide.step(dt); if (!v.calm) time += dt; show(); });
+})();
+</script>
+</body>
+</html>

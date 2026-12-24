@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Doppler Effect in 3D: Sirens, Sound Waves &amp; the Sonic Boom | Science</title>
+<meta name="description" content="Fly past a listener and hear the pitch drop. Then go faster than sound, watch the waves pile up into a cone and find out what a sonic boom really is.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/doppler/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Doppler Effect in 3D: Sirens, Sound Waves &amp; the Sonic Boom | Science">
+<meta property="og:description" content="Fly past a listener and hear the pitch drop. Then go faster than sound, watch the waves pile up into a cone and find out what a sonic boom really is.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/doppler/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/doppler.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ripples squeezed in front of a small jet and stretched out behind it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Doppler Effect in 3D: Sirens, Sound Waves &amp; the Sonic Boom | Science">
+<meta name="twitter:description" content="Fly past a listener and hear the pitch drop. Then go faster than sound, watch the waves pile up into a cone and find out what a sonic boom really is.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/doppler.jpg">
+<meta name="twitter:image:alt" content="Ripples squeezed in front of a small jet and stretched out behind it.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/doppler/#module","name":"Doppler Effect in 3D: Sirens, Sound Waves & the Sonic Boom","description":"Fly past a listener and hear the pitch drop. Then go faster than sound, watch the waves pile up into a cone and find out what a sonic boom really is.","url":"https://ruhrbin.site/Science/Physics/doppler/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/doppler.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Doppler Effect","item":"https://ruhrbin.site/Science/Physics/doppler/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a jet that sends out sound waves while it flies">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Doppler Effect</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="speed">Speed of the jet: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="0" max="2" step="0.01" value="0.5">
+    <label for="pitch">Pitch of the engine: <output id="pitch-out"></output></label>
+    <input id="pitch" type="range" min="200" max="800" step="10" value="440">
+    <label for="side">Listener stands to the side: <output id="side-out"></output></label>
+    <input id="side" type="range" min="0.4" max="4" step="0.1" value="1.2">
+    <label class="check"><input type="checkbox" id="rings"> Mark the wave tops</label>
+    <label class="check"><input type="checkbox" id="cone" checked> Show the cone above the speed of sound</label>
+    <label class="check"><input type="checkbox" id="listen"> Listen (sound on)</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A small jet sends out sound. Every wave top spreads in a circle from the place where it was made, always at the speed of sound. But the jet has moved on before it sends the next one. So in front of it the waves are squeezed together, and behind it they are stretched apart.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The listener:</strong> the pitch in the panel is high while the jet comes closer and low when it flies away. The change happens as it passes.</li>
+    <li><strong>At exactly the speed of sound</strong> the waves in front cannot get away. They pile up.</li>
+    <li><strong>Faster than sound:</strong> ahead of the jet there is silence. The waves form a cone, and the cone gets narrower with speed.</li>
+  </ul></div>
+  <h2>Why the pitch changes</h2>
+  <p>Pitch is how many wave tops reach your ear each second. If they arrive closer together, you hear a higher note. For a source that comes straight towards you with speed <em>v</em>, while sound travels at <em>c</em>:</p>
+  <p class="formula"><em>f</em> heard = <em>f</em> &middot; <em>c</em> / (<em>c</em> &minus; <em>v</em>)</p>
+  <p>When it flies away, the minus becomes a plus. Christian Doppler described this in 1842. Three years later Buys Ballot tested it with trumpet players on a moving train.</p>
+  <h2>Faster than sound</h2>
+  <p>A jet that outruns its own sound leaves all its waves behind. They overlap along a cone, and there the air pressure jumps. When this cone sweeps over you, you hear a bang: the <strong>sonic boom</strong>. It does not happen only at the moment when the jet &ldquo;breaks the sound barrier&rdquo;. It travels along with the jet the whole time, like the wave behind a boat. The angle of the cone tells how fast the jet is:</p>
+  <p class="formula">sin(angle) = <em>c</em> / <em>v</em></p>
+  <h2>Not only sound</h2>
+  <p>Light changes in a similar way. Galaxies that move away from us look redder than they should. This <strong>redshift</strong> showed that the universe is growing. Police radar, weather radar and ultrasound pictures of blood flow use the Doppler effect too.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>You see a flat slice through the sound. In reality, the circles are spheres and the wedge is a cone.</li>
+    <li>The waves are drawn enormously enlarged and slowed down. The wave of a 440 Hz tone is 78 cm long.</li>
+    <li>The speed of sound is taken as 343 m/s, the value in air at 20&nbsp;&deg;C. High up, where jets fly, it is colder and sound is slower.</li>
+    <li>A real shock wave is so strong that it changes the air it moves through. Here ordinary waves simply add up.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>D. Halliday, R. Resnick and J. Walker, <em>Fundamentals of Physics</em>, chapter 17.</li>
+    <li>C. Doppler, <em>&Uuml;ber das farbige Licht der Doppelsterne</em> (1842).</li>
+    <li>NASA, <a href="https://www.nasa.gov/centers-and-facilities/armstrong/sonic-booms/">Sonic booms</a>.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {}, rewind = () => {};
+  Learn.story([
+    { title: "Standing still", text: "The jet hangs in the air and hums. Its sound spreads in even circles. Everyone around it hears the same note.", set: { speed: 0, pitch: 440, side: 1.2, rings: 0 }, run: () => { glide(); fly([0, 7.2, 8.2], 3); } },
+    { title: "Now it moves", text: "Each circle still grows evenly around the point where it was made. But the jet runs after its own waves. In front they are squeezed, behind they are stretched.", run: () => glide("speed", 0, 0.6, 6) },
+    { title: "The listener", text: "Squeezed waves mean a high note, stretched waves a low one. As the jet passes, the note slides down. You know it from every ambulance.", set: { speed: 0.6, side: 0.8 }, run: () => { glide(); rewind(); fly([2.6, 3.4, 7.2], 3); } },
+    { title: "As fast as sound", text: "Faster and faster. At the speed of sound the waves in front cannot escape any more. They pile up into a wall.", run: () => { fly([0, 7.2, 8.2], 3); glide("speed", 0.6, 1, 6); } },
+    { title: "Faster than sound", text: "Now the jet is ahead of all its sound. In front of it there is silence. Behind it, the waves add up along a cone.", set: { cone: 1 }, run: () => glide("speed", 1, 1.6, 6) },
+    { title: "The boom", text: "Watch the listener. First nothing. Then the edge of the cone arrives, and all the sound comes at once. That is the sonic boom.", set: { speed: 1.5, side: 1.6 }, run: () => { glide(); rewind(); fly([3.4, 3.8, 7], 3); } },
+    { title: "Your turn", text: "Turn on the sound and set the speed to 0.2. Then try how the cone changes between 1.1 and 2.", set: { speed: 0.2, side: 0.8 }, run: () => { glide(); fly([0, 7.2, 8.2], 3); } },
+  ]);
+  Learn.intro({ title: "The sound of speed", line: "Why does a siren drop its voice as it passes? And what happens when you fly faster than your own sound?" });
+  Learn.quiz([
+    { q: "An ambulance drives away from you. Compared with a parked one, its siren sounds…", a: ["higher", "lower", "the same, only quieter"], right: 1, why: "The wave tops arrive further apart, so fewer reach your ear each second." },
+    { q: "When does a supersonic jet make its sonic boom?", a: ["Only when it passes the speed of sound", "All the time while it flies faster than sound", "Only when it lands"], right: 1, why: "The cone moves along with the jet. Everyone it sweeps over hears the bang once." },
+    { q: "The jet flies faster. The cone behind it becomes…", a: ["narrower", "wider", "a circle"], right: 0, why: "The sine of the angle is the speed of sound divided by the speed of the jet." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, metal, lamp, solid, bag, words } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 7.2, 8.2], target: [0, 0, 0.3], fov: 44, tall: 70, min: 3, max: 20, lift: true, inner: 0x14283a, outer: 0x04070c, radius: 7, shadows: true, key: 1.2, rim: 0.8 });
+  const { scene } = v, WAVE = 0.85, C = 1.5; // drawn length of a wave and drawn speed of sound, units and units per second
+  fly = (p, s) => v.fly(p, [0, 0, 0.3], s);
+  // The jet stays in the middle; the ground and the listener move past it. For every point the shader finds
+  // when the sound that arrives now was sent: tau = r² / (±root − x M), with the speed of sound as 1.
+  const U = { t: { value: 0 }, M: { value: 0.5 }, tops: { value: 0 }, wave: { value: WAVE } };
+  const FIND = "uniform float t, M, wave; vec2 when(vec2 p) { float r2 = dot(p, p), D = p.x * p.x * M * M + (1.0 - M * M) * r2; if (D < 0.0) return vec2(-1.0); float s = sqrt(D), a = s - p.x * M, b = -s - p.x * M; return vec2(a > 1e-4 ? r2 / a : -1.0, M > 1.0 && b > 1e-4 ? r2 / b : -1.0); }" +
+    "float hum(float tau) { return tau < 0.0 ? 0.0 : cos(6.2831853 * (tau - t) / wave) / sqrt(0.6 + tau) * smoothstep(0.0, 0.5, tau); } float height(vec2 p) { vec2 q = when(p); return 0.16 * (hum(q.x) + hum(q.y)); }";
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(20, 16, 400, 320).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+    uniforms: U, transparent: true, vertexShader: FIND + "varying vec3 w; varying vec3 n; void main() { vec3 p = position; float e = 0.03, h = height(p.xz); p.y += h; n = normalize(vec3(h - height(position.xz + vec2(e, 0.0)), e, h - height(position.xz + vec2(0.0, e)))); w = p; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }",
+    fragmentShader: FIND + "uniform float tops; varying vec3 w; varying vec3 n; void main() { vec3 V = normalize(cameraPosition - w), N = normalize(n), L = normalize(vec3(-0.4, 0.8, 0.35)); float h = w.y / 0.16; vec3 c = mix(vec3(0.02, 0.07, 0.13), vec3(0.10, 0.42, 0.62), smoothstep(-0.7, 0.9, h)); c += vec3(0.5, 0.85, 1.0) * 0.5 * smoothstep(0.35, 1.3, h);" +
+      "c += pow(max(0.0, dot(reflect(-L, N), V)), 40.0) * vec3(0.7, 0.85, 1.0) * 0.8 + pow(1.0 - max(0.0, dot(N, V)), 4.0) * vec3(0.12, 0.2, 0.3); vec2 q = when(w.xz); if (tops > 0.5) { float a = q.x < 0.0 ? 0.5 : abs(fract((q.x - t) / wave + 0.5) - 0.5), b = q.y < 0.0 ? 0.5 : abs(fract((q.y - t) / wave + 0.5) - 0.5); c = mix(c, vec3(1.0, 0.75, 0.3), smoothstep(0.05, 0.015, min(a, b))); }" +
+      "gl_FragColor = vec4(c, smoothstep(9.4, 6.4, length(w.xz * vec2(1.0, 1.2))));\n#include <encodings_fragment>\n}"
+  }));
+  scene.add(sea);
+  // The jet
+  const jet = new THREE.Group(), white = gloss(0xeef2f7), red = gloss(0xe0483a), dark = gloss(0x20262f); jet.position.y = 0.55; scene.add(jet);
+  jet.add(solid(new THREE.LatheGeometry([[0, 0.75], [0.03, 0.7], [0.09, 0.45], [0.12, 0.1], [0.12, -0.4], [0.08, -0.62], [0, -0.62]].map(p => new THREE.Vector2(...p)), 40).rotateZ(-Math.PI / 2), white));
+  const wing = (pts, m, y) => { const s = new THREE.Shape(pts.map(p => new THREE.Vector2(...p))), o = solid(new THREE.ExtrudeGeometry(s, { depth: 0.03, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 2 }), m); o.rotation.x = Math.PI / 2; o.position.y = y; jet.add(o); return o; };
+  wing([[0.22, 0], [-0.32, 0.72], [-0.5, 0.72], [-0.38, 0], [-0.5, -0.72], [-0.32, -0.72]], white, 0.0); wing([[-0.42, 0], [-0.62, 0.3], [-0.72, 0.3], [-0.6, 0], [-0.72, -0.3], [-0.62, -0.3]], red, 0.03);
+  const fin = wing([[-0.32, 0.05], [-0.6, 0.42], [-0.72, 0.42], [-0.6, 0.05]], red, 0); fin.rotation.x = 0; fin.position.set(0, 0.02, -0.015);
+  const glassy = solid(new THREE.SphereGeometry(0.1, 32, 20), dark, [0.3, 0.07, 0]); glassy.scale.set(1.7, 0.8, 0.7); jet.add(glassy);
+  jet.scale.setScalar(0.95);
+  // The listener, on a small buoy
+  const ear = new THREE.Group(); scene.add(ear); const skin = gloss(0xffb072), coat = gloss(0xf2b632);
+  ear.add(solid(new THREE.CylinderGeometry(0.24, 0.28, 0.1, 40), metal(0x8794a5, 0.4)), solid(new THREE.CylinderGeometry(0.07, 0.12, 0.34, 32), coat, [0, 0.22, 0]), solid(new THREE.SphereGeometry(0.1, 32, 24), skin, [0, 0.48, 0]));
+  const tag = bag(scene); let tagText = "";
+  const wedge = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(1, 0.02, 0.05).translate(-0.5, 0, 0), lamp(0xffb547)); scene.add(m); return m; });
+  let M = 0.5, L = 7, bang = 0, last = 0;
+  // Ratio of heard to sent pitch at (x, z); null in the silent zone
+  function heard(x, z) {
+    const r2 = x * x + z * z, D = x * x * M * M + (1 - M * M) * r2; if (D < 0) return null;
+    const tau = r2 / (Math.sqrt(D) - x * M); if (!(tau > 0)) return null;
+    return Math.abs(1 / (1 - M * (x + M * tau) / tau));
+  }
+  let audio = null;
+  function sound(f, loud) {
+    if (!$("listen").checked) { if (audio) audio.g.gain.setTargetAtTime(0, audio.c.currentTime, 0.05); return; }
+    if (!audio) { const X = window.AudioContext || window.webkitAudioContext; if (!X) return; const c = new X(), o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; g.gain.value = 0; o.connect(g); g.connect(c.destination); o.start(); audio = { c, o, g }; }
+    if (f) audio.o.frequency.setTargetAtTime(Math.min(4000, f), audio.c.currentTime, 0.03);
+    audio.g.gain.setTargetAtTime(f ? Math.min(0.12, loud) : 0, audio.c.currentTime, 0.04);
+  }
+  function show() {
+    M = +$("speed").value; U.M.value = M; U.tops.value = $("rings").checked ? 1 : 0;
+    const f0 = +$("pitch").value, z = +$("side").value, h = heard(L, z), f = h === null ? 0 : f0 * h, d = Math.hypot(L, z);
+    ear.position.set(L, 0.06, z);
+    $("speed-out").textContent = `Mach ${num(M, 2)} (${num(M * 343 * 3.6, 0)} km/h)`; $("pitch-out").textContent = `${f0} Hz`; $("side-out").textContent = `${num(z, 1)}`;
+    wedge.forEach((w, i) => { w.visible = M > 1.005 && $("cone").checked; if (w.visible) { const a = Math.asin(1 / M); w.position.set(0, 0.03, 0); w.rotation.y = i ? a : -a; w.scale.x = 9; } });
+    const text = h === null ? "silence" : f > 4 * f0 ? "BANG" : `${Math.round(f)} Hz`; if (text !== tagText && performance.now() - last > 90) { last = performance.now(); tagText = text; tag.empty(); tag.add(words(text, 0.34, h === null ? "#93a1b3" : f > f0 * 1.02 ? "#ffd27a" : f < f0 * 0.98 ? "#8fd0ff" : "#ffffff")); }
+    if (tag.children[0]) tag.children[0].position.set(L, 0.95, z);
+    say("c-title", M < 0.005 ? "Standing still" : M < 0.995 ? "Slower than sound" : M < 1.005 ? "At the speed of sound" : "Faster than sound");
+    rows($("c-data"), [["Listener hears", h === null ? "nothing yet" : f > 4 * f0 ? "a bang" : `${num(f, 0)} Hz`], ["Straight ahead", M < 0.995 ? `${num(f0 / (1 - M), 0)} Hz` : "no sound"], ["Straight behind", `${num(f0 / (1 + M), 0)} Hz`], ["Angle of the cone", M > 1.005 ? `${num(Math.asin(1 / M) * 180 / Math.PI, 0)}°` : "–"]]);
+    say("c-note", M > 1.005 ? "No sound reaches the space in front of the cone. Its edge is the sonic boom." : M < 0.005 ? "The waves are the same in all directions." : "Higher in front, lower behind. The engine itself never changes its note.");
+    sound(f, 0.16 / (0.6 + d));
+  }
+  rewind = () => { L = 7.5; };
+  if (v.calm) { L = 2.4; U.t.value = 0.3; }
+  on("speed pitch side rings cone listen", show);
+  glide = Workshop.glide(v); show();
+  v.run((dt, time) => {
+    glide.step(dt);
+    if (!v.calm) { U.t.value += dt * C; L -= dt * C * M; if (L < -7.5) L = 7.5; if (M < 0.02) L += (2.4 - L) * dt; jet.rotation.x = 0.05 * Math.sin(time * 1.3); jet.position.y = 0.55 + 0.03 * Math.sin(time * 1.9); }
+    show();
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && audio) audio.g.gain.value = 0; });
+})();
+</script>
+</body>
+</html>

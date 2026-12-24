@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Acids &amp; Bases in 3D: pH, Indicators and Titration | Science</title>
+<meta name="description" content="From stomach acid to soap: move along the pH scale, watch red cabbage juice change through every colour, and neutralise an acid drop by drop.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/acids-bases/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Acids &amp; Bases in 3D: pH, Indicators and Titration | Science">
+<meta property="og:description" content="From stomach acid to soap: move along the pH scale, watch red cabbage juice change through every colour, and neutralise an acid drop by drop.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/acids-bases/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/acids-bases.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A row of glass beakers with liquids from red over violet to green and yellow.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Acids &amp; Bases in 3D: pH, Indicators and Titration | Science">
+<meta name="twitter:description" content="From stomach acid to soap: move along the pH scale, watch red cabbage juice change through every colour, and neutralise an acid drop by drop.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/acids-bases.jpg">
+<meta name="twitter:image:alt" content="A row of glass beakers with liquids from red over violet to green and yellow.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/acids-bases/#module","name":"Acids & Bases in 3D: pH, Indicators and Titration","description":"From stomach acid to soap: move along the pH scale, watch red cabbage juice change through every colour, and neutralise an acid drop by drop.","url":"https://ruhrbin.site/Science/Chemistry/acids-bases/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/acids-bases.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Acids and Bases","item":"https://ruhrbin.site/Science/Chemistry/acids-bases/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of beakers with coloured liquids or of a titration">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Acids and Bases</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">The pH scale</button><button type="button" aria-pressed="false">Titration</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="ph">pH: <output id="ph-out"></output></label>
+      <input id="ph" type="range" min="0" max="14" step="0.1" value="7">
+      <label for="thing">Or choose something</label>
+      <select id="thing"><option value="7">Pure water</option><option value="1.5">Stomach acid</option><option value="2.3">Lemon juice</option><option value="2.9">Vinegar</option><option value="2.5">Cola</option><option value="5">Coffee</option><option value="5.6">Rain</option><option value="6.6">Milk</option><option value="7.4">Blood</option><option value="8.1">Sea water</option><option value="8.3">Baking soda in water</option><option value="10">Soap</option><option value="11.5">Ammonia cleaner</option><option value="13.5">Drain cleaner</option></select>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="acid">Acid in the flask</label>
+      <select id="acid"><option value="0">Hydrochloric acid (strong)</option><option value="1">Vinegar acid (weak)</option></select>
+      <label for="drops">Base added: <output id="drops-out"></output></label>
+      <input id="drops" type="range" min="0" max="40" step="0.1" value="0">
+    </div>
+    <label for="dye">Indicator</label>
+    <select id="dye"><option value="0">Red cabbage juice</option><option value="1">Universal indicator</option><option value="2">Phenolphthalein</option><option value="3">Litmus</option></select>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="260" role="img" aria-label="Curve of the pH while base is added" hidden></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Lemon juice is sour, soap feels slippery. Behind both is one tiny thing: the hydrogen ion, H&#8314;. It is just a proton, and in water it always rides on a water molecule as H&#8323;O&#8314;. <strong>Acids</strong> give such protons away. <strong>Bases</strong> take them. The number that tells how many are around is the <strong>pH</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>One step on the scale is a factor of ten.</strong> Watch the dots in the big drop: red for H&#8323;O&#8314;, blue for OH&#8315;.</li>
+    <li><strong>Red cabbage</strong> is a perfect indicator. You can make it in your kitchen.</li>
+    <li><strong>Titration:</strong> for a long time nothing seems to happen. Then a single drop changes everything.</li>
+  </ul></div>
+  <h2>The scale</h2>
+  <p>In pure water, about two in a billion molecules are split into H&#8323;O&#8314; and OH&#8315;. That gives 0.0000001 moles of H&#8323;O&#8314; per litre, or 10<sup>&minus;7</sup>. The pH is simply the 7 in that number:</p>
+  <p class="formula">pH = &minus;log<sub>10</sub> [H&#8323;O&#8314;]</p>
+  <p>Below 7 a liquid is acidic, above 7 it is basic. Lemon juice with a pH of 2.3 has 50,000 times as much H&#8323;O&#8314; as pure water. If H&#8323;O&#8314; goes up, OH&#8315; goes down, so that both multiplied always give 10<sup>&minus;14</sup> at 25&nbsp;&deg;C.</p>
+  <h2>Colours that tell</h2>
+  <p>An <strong>indicator</strong> is a dye that is itself a weak acid. With its proton it has one colour, without it another. The dye in red cabbage can lose several protons, one after the other, so it goes from red over violet and blue to green and yellow. The same family of dyes colours roses, blueberries and autumn leaves.</p>
+  <h2>Neutralising</h2>
+  <p>Pour a base into an acid, and H&#8323;O&#8314; and OH&#8315; join to form water. A salt stays behind. In a <strong>titration</strong> you add base drop by drop until the colour flips. From the amount you needed, you know how much acid there was.</p>
+  <p>A <strong>strong</strong> acid gives away all its protons at once. A <strong>weak</strong> acid, such as the one in vinegar, keeps most of them. It gives them up only when they are needed. That is why its curve starts higher and has a long flat part. There it works as a <strong>buffer</strong>. Your blood uses the same trick to stay between pH 7.35 and 7.45.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The numbers of dots are not to scale. In reality, the two kinds differ by up to 14 powers of ten.</li>
+    <li>Values for food and cleaners are typical. They vary from brand to brand.</li>
+    <li>The titration uses 25 ml of acid and a base, both with 0.1 mol per litre, at 25&nbsp;&deg;C. Effects of crowded ions are left out.</li>
+    <li>The colours of the indicators are matched by eye to photographs and descriptions.</li>
+  </ul>
+  <p><strong>Safety:</strong> strong acids and drain cleaner burn skin and eyes. Try indicators at home only with food, such as lemon juice, vinegar and baking soda.</p>
+  <h2>Sources</h2>
+  <ul>
+    <li>P. Atkins and L. Jones, <em>Chemical Principles</em>, chapters on acids, bases and equilibria in water.</li>
+    <li><em>CRC Handbook of Chemistry and Physics</em>, for the constant of acetic acid (p<em>K</em><sub>a</sub> = 4.76).</li>
+    <li>S. P. L. S&oslash;rensen, &ldquo;Enzymstudien II&rdquo;, <em>Biochemische Zeitschrift</em> 21 (1909), where the pH scale was introduced.</li>
+    <li>Royal Society of Chemistry, <a href="https://edu.rsc.org/experiments/making-a-ph-indicator/398.article">Making a pH indicator</a>.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A rainbow from a cabbage", text: "Boil red cabbage in water, and you get a violet juice. Put a little of it into different liquids, and it shows how sour they are.", tab: ["mode", 0], set: { dye: 0, ph: 7 }, run: () => { glide(); fly([0, 2.2, 9.4], 3); } },
+    { title: "Sour", text: "Move towards the acids. In the big drop, more and more red dots appear: water molecules that carry an extra proton. The juice turns pink, then red.", run: () => glide("ph", 7, 1.5, 7) },
+    { title: "Slippery", text: "Now the other way. The red dots vanish and blue ones take over: OH, water that has lost a proton. The juice turns blue, green and at last yellow.", run: () => glide("ph", 1.5, 13.5, 10) },
+    { title: "One step, ten times", text: "The scale is sneaky. From 3 to 2 is not a little more sour. It is ten times more. Stomach acid is about 300,000 times as acidic as pure water.", set: { ph: 1.5 }, run: () => glide() },
+    { title: "Drop by drop", text: "A flask of acid and a tube with base above it. Drop after drop goes in, and nothing seems to happen. Then, all at once, the liquid turns pink.", tab: ["mode", 1], set: { acid: 0, dye: 2, drops: 0 }, run: () => { fly([0.6, 0.9, 9], 3); glide("drops", 0, 30, 12); } },
+    { title: "Your turn", text: "Do it again with the acid from vinegar. The curve looks different. Can you stop exactly at the drop where the colour changes?", set: { acid: 1, drops: 20, dye: 2 }, run: () => glide() },
+  ]);
+  Learn.intro({ title: "Sour, slippery and in between", line: "A lemon, your blood and a bar of soap differ in one number. A cabbage can read it." });
+  Learn.quiz([
+    { q: "A liquid with pH 4 has how much more H₃O⁺ than one with pH 6?", a: ["2 times", "20 times", "100 times"], right: 2, why: "Two steps on the scale, and each step is a factor of ten." },
+    { q: "What is formed when H₃O⁺ meets OH⁻?", a: ["Hydrogen gas", "Water", "Acid"], right: 1, why: "The proton goes back, and two ordinary water molecules are left." },
+    { q: "Which of these is a weak acid?", a: ["The acid in vinegar", "Stomach acid", "Drain cleaner"], right: 0, why: "Most of its molecules keep their proton. Stomach acid is a strong acid, and drain cleaner is a base." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, solid, table, words, crowd, clear } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 2.2, 9.4], target: [0, 0.1, 0], fov: 42, tall: 72, min: 3, max: 18, lift: true, inner: 0x23303a, outer: 0x06090c, radius: 5, shadows: true, contact: 0.3, key: 1.2, rim: 0.8 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0.1, 0], s);
+  // Colours of the indicators at certain pH values
+  const DYE = [
+    ["Red cabbage juice", [[0, "#d8123a"], [2, "#e0335f"], [4, "#c2559a"], [6, "#8a56b8"], [7, "#6a56c0"], [8, "#4668c8"], [9, "#2f86b8"], [10.5, "#2aa08a"], [12, "#5aa83a"], [13.3, "#c4c42a"], [14, "#e0cc2a"]], 0.8],
+    ["Universal indicator", [[0, "#d81e1e"], [2, "#e23a20"], [4, "#f08a1e"], [5, "#f4b41e"], [6, "#e6d72a"], [7, "#4eb43a"], [8, "#1f9a6a"], [9, "#1f7fb0"], [10, "#2a5fc0"], [12, "#4a3ab0"], [14, "#5a249a"]], 0.8],
+    ["Phenolphthalein", [[0, "#dfe8ef"], [8.2, "#dfe8ef"], [8.8, "#f0a8d4"], [9.6, "#ea4fae"], [10.5, "#e22a9a"], [14, "#e22a9a"]], 0.75],
+    ["Litmus", [[0, "#e03a4a"], [4.5, "#e03a4a"], [6.5, "#9a4a9a"], [8.3, "#3a56c8"], [14, "#3a56c8"]], 0.75],
+  ];
+  const mixA = new THREE.Color(), mixB = new THREE.Color();
+  const tone = (dye, ph) => { const s = DYE[dye][1]; let i = 1; while (i < s.length - 1 && s[i][0] < ph) i++; const [a, ca] = s[i - 1], [b, cb] = s[i], t = Math.max(0, Math.min(1, (ph - a) / (b - a))); return mixA.set(ca).lerp(mixB.set(cb), t).clone(); };
+  const strong = c => c.getHSL({}).s > 0.45 || c.getHSL({}).l < 0.7 ? 0.8 : 0.28; // colourless liquids are clear
+  const glass = clear(0xd5e8f2, 0.16), liquidM = () => new THREE.MeshPhysicalMaterial({ roughness: 0.06, clearcoat: 1, transparent: true });
+  const scale = new THREE.Group(), lab = new THREE.Group(); scene.add(scale, lab, table(5.4, -1.62)); lab.visible = false;
+  // ---- Fifteen beakers, pH 0 to 14, and one big drop that shows the ions
+  const beaker = new THREE.LatheGeometry([[0, 0], [0.24, 0], [0.27, 0.04], [0.27, 0.72], [0.3, 0.76]].map(p => new THREE.Vector2(...p)), 48), inside = new THREE.CylinderGeometry(0.25, 0.25, 0.5, 48).translate(0, 0.27, 0), cups = [];
+  for (let i = 0; i <= 14; i++) { const a = (i - 7) * 0.135, g = new THREE.Group(), m = liquidM(), l = solid(inside, m); l.renderOrder = 2; const b = solid(beaker, glass); b.renderOrder = 5; g.add(l, b); g.position.set(Math.sin(a) * 5.2, -1.62, 5.2 * Math.cos(a) - 4.1); const t = words(String(i), 0.24); t.position.y = -0.12; t.position.z = 0.36; t.position.y = 0.08; g.add(t); scale.add(g); cups.push([g, m]); }
+  const mark = solid(new THREE.ConeGeometry(0.11, 0.24, 32).rotateX(Math.PI), gloss(0xffffff)); scale.add(mark);
+  const drop = solid(new THREE.SphereGeometry(1.15, 72, 52), new THREE.MeshPhysicalMaterial({ transparent: true, opacity: 0.3, roughness: 0.03, clearcoat: 1, depthWrite: false })); drop.position.set(0, 0.75, 0); drop.renderOrder = 6; scale.add(drop);
+  const RND = Workshop.random(11), N = 150, spots = Array.from({ length: N }, () => { const u = RND() * 2 - 1, a = RND() * 6.283, r = Math.cbrt(RND()) * 0.98, s = Math.sqrt(1 - u * u); return [Math.cos(a) * s * r, u * r, Math.sin(a) * s * r, RND() * 6.283]; });
+  const acidDots = crowd(new THREE.SphereGeometry(0.05, 20, 14), gloss(0xff4a3a), N), baseDots = crowd(new THREE.SphereGeometry(0.05, 20, 14), gloss(0x3f7fff), N); scale.add(acidDots, baseDots);
+  // ---- Titration
+  const flask = solid(new THREE.LatheGeometry([[0, 0], [0.92, 0], [1.0, 0.08], [0.98, 0.2], [0.32, 1.45], [0.28, 1.6], [0.28, 1.95], [0.34, 2.0]].map(p => new THREE.Vector2(...p)), 80), glass, [0, -1.62, 0]); flask.renderOrder = 5;
+  const inFlask = liquidM(), pool = new THREE.Mesh(new THREE.BufferGeometry(), inFlask); pool.position.set(0, -1.6, 0); pool.renderOrder = 2; pool.castShadow = true;
+  const tubeG = solid(new THREE.CylinderGeometry(0.14, 0.14, 2.6, 40, 1, true), glass, [0, 2.15, 0]); tubeG.renderOrder = 5; const baseM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xbfe0ff), transparent: true, opacity: 0.5, roughness: 0.05, clearcoat: 1 }), column = solid(new THREE.CylinderGeometry(0.12, 0.12, 1, 40).translate(0, 0.5, 0), baseM, [0, 0.86, 0]);
+  const steel = metal(0x97a3b3, 0.3); lab.add(flask, pool, tubeG, column, solid(new THREE.LatheGeometry([[0.02, -0.32], [0.05, -0.2], [0.14, 0]].map(p => new THREE.Vector2(...p)), 32), glass, [0, 0.85, 0]), solid(new THREE.CylinderGeometry(0.05, 0.05, 0.4, 20).rotateZ(Math.PI / 2), gloss(0xe0483a), [0.1, 0.78, 0]), solid(new THREE.CylinderGeometry(0.04, 0.04, 5.2, 24), steel, [-1.35, 0.95, -0.4]), solid(new THREE.BoxGeometry(1.4, 0.08, 1.0), steel, [-1.0, -1.58, -0.4]), SceneKit.rod(V(-1.35, 2.4, -0.4), V(0, 2.4, 0), 0.035, steel));
+  const falling = solid(new THREE.SphereGeometry(0.045, 20, 16), baseM); lab.add(falling);
+  const pen = $("graph").getContext("2d"), Ka = 10 ** -4.76, Kw = 1e-14;
+  // pH from the balance of all charges, solved by halving the interval. 25 ml of 0.1 M acid, x ml of 0.1 M base
+  function pHat(kind, x) {
+    const Vt = 25 + x, ca = 0.1 * 25 / Vt, cb = 0.1 * x / Vt; let lo = 0, hi = 14;
+    for (let i = 0; i < 60; i++) { const p = (lo + hi) / 2, h = 10 ** -p, minus = kind ? ca * Ka / (Ka + h) : ca; if (h + cb - Kw / h - minus > 0) lo = p; else hi = p; }
+    return (lo + hi) / 2;
+  }
+  let mode = 0, time = 0, fall = 0, level = -1;
+  const radiusAt = y => y < 0.2 ? 0.95 : 0.95 - (y - 0.2) / 1.25 * 0.66; // inner wall of the flask
+  function fillTo(h) { if (Math.abs(h - level) < 1e-3) return; level = h; const p = [new THREE.Vector2(0, 0.02), new THREE.Vector2(0.88, 0.02), new THREE.Vector2(0.95, 0.09)]; for (let i = 0; i <= 14; i++) { const y = 0.12 + (h - 0.12) * i / 14; p.push(new THREE.Vector2(radiusAt(y) - 0.01, y)); } p.push(new THREE.Vector2(0, h)); pool.geometry.dispose(); pool.geometry = new THREE.LatheGeometry(p, 72); }
+  function showScale() {
+    const ph = +$("ph").value, dye = +$("dye").value;
+    cups.forEach(([g, m], i) => { const c = tone(dye, i); m.color.copy(c).convertSRGBToLinear(); m.opacity = strong(c); });
+    const a = (ph - 7) * 0.135; mark.position.set(Math.sin(a) * 5.2, -0.62 + 0.03 * Math.sin(time * 3), 5.2 * Math.cos(a) - 4.1);
+    const c = tone(dye, ph); drop.material.color.copy(c).convertSRGBToLinear(); drop.material.opacity = 0.14 + 0.35 * strong(c);
+    const nA = Math.round(Math.max(1, 4 * 1.68 ** (7 - ph))), nB = Math.round(Math.max(1, 4 * 1.68 ** (ph - 7))); // drawn number, not to scale
+    [[acidDots, Math.min(75, nA), 0], [baseDots, Math.min(75, nB), 75]].forEach(([d, n, from]) => { for (let i = 0; i < n; i++) { const s = spots[from + i], w = 0.05; d.put(i, s[0] + w * Math.sin(time * 1.3 + s[3]), 0.75 + s[1] + w * Math.cos(time * 1.1 + s[3] * 2), s[2] + w * Math.sin(time * 0.9 + s[3] * 3), 1); } d.done(n); });
+    $("ph-out").textContent = num(ph, 1);
+    const f = 10 ** Math.abs(7 - ph), times = f < 1000 ? num(f, f < 10 ? 1 : 0) : num(+f.toPrecision(2), 0), name = [...$("thing").options].find(o => Math.abs(o.value - ph) < 0.05);
+    say("c-title", name ? name.textContent : ph < 6.95 ? "Acid" : ph > 7.05 ? "Base" : "Neutral");
+    rows($("c-data"), [["pH", num(ph, 1)], ["H₃O⁺", `10<sup>−${num(ph, 1)}</sup> mol per litre`], ["OH⁻", `10<sup>−${num(14 - ph, 1)}</sup> mol per litre`], ["Compared with water", Math.abs(ph - 7) < 0.05 ? "the same" : `${times} times ${ph < 7 ? "more acidic" : "more basic"}`]]);
+    say("c-note", ph < 6.95 ? "Red dots: H₃O⁺, water with an extra proton. They make it sour." : ph > 7.05 ? "Blue dots: OH⁻, water that has lost a proton. They make it slippery." : "As many red dots as blue ones. That is what neutral means.");
+  }
+  function showLab() {
+    const x = +$("drops").value, kind = +$("acid").value, dye = +$("dye").value, ph = pHat(kind, x), c = tone(dye, ph);
+    inFlask.color.copy(c).convertSRGBToLinear(); inFlask.opacity = Math.max(0.35, strong(c)); fillTo(0.42 + x * 0.0105); column.scale.y = 2.45 - x * 0.05;
+    $("drops-out").textContent = `${num(x, 1)} ml`;
+    say("c-title", Math.abs(x - 25) < 0.06 ? "Exactly neutralised" : x < 25 ? "Acid is left" : "Too much base");
+    rows($("c-data"), [["pH", num(ph, 2)], ["Acid used up", `${num(Math.min(100, x * 4), 0)}%`], ["Base added", `${num(x, 1)} ml`]]);
+    say("c-note", x === 0 ? "25 ml of acid. Now add base." : Math.abs(x - 25) < 0.06 ? kind ? "All the acid is gone. The liquid is slightly basic, because the rest of the acid takes protons from water." : "All the acid is gone. Only salt and water are left: pH 7." : x < 25 ? kind && x > 5 && x < 20 ? "The flat part: a buffer. More base hardly changes the pH." : "The acid still takes up every drop of base." : "Now every drop makes the liquid more basic.");
+    const W = 560, H = 260, X = q => 34 + q / 40 * (W - 44), Y = p => H - 26 - p / 14 * (H - 40); pen.clearRect(0, 0, W, H); pen.strokeStyle = "#3a4757"; pen.lineWidth = 2; pen.strokeRect(34, 14, W - 44, H - 40); pen.setLineDash([6, 6]); pen.beginPath(); pen.moveTo(34, Y(7)); pen.lineTo(W - 10, Y(7)); pen.stroke(); pen.setLineDash([]);
+    pen.lineWidth = 5; let last = null; for (let q = 0; q <= 40; q += 0.25) { const p = pHat(kind, q); if (last) { pen.strokeStyle = `#${tone(dye, p).getHexString()}`; pen.globalAlpha = q <= x ? 1 : 0.35; pen.beginPath(); pen.moveTo(X(last[0]), Y(last[1])); pen.lineTo(X(q), Y(p)); pen.stroke(); } last = [q, p]; } pen.globalAlpha = 1; pen.fillStyle = "#fff"; pen.beginPath(); pen.arc(X(x), Y(ph), 8, 0, 7); pen.fill(); pen.fillStyle = "#93a1b3"; pen.font = "20px system-ui, sans-serif"; pen.fillText("pH", 2, 30); pen.fillText("7", 14, Y(7) + 7); pen.fillText("base added", W - 118, H - 4);
+  }
+  const show = () => mode ? showLab() : showScale();
+  tabs("mode", i => { mode = i; scale.visible = !i; lab.visible = !!i; $("graph").hidden = !i; show(); if (!stage.classList.contains("telling")) { if (i && $("dye").value === "0") $("dye").value = "2"; show(); fly(i ? [0.6, 0.6, 7.6] : [0, 2.2, 9.4], 1.2); } });
+  on("ph", () => { const o = [...$("thing").options].find(q => Math.abs(q.value - $("ph").value) < 0.05); if (o) $("thing").value = o.value; show(); }); on("thing", () => { $("ph").value = $("thing").value; show(); }); on("acid dye", show);
+  on("drops", () => { fall = 1; show(); });
+  glide = Workshop.glide(v); show();
+  v.run(dt => { glide.step(dt); if (!v.calm) time += dt; if (!mode) showScale(); else { fall = Math.max(0, fall - dt * 0.4); const q = time * 2.4 % 1; falling.visible = fall > 0 && !v.calm; falling.position.set(0, 0.5 - 1.6 * q * q, 0); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Electric Motor in 3D: How Current Turns a Coil, and Back | Science</title>
+<meta name="description" content="Send current through a coil between two magnets and it starts to turn. Turn it by hand and it makes electricity. One machine, two directions.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/electric-motor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Electric Motor in 3D: How Current Turns a Coil, and Back | Science">
+<meta property="og:description" content="Send current through a coil between two magnets and it starts to turn. Turn it by hand and it makes electricity. One machine, two directions.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/electric-motor/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/electric-motor.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A copper coil that turns between a red and a blue magnet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Electric Motor in 3D: How Current Turns a Coil, and Back | Science">
+<meta name="twitter:description" content="Send current through a coil between two magnets and it starts to turn. Turn it by hand and it makes electricity. One machine, two directions.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/electric-motor.jpg">
+<meta name="twitter:image:alt" content="A copper coil that turns between a red and a blue magnet.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/electric-motor/#module","name":"Electric Motor in 3D: How Current Turns a Coil, and Back","description":"Send current through a coil between two magnets and it starts to turn. Turn it by hand and it makes electricity. One machine, two directions.","url":"https://ruhrbin.site/Science/Physics/electric-motor/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/electric-motor.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Electric Motor","item":"https://ruhrbin.site/Science/Physics/electric-motor/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a coil that turns between two magnets">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Electric Motor</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Use it as" id="mode"><button type="button" aria-pressed="true">Motor</button><button type="button" aria-pressed="false">Generator</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="volt">Battery: <output id="volt-out"></output></label>
+      <input id="volt" type="range" min="-12" max="12" step="0.5" value="6">
+      <label for="load">Load on the shaft: <output id="load-out"></output></label>
+      <input id="load" type="range" min="0" max="100" step="5" value="10">
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="hand">Turned by hand: <output id="hand-out"></output></label>
+      <input id="hand" type="range" min="0" max="5" step="0.1" value="1.5">
+    </div>
+    <label for="field">Strength of the magnets: <output id="field-out"></output></label>
+    <input id="field" type="range" min="0.05" max="0.6" step="0.05" value="0.3">
+    <label for="turns">Turns of wire: <output id="turns-out"></output></label>
+    <input id="turns" type="range" min="10" max="200" step="10" value="100">
+    <label class="check"><input type="checkbox" id="split" checked> Switch that flips the current</label>
+    <label class="check"><input type="checkbox" id="slow" checked> Slow motion</label>
+    <label class="check"><input type="checkbox" id="lines" checked> Show the magnetic field</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Graph over the last turns"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A coil of copper wire sits between two magnets. When a current flows through the wire, the magnets push on it: up on one side, down on the other. So the coil turns. This is the heart of every electric motor, from a toothbrush to a train.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The pink arrows</strong> are the forces on the two long sides. They are always opposite.</li>
+    <li><strong>Switch off the flipping switch:</strong> the coil does not turn on. It rocks to and fro and stops upright.</li>
+    <li><strong>As a generator,</strong> the same machine makes a voltage that swings up and down.</li>
+  </ul></div>
+  <h2>The push on a wire</h2>
+  <p>A magnetic field pushes on moving electric charges, at right angles to both the field and the direction in which they move. For a wire of length <em>L</em> with current <em>I</em> in a field <em>B</em>:</p>
+  <p class="formula"><em>F</em> = <em>B I L</em></p>
+  <p>In the two long sides of the coil the current flows in opposite directions, so one side is pushed up and the other down.</p>
+  <h2>The clever switch</h2>
+  <p>After half a turn, the side that was pushed up is on the other side of the axle. If nothing changed, the forces would now push the coil back. So a motor needs a trick. A split ring, the <strong>commutator</strong>, turns with the coil and flips the direction of the current every half turn, at just the right moment. Now the push always helps. Modern motors often do the same with electronics instead of sliding contacts.</p>
+  <h2>And back again</h2>
+  <p>Turn the coil by hand and the magnets push the charges along the wire. A voltage appears. Michael Faraday discovered this in 1831. It is how almost all power stations work: wind, water or steam turns coils and magnets.</p>
+  <p class="formula">voltage = <em>N B A</em> &omega; sin(<em>angle</em>)</p>
+  <p>A running motor is always a generator too. The voltage it makes works against the battery. That is why a free motor draws little current, and why it draws a lot when you hold it still.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The field between the magnets is the same everywhere. Real motors have curved magnets, an iron core and many coils, so the push hardly changes during a turn.</li>
+    <li>The coil measures 8 cm by 6 cm and its circuit has a resistance of 6 ohms. The slow effect of the coil on its own current (inductance) is left out.</li>
+    <li>Only some of the turns of wire are drawn.</li>
+    <li>In slow motion, the picture runs at one tenth of the real speed.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>M. Faraday, &ldquo;Experimental Researches in Electricity&rdquo;, <em>Philosophical Transactions</em> (1832).</li>
+    <li>D. Halliday, R. Resnick and J. Walker, <em>Fundamentals of Physics</em>, chapters 28 and 30.</li>
+    <li>A. Hughes and B. Drury, <em>Electric Motors and Drives</em>, 5th ed. (2019).</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, still = () => {};
+  Learn.story([
+    { title: "A coil and two magnets", text: "Red is a north pole, blue a south pole. The thin lines show the magnetic field between them. In the middle: a coil of copper wire. No current yet, so nothing happens.", tab: ["mode", 0], set: { volt: 0, load: 10, field: 0.3, turns: 100, split: 1, slow: 1, lines: 1 }, run: () => { fly([3.4, 2.4, 6.2], 3); still(); } },
+    { title: "Switch on", text: "Current flows. The field pushes one side of the coil up and the other side down. The coil begins to turn.", set: { volt: 6 } },
+    { title: "The clever ring", text: "Look at the front. Two half rings turn with the coil. Every half turn they swap the contacts, and the current flips. So the push always goes the same way around.", run: () => fly([0.9, 0.8, 5.0], 3) },
+    { title: "Without the ring", text: "Take the switch away. After half a turn the push goes the wrong way. The coil rocks to and fro and gets stuck.", set: { split: 0 }, run: () => { fly([3.4, 2.4, 6.2], 3); still(); } },
+    { title: "Now turn it by hand", text: "No battery. You turn the shaft, and the same machine makes electricity. The voltage rises and falls with every turn. This is alternating current, as in your wall socket.", tab: ["mode", 1], set: { hand: 1.5, split: 0 } },
+    { title: "Your turn", text: "Back to the motor. Give it a heavy load and watch the current rise. Then turn the battery around.", tab: ["mode", 0], set: { split: 1, volt: 12, load: 60 } },
+  ]);
+  Learn.intro({ title: "Electricity that turns", line: "Copper, two magnets and a battery. That is all you need to set the world in motion, and to light it." });
+  Learn.quiz([
+    { q: "What does the split ring do?", a: ["It makes the magnets stronger", "It flips the current every half turn", "It keeps the coil cool"], right: 1, why: "Without it, the push would change direction after half a turn and the coil would stop." },
+    { q: "You hold a running motor still with your hand. The current…", a: ["rises", "falls", "stays the same"], right: 0, why: "A turning motor makes a voltage against the battery. When it stands still, this is gone, and more current flows." },
+    { q: "You turn a generator twice as fast. Its voltage becomes…", a: ["half as large", "twice as large", "no different"], right: 1, why: "The voltage grows with the speed at which the wires cut through the field." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, lamp, solid, table, arrow, bag, tube } = Workshop;
+  const v = SceneKit.view(stage, { camera: [3.4, 2.4, 6.2], target: [0, 0, 0.2], fov: 42, tall: 62, min: 2.5, max: 14, lift: true, inner: 0x222a38, outer: 0x05060a, radius: 3.2, shadows: true, contact: 0.3, key: 1.25, rim: 0.9 });
+  const { scene } = v, copper = metal(0xe08a52, 0.22), steel = metal(0xc8d0da, 0.2), brass = metal(0xe0b050, 0.2), black = gloss(0x23272f);
+  fly = (p, s) => v.fly(p, [0, 0, 0.2], s);
+  scene.add(table(3.3, -1.62));
+  // Magnets left (N, red) and right (S, blue): the field points from left to right
+  const block = (m, x, text) => { const o = solid(new THREE.BoxGeometry(0.8, 2.1, 2.2), m, [x, 0, 0]); scene.add(o); const l = Workshop.words(text, 0.6); l.position.set(x, 1.4, 0); scene.add(l); };
+  block(gloss(0xd8412f), -2.0, "N"); block(gloss(0x2f66d8), 2.0, "S");
+  scene.add(solid(new THREE.BoxGeometry(4.8, 0.22, 2.2), metal(0x4b5563, 0.45), [0, -1.45, 0]));
+  const lines = bag(scene); for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { const a = arrow(new THREE.MeshBasicMaterial({ color: 0x9ad0ff, transparent: true, opacity: 0.35, depthWrite: false }), 0.008); a.set(V(-1.55, -0.84 + 0.42 * i, -0.8 + 0.8 * j), V(1.55, -0.84 + 0.42 * i, -0.8 + 0.8 * j)); lines.add(a); }
+  // The coil turns around the z axis
+  const rotor = new THREE.Group(); scene.add(rotor);
+  const HX = 0.95, HZ = 1.0, coil = bag(rotor), axle = solid(new THREE.CylinderGeometry(0.05, 0.05, 4.4, 24).rotateX(Math.PI / 2), steel, [0, 0, 0.25]); rotor.add(axle);
+  let wound = 0;
+  function wind() { const n = Math.max(2, Math.round($("turns").value / 20)); if (n === wound) return; wound = n; coil.empty(); for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 0.052, a = HX - 0.012 * (i % 2), b = HZ - 0.012 * (i % 2), c = 0.12; const pts = [[-a, -b + c], [-a, b - c], [-a + c, b], [a - c, b], [a, b - c], [a, -b + c], [a - c, -b], [-a + c, -b]].map(([x, z]) => V(x, o, z)); coil.add(tube(pts, 0.024, copper, true, 160)); } }
+  const halves = [0, 1].map(k => { const m = solid(new THREE.CylinderGeometry(0.2, 0.2, 0.42, 48, 1, false, k * Math.PI + 0.12, Math.PI - 0.24).rotateX(Math.PI / 2), brass, [0, 0, 1.62]); rotor.add(m); rotor.add(SceneKit.rod(V(k ? -0.16 : 0.16, 0, 1.45), V(k ? -HX * 0.5 : HX * 0.5, 0, 1.0), 0.026, copper)); return m; });
+  const rings = [1.5, 1.74].map(z => { const m = solid(new THREE.CylinderGeometry(0.2, 0.2, 0.14, 48).rotateX(Math.PI / 2), brass, [0, 0, z]); rotor.add(m); return m; });
+  const flag = solid(new THREE.BoxGeometry(0.5, 0.1, 0.1), gloss(0xf2b632), [0.22, 0, 2.3]); rotor.add(flag, solid(new THREE.CylinderGeometry(0.16, 0.16, 0.12, 32).rotateX(Math.PI / 2), black, [0, 0, 2.3]));
+  const brush = [-1, 1].map(s => { const g = new THREE.Group(); g.add(solid(new THREE.BoxGeometry(0.16, 0.2, 0.2), black, [s * 0.29, 0, 1.62]), SceneKit.rod(V(s * 0.36, 0, 1.62), V(s * 0.85, -1.3, 1.62), 0.028, s > 0 ? gloss(0xd8412f) : gloss(0x2a3140))); scene.add(g); return g; });
+  [-1.3, 2.05].forEach(z => scene.add(solid(new THREE.BoxGeometry(0.12, 1.5, 0.1), metal(0x7b8696, 0.4), [0, -0.78, z])));
+  const push = [0, 1].map(() => arrow(lamp(0xff7fc0), 0.045)), flow = [0, 1].map(() => arrow(lamp(0xffd34f), 0.03)); scene.add(...push); rotor.add(...flow);
+
+  const A = 0.08 * 0.06, OHM = 6, J = 6e-5, pen = $("graph").getContext("2d"), past = [];
+  let mode = 0, th = 0.5, w = 0, I = 0, emf = 0, torque = 0, clock = 0;
+  const k = () => $("turns").value * $("field").value * A;
+  // th: angle of the coil plane against the field. The push on the sides is always up or down, so the torque goes with cos(th).
+  function step(h) {
+    const c = Math.cos(th), s = $("split").checked ? (c >= 0 ? 1 : -1) : 1;
+    if (mode) { w += (2 * Math.PI * $("hand").value - w) * Math.min(1, h * 6); emf = k() * w * c * s; I = 0; torque = 0; }
+    else {
+      emf = k() * w * c; I = (+$("volt").value * s - emf) / OHM; torque = k() * I * c;
+      const drag = 2e-5 * w + (0.0002 + $("load").value * 2.5e-4) * Math.tanh(w * 2);
+      w += h * (torque - drag) / J;
+    }
+    th += h * w; clock += h;
+  }
+  function show() {
+    rotor.rotation.z = th; wind(); lines.visible = $("lines").checked;
+    halves.forEach(m => { m.visible = $("split").checked; }); rings.forEach(m => { m.visible = !$("split").checked; });
+    const c = Math.cos(th), s = Math.sin(th), F = $("turns").value * $("field").value * I * 0.08, f = Math.max(-1, Math.min(1, F / 1.6)) * 1.1;
+    push.forEach((a, i) => { const q = i ? -1 : 1, x = q * HX * c, y = q * HX * s; if (Math.abs(f) > 0.02 && !mode) { a.visible = true; a.set(V(x, y, 0), V(x, y + q * f, 0)); } else a.visible = false; });
+    flow.forEach((a, i) => { const q = (i ? -1 : 1) * Math.sign(I || 0); if (Math.abs(I) > 0.03 && !mode) { a.visible = true; a.set(V((i ? -1 : 1) * HX, 0.2, 0.45 * q), V((i ? -1 : 1) * HX, 0.2, -0.45 * q)); } else a.visible = false; });
+    $("volt-out").textContent = `${num(+$("volt").value, 1)} V`; $("load-out").textContent = $("load").value === "0" ? "none" : `${$("load").value}%`; $("hand-out").textContent = `${num(+$("hand").value, 1)} turns per second`; $("field-out").textContent = `${num(+$("field").value, 2)} tesla`; $("turns-out").textContent = $("turns").value;
+    const rpm = Math.abs(w) * 60 / (2 * Math.PI);
+    if (mode) {
+      say("c-title", $("split").checked ? "Generator: pulses in one direction" : "Generator: alternating voltage");
+      rows($("c-data"), [["Speed", `${num(rpm, 0)} per minute`], ["Voltage now", `${num(emf, 2)} V`], ["Highest voltage", `${num(k() * Math.abs(w), 2)} V`]]);
+      say("c-note", $("split").checked ? "The split ring turns every second swing around, so the voltage never changes its sign." : "Two full rings pass the voltage on as it is: up, down, up, down.");
+    } else {
+      say("c-title", rpm < 6 ? "Motor: standing still" : "Motor: turning");
+      rows($("c-data"), [["Speed", `${num(rpm, 0)} per minute`], ["Current", `${num(Math.abs(I), 2)} A`], ["Force on each side", `${num(Math.abs(F), 2)} N`], ["Voltage against the battery", `${num(Math.abs(emf), 2)} V`]]);
+      say("c-note", !$("split").checked ? "Without the switch, the push turns around after half a turn. The coil gets stuck." : +$("volt").value === 0 ? "No battery, no current, no push." : "The graph shows the current. It drops where the coil makes its own voltage.");
+    }
+  }
+  function plot() {
+    const W = 560, H = 190; pen.clearRect(0, 0, W, H); pen.strokeStyle = "#3a4757"; pen.lineWidth = 2; pen.beginPath(); pen.moveTo(0, H / 2); pen.lineTo(W, H / 2); pen.stroke();
+    const top = Math.max(0.2, ...past.map(Math.abs)); pen.strokeStyle = mode ? "#7fd6ff" : "#ffd34f"; pen.lineWidth = 4; pen.beginPath(); past.forEach((y, i) => { const x = W * i / 240, q = H / 2 - y / top * H * 0.42; if (i) pen.lineTo(x, q); else pen.moveTo(x, q); }); pen.stroke();
+    pen.fillStyle = "#93a1b3"; pen.font = "22px system-ui, sans-serif"; pen.fillText(mode ? "voltage" : "current in the coil", 8, 24);
+  }
+  still = () => { w = 0; th = 0.5; past.length = 0; };
+  tabs("mode", i => { mode = i; past.length = 0; show(); });
+  on("volt load hand field turns split slow lines", () => { if (v.calm) { for (let i = 0; i < 4000; i++) step(0.0005); } show(); });
+  if (v.calm) for (let i = 0; i < 6000; i++) { step(0.0005); if (i % 20 === 0 && i > 1200) past.push(mode ? emf : I); }
+  show(); plot();
+  v.run(dt => {
+    if (v.calm) return;
+    const T = dt * ($("slow").checked && !mode ? 0.1 : 1), n = Math.max(1, Math.ceil(T / 0.0004)); for (let i = 0; i < n; i++) step(T / n);
+    if (!mode && $("slow").checked && Math.abs(w) < 8) for (let i = 0; i < n * 3; i++) step(T / n); // do not make the reader wait for the start
+    past.push(mode ? emf : I); if (past.length > 240) past.shift(); show(); plot();
+  });
+})();
+</script>
+</body>
+</html>

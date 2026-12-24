@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Golden Angle in 3D: Fibonacci Spirals in Sunflowers &amp; Pine Cones | Science</title>
+<meta name="description" content="Grow a sunflower seed by seed. Change the angle by a tenth of a degree and the pattern falls apart. Count its spirals and meet the Fibonacci numbers.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/golden-spiral/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Golden Angle in 3D: Fibonacci Spirals in Sunflowers &amp; Pine Cones | Science">
+<meta property="og:description" content="Grow a sunflower seed by seed. Change the angle by a tenth of a degree and the pattern falls apart. Count its spirals and meet the Fibonacci numbers.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/golden-spiral/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/golden-spiral.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sunflower head whose seeds form two sets of spirals.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Golden Angle in 3D: Fibonacci Spirals in Sunflowers &amp; Pine Cones | Science">
+<meta name="twitter:description" content="Grow a sunflower seed by seed. Change the angle by a tenth of a degree and the pattern falls apart. Count its spirals and meet the Fibonacci numbers.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/golden-spiral.jpg">
+<meta name="twitter:image:alt" content="A sunflower head whose seeds form two sets of spirals.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/golden-spiral/#module","name":"Golden Angle in 3D: Fibonacci Spirals in Sunflowers & Pine Cones","description":"Grow a sunflower seed by seed. Change the angle by a tenth of a degree and the pattern falls apart. Count its spirals and meet the Fibonacci numbers.","url":"https://ruhrbin.site/Science/Math/golden-spiral/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/golden-spiral.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"The Golden Angle","item":"https://ruhrbin.site/Science/Math/golden-spiral/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a flower head made of seeds">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>The Golden Angle</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="plant">Plant</label>
+    <select id="plant"><option value="0">Sunflower</option><option value="1">Pine cone</option><option value="2">Succulent (leaves)</option></select>
+    <label for="angle">Turn between two seeds: <output id="angle-out"></output></label>
+    <input id="angle" type="range" min="90" max="180" step="0.1" value="137.5">
+    <label for="fine">Fine tuning: <output id="fine-out"></output></label>
+    <input id="fine" type="range" min="-1" max="1" step="0.001" value="0.008">
+    <label for="count">Seeds: <output id="count-out"></output></label>
+    <input id="count" type="range" min="1" max="1200" step="1" value="700">
+    <label for="arms">Colour the spirals in groups of</label>
+    <select id="arms"><option value="0">no groups, by age</option><option value="5">5</option><option value="8">8</option><option value="13">13</option><option value="21" selected>21</option><option value="34">34</option><option value="55">55</option></select>
+    <div class="row"><button type="button" id="gold">Golden angle</button><button type="button" id="grow">Grow</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A sunflower does not plan its pattern. In the middle of the flower new seeds appear one by one, and each pushes the older ones outwards. Between one seed and the next, the plant turns by always the same angle. That is the whole rule. If the angle is right, all the space is filled, and beautiful spirals appear that nobody has drawn.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Move the angle by a tenth of a degree.</strong> The even pattern breaks up into a few arms with gaps between them.</li>
+    <li><strong>Try 90, 120 or 144 degrees:</strong> the seeds line up in 4, 3 or 5 straight rows, and most of the space is wasted.</li>
+    <li><strong>Colour the spirals:</strong> groups of 21, 34 and 55 give clean spirals. These are Fibonacci numbers.</li>
+  </ul></div>
+  <h2>The most irrational angle</h2>
+  <p>A quarter turn is a bad choice: after four seeds you are back where you started. Any simple fraction of a turn has this problem. What the plant needs is an angle that <em>no</em> simple fraction describes well. The number that is hardest to describe by fractions is the <strong>golden ratio</strong>:</p>
+  <p class="formula">&phi; = (1 + &radic;5) / 2 = 1.618&hellip; &emsp; golden angle = 360&deg; &middot; (1 &minus; 1/&phi;) = 137.508&deg;</p>
+  <h2>Fibonacci's rabbits</h2>
+  <p>Start with 1 and 1, and always add the last two numbers: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. The Italian Leonardo of Pisa, called Fibonacci, wrote about this sequence in 1202 in a puzzle about rabbits. Indian scholars knew it centuries earlier. Divide each number by the one before it, and you come closer and closer to the golden ratio. That is why these numbers are hidden in the golden angle: after 21, 34 or 55 seeds, the plant is almost, but never quite, back at the same direction. Seeds that are 34 steps apart are close neighbours, and your eye connects them to a spiral.</p>
+  <h2>Do plants know mathematics?</h2>
+  <p>No. New seeds simply grow where there is most room, pushed away by the growth hormone of the earlier ones. In 1992 Stéphane Douady and Yves Couder showed that magnetic drops of liquid, falling one by one onto a dish, find the golden angle all by themselves.</p>
+  <p>Not everything is golden, though. Many popular claims about the golden ratio in faces, temples and shells do not hold up when somebody measures them.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The seeds are placed by Vogel's formula: the angle grows in equal steps, and the distance from the centre with the square root of the number.</li>
+    <li>Real flowers vary. In a study of 657 sunflowers, about three quarters had Fibonacci numbers. Others had different patterns.</li>
+    <li>The pine cone and the succulent use the same rule on a different shape.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>H. Vogel, &ldquo;A better way to construct the sunflower head&rdquo;, <em>Mathematical Biosciences</em> 44 (1979).</li>
+    <li>S. Douady and Y. Couder, &ldquo;Phyllotaxis as a physical self-organized growth process&rdquo;, <em>Physical Review Letters</em> 68 (1992).</li>
+    <li>J. Swinton, E. Ochu et al., &ldquo;Novel Fibonacci and non-Fibonacci structure in the sunflower&rdquo;, <em>Royal Society Open Science</em> 3 (2016).</li>
+    <li>M. Livio, <em>The Golden Ratio</em> (2002), also for the myths.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {}, grow = () => {};
+  Learn.story([
+    { title: "One seed at a time", text: "The youngest seed is always in the middle. It pushes the others outwards. After each seed, the flower turns a little. Watch it grow.", set: { plant: 0, angle: 137.5, fine: 0.008, count: 700, arms: 0 }, run: () => { glide(); grow(); fly([0.4, 6.4, 3.4], 3); } },
+    { title: "A bad angle", text: "What if it turned by exactly a quarter each time? Then all seeds would sit in four straight rows. Most of the space would be wasted.", set: { angle: 90, fine: 0, count: 700 }, run: () => glide() },
+    { title: "Searching", text: "Now change the angle slowly. Arms appear, bend and dissolve. Each simple fraction of a turn makes its own star.", run: () => glide("angle", 120, 137.5, 12) },
+    { title: "The golden angle", text: "At 137.5 degrees the gaps close. Every seed has the same amount of room. No other angle fills the space as evenly.", set: { angle: 137.5, fine: 0.008 }, run: () => glide() },
+    { title: "Count the spirals", text: "Look at the colours: 21 spirals wind one way. Now 34 wind the other way. 21, 34, 55: each is the sum of the two before it. These are the Fibonacci numbers.", set: { arms: 21 }, run: () => setTimeout(() => { const s = document.getElementById("arms"); if (stage.classList.contains("telling") && s.value === "21") { s.value = "34"; s.dispatchEvent(new Event("input", { bubbles: true })); } }, 5000) },
+    { title: "Not only flowers", text: "A pine cone follows the same rule. So do pineapples, cactuses and the leaves of many plants. Take one home and count.", set: { plant: 1, arms: 8, count: 260 }, run: () => fly([3.4, 2.4, 5.2], 4) },
+    { title: "Your turn", text: "Use the fine tuning and move away from the golden angle by just a tenth of a degree. How long does the pattern hold?", set: { plant: 0, arms: 0, count: 1000 }, run: () => fly([0.4, 6.4, 3.4], 3) },
+  ]);
+  Learn.intro({ title: "The flower that cannot count", line: "One seed, one turn, one seed, one turn. Out of this simple rule grows one of the most beautiful patterns in nature." });
+  Learn.quiz([
+    { q: "Which number comes next: 5, 8, 13, 21, …?", a: ["29", "34", "42"], right: 1, why: "Each number is the sum of the two before it: 13 + 21 = 34." },
+    { q: "Why is a turn of exactly 120° bad for a sunflower?", a: ["The seeds would line up in three rows", "The flower would turn too fast", "The seeds would be too small"], right: 0, why: "After three seeds it is back at the same direction, so there would be large gaps between the rows." },
+    { q: "How does a sunflower find the golden angle?", a: ["It counts the seeds", "Each new seed grows where there is most room", "The Sun tells it"], right: 1, why: "The pattern appears by itself from this local rule. Even drops of liquid can do it." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, solid, crowd, hue, table } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.4, 6.4, 3.4], target: [0, 0, 0], fov: 42, tall: 60, min: 2, max: 14, lift: true, inner: 0x2c2414, outer: 0x080604, radius: 3.4, shadows: true, contact: 0.18, key: 1.35, rim: 0.7 });
+  const { scene } = v, MAX = 1200, GOLD = 360 * (1 - 2 / (1 + Math.sqrt(5)));
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  // Three shapes for one seed; the narrow end points along +z (outwards)
+  const seedG = new THREE.SphereGeometry(1, 20, 14); { const p = seedG.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i), k = 1 - 0.35 * z; p.setXYZ(i, p.getX(i) * 0.62 * k, p.getY(i) * 0.55 * k, z); } seedG.computeVertexNormals(); }
+  const scaleG = new THREE.SphereGeometry(1, 24, 16); { const p = scaleG.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setXYZ(i, x * (0.95 - 0.35 * Math.max(0, -z)), y * 0.3 + 0.28 * z * z * (z > 0 ? 1 : 0.2), z * 1.1); } scaleG.computeVertexNormals(); }
+  const leafG = new THREE.SphereGeometry(1, 26, 18); { const p = leafG.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), w = Math.pow(Math.max(0, (1 - z) / 2), 0.35) * 1.1; p.setXYZ(i, x * 0.62 * w, y * 0.2 + 0.35 * z * z * (z > 0 ? 1 : 0), z * 1.35 + 0.4); } leafG.computeVertexNormals(); }
+  const M = [gloss(0xffffff, { roughness: 0.45, clearcoat: 0.5 }), gloss(0xffffff, { roughness: 0.7, clearcoat: 0.1 }), gloss(0xffffff, { roughness: 0.42, clearcoat: 0.6 })], sets = [seedG, scaleG, leafG].map((g, i) => { const c = crowd(g, M[i], MAX); scene.add(c); return c; });
+  scene.add(table(3.7, -1.9, 0x2c261c));
+  // Petals and leaves around the sunflower
+  const petals = new THREE.Group(); scene.add(petals); { const g = new THREE.SphereGeometry(1, 28, 18), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), w = Math.pow(Math.max(0, 1 - ((z + 0.15) / 1.15) ** 2), 0.6); p.setXYZ(i, x * 0.23 * (0.5 + w), y * 0.02 + 0.09 * Math.abs(x) - 0.13 * z * z, z * 0.72); } g.computeVertexNormals(); const m = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xffb614), roughness: 0.5, side: THREE.DoubleSide, clearcoat: 0.2 }), n = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x4c8a34), roughness: 0.6, side: THREE.DoubleSide }); [[34, 2.62, -0.05, m, 1, 0.12], [21, 2.5, -0.16, m, 1.12, 0.02], [21, 2.2, -0.3, n, 0.95, -0.1]].forEach(([k, r, y, mat, s, up]) => { for (let i = 0; i < k; i++) { const a = i / k * 6.2832 + y * 7, o = solid(g, mat, [Math.cos(a) * r, y, Math.sin(a) * r]); o.scale.setScalar(s); o.rotation.set(0, -a + Math.PI / 2, 0); o.rotateX(-up); petals.add(o); } }); petals.add(solid(new THREE.CylinderGeometry(2.1, 1.7, 0.3, 72), n, [0, -0.32, 0])); }
+  const core = solid(new THREE.SphereGeometry(1, 40, 28), gloss(0x4a2c18, { roughness: 0.9, clearcoat: 0 })); core.scale.set(1.12, 1.62, 1.12); scene.add(core);
+  const X = V(), Y = V(), Z = V(), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), S = V(); let growing = 0;
+  const gcd = a => { let best = null; for (let k = 1; k <= 34; k++) { const e = Math.abs(((a * k / 360) % 1 + 1.5) % 1 - 0.5); if (e < 0.0012) { best = k; break; } } return best; };
+  function draw() {
+    const kind = +$("plant").value, ang = +$("angle").value + +$("fine").value, n = +$("count").value, arms = +$("arms").value, set = sets[kind], RAD = Math.PI / 180, R = 2.25; sets.forEach((s, i) => { s.visible = i === kind; }); petals.visible = kind === 0; core.visible = kind === 1; core.position.y = -0.05; petals.scale.setScalar(Math.min(1, 0.35 + 0.65 * Math.sqrt(n / 500)));
+    const c = kind === 0 ? R / Math.sqrt(Math.max(n, 500)) : 0;
+    for (let i = 0; i < n; i++) { // i = 0 is the youngest; it sits in the middle or at the top
+      const a = -(n - 1 - i) * ang * RAD, col = arms ? hue((((n - 1 - i) % arms) + arms) % arms / arms, 0.62, 0.55) : null; let x, y, z, s;
+      if (kind === 0) { const r = c * Math.sqrt(i + 0.5), f = r / R; x = r * Math.cos(a); z = r * Math.sin(a); y = 0.3 * (1 - f * f) + 0.06; s = c * (0.62 + 0.42 * f); Z.set(Math.cos(a), 0.25 - 0.55 * f, Math.sin(a)).normalize(); Y.set(0, 1, 0); if (!col) set.tint(i, T.setHSL(0.09 + 0.05 * (1 - f), 0.5, 0.1 + 0.42 * Math.pow(1 - f, 1.4)).convertSRGBToLinear()); }
+      else if (kind === 1) { const f = Math.sqrt((i + 0.5) / Math.max(n, 160)), r = 1.3 * Math.sin(Math.min(1, f) * 2.35); x = r * Math.cos(a); z = r * Math.sin(a); y = 1.75 - 3.35 * f; s = 0.13 + 0.19 * Math.sin(Math.min(1, f) * 2.5); Z.set(Math.cos(a), 0.55 - 0.5 * f, Math.sin(a)).normalize(); Y.set(0, 1, 0); if (!col) set.tint(i, T.setHSL(0.065 + 0.02 * f, 0.45, 0.2 + 0.04 * Math.sin(i * 2.1)).convertSRGBToLinear()); }
+      else { const N = Math.min(n, 160); if (i >= N) { set.put(i, 0, -9, 0, 0.0001); continue; } const f = Math.sqrt((i + 0.5) / N), r = 0.12 + 1.35 * f * Math.min(1, Math.sqrt(N / 60)), up = 1.35 - 1.25 * f; x = r * Math.cos(a) * 0.8; z = r * Math.sin(a) * 0.8; y = 0.35 - 0.55 * f; s = 0.12 + 0.58 * f * Math.min(1, Math.sqrt(N / 60)); Z.set(Math.cos(a) * Math.cos(up), Math.sin(up), Math.sin(a) * Math.cos(up)); Y.set(0, 1, 0); if (Math.abs(Z.y) > 0.98) Y.set(-Math.cos(a), 0, -Math.sin(a)); if (!col) set.tint(i, T.setHSL(0.36 + 0.08 * f, 0.32, 0.5 - 0.12 * f).convertSRGBToLinear()); }
+      X.crossVectors(Y, Z).normalize(); Y.crossVectors(Z, X); q.setFromRotationMatrix(m4.makeBasis(X, Y, Z)); S.setScalar(s); set.put(i, x, y, z, S, q); if (col) set.tint(i, col);
+    }
+    set.done(n);
+    $("angle-out").textContent = `${num(ang, 1)}°`; $("fine-out").textContent = `${num(+$("fine").value, 3)}°`; $("count-out").textContent = n; const off = Math.abs(ang - GOLD), rowsN = gcd(ang);
+    say("c-title", off < 0.012 ? "The golden angle" : rowsN ? `${rowsN} straight rows` : off < 0.6 ? "Close, but not golden" : "Arms and gaps");
+    rows($("c-data"), [["Angle", `${num(ang, 3)}°`], ["Golden angle", "137.508°"], ["Part of a full turn", num(ang / 360, 4)], ["Seeds", kind === 2 ? Math.min(n, 160) : n]]);
+    say("c-note", rowsN ? `After ${rowsN} seeds the plant is back at the same direction. So they line up.` : off < 0.012 ? arms && ![5, 8, 13, 21, 34, 55].includes(arms) ? "" : arms ? `${arms} spirals. ${arms} is a Fibonacci number.` : "Every seed has the same amount of room." : off < 0.6 ? "In the middle it still looks good. Further out, the arms separate." : "Such an angle lies close to a simple fraction of a turn. Seeds crowd in arms and leave gaps.");
+  }
+  const T = new THREE.Color(); grow = () => { if (v.calm) { draw(); return; } growing = +$("count").value; grown = 1; };
+  on("plant angle fine count arms", () => { growing = 0; draw(); }); on("gold", () => { glide(); $("angle").value = 137.5; $("fine").value = 0.008; draw(); }); on("grow", () => grow());
+  let grown = 0; glide = Workshop.glide(v); draw();
+  v.run(dt => { glide.step(dt); if (growing) { grown = Math.min(growing, grown + dt * (20 + grown * 0.55)); $("count").value = Math.floor(grown); draw(); if (grown >= growing) growing = 0; } });
+})();
+</script>
+</body>
+</html>

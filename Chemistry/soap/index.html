@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Soap in 3D: Micelles, Clean Hands and the Colours of a Bubble | Science</title>
+<meta name="description" content="Meet the molecule with two minds: one end loves water, the other hates it. See how it lifts grease off a plate and builds a rainbow-coloured bubble.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/soap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Soap in 3D: Micelles, Clean Hands and the Colours of a Bubble | Science">
+<meta property="og:description" content="Meet the molecule with two minds: one end loves water, the other hates it. See how it lifts grease off a plate and builds a rainbow-coloured bubble.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/soap/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/soap.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A soap bubble with bands of pink, green and gold.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Soap in 3D: Micelles, Clean Hands and the Colours of a Bubble | Science">
+<meta name="twitter:description" content="Meet the molecule with two minds: one end loves water, the other hates it. See how it lifts grease off a plate and builds a rainbow-coloured bubble.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/soap.jpg">
+<meta name="twitter:image:alt" content="A soap bubble with bands of pink, green and gold.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/soap/#module","name":"Soap in 3D: Micelles, Clean Hands and the Colours of a Bubble","description":"Meet the molecule with two minds: one end loves water, the other hates it. See how it lifts grease off a plate and builds a rainbow-coloured bubble.","url":"https://ruhrbin.site/Science/Chemistry/soap/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/soap.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Soap","item":"https://ruhrbin.site/Science/Chemistry/soap/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of soap molecules or of a soap bubble">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Soap</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">In water</button><button type="button" aria-pressed="false">Washing</button><button type="button" aria-pressed="false">Bubble</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="much">Soap in the water: <output id="much-out"></output></label>
+      <input id="much" type="range" min="0" max="240" step="1" value="150">
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="wash">Washing: <output id="wash-out"></output></label>
+      <input id="wash" type="range" min="0" max="100" step="0.5" value="45">
+    </div>
+    <div data-for="2" data-tabs="mode" hidden>
+      <label for="thick">Average thickness of the skin: <output id="thick-out"></output></label>
+      <input id="thick" type="range" min="10" max="1200" step="5" value="520">
+      <label for="drain">Gravity pulls the water down: <output id="drain-out"></output></label>
+      <input id="drain" type="range" min="0" max="100" step="1" value="45">
+      <label class="check"><input type="checkbox" id="age"> Let it get older</label>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Oil and water do not mix, and grease does not come off your hands with water alone. Soap solves this with a trick. Its molecule has two very different ends. The <strong>head</strong> carries a charge and loves water. The <strong>tail</strong> is a chain of carbon and hydrogen, like oil, and water pushes it away.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>A little soap:</strong> the molecules go to the surface and stick their tails into the air.</li>
+    <li><strong>More soap:</strong> the surface is full. Suddenly, small balls form in the water, with all tails hidden inside.</li>
+    <li><strong>The bubble:</strong> its colours change with the thickness of the skin. Just before it bursts, the top turns black.</li>
+  </ul></div>
+  <h2>Micelles</h2>
+  <p>The balls are called <strong>micelles</strong>. A typical one has 60 to 100 molecules and measures only a few millionths of a millimetre. They appear above a certain amount of soap, and not before. Every tail inside a micelle is among its own kind, and every head touches water. Everybody is happy.</p>
+  <h2>How washing works</h2>
+  <p>Grease is what the tails like. They dive into it, while the heads stay in the water. More and more molecules wrap around the edge of the spot, lift it, and close around it. In the end a drop of grease floats in the water inside a coat of soap and can be rinsed away. The coats are all negatively charged, so the drops repel each other and cannot join again.</p>
+  <p>Many viruses, such as the flu virus and the coronavirus, have a greasy skin too. Soap takes it apart. That is why washing your hands works so well.</p>
+  <h2>The colours of a bubble</h2>
+  <p>The skin of a bubble is a thin layer of water between two layers of soap. Light is reflected at its outer and at its inner side. The two reflections add up for some colours and cancel for others, depending on the thickness. This is called <strong>interference</strong>. The water slowly runs down, so the top becomes thinner. When it is much thinner than a wave of light, all colours cancel, and it looks black.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>In the first two scenes, the molecules follow simple rules. The micelles shown are smaller than real ones.</li>
+    <li>The colours of the bubble are calculated from the two reflections for 16 wavelengths, with a refractive index of 1.33. In reality, light bounces inside the skin several times, which changes the colours only slightly.</li>
+    <li>The swirls on the bubble are drawn with a simple pattern, not with a simulation of the flow.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>C. Tanford, <em>The Hydrophobic Effect: Formation of Micelles and Biological Membranes</em>, 2nd ed. (1980).</li>
+    <li>C. V. Boys, <em>Soap Bubbles: Their Colours and the Forces Which Mould Them</em> (1911), free to read and still wonderful.</li>
+    <li>E. Hecht, <em>Optics</em>, 5th ed. (2017), section on thin films.</li>
+    <li>C. Wyman, P.-P. Sloan and P. Shirley, &ldquo;Simple Analytic Approximations to the CIE XYZ Color Matching Functions&rdquo;, <em>Journal of Computer Graphics Techniques</em> 2 (2013).</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A molecule with two minds", text: "Blue head, yellow tail. The head loves water. The tail hates it. The first soap molecules rush to the surface and hold their tails into the air.", tab: ["mode", 0], set: { much: 30 }, run: () => { glide(); fly([0.6, 1.4, 8.2], 3); } },
+    { title: "The surface is full", text: "Add more. There is no room left at the top. So the others help themselves: they gather in balls, tails inside, heads outside. These balls are called micelles.", run: () => glide("much", 30, 200, 9) },
+    { title: "A spot of grease", text: "Here is the bottom of a greasy pan. Water alone runs off it. But the tails of the soap like grease, and they dive in.", tab: ["mode", 1], set: { wash: 0 }, run: () => { fly([1.2, 1.8, 7.4], 3); glide("wash", 0, 40, 7); } },
+    { title: "Wrapped and carried away", text: "The soap creeps around the grease, lifts it, and closes behind it. Now the outside is all heads. The drop can swim in water, and the next rinse takes it along.", run: () => glide("wash", 40, 100, 8) },
+    { title: "The thinnest thing you can see", text: "A bubble. Its skin is a hundred times thinner than a hair: water between two layers of soap. The colours show how thick it is.", tab: ["mode", 2], set: { thick: 700, drain: 30, age: 0 }, run: () => { fly([0.4, 0.4, 6.4], 3); glide(); } },
+    { title: "It gets thinner", text: "The water runs down. Band after band of colour moves over the bubble. At last the top turns black. In the next moment, it will burst.", run: () => { glide("thick", 700, 110, 11); }, set: { drain: 70 } },
+  ]);
+  Learn.intro({ title: "The two-faced molecule", line: "It loves water and it hates water. This is why your hands get clean and why bubbles shine." });
+  Learn.quiz([
+    { q: "In a micelle, the tails of the soap molecules point…", a: ["outwards", "inwards", "in all directions"], right: 1, why: "They avoid the water, so they hide in the middle." },
+    { q: "Why does soap remove grease?", a: ["It dissolves the grease in the air", "Its tails go into the grease and its heads stay in the water", "It heats the water"], right: 1, why: "So the grease gets a coat that water likes, and it can be rinsed away." },
+    { q: "The top of an old bubble looks black. Its skin there is…", a: ["very thick", "dirty", "much thinner than a wave of light"], right: 2, why: "The two reflections then cancel for all colours." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, solid, crowd, clear, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.6, 1.4, 8.2], target: [0, 0, 0], fov: 42, tall: 66, min: 2.6, max: 16, lift: true, inner: 0x173040, outer: 0x04080c, radius: 3.6, shadows: true, contact: 0.2, key: 1.25, rim: 0.9 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  // ---- Soap molecules: a head and a tail of five beads
+  const MAX = 460, heads = crowd(new THREE.SphereGeometry(0.1, 26, 18), gloss(0x3f8cff), MAX), tails = crowd(new THREE.CylinderGeometry(0.036, 0.03, 0.46, 12), gloss(0xffd05a), MAX), molecules = new THREE.Group(); molecules.add(heads, tails); scene.add(molecules);
+  const R = Workshop.random(31), UP = V(0, 1, 0), q = new THREE.Quaternion(), qb = new THREE.Quaternion(), tmp = V();
+  const put = (i, p, dir, s) => { heads.put(i, p.x, p.y, p.z, s || 1); q.setFromUnitVectors(UP, dir); tails.put(i, p.x + dir.x * 0.32, p.y + dir.y * 0.32, p.z + dir.z * 0.32, s || 1, q); }; // dir points from the head to the end of the tail
+  const box = new THREE.Group(); scene.add(box);
+  const water = solid(new THREE.BoxGeometry(5.6, 3.1, 3.2), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x3f9fd8), transparent: true, opacity: 0.16, roughness: 0.05, clearcoat: 1, depthWrite: false }), [0, -0.45, 0]); water.castShadow = false; water.renderOrder = 5; box.add(water);
+  { const l = clear(0xbfe4ff, 0.2); l.opacity = 0.22; const top = solid(new THREE.PlaneGeometry(5.6, 3.2).rotateX(-Math.PI / 2), l, [0, 1.1, 0]); top.renderOrder = 6; box.add(top); }
+  let mode = 0, time = 0, old = 0;
+  // Seats at the surface and in up to six micelles; the rest swims alone
+  const SURF = 60, seats = Array.from({ length: SURF }, (_, i) => V(-2.6 + (i % 10) * 0.575 + (Math.floor(i / 10) % 2) * 0.28, 1.06, -1.35 + Math.floor(i / 10) * 0.54));
+  const MIC = [[-1.7, -0.5, 0.3], [1.5, -0.9, -0.3], [0.0, 0.05, 0.2], [2.0, 0.25, 0.6], [-0.7, -1.4, 0.7], [-2.1, -1.35, -0.6]].map(p => V(...p)), PER = 28;
+  const ball = Array.from({ length: PER }, (_, i) => { const y = 1 - 2 * (i + 0.5) / PER, a = i * 2.399963, s = Math.sqrt(1 - y * y); return V(Math.cos(a) * s, y, Math.sin(a) * s); });
+  const mol = Array.from({ length: 240 }, () => ({ p: V((R() * 2 - 1) * 2.6, -0.5 + (R() * 2 - 1) * 1.3, (R() * 2 - 1) * 1.4), d: V(R() - 0.5, R() - 0.5, R() - 0.5).normalize(), a: R() * 6.283, s: 0 }));
+  const goalP = V(), goalD = V(), turnV = V();
+  function swim(dt) {
+    const n = +$("much").value, spare = Math.max(0, n - SURF), lone = Math.min(spare, 18), inBalls = spare - lone;
+    mol.forEach((m, i) => {
+      if (i >= n) { m.s = Math.max(0, m.s - dt * 3); return; } m.s = Math.min(1, m.s + dt * 2);
+      if (i < SURF) { const k = (i * 37) % SURF; goalP.copy(seats[k]); goalP.y += 0.04 * Math.sin(time * 1.6 + m.a); goalD.set(0.18 * Math.sin(time + m.a), 1, 0.18 * Math.cos(time * 0.8 + m.a)).normalize(); }
+      else if (i < SURF + inBalls) { const k = i - SURF, b = Math.floor(k / PER) % 6, c = MIC[b], cnt = Math.min(PER, inBalls - b * PER), y = 1 - 2 * (k % PER + 0.5) / cnt, a = (k % PER) * 2.399963, s = Math.sqrt(1 - y * y); goalD.set(Math.cos(a) * s, y, Math.sin(a) * s); qb.setFromAxisAngle(turnV.set(0.3, 1, 0.2).normalize(), time * 0.25 + b); goalD.applyQuaternion(qb); goalP.copy(c).add(tmp.set(0.12 * Math.sin(time * 0.5 + b), 0.1 * Math.sin(time * 0.4 + b * 2), 0.1 * Math.cos(time * 0.45 + b))).addScaledVector(goalD, 0.5 + 0.03 * Math.sin(time * 2 + m.a)); goalD.negate(); }
+      else { goalP.set(2.4 * Math.sin(m.a * 7 + time * 0.12), -0.5 + 1.2 * Math.sin(m.a * 5 + time * 0.17), 1.3 * Math.cos(m.a * 3 + time * 0.14)); goalD.set(Math.sin(time * 0.7 + m.a), Math.cos(time * 0.6 + m.a * 2), Math.sin(time * 0.5 + m.a * 3)).normalize(); }
+      const f = Math.min(1, dt * 1.5); m.p.lerp(goalP, f); m.d.lerp(goalD, Math.min(1, dt * 3)).normalize();
+    });
+  }
+  function showWater() {
+    let c = 0; mol.forEach(m => { if (m.s > 0.01) put(c++, m.p, m.d, m.s); }); heads.done(c); tails.done(c); const n = +$("much").value, spare = Math.max(0, n - SURF), balls = Math.ceil(Math.max(0, spare - 18) / PER);
+    $("much-out").textContent = `${n} molecules`; say("c-title", n < 2 ? "Pure water" : n <= SURF ? "Soap at the surface" : balls ? "Micelles" : "The surface is full");
+    rows($("c-data"), [["At the surface", Math.min(n, SURF)], ["Alone in the water", Math.min(spare, 18)], ["In micelles", Math.max(0, spare - 18)], ["Micelles", balls]]);
+    say("c-note", n <= SURF ? "Heads in the water, tails in the air. This also makes the surface easier to stretch." : balls ? "Tails inside, heads outside. New soap now only makes more micelles." : "The next ones have to stay in the water. Soon they will gather.");
+  }
+  // ---- Washing: a drop of grease on a plate
+  const plate = new THREE.Group(); scene.add(plate); plate.visible = false; plate.add(solid(new THREE.CylinderGeometry(3.1, 3.2, 0.24, 96), gloss(0xe7ebf0, { roughness: 0.25 }), [0, -1.72, 0]));
+  const fat = solid(new THREE.SphereGeometry(1, 72, 52), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xe8a52a), roughness: 0.18, clearcoat: 1, transparent: true, opacity: 0.86 })); plate.add(fat);
+  const WN = 190, coat = Array.from({ length: WN }, (_, i) => { const y = 1 - 2 * (i + 0.5) / WN, a = i * 2.399963, s = Math.sqrt(1 - y * y); return { n: V(Math.cos(a) * s, y, Math.sin(a) * s), from: V((R() * 2 - 1) * 3.4, 0.2 + R() * 2.2, (R() * 2 - 1) * 2.4), a: R() * 6.283 }; });
+  function showWash() {
+    const w = $("wash").value / 100, up = ease((w - 0.55) / 0.4), wide = 1.75 - 0.72 * ease((w - 0.2) / 0.5), sy = 0.55 + (1.02 - 0.55) * ease((w - 0.2) / 0.5), cut = 0.42 * (1 - ease((w - 0.3) / 0.35)); // from a flat cap to a ball
+    const cy = -1.6 + sy * (1 - 2 * cut) + up * 1.75 + (up > 0.9 && !v.calm ? 0.06 * Math.sin(time * 1.4) : 0); fat.scale.set(wide, sy, wide); fat.position.set(0.35 * up, cy, 0);
+    const clip = -1.6; let c = 0;
+    coat.forEach((m, i) => {
+      const nx = m.n.x / wide, ny = m.n.y / sy, nz = m.n.z / wide, l = Math.hypot(nx, ny, nz), N = tmp.set(nx / l, ny / l, nz / l).clone(), P = V(0.35 * up + m.n.x * wide, cy + m.n.y * sy, m.n.z * wide), free = P.y > clip + 0.12, turnIn = free ? ease((w * 1.5 - (i % 40) / 50 - (m.n.y < 0 ? 0.35 : 0)) * 2.2) : 0;
+      const start = m.from.clone().add(tmp.set(0.2 * Math.sin(time * 0.5 + m.a), 0.15 * Math.cos(time * 0.6 + m.a), 0.2 * Math.sin(time * 0.4 + m.a * 2))), pos = start.lerp(P.addScaledVector(N, 0.16), turnIn), dir = V(Math.sin(m.a + time * 0.5), Math.cos(m.a * 2 + time * 0.4), Math.sin(m.a * 3)).normalize().lerp(N.negate(), turnIn).normalize();
+      put(c++, pos, dir, 1);
+    });
+    heads.done(c); tails.done(c); $("wash-out").textContent = `${num(w * 100, 0)}%`;
+    say("c-title", w < 0.08 ? "A spot of grease" : w < 0.5 ? "The tails dive in" : w < 0.92 ? "The grease lets go" : "Wrapped up");
+    rows($("c-data"), [["Grease touches the plate", cut > 0.02 && up < 0.05 ? "yes" : "no"], ["Heads", "in the water"], ["Tails", w < 0.08 ? "looking for grease" : "in the grease"]]);
+    say("c-note", w < 0.5 ? "Water cannot hold on to grease. The yellow tails can." : w < 0.92 ? "Soap creeps under the edge and pushes the drop off the plate." : "From outside the drop now looks like water to water. It can be rinsed away.");
+  }
+  // ---- Bubble: colours of a thin film, 16 wavelengths, two reflections
+  const bub = new THREE.Mesh(new THREE.SphereGeometry(1.75, 160, 120), new THREE.ShaderMaterial({
+    transparent: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false, uniforms: { mean: { value: 520 }, drain: { value: 0.45 }, t: { value: 0 } },
+    vertexShader: "varying vec3 n, p, w; void main() { p = normalize(position); vec4 q = modelMatrix * vec4(position, 1.0); w = q.xyz; n = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * q; }",
+    fragmentShader: "varying vec3 n, p, w; uniform float mean, drain, t; float h(vec3 q) { q = fract(q * vec3(0.1031, 0.113, 0.1377)); q += dot(q, q.yzx + 33.3); return fract((q.x + q.y) * q.z); } float f(vec3 q) { vec3 i = floor(q), u = fract(q); u = u * u * (3.0 - 2.0 * u); return mix(mix(mix(h(i), h(i + vec3(1,0,0)), u.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), u.x), u.y), mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), u.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), u.x), u.y), u.z); }" +
+      "float g(float x, float m, float a, float b) { float s = (x - m) * (x < m ? a : b); return exp(-0.5 * s * s); } vec3 xyz(float l) { return vec3(1.056 * g(l, 599.8, 0.0264, 0.0323) + 0.362 * g(l, 442.0, 0.0624, 0.0374) - 0.065 * g(l, 501.1, 0.0490, 0.0382), 0.821 * g(l, 568.8, 0.0213, 0.0247) + 0.286 * g(l, 530.9, 0.0613, 0.0322), 1.217 * g(l, 437.0, 0.0845, 0.0278) + 0.681 * g(l, 459.0, 0.0385, 0.0725)); }" +
+      "void main() { vec3 V = normalize(cameraPosition - w), N = normalize(n); float c = abs(dot(N, V)), inside = sqrt(1.0 - (1.0 - c * c) / (1.33 * 1.33)); vec3 q = p * 1.7 + vec3(0.0, -t * 0.05, t * 0.03); float swirl = f(q + 2.2 * vec3(f(q * 1.3 + t * 0.06), f(q * 1.3 + 7.0), f(q * 1.3 + 13.0))) - 0.5; float d = max(4.0, mean * (1.0 - drain * p.y + swirl * 0.42 * (0.35 + 0.65 * drain)));" +
+      "vec3 sum = vec3(0.0); float white = 0.0; for (int i = 0; i < 16; i++) { float l = 390.0 + 20.0 * float(i); float s = sin(6.2831853 * 1.33 * d * inside / l); vec3 m = xyz(l); sum += m * s * s; white += m.y; } sum /= white; vec3 rgb = vec3(3.2406 * sum.x - 1.5372 * sum.y - 0.4986 * sum.z, -0.9689 * sum.x + 1.8758 * sum.y + 0.0415 * sum.z, 0.0557 * sum.x - 0.2040 * sum.y + 1.0570 * sum.z);" +
+      "float edge = 0.04 + 0.96 * pow(1.0 - c, 3.2); vec3 L1 = normalize(vec3(-0.5, 0.75, 0.6)), Rf = reflect(-V, N); float lamp = smoothstep(0.93, 0.975, dot(Rf, L1)) * 1.2 + smoothstep(0.97, 0.992, dot(Rf, normalize(vec3(0.8, 0.1, 0.4)))) * 0.8, bright = 0.34 + 1.35 * edge + lamp; vec3 col = max(rgb, 0.0) * bright; float a = clamp(max(col.r, max(col.g, col.b)) * 1.15, 0.0, 0.96); gl_FragColor = vec4(col / max(a, 0.02), a);\n#include <encodings_fragment>\n}"
+  })); bub.visible = false; bub.renderOrder = 6; scene.add(bub);
+  function showBubble() {
+    const d = +$("thick").value, k = $("drain").value / 100, u = bub.material.uniforms; u.mean.value = d; u.drain.value = k * 0.95; u.t.value = time;
+    const top = Math.max(4, d * (1 - 0.95 * k)), low = d * (1 + 0.95 * k); $("thick-out").textContent = `${num(d, 0)} nm`; $("drain-out").textContent = k < 0.2 ? "hardly" : k < 0.6 ? "slowly" : "strongly";
+    say("c-title", top < 30 ? "Black at the top: about to burst" : d < 250 ? "A thin, old bubble" : "A soap bubble");
+    rows($("c-data"), [["At the top", `about ${num(top, 0)} nm`], ["At the bottom", `about ${num(low, 0)} nm`], ["A hair", "about 70,000 nm"], ["A wave of green light", "530 nm"]]);
+    say("c-note", top < 30 ? "The skin is so thin that the two reflections cancel for every colour." : d > 900 ? "Thick skin: many colours overlap, and it looks pale pink and green." : "Each colour belongs to a certain thickness.");
+  }
+  const show = () => [showWater, showWash, showBubble][mode]();
+  tabs("mode", i => { mode = i; box.visible = !i; plate.visible = i === 1; molecules.visible = i < 2; bub.visible = i === 2; show(); if (!stage.classList.contains("telling")) fly([[0.6, 1.4, 8.2], [1.2, 1.8, 7.4], [0.4, 0.4, 6.4]][i], 1.2); });
+  on("much wash thick drain", () => { if (v.calm && !mode) for (let i = 0; i < 200; i++) swim(0.03); show(); }); on("age", () => {});
+  glide = Workshop.glide(v); for (let i = 0; i < 240; i++) swim(0.04); show();
+  v.run(dt => { glide.step(dt); if (v.calm) return; time += dt; if (mode === 0) swim(dt); if (mode === 2) { bub.position.y = 0.08 * Math.sin(time * 0.8); bub.scale.set(1 + 0.008 * Math.sin(time * 2.3), 1 - 0.008 * Math.sin(time * 2.3), 1 + 0.008 * Math.cos(time * 2)); if ($("age").checked) { old += dt * 26; if (old >= 5) { const n = $("thick").value - 5; old -= 5; $("thick").value = n < 60 ? 900 : n; } } } show(); });
+})();
+</script>
+</body>
+</html>

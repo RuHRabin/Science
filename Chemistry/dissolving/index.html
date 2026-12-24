@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dissolving in 3D: How Water Pulls a Salt Crystal Apart | Science</title>
+<meta name="description" content="Drop a crystal of salt into water and watch at the scale of atoms how it comes apart, ion by ion. Then find out how much fits in, hot or cold.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/dissolving/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Dissolving in 3D: How Water Pulls a Salt Crystal Apart | Science">
+<meta property="og:description" content="Drop a crystal of salt into water and watch at the scale of atoms how it comes apart, ion by ion. Then find out how much fits in, hot or cold.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/dissolving/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/dissolving.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small cube of salt that loses ions to the water molecules around it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Dissolving in 3D: How Water Pulls a Salt Crystal Apart | Science">
+<meta name="twitter:description" content="Drop a crystal of salt into water and watch at the scale of atoms how it comes apart, ion by ion. Then find out how much fits in, hot or cold.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/dissolving.jpg">
+<meta name="twitter:image:alt" content="A small cube of salt that loses ions to the water molecules around it.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/dissolving/#module","name":"Dissolving in 3D: How Water Pulls a Salt Crystal Apart","description":"Drop a crystal of salt into water and watch at the scale of atoms how it comes apart, ion by ion. Then find out how much fits in, hot or cold.","url":"https://ruhrbin.site/Science/Chemistry/dissolving/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/dissolving.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Dissolving","item":"https://ruhrbin.site/Science/Chemistry/dissolving/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of a salt crystal that dissolves in water">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Dissolving</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Among the atoms</button><button type="button" aria-pressed="false">In the glass</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="warm">Temperature: <output id="warm-out"></output></label>
+      <input id="warm" type="range" min="0" max="100" step="1" value="25">
+      <label class="check"><input type="checkbox" id="water" checked> Show the water</label>
+      <div class="row"><button type="button" id="again">New crystal</button></div>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="stuff">What to dissolve</label>
+      <select id="stuff"><option value="0">Table salt</option><option value="1">Sugar</option><option value="2">Potassium nitrate</option><option value="3">Baking soda</option><option value="4">Carbon dioxide (fizz)</option></select>
+      <label for="grams">Amount in 100 g of water: <output id="grams-out"></output></label>
+      <input id="grams" type="range" min="0" max="100" step="1" value="20">
+      <label for="heat">Temperature: <output id="heat-out"></output></label>
+      <input id="heat" type="range" min="0" max="100" step="1" value="20">
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="260" role="img" aria-label="How much dissolves at each temperature" hidden></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Salt melts only at 801&nbsp;&deg;C. That is how strongly its ions hold together. And yet a pinch of it vanishes in a glass of water within a minute. How can something as soft as water break up a crystal? It does it with patience, one ion at a time.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The corners go first.</strong> An ion at a corner has the fewest neighbours to hold it.</li>
+    <li><strong>Water turns around:</strong> it shows its red oxygen side to sodium (violet) and its white hydrogen side to chloride (green).</li>
+    <li><strong>In the glass:</strong> above a certain amount, the rest stays at the bottom.</li>
+  </ul></div>
+  <h2>Why water can do it</h2>
+  <p>A water molecule is bent, and its electrons are not shared evenly. The oxygen side is a little negative, the hydrogen side a little positive. Such a molecule is called <strong>polar</strong>. When several of them crowd around an ion with the right side in front, they pull almost as hard as its neighbours in the crystal. Then a jolt of heat is enough, and the ion floats away in a coat of water. This coat is called the <strong>hydration shell</strong>.</p>
+  <p>Oil molecules are not polar. They have nothing to offer to an ion, so salt does not dissolve in oil. Chemists say: <em>like dissolves like</em>.</p>
+  <h2>When is it full?</h2>
+  <p>Ions also find their way back to the crystal. The more of them are in the water, the more often this happens. At some point as many return as leave. The solution is <strong>saturated</strong>, and nothing more seems to dissolve. In reality, both go on all the time.</p>
+  <p>For most solids, hot water can hold more. With potassium nitrate the difference is huge, with table salt it is tiny. For gases it is the opposite: warm cola goes flat, and warm rivers hold less oxygen for the fish.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>In the atomic view, ions leave by simple rules: the fewer neighbours and the warmer the water, the sooner. It is not a full simulation of all forces.</li>
+    <li>Only a small part of the water molecules is shown. Real water is packed tightly.</li>
+    <li>The solubility curves are drawn through measured values. Carbon dioxide is given for normal air pressure of the pure gas.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li><em>CRC Handbook of Chemistry and Physics</em>, for solubilities at different temperatures.</li>
+    <li>P. Atkins and L. Jones, <em>Chemical Principles</em>, chapter on physical equilibria.</li>
+    <li>L.-M. Liu, A. Laio and A. Michaelides, &ldquo;Initial stages of salt crystal dissolution determined with ab initio molecular dynamics&rdquo;, <em>Physical Chemistry Chemical Physics</em> 13 (2011).</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {}, fresh = () => {};
+  Learn.story([
+    { title: "A grain of salt", text: "This is a tiny piece of table salt, 125 ions in all. Violet is sodium, positive. Green is chloride, negative. Plus and minus hold each other tightly.", tab: ["mode", 0], set: { water: 0, warm: 0 }, run: () => { fresh(); fly([3.4, 2.4, 6.0], 3); } },
+    { title: "The water arrives", text: "Water molecules are small magnets for charge. The red side is slightly negative, the white sides slightly positive. They tug at the crystal from all sides.", set: { water: 1, warm: 25 }, run: fresh },
+    { title: "One by one", text: "The corners go first, because there an ion has the fewest neighbours. As soon as it is free, water surrounds it with the right side in front and carries it away.", set: { warm: 60 }, run: () => fly([2.4, 1.6, 4.8], 4) },
+    { title: "In your kitchen", text: "Now the same in a glass. 20 grams of salt in 100 grams of water: no problem. Keep adding. At about 36 grams it is full, and the rest sinks to the bottom.", tab: ["mode", 1], set: { stuff: 0, heat: 20, grams: 20 }, run: () => { fly([0, 1.4, 6.6], 3); glide("grams", 20, 60, 8); } },
+    { title: "Hot and cold", text: "Potassium nitrate behaves differently. Cold water takes only a little. Heat the glass and look: everything disappears.", set: { stuff: 2, grams: 80, heat: 10 }, run: () => glide("heat", 10, 60, 8) },
+    { title: "Your turn", text: "Try the fizz in cola. Why should you keep the bottle in the fridge?", set: { stuff: 4, grams: 30, heat: 5 }, run: () => glide() },
+  ]);
+  Learn.intro({ title: "How to break a crystal gently", line: "Salt needs 801 degrees to melt. A glass of water takes it apart in a minute." });
+  Learn.quiz([
+    { q: "Which side of a water molecule turns towards a positive sodium ion?", a: ["The oxygen side", "The hydrogen side", "Any side"], right: 0, why: "The oxygen side is slightly negative, and opposite charges attract." },
+    { q: "A solution is saturated. What happens at the crystal?", a: ["Nothing at all", "As many ions return as leave", "The crystal melts"], right: 1, why: "Both go on all the time, equally fast, so the amount no longer changes." },
+    { q: "In which water does more carbon dioxide dissolve?", a: ["Warm water", "Cold water", "It makes no difference"], right: 1, why: "Gases escape more easily when it is warm. That is why warm cola goes flat." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, solid, table, crowd, clear } = Workshop;
+  const v = SceneKit.view(stage, { camera: [3.4, 2.4, 6.0], target: [0, 0, 0], fov: 42, tall: 64, min: 2.4, max: 14, lift: true, inner: 0x16323c, outer: 0x04090b, radius: 3.4, shadows: true, contact: 0.3, key: 1.2, rim: 0.8 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  const micro = new THREE.Group(), glassG = new THREE.Group(); scene.add(micro, glassG); glassG.visible = false;
+  // ---- Among the atoms: a 5 x 5 x 5 crystal; D is the distance between neighbours
+  const N = 5, D = 0.46, R = Workshop.random(7), BOX = 3.0, WN = 210;
+  const na = crowd(new THREE.SphereGeometry(0.17, 36, 26), gloss(0xb58cf0), 63), cl = crowd(new THREE.SphereGeometry(0.27, 40, 30), gloss(0x55d66a), 63), ox = crowd(new THREE.SphereGeometry(0.115, 24, 18), gloss(0xff4d3d), WN), hy = crowd(new THREE.SphereGeometry(0.07, 18, 14), gloss(0xf4f6f9), WN * 2); micro.add(na, cl, ox, hy);
+  let ions = [], drops = [], free = 0, time = 0;
+  const rnd = () => R() * 2 - 1, any = () => V(rnd(), rnd(), rnd()).normalize();
+  function seed() {
+    ions = []; free = 0;
+    for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) for (let z = 0; z < N; z++) ions.push({ k: [x, y, z], plus: (x + y + z) % 2 === 1, p: V(x - 2, y - 2, z - 2).multiplyScalar(D), v: V(), out: false });
+    drops = Array.from({ length: WN }, () => { const p = V(); do p.set(rnd(), rnd(), rnd()).multiplyScalar(BOX); while (Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)) < 1.35 || p.length() > BOX); return { p, v: V(), q: new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), any()), want: null }; });
+  }
+  const key = (x, y, z) => x * 25 + y * 5 + z, neighbours = i => { let n = 0; const [x, y, z] = i.k; [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].forEach(([a, b, c]) => { const X = x + a, Y = y + b, Z = z + c; if (X >= 0 && X < 5 && Y >= 0 && Y < 5 && Z >= 0 && Z < 5 && !ions[key(X, Y, Z)].out) n++; }); return n; };
+  const d = V(), e = V(), q1 = new THREE.Quaternion(), UP = V(0, 1, 0), RATE = [40, 14, 6, 2.2, 0.22, 0.01, 0];
+  function step(dt) {
+    const T = $("warm").value / 100, wet = $("water").checked, kick = 0.5 + 0.7 * T;
+    if (wet) ions.forEach(i => { if (i.out) return; const n = neighbours(i); if (R() < dt * 0.075 * RATE[n] * (0.35 + 1.9 * T)) { i.out = true; free++; i.v.copy(i.p).normalize().multiplyScalar(0.55).addScaledVector(any(), 0.3); } });
+    ions.forEach(i => { if (!i.out) return; i.v.addScaledVector(any(), kick * Math.sqrt(dt) * 0.9).multiplyScalar(Math.exp(-1.1 * dt)); if (i.p.length() < 1.6) i.v.addScaledVector(d.copy(i.p).normalize(), 0.8 * dt); if (i.p.length() > BOX - 0.4) i.v.addScaledVector(i.p, -1.2 * dt); i.p.addScaledVector(i.v, dt); });
+    const loose = ions.filter(i => i.out), solidI = ions.filter(i => !i.out);
+    drops.forEach((w, k) => {
+      // find the closest ion that still has room around it
+      if (k % 3 === tick % 3 || !w.want) { let best = null, m = 1.25; loose.forEach(i => { const l = w.p.distanceTo(i.p); if (l < m && (i.coat || 0) < 6) { m = l; best = i; } }); if (!best) { m = 0.95; solidI.forEach(i => { const l = w.p.distanceTo(i.p); if (l < m) { m = l; best = i; } }); } w.want = best; w.gap = m; }
+      w.v.addScaledVector(any(), kick * Math.sqrt(dt) * 1.7).multiplyScalar(Math.exp(-1.8 * dt));
+      if (w.want) { d.subVectors(w.want.p, w.p); const l = d.length() || 1e-3, r = w.want.plus ? 0.4 : 0.5; d.divideScalar(l); w.v.addScaledVector(d, (w.want.out ? 9 : 4) * (l - r) * dt); if (w.want.out) w.v.addScaledVector(w.want.v, dt * 2); e.copy(d).multiplyScalar(w.want.plus ? 1 : -1); q1.setFromUnitVectors(UP, e); w.q.slerp(q1, Math.min(1, dt * 5)); }
+      else { q1.setFromAxisAngle(any(), dt * 2.2); w.q.premultiply(q1); }
+      if (w.p.length() > BOX) w.v.addScaledVector(w.p, -2.4 * dt);
+      w.p.addScaledVector(w.v, dt);
+    });
+    for (let a = 0; a < WN; a++) for (let b = a + 1; b < WN; b++) { d.subVectors(drops[a].p, drops[b].p); const l = d.lengthSq(); if (l < 0.115 && l > 1e-6) { d.multiplyScalar((0.34 / Math.sqrt(l) - 1) * 0.25); drops[a].p.add(d); drops[b].p.sub(d); } }
+    drops.forEach(w => solidI.forEach(i => { d.subVectors(w.p, i.p); const m = i.plus ? 0.3 : 0.4, l = d.length(); if (l < m) w.p.addScaledVector(d, (m - l) / (l || 1)); }));
+    tick++;
+  }
+  let tick = 0;
+  const h1 = V(), A = 0.912; // half of the angle in water, 104.5 degrees
+  function showMicro() {
+    let a = 0, b = 0; const shake = 0.012 + 0.0003 * $("warm").value; ions.forEach((i, k) => { const w = i.out ? 0 : shake; const x = i.p.x + w * Math.sin(time * 17 + k), y = i.p.y + w * Math.sin(time * 19 + k * 2), z = i.p.z + w * Math.sin(time * 23 + k * 3); if (i.plus) na.put(a++, x, y, z, 1); else cl.put(b++, x, y, z, 1); }); na.done(a); cl.done(b);
+    const on1 = $("water").checked; ox.visible = hy.visible = on1;
+    if (on1) { drops.forEach((w, k) => { ox.put(k, w.p.x, w.p.y, w.p.z, 1); [-1, 1].forEach((s, j) => { h1.set(Math.sin(A) * s, -Math.cos(A), 0).multiplyScalar(0.125).applyQuaternion(w.q).add(w.p); hy.put(2 * k + j, h1.x, h1.y, h1.z, 1); }); }); ox.done(WN); hy.done(WN * 2); }
+    const T = +$("warm").value; $("warm-out").textContent = `${T} °C`;
+    say("c-title", !on1 ? "A crystal of table salt" : free < 125 ? "Coming apart" : "Completely dissolved");
+    rows($("c-data"), [["Ions still in the crystal", 125 - free], ["Ions in the water", free], ["Temperature", `${T} °C`]]);
+    say("c-note", !on1 ? "Violet: sodium, positive. Green: chloride, negative." : free < 6 ? "The corners are the weak points." : "Look at a free ion: the water around it shows it the right side. Red to violet, white to green.");
+  }
+  fresh = () => { seed(); if (v.calm && $("water").checked) for (let i = 0; i < 260; i++) step(0.03); showMicro(); };
+  // ---- In the glass. Measured solubility in g per 100 g of water at 0, 20, 40, 60, 80, 100 °C
+  const SOL = [["Table salt", [35.7, 35.9, 36.4, 37.1, 38.0, 39.2]], ["Sugar", [179, 204, 238, 287, 362, 487]], ["Potassium nitrate", [13.3, 31.6, 63.9, 110, 169, 246]], ["Baking soda", [6.9, 9.6, 12.7, 16.4, 20, 23.6]], ["Carbon dioxide", [0.335, 0.169, 0.097, 0.058, 0.032, 0]]];
+  const limit = (k, T) => { const s = SOL[k][1], i = Math.min(4, Math.floor(T / 20)), f = T / 20 - i; return s[i] + (s[i + 1] - s[i]) * f; };
+  const cup = solid(new THREE.LatheGeometry([[0, 0], [1.1, 0], [1.16, 0.06], [1.24, 2.6], [1.3, 2.64]].map(p => new THREE.Vector2(...p)), 88), clear(0xd5e8f2, 0.15), [0, -1.5, 0]), waterM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x7fc4e6), transparent: true, opacity: 0.32, roughness: 0.04, clearcoat: 1, depthWrite: false }), fill = solid(new THREE.CylinderGeometry(1.2, 1.12, 2.0, 80).translate(0, 1.06, 0), waterM, [0, -1.5, 0]); cup.renderOrder = 6; fill.renderOrder = 4; fill.castShadow = false; glassG.add(cup, fill, table(3.0, -1.52));
+  const GN = 900, grain = crowd(new THREE.BoxGeometry(0.07, 0.07, 0.07), gloss(0xffffff, { roughness: 0.2 }), GN), dots = crowd(new THREE.SphereGeometry(0.03, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 }), 500), bub = crowd(new THREE.SphereGeometry(0.05, 18, 14), clear(0xffffff, 0.4), 140); bub.renderOrder = 5; glassG.add(grain, dots, bub);
+  const G = Array.from({ length: GN }, (_, i) => { const r = Math.sqrt(R()) * 1.0, a = R() * 6.283; return [r * Math.cos(a), r * Math.sin(a), i / GN, R() * 6.283, r]; }), S = Array.from({ length: 500 }, () => { const r = Math.sqrt(R()) * 1.05, a = R() * 6.283; return [r * Math.cos(a), R(), r * Math.sin(a), R() * 6.283]; }), qg = new THREE.Quaternion();
+  let left = 0; const pen = $("graph").getContext("2d");
+  function showGlass(dt) {
+    const k = +$("stuff").value, gas = k === 4, scale = gas ? 0.01 : k === 1 ? 5 : 1, g = $("grams").value * scale, T = +$("heat").value, most = limit(k, T), inW = Math.min(g, most), rest = Math.max(0, g - most), goal = gas ? 0 : Math.min(GN, rest / (100 * scale) * GN * 1.1);
+    left += dt === undefined || v.calm ? goal - left : Math.max(-240 * dt, Math.min(300 * dt, goal - left)); const n = Math.round(left);
+    for (let i = 0; i < n; i++) { const p = G[i], heap = Math.max(0, 1 - p[4]) * 0.5 * Math.sqrt(n / GN), y = -1.44 + p[2] * n / GN * GN / Math.max(1, n) * (0.06 + heap + 0.45 * n / GN) * ((i / Math.max(1, n)) / Math.max(1e-6, p[2])); qg.setFromAxisAngle(V(Math.sin(p[3]), Math.cos(p[3]), 0.3).normalize(), p[3] * 3); grain.put(i, p[0], y, p[1], 1, qg); } grain.done(n);
+    const m = gas ? Math.round(300 * Math.min(1, inW / 0.335)) : Math.round(500 * Math.min(1, inW / (k === 1 ? 360 : 120))); for (let i = 0; i < m; i++) { const p = S[i]; dots.put(i, p[0] + 0.06 * Math.sin(time * 0.7 + p[3]), -1.4 + 1.9 * p[1] + 0.05 * Math.sin(time * 0.9 + p[3] * 2), p[2] + 0.06 * Math.cos(time * 0.6 + p[3]), 1); } dots.done(m);
+    const nb = gas ? Math.round(140 * Math.min(1, rest / 0.4)) : 0; for (let i = 0; i < nb; i++) { const p = S[i + 100], y = (p[1] + time * (0.25 + 0.15 * Math.sin(p[3]))) % 1; bub.put(i, p[0] * 0.95 + 0.04 * Math.sin(time * 5 + p[3]), -1.4 + 1.95 * y, p[2] * 0.95, 0.5 + y); } bub.done(nb);
+    waterM.color.copy(SceneKit.color(0x7fc4e6)).lerp(SceneKit.color(0xffb27a), T / 160);
+    $("grams-out").textContent = `${num(g, gas ? 2 : 0)} g`; $("heat-out").textContent = `${T} °C`;
+    say("c-title", rest > (gas ? 0.005 : 0.5) ? gas ? "The rest bubbles away" : "Full: the rest stays at the bottom" : g === 0 ? "Pure water" : "All of it dissolves");
+    rows($("c-data"), [["Substance", SOL[k][0]], ["Put in", `${num(g, gas ? 2 : 0)} g`], ["Dissolved", `${num(inW, gas ? 2 : 1)} g`], [`Most at ${T} °C`, `${num(most, gas ? 2 : 1)} g`]]);
+    say("c-note", ["Heating hardly helps with table salt.", "An enormous amount of sugar fits into water. That is how syrup is made.", "Hot water holds many times more than cold water. When it cools, crystals grow.", "Only a little dissolves. Above about 50 °C baking soda also begins to break up.", "Gases like it cold. Warm water lets them go."][k]);
+    const W = 560, H = 260, top = gas ? 0.4 : k === 1 ? 500 : k === 2 ? 250 : 60, X = t => 44 + t / 100 * (W - 56), Y = q => H - 26 - q / top * (H - 44); pen.clearRect(0, 0, W, H); pen.strokeStyle = "#3a4757"; pen.lineWidth = 2; pen.strokeRect(44, 18, W - 56, H - 44); pen.strokeStyle = "#6fd0bd"; pen.lineWidth = 4; pen.beginPath(); for (let t = 0; t <= 100; t += 2) { if (t) pen.lineTo(X(t), Y(limit(k, t))); else pen.moveTo(X(t), Y(limit(k, t))); } pen.stroke(); pen.fillStyle = rest > 0.001 ? "#ffb547" : "#fff"; pen.beginPath(); pen.arc(X(T), Math.max(20, Y(Math.min(top, g))), 9, 0, 7); pen.fill(); pen.fillStyle = "#93a1b3"; pen.font = "20px system-ui, sans-serif"; pen.fillText("g", 14, 34); pen.fillText(String(top), 2, 58); pen.fillText("0 °C", 44, H - 4); pen.fillText("100 °C", W - 72, H - 4);
+  }
+  let mode = 0;
+  tabs("mode", i => { mode = i; micro.visible = !i; glassG.visible = !!i; $("graph").hidden = !i; if (i) showGlass(); else showMicro(); if (!stage.classList.contains("telling")) fly(i ? [0, 1.4, 6.6] : [3.4, 2.4, 6.0], 1.2); });
+  on("again", () => fresh()); on("water", () => { if (v.calm) fresh(); else showMicro(); }); on("warm", showMicro); on("stuff grams heat", () => { if (v.calm) showGlass(); });
+  glide = Workshop.glide(v); fresh();
+  v.run(dt => { glide.step(dt); if (!v.calm) time += dt; if (mode) showGlass(dt); else { if (!v.calm) step(Math.min(dt, 0.033)); showMicro(); } });
+})();
+</script>
+</body>
+</html>
