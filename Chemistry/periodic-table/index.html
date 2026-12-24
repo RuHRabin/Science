@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/GLjtLeuAvpJN+lJ1scrPepDy0CX+i+/Klt+vU4pfJ8=' https://cdn.jsdelivr.net/npm/three@0.128.0/; style-src 'sha256-a5c/EE4PX89jlh6k+Hkzuok6yJtsu+tIoiACZP46rME='; img-src 'self' data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jhL2odhTuuNz7DT/Bw5LL/yIQgZpXHp0fczWxJfM4aE=' https://cdn.jsdelivr.net/npm/three@0.128.0/; style-src 'sha256-Qxaj0slZTNNXTwOAvQ0oH5kPswlSNoskPJXkJTMs/YE='; img-src 'self' data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Interactive 3D Periodic Table of the 118 Elements | Elementum 3D</title>
@@ -91,7 +91,7 @@ h1 small{display:block;margin-top:4px;font:500 11px var(--mono);color:var(--mute
 #atomCanvas{position:absolute;inset:0}
 #atomCanvas canvas{width:100%;height:100%}
 .stage-label,.stage-help{position:absolute;left:18px;color:var(--muted);font:11px var(--mono);pointer-events:none}
-.stage-label{top:calc(18px + var(--sat))}.stage-help{bottom:18px}
+.stage-label{top:calc(18px + var(--sat));right:18px}.stage-help{bottom:18px}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:5px;border:1px solid var(--line);background:var(--panel);font-size:20px}
 .nav:hover{border-color:var(--accent)}
 #pv{left:16px}#nx{right:16px}
@@ -110,8 +110,8 @@ h1 small{display:block;margin-top:4px;font:500 11px var(--mono);color:var(--mute
 .datum b{font-size:15px}.shell-title{margin:20px 0 8px}
 .shells{display:flex;flex-wrap:wrap;gap:6px}
 .shell{border:1px solid var(--line);background:var(--bg);color:var(--paper);border-radius:4px;padding:6px 9px;font:600 12px var(--mono)}
-.vcontrols{display:flex;gap:6px;margin-top:20px}
-.vcontrols button{flex:1;height:38px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--paper);font-size:12px;font-weight:600}
+.vcontrols{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.vcontrols button{flex:1 1 auto;min-height:38px;padding:4px 8px;line-height:1.2;white-space:nowrap;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--paper);font-size:12px;font-weight:600}
 .vcontrols button:hover,.vcontrols button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .guide{max-width:980px;margin:0 auto;padding:72px 20px 24px;color:#d3cbbb}
 .guide h2{font:600 clamp(26px,4vw,36px)/1.15 var(--serif);color:var(--paper);margin:56px 0 14px;letter-spacing:-.01em}
@@ -140,7 +140,7 @@ footer{max-width:980px;margin:0 auto;padding:24px 20px 56px;color:var(--muted);f
 .game span{font:11px var(--mono);color:var(--muted)}
 @media(max-width:800px){.search{order:5;max-width:none;flex-basis:100%}.viewer{grid-template-columns:1fr 290px}}
 @media(max-width:680px){.hint{display:none}.dock{bottom:calc(66px + var(--sab))}.status{bottom:calc(20px + var(--sab));left:50%;transform:translateX(-50%)}.lab{display:none}}
-@media(max-width:600px){.hud{left:calc(8px + var(--sal));right:calc(8px + var(--sar))}.top{padding:8px 10px}h1{font-size:18px}.logo{width:32px;height:32px;line-height:32px;font-size:16px}
+@media(max-width:600px){.hud{left:calc(8px + var(--sal));right:calc(8px + var(--sar))}.top{padding:8px 10px}h1{font-size:18px}.logo{width:32px;height:32px;line-height:32px;font-size:16px}.actions{flex-wrap:wrap;margin-left:0}
 .viewer{display:block;overflow-y:auto;height:100%}.stage{height:46vh;height:46dvh;min-height:260px}.details{border-left:0;border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{scroll-behavior:auto!important}}
 </style>
@@ -165,7 +165,7 @@ footer{max-width:980px;margin:0 auto;padding:24px 20px 56px;color:var(--muted);f
 </section>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Element detail"><div class="viewer">
-<section class="stage"><div id="atomCanvas"></div><div class="stage-label">Bohr model</div><div class="stage-help">Drag to orbit · scroll or pinch to zoom</div>
+<section class="stage"><div id="atomCanvas"></div><div class="stage-label" id="alabel">Bohr model</div><div class="stage-help">Drag to orbit · scroll or pinch to zoom</div>
 <button class="nav" id="pv" aria-label="Previous element">‹</button><button class="nav" id="nx" aria-label="Next element">›</button></section>
 <aside class="details" id="details" aria-live="polite"><button class="close" id="close" aria-label="Close">×</button>
 <p class="anum" id="dno"></p><div class="sym" id="dsym"></div><h2 class="ename" id="dname"></h2><p class="cat" id="dcat"></p><p class="summary" id="dsum"></p>
@@ -378,7 +378,7 @@ else{controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};control
 function fitGrid(){
 const tan=Math.tan(camera.fov*Math.PI/360),halfW=480,halfH=300;
 const topUI=hud.getBoundingClientRect().bottom+10;
-const botUI=innerWidth<=680?112:44;
+const botUI=innerWidth<=680?112:66;
 const availH=Math.max(120,innerHeight-topUI-botUI),availW=Math.max(120,innerWidth-16);
 const d=Math.min(controls.maxDistance,Math.max(controls.minDistance,Math.max(halfH*innerHeight/(tan*availH),halfW*innerWidth/(tan*camera.aspect*availW))));
 const y=-23+((topUI-botUI)/2)*(2*d*tan/innerHeight);
@@ -406,8 +406,13 @@ function slot(e){if(e.period===8)return[e.number-55,7];if(e.period===9)return[e.
 const baseS=mobile?1.5:2;
 const periodCount={};ELEMENTS.forEach(e=>periodCount[e.period]=(periodCount[e.period]||0)+1);const periodIdx={};
 
+// Seen from behind, a card shows a dark, plain back in its own colour instead of mirrored text.
+// (0.5, 0.06) is an empty spot on the card face, so sampling there gives the plain card colour.
+function plainBack(s){s.fragmentShader=s.fragmentShader.replace("#include <map_fragment>",
+"vec4 face=mapTexelToLinear(texture2D(map,vUv));if(!gl_FrontFacing){face.rgb=mapTexelToLinear(texture2D(map,vec2(.5,.06))).rgb*.16;}diffuseColor*=face;")}
 ELEMENTS.forEach((e,i)=>{
-const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:texture(e,baseS),transparent:true,side:THREE.DoubleSide,toneMapped:false}));
+const mat=new THREE.MeshBasicMaterial({map:texture(e,baseS),transparent:true,side:THREE.DoubleSide,toneMapped:false});
+mat.onBeforeCompile=plainBack;const m=new THREE.Mesh(geo,mat);
 m.userData={e,visible:true,targetOpacity:1,targetScale:1,S:baseS,base:new THREE.Vector3(),baseQ:new THREE.Quaternion(),o:new THREE.Vector3(),v:new THREE.Vector3(),pr:0,flip:0,flash:0,ok:false};
 
 group.add(m);cards.push(m);
@@ -427,7 +432,8 @@ function setLayout(n,instant=false){layout=n;interacted=false;group.rotation.set
 start=performance.now();duration=instant||still?1:950;moving=true;
 cards.forEach((m,i)=>{m.userData.fp=m.userData.base.clone();m.userData.fq=m.userData.baseQ.clone();m.userData.tp=targets[n][i].p;m.userData.tq=targets[n][i].q});
 controls.target.set(0,0,0);setInteraction(n);
-if(n==="grid")fitGrid();else if(!instant)camera.position.set(0,0,n==="sphere"?1050:n==="helix"?980:1000)}
+if(n==="grid")fitGrid();else if(!instant){const y=n==="sphere"||n==="rings"?38:0;controls.target.set(0,y,0); // sits a little low, clear of the toolbar
+camera.position.set(0,y,n==="sphere"?1260:n==="helix"?1120:1120)}}
 
 const chipBox=document.getElementById("chips"),modeBtns=document.querySelectorAll("[data-mode]");
 function buildChips(){chipBox.textContent="";["All",...Object.keys(MODES[mode].colors)].forEach((cat,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=cat;b.setAttribute("aria-pressed",i===0);
@@ -462,7 +468,25 @@ if(d<8&&dt<600){const m=pick(e.clientX,e.clientY);if(m)activate(m);else if(!game
 renderer.domElement.addEventListener("dblclick",e=>{if(!pick(e.clientX,e.clientY))setLayout(layout)});
 
 let ar=null,as=null,ac=null,actrl=null,ag=null,electrons=[],raf=0,selected=null,atomAuto=!still,focus=false,excite=0;
-const camZ=e=>Math.max(25,e.shells.length*7.2);
+// Far enough back to fit the outer shell, on wide and on narrow screens.
+const shellR=si=>4.6+si*2.4;
+const camD=e=>Math.min(88,Math.max(22,shellR(e.shells.length-1)*1.16/Math.tan(Math.PI/8)/Math.min(1,ac.aspect)));
+function homeView(e){const d=camD(e);ac.position.set(0,d*.5,d*.866);actrl.target.set(0,0,0)}
+// Neutrons in the nucleus: the atomic mass rounded, minus the protons.
+const neutronsOf=e=>Math.round(parseFloat(e.mass.replace(/[^0-9.]/g,"")))-e.number;
+// Protons and neutrons packed into a ball: spread them evenly through a sphere, then push overlaps apart.
+function nucleus(Z,N){const n=Z+N,R=2.35,r=n===1?1:R*Math.pow(.6/n,1/3),pts=[];
+for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,a=i*2.399963,s=Math.sqrt(1-y*y),d=n===1?0:(R-r)*Math.cbrt(((i*.618034)%1)*.98+.02);pts.push(new THREE.Vector3(Math.cos(a)*s*d,y*d,Math.sin(a)*s*d))}
+const w=new THREE.Vector3();
+for(let k=0;k<(n>1?24:0);k++){for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){w.subVectors(pts[i],pts[j]);const l=w.length()||1e-3,o=2*r-l;if(o>0){w.multiplyScalar(o*.5/l);pts[i].add(w);pts[j].sub(w)}}
+pts.forEach(p=>p.multiplyScalar(.985))}
+let seed=n*7919+1;const order=pts.map((_,i)=>i); // mix protons and neutrons, the same way every time
+for(let i=n-1;i>0;i--){seed=seed*16807%2147483647;const j=seed%(i+1);[order[i],order[j]]=[order[j],order[i]]}
+const g=new THREE.SphereGeometry(r,24,18),M=new THREE.Matrix4(),out=new THREE.Group();
+[["#ff6b57",Z,true],["#8fa3bd",N,false]].forEach(([c,count,isP])=>{if(!count)return;
+const m=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:.38,metalness:.1}),count);let q=0;
+order.forEach((o,i)=>{if((i<Z)===isP)m.setMatrixAt(q++,M.setPosition(pts[o]))});out.add(m)});
+return out}
 
 function glowTex(){const c=document.createElement("canvas");c.width=c.height=64;let x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);
 g.addColorStop(0,"#fff");g.addColorStop(.2,"#fffffff0");g.addColorStop(.55,"#ffffff20");g.addColorStop(1,"#fff0");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
@@ -472,7 +496,7 @@ ar=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power
 ar.domElement.addEventListener("webglcontextlost",e=>e.preventDefault());
 ar.domElement.addEventListener("webglcontextrestored",()=>{if(selected&&modal.classList.contains("open"))buildAtom(selected)});
 ac=new THREE.PerspectiveCamera(45,1,.1,500);
-actrl=new THREE.OrbitControls(ac,ar.domElement);actrl.enableDamping=true;actrl.dampingFactor=.08;actrl.minDistance=8;actrl.maxDistance=90;actrl.autoRotateSpeed=.8}
+actrl=new THREE.OrbitControls(ac,ar.domElement);actrl.enableDamping=true;actrl.dampingFactor=.08;actrl.minDistance=6;actrl.maxDistance=90;actrl.autoRotateSpeed=.8}
 
 function disposeScene(s){if(!s)return;s.traverse(o=>{if(o.geometry&&!o.isSprite)o.geometry.dispose();const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{if(x.map)x.map.dispose();x.dispose()})})}
 
@@ -488,17 +512,18 @@ function stepElement(d){const L=visible.length?visible.map(m=>m.userData.e):ELEM
 document.getElementById("pv").onclick=()=>stepElement(-1);document.getElementById("nx").onclick=()=>stepElement(1);
 
 function buildAtom(e){ensureAtom();cancelAnimationFrame(raf);disposeScene(as);
-as=new THREE.Scene();ac.position.set(0,8,camZ(e));actrl.target.set(0,0,0);actrl.autoRotate=atomAuto;focus=false;document.getElementById("azoom").setAttribute("aria-pressed",false);
-as.add(new THREE.AmbientLight(0x99b8d8,.7));let co=new THREE.Color(colorOf(e)),pl=new THREE.PointLight(co,2.8,80);as.add(pl);
-let dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(8,12,15);as.add(dl);
+as=new THREE.Scene();resizeAtom();homeView(e);actrl.autoRotate=atomAuto;focus=false;document.getElementById("azoom").setAttribute("aria-pressed",false);
+as.add(new THREE.HemisphereLight(0xdfe9ff,0x2a2018,.55));let co=new THREE.Color(colorOf(e)).convertSRGBToLinear();
+let dl=new THREE.DirectionalLight(0xffffff,.95);dl.position.set(8,14,12);as.add(dl);
 ag=new THREE.Group();as.add(ag);electrons=[];
-let n=new THREE.Mesh(new THREE.SphereGeometry(2.2,24,18),new THREE.MeshStandardMaterial({color:co,emissive:co,emissiveIntensity:.8,metalness:.55,roughness:.25}));ag.add(n);
-let halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:co,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));halo.scale.set(9,9,1);ag.add(halo);
-let eg=new THREE.SphereGeometry(.16,8,6),em=glowTex();
-e.shells.forEach((count,si)=>{let r=4+si*2.5,s=new THREE.Group();s.rotation.x=(si%2?.52:-.3)+si*.11;s.rotation.z=si*.42;ag.add(s);
-let ring=new THREE.Mesh(new THREE.TorusGeometry(r,.025,5,96),new THREE.MeshBasicMaterial({color:co,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));ring.rotation.x=Math.PI/2;s.add(ring);
-for(let j=0;j<count;j++){let dot=new THREE.Mesh(eg,new THREE.MeshBasicMaterial({color:0xffffff})),gl=new THREE.Sprite(new THREE.SpriteMaterial({map:em,color:co,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
-gl.scale.set(1.1,1.1,1);dot.add(gl);s.add(dot);electrons.push({m:dot,r,a:j/count*Math.PI*2+si*.3,v:.5/Math.pow(si+1,.56)*(j%2?1:-1)})}});
+const N=neutronsOf(e);ag.add(nucleus(e.number,N));
+document.getElementById("alabel").textContent="Bohr model, not to scale · nucleus: "+e.number+(e.number===1?" proton (red)":" protons (red)")+(N?", about "+N+" neutrons (grey)":"");
+let halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:co,transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false}));halo.scale.set(9,9,1);ag.add(halo);
+let eg=new THREE.SphereGeometry(.2,20,14),em=glowTex(),et=new THREE.MeshBasicMaterial({color:0xffffff});
+e.shells.forEach((count,si)=>{let r=shellR(si),s=new THREE.Group();s.rotation.x=.2*Math.sin(si*2.4);s.rotation.z=.2*Math.cos(si*2.4);ag.add(s); // a slight tilt per shell keeps the rings readable
+let ring=new THREE.Mesh(new THREE.TorusGeometry(r,.035,8,160),new THREE.MeshBasicMaterial({color:co,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false}));ring.rotation.x=Math.PI/2;s.add(ring);
+for(let j=0;j<count;j++){let dot=new THREE.Mesh(eg,et),gl=new THREE.Sprite(new THREE.SpriteMaterial({map:em,color:co,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
+gl.scale.set(1.3,1.3,1);dot.add(gl);s.add(dot);electrons.push({m:dot,r,a:j/count*Math.PI*2+si*.3,v:.5/Math.pow(si+1,.56)})}});
 resizeAtom();actrl.update();atomLoop()}
 
 function atomLoop(){raf=requestAnimationFrame(atomLoop);if(document.hidden||!ar||!ag)return;let t=performance.now()*.001;
@@ -509,8 +534,8 @@ actrl.update();ar.render(as,ac)}
 function resizeAtom(){if(!ar)return;let w=host.clientWidth||500,h=host.clientHeight||500;ar.setSize(w,h,false);ac.aspect=w/h;ac.updateProjectionMatrix()}
 
 document.getElementById("aauto").onclick=e=>{atomAuto=!atomAuto;if(actrl)actrl.autoRotate=atomAuto;e.currentTarget.setAttribute("aria-pressed",atomAuto)};
-document.getElementById("areset").onclick=()=>{if(!selected||!ac)return;ac.position.set(0,8,camZ(selected));actrl.target.set(0,0,0);focus=false;document.getElementById("azoom").setAttribute("aria-pressed",false)};
-document.getElementById("azoom").onclick=e=>{if(!selected||!ac)return;focus=!focus;ac.position.set(focus?8:0,focus?4:8,focus?10:camZ(selected));actrl.target.set(0,0,0);e.currentTarget.setAttribute("aria-pressed",focus)};
+document.getElementById("areset").onclick=()=>{if(!selected||!ac)return;homeView(selected);focus=false;document.getElementById("azoom").setAttribute("aria-pressed",false)};
+document.getElementById("azoom").onclick=e=>{if(!selected||!ac)return;focus=!focus;if(focus){ac.position.set(6,4,8);actrl.target.set(0,0,0)}else homeView(selected);e.currentTarget.setAttribute("aria-pressed",focus)};
 
 document.getElementById("aexcite").onclick=()=>{excite=1};
 let atomDown=null;host.addEventListener("pointerdown",e=>{atomDown=[e.clientX,e.clientY]});

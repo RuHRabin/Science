@@ -49,6 +49,7 @@
   .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
   .panel:not([open]) { width: auto; }
   .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .45rem 0 .15rem; }
+  .panel input[type=checkbox] { accent-color: var(--accent); }
   .panel label.check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; color: var(--ink); }
   .panel input[type=range] { width: 100%; accent-color: var(--accent); }
   .panel output { color: var(--ink); }
@@ -73,7 +74,7 @@
   .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
   @media (max-width: 640px) {
     .hint { display: none; }
-    .card { top: auto; bottom: 4.2rem; left: 1rem; right: auto; width: auto; padding: .5rem .8rem; }
+    .card { top: auto; bottom: 5rem; left: 1rem; right: auto; width: auto; padding: .5rem .8rem; }
     .card h2 { font-size: 1rem; margin: 0; }
     .card dl, .card p { display: none; }
     .euler { margin-top: .3rem; font-size: .85rem; }
@@ -95,7 +96,7 @@
     <label for="explode">Explode faces: <output id="explode-out"></output></label>
     <input id="explode" type="range" min="0" max="1" step="0.02" value="0">
     <label for="opacity">Face opacity: <output id="opacity-out"></output></label>
-    <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.9">
+    <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.6">
     <label class="check"><input type="checkbox" id="vertices" checked> Mark vertices</label>
     <label class="check"><input type="checkbox" id="dual"> Overlay the dual solid</label>
     <label class="check"><input type="checkbox" id="spin" checked> Slow spin</label>
@@ -112,6 +113,8 @@
 <main class="article" id="article">
   <h2>What you are looking at</h2>
   <p>A <strong>Platonic solid</strong> is a convex shape where every face is the same regular polygon and the same number of faces meet at every corner. There are exactly five: the tetrahedron, cube, octahedron, dodecahedron and icosahedron. They are named after Plato, who linked them to the classical elements around 360 BCE, and Euclid's <em>Elements</em> ends by constructing all five and proving there are no more.</p>
+
+  <p>By default each solid is a block of glass. The page follows light rays into it, bends them with the refractive index of crown glass (1.52) and bounces them around inside, so the far edges look shifted and broken, and some faces act as mirrors (total internal reflection). For an undistorted view of the far edges, move <em>Face opacity</em> to 0%. The rainbow fringes are real too, but made stronger than in ordinary glass.</p>
 
   <h2>Why there are only five</h2>
   <p>At each corner at least three faces must meet, and their angles must add up to <strong>less than 360&deg;</strong>, otherwise the corner would lie flat instead of folding into a point.</p>
@@ -149,6 +152,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/scene-kit.js"></script>
 <script>
 (() => {
   "use strict";
@@ -220,7 +224,7 @@
     `<tr><td>${S.name}</td><td>${S.face}</td><td>${S.V}</td><td>${S.E}</td><td>${S.F}</td><td>${S.perVertex}</td><td>${S.dihedral.toFixed(2)}°</td><td>${S.dual.name}</td></tr>`).join("");
 
   const stage = document.getElementById("stage");
-  if (!window.THREE || !window.WebGLRenderingContext) {
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
     stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
     return;
   }
@@ -229,44 +233,124 @@
   if (matchMedia("(max-width: 640px)").matches) panel.open = false;
   const $ = id => document.getElementById(id);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  stage.prepend(renderer.domElement);
+  const renderer = SceneKit.createRenderer(stage);
+  if (matchMedia("(pointer: coarse)").matches) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); // the glass is heavy work for a phone
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b1018);
+  SceneKit.backdrop(scene, 0x2a2338, 0x090b13);
+  SceneKit.studio(renderer, scene);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   camera.position.set(2.2, 1.6, 3.6);
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.minDistance = 2;
   controls.maxDistance = 15;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2230, 0.6));
-  const key = new THREE.DirectionalLight(0xffffff, 0.8);
-  key.position.set(3, 5, 4);
-  camera.add(key);
-  scene.add(camera);
+  const lights = SceneKit.lights(scene, camera, controls.target, { key: 1.1, rim: 0.7 });
+  lights.setRadius(2);
 
   const group = new THREE.Group();
   scene.add(group);
-  const dotGeo = new THREE.SphereGeometry(0.045, 16, 12);
+  const dotGeo = new THREE.SphereGeometry(0.048, 32, 24);
+  const steel = new THREE.MeshStandardMaterial({ color: SceneKit.color(0xb9c0ca), roughness: 0.2, metalness: 1, envMapIntensity: 1.2 });
+  const gold = new THREE.MeshStandardMaterial({ color: SceneKit.color(0xf0b455), roughness: 0.22, metalness: 1, envMapIntensity: 1.2 });
 
-  function polyMeshes(S, radius, color, opacity, explode, lineColor) {
-    const g = new THREE.Group();
-    const faceMat = new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.05, transparent: opacity < 1, opacity, side: THREE.DoubleSide, depthWrite: opacity >= 1, flatShading: true });
-    const lineMat = new THREE.LineBasicMaterial({ color: lineColor });
+  // Glass-like faces and solid edges. The far side is drawn before the near side,
+  // so see-through faces always blend in the right order.
+  function polyMeshes(S, radius, color, opacity, explode, edgeMat, order) {
+    const g = new THREE.Group(), pos = [], P = q => new THREE.Vector3(...S.h.P[q]).multiplyScalar(radius);
     S.h.faces.forEach(f => {
-      const off = f.normal.map(c => c * explode * 0.6);
-      const pts = f.idx.map(q => S.h.P[q].map((c, i) => c * radius + off[i]));
-      const pos = [];
-      for (let t = 1; t < pts.length - 1; t++) pos.push(...pts[0], ...pts[t], ...pts[t + 1]);
+      const off = new THREE.Vector3(...f.normal).multiplyScalar(explode * 0.6);
+      const pts = f.idx.map(q => P(q).add(off));
+      for (let t = 1; t < pts.length - 1; t++) pos.push(...pts[0].toArray(), ...pts[t].toArray(), ...pts[t + 1].toArray());
+      if (explode) pts.forEach((p, t) => g.add(SceneKit.rod(p, pts[(t + 1) % pts.length], 0.01, edgeMat)));
+    });
+    if (!explode) S.h.edges.forEach(([a, b]) => g.add(SceneKit.rod(P(a), P(b), 0.016, edgeMat)));
+    // Round off the rod ends where edges meet.
+    const cap = explode ? 0.01 : 0.016;
+    (explode ? S.h.faces.flatMap(f => f.idx.map(q => P(q).add(new THREE.Vector3(...f.normal).multiplyScalar(explode * 0.6)))) : S.h.P.map((_, q) => P(q)))
+      .forEach(p => { const m = new THREE.Mesh(dotGeo, edgeMat); m.position.copy(p); m.scale.setScalar(cap / 0.048); g.add(m); });
+    if (opacity > 0) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
       geo.computeVertexNormals();
-      if (opacity > 0) g.add(new THREE.Mesh(geo, faceMat));
-      const outline = new THREE.BufferGeometry().setFromPoints([...pts, pts[0]].map(p => new THREE.Vector3(...p)));
-      g.add(new THREE.Line(outline, lineMat));
-    });
+      [THREE.BackSide, THREE.FrontSide].forEach((side, k) => {
+        const mat = new THREE.MeshPhysicalMaterial({
+          color: SceneKit.color(color), side, transparent: opacity < 1, opacity, depthWrite: opacity >= 1, flatShading: true,
+          roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.6,
+        });
+        const m = new THREE.Mesh(geo, mat);
+        m.userData.own = true;
+        m.renderOrder = k ? order : -order; // back faces from the outside in, then front faces from the inside out
+        g.add(m);
+      });
+    }
     return g;
+  }
+
+  // A solid block of glass. Each pixel follows a ray of light through it: refraction on the way in, up to six
+  // internal reflections, colour absorbed along the path, and a slight split of colours on the way out.
+  const glassMat = new THREE.ShaderMaterial({
+    extensions: { shaderTextureLOD: true },
+    uniforms: {
+      planes: { value: [...Array(20)].map(() => new THREE.Vector4()) }, count: { value: 0 }, corners: { value: [...Array(20)].map(() => new THREE.Vector3()) }, points: { value: 0 },
+      room: { value: null }, tint: { value: new THREE.Color() }, depth: { value: 1 }, dots: { value: 0 },
+    },
+    vertexShader: `varying vec3 p, eye; void main() {
+      p = position; eye = (inverse(modelMatrix) * vec4(cameraPosition, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `${SceneKit.PHOTO}
+      varying vec3 p, eye;
+      uniform mat4 modelMatrix; uniform vec4 planes[20]; uniform vec3 corners[20]; uniform int count, points; uniform sampler2D room; uniform vec3 tint; uniform float depth, dots;
+      const float GLASS = 1.52; // crown glass
+      vec3 light(vec3 d) { return min(photo(room, normalize(mat3(modelMatrix) * d), 0.0), vec3(12.0)); }
+      float fresnel(float c, float a, float b) { // exact, unpolarised
+        float s = a / b * sqrt(max(1.0 - c * c, 0.0)); if (s >= 1.0) return 1.0;
+        float t = sqrt(1.0 - s * s), x = (a * c - b * t) / (a * c + b * t), y = (a * t - b * c) / (a * t + b * c);
+        return 0.5 * (x * x + y * y);
+      }
+      void main() {
+        vec3 d = normalize(p - eye), n = vec3(0.0); float best = -1e9;
+        for (int i = 0; i < 20; i++) { if (i >= count) break; float s = dot(planes[i].xyz, p) - planes[i].w; if (s > best) { best = s; n = planes[i].xyz; } }
+        float c = max(-dot(d, n), 1e-3), f = fresnel(c, 1.0, GLASS);
+        vec3 col = light(reflect(d, n)) * f, left = vec3(1.0 - f), at = p, dir = refract(d, n, 1.0 / GLASS), fade = -log(max(tint, 0.02)) * depth;
+        for (int k = 0; k < 6; k++) {
+          float t = 1e9, s1 = 1e9; vec3 m = vec3(0.0); int hit = 0;
+          for (int i = 0; i < 20; i++) { if (i >= count) break;
+            float v = dot(planes[i].xyz, dir); if (v < 1e-5) continue;
+            float q = (planes[i].w - dot(planes[i].xyz, at)) / v; if (q < t) { t = q; m = planes[i].xyz; hit = i; } }
+          at += dir * max(t, 0.0);
+          left *= exp(-fade * max(t, 0.0));
+          for (int i = 0; i < 20; i++) { if (i >= count) break; if (i != hit) { // distance to the nearest edge
+            float g = dot(planes[i].xyz, m); if (g > -0.999) s1 = min(s1, (planes[i].w - dot(planes[i].xyz, at)) / sqrt(max(1.0 - g * g, 1e-4))); } }
+          float bar = 1.0 - smoothstep(0.012, 0.020, s1);
+          if (dots > 0.5) for (int i = 0; i < 20; i++) { if (i >= points) break; bar = max(bar, 1.0 - smoothstep(0.042, 0.050, distance(at, corners[i]))); }
+          if (bar > 0.0) { col += left * bar * (0.10 + 0.55 * light(reflect(dir, m))); left *= 1.0 - bar; } // the steel frame, seen through the glass
+          float cc = max(dot(dir, m), 0.0), r = fresnel(cc, GLASS, 1.0);
+          if (r < 1.0) col += left * (1.0 - r) * vec3(light(refract(dir, -m, GLASS - 0.012)).r, light(refract(dir, -m, GLASS)).g, light(refract(dir, -m, GLASS + 0.014)).b);
+          left *= r;
+          dir = reflect(dir, m);
+        }
+        col += left * tint * 0.35; // what is left after six bounces
+        gl_FragColor = vec4(col * 1.75, 1.0);
+        #include <tonemapping_fragment>
+        #include <encodings_fragment>
+      }`,
+  });
+  let glassReady = false;
+  SceneKit.photo("warehouse").then(map => { glassMat.uniforms.room.value = map; glassReady = renderer.capabilities.isWebGL2; build(); }).catch(() => {}); // without it, thin see-through panes are drawn
+  function glass(S, opacity) {
+    const u = glassMat.uniforms;
+    S.h.faces.forEach((f, i) => u.planes.value[i].set(...f.normal, f.dist));
+    S.h.P.forEach((q, i) => u.corners.value[i].set(...q));
+    u.count.value = S.F; u.points.value = S.V;
+    u.tint.value.copy(SceneKit.color(S.color));
+    u.depth.value = 1.1 * opacity * opacity;
+    u.dots.value = $("vertices").checked ? 1 : 0;
+    const pos = [];
+    S.h.faces.forEach(f => { for (let t = 1; t < f.idx.length - 1; t++) [0, t, t + 1].forEach(q => pos.push(...S.h.P[f.idx[q]])); });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    const m = new THREE.Mesh(geo, glassMat);
+    m.userData.shape = true;
+    return m;
   }
 
   let current = 4;
@@ -279,16 +363,18 @@
   });
 
   function build() {
-    group.traverse(o => { if (o.geometry && o.geometry !== dotGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+    group.traverse(o => { if (o.userData.own) { o.geometry.dispose(); o.material.dispose(); } else if (o.userData.shape) o.geometry.dispose(); }); // the rest is shared
     group.clear();
     const S = SOLIDS[current], ex = +$("explode").value, op = +$("opacity").value;
     $("explode-out").textContent = ex ? `${Math.round(ex * 100)}%` : "off";
     $("opacity-out").textContent = `${Math.round(op * 100)}%`;
     [...tabs.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === current)));
-    group.add(polyMeshes(S, 1, S.color, op, ex, 0xe6ebf1));
+    // Whole and see-through: a solid block of glass. Taken apart, opaque, or holding its dual: separate faces.
+    const solid = glassReady && !ex && op > 0 && op < 1 && !$("dual").checked;
+    group.add(polyMeshes(S, 1, S.color, solid ? 0 : op, ex, steel, 2));
+    if (solid) group.add(glass(S, op));
     if ($("vertices").checked && ex === 0) {
-      const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      S.h.P.forEach(p => { const d = new THREE.Mesh(dotGeo, mat); d.position.set(...p); group.add(d); });
+      S.h.P.forEach(p => { const d = new THREE.Mesh(dotGeo, steel); d.position.set(...p); group.add(d); });
     }
     if ($("dual").checked) {
       // Reciprocal with respect to the midsphere: dual vertices at distance midradius² / inradius.
@@ -296,7 +382,7 @@
       // Use this solid's own face normals as the dual's vertex directions so the two line up exactly.
       const dualHull = hull(S.h.faces.map(f => f.normal));
       const fake = { h: dualHull };
-      group.add(polyMeshes(fake, rDual, D.color, Math.min(op, 0.35), 0, 0xffd27a));
+      group.add(polyMeshes(fake, rDual, D.color, Math.min(op, 0.35), 0, gold, 1));
     }
     $("c-name").textContent = S.name;
     $("c-data").innerHTML = [
@@ -329,6 +415,8 @@
     const dt = Math.min(clock.getDelta(), 0.05);
     if (spin.checked) { group.rotation.y += dt * 0.3; group.rotation.x += dt * 0.08; }
     controls.update();
+    camera.updateMatrixWorld();
+    lights.update();
     renderer.render(scene, camera);
   });
 })();
