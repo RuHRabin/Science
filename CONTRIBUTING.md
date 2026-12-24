@@ -94,6 +94,8 @@ Science/
 5. Run `python3 .github/scripts/check_site.py --write-offline`. It checks the links and brings `offline.json` up to date, the list of files that visitors can save for offline use.
 6. Explain new scientific words in `assets/glossary.js`. They become tappable in every article.
 7. If you can, add a classroom activity to `assets/activities.js`. Try it yourself and check the answer in the simulation.
+
+Changed a sample or an object in Elementum 3D (`samples.js` or `things.js`)? Run `node .github/scripts/draw_elements.js` to redraw the pictures on the cards. It needs Playwright.
 8. Serve the repository locally and check the module on a desktop and a phone-sized viewport.
 
 Keep a module and its article together in the same folder so the visual and the explanation stay in sync.

@@ -289,7 +289,7 @@
   // Everything a module needs before its own objects: renderer, scene, camera, controls, lights and loop.
   // opts: camera [x, y, z], target, fov, tall (fov on portrait screens), near, far, inner / outer (backdrop colours,
   // leave out for a black sky), radius (size of the model), shadows, contact (radius of contact shading), drift (slow orbit, rad/s).
-  // Returns { renderer, scene, camera, controls, lights, calm, fly(position, target, seconds), run(step), drift }.
+  // Returns { renderer, scene, camera, controls, lights, calm, fly(position, target, seconds), run(step), pause(stop), drift }.
   function view(stage, opts) {
     var renderer = createRenderer(stage, opts), scene = new THREE.Scene();
     if (opts.inner !== undefined) backdrop(scene, opts.inner, opts.outer);
@@ -333,7 +333,7 @@
       new ResizeObserver(resize).observe(stage);
       resize();
       var clock = new THREE.Clock(), time = 0;
-      renderer.setAnimationLoop(function () {
+      var loop = function () {
         var dt = Math.min(clock.getDelta(), 0.05);
         time += dt;
         if (flight) {
@@ -355,7 +355,9 @@
         if (rig) rig.update();
         step(dt, time);
         if (draw) draw(); else if (shade) shade.render(); else renderer.render(scene, camera);
-      });
+      };
+      renderer.setAnimationLoop(loop);
+      out.pause = function (stop) { renderer.setAnimationLoop(stop ? null : loop); }; // for a stage that is not always on screen
     };
     return out;
   }
