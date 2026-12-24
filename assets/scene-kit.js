@@ -48,9 +48,16 @@
           n = sum = 0;
         }
         loop(now, frame);
+        if (wanted) { // just after drawing, while the picture is still there
+          var done = wanted;
+          wanted = null;
+          r.domElement.toBlob(function (blob) { if (blob) done(blob); }, "image/png");
+        }
       });
     };
+    window.SceneKit.photograph = function (then) { wanted = then; };
   }
+  var wanted = null;
 
   // Photographs of real light, 360 degrees around (assets/light). Brightness is stored on a log scale
   // so that lamps can be 60 times brighter than white paper. Add PHOTO to a shader to read one.
@@ -205,7 +212,7 @@
     var out = { radius: opts.radius || 0.5, render: function () { renderer.render(scene, camera); } };
     if (!renderer.capabilities.isWebGL2) return out; // needs depth textures
     renderer.shaded = true;
-    var size = new THREE.Vector2(), last = new THREE.Vector2(), hidden = [];
+    var size = new THREE.Vector2(), last = new THREE.Vector2(), hidden = [], tinted = [];
     var depth = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     depth.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
     var soft = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.LinearFilter, depthBuffer: false });
@@ -251,8 +258,12 @@
       U.proj.value = camera.projectionMatrix.elements[5] / 2;
       U.radius.value = out.radius;
       // Depth of the solid objects only: see-through things and labels do not cast contact shade.
-      hidden.length = 0;
-      scene.traverseVisible(function (o) { if (o.material && (o.material.transparent || !o.material.depthWrite)) hidden.push(o); });
+      hidden.length = tinted.length = 0;
+      scene.traverseVisible(function (o) {
+        if (o.material && (o.material.transparent || !o.material.depthWrite)) hidden.push(o);
+        else if (o.isInstancedMesh && o.instanceColor) tinted.push([o, o.instanceColor]); // one plain material cannot serve objects with and without colours per copy
+      });
+      tinted.forEach(function (t) { t[0].instanceColor = null; });
       hidden.forEach(function (o) { o.visible = false; });
       var shadows = renderer.shadowMap.autoUpdate, clear = renderer.autoClear;
       renderer.shadowMap.autoUpdate = false;
@@ -261,6 +272,7 @@
       renderer.render(scene, camera);
       scene.overrideMaterial = null;
       hidden.forEach(function (o) { o.visible = true; });
+      tinted.forEach(function (t) { t[0].instanceColor = t[1]; });
       quad.material = measure;
       renderer.setRenderTarget(soft);
       renderer.render(pass, flat);
@@ -295,6 +307,7 @@
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var out = { renderer: renderer, scene: scene, camera: camera, controls: controls, lights: rig, shade: shade, calm: calm, drift: calm ? 0 : opts.drift || 0 };
 
+    window.SceneKit.home = function () { out.fly(opts.camera || [0, 2, 6], opts.target || [0, 0, 0], 1.6); };
     var flight = null, idle = 0, offset = new THREE.Vector3(), ball = new THREE.Spherical();
     controls.addEventListener("start", function () { flight = null; idle = 1e9; });
     controls.addEventListener("end", function () { idle = 4; });

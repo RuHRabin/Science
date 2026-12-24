@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculus in 3D: Slope, Area &amp; Volume of Rotation Made Visible | Science</title>
+<meta name="description" content="Slide along a curve to feel its slope, fill the area below it with strips, then spin it into a glass vase. The big ideas of calculus, without the fear.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/calculus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Calculus in 3D: Slope, Area &amp; Volume of Rotation Made Visible | Science">
+<meta property="og:description" content="Slide along a curve to feel its slope, fill the area below it with strips, then spin it into a glass vase. The big ideas of calculus, without the fear.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/calculus/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/calculus.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A curve spun around its axis into a glowing glass vase made of thin discs.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Calculus in 3D: Slope, Area &amp; Volume of Rotation Made Visible | Science">
+<meta name="twitter:description" content="Slide along a curve to feel its slope, fill the area below it with strips, then spin it into a glass vase. The big ideas of calculus, without the fear.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/calculus.jpg">
+<meta name="twitter:image:alt" content="A curve spun around its axis into a glowing glass vase made of thin discs.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/calculus/#module","name":"Calculus in 3D: Slope, Area & Volume of Rotation Made Visible","description":"Slide along a curve to feel its slope, fill the area below it with strips, then spin it into a glass vase. The big ideas of calculus, without the fear.","url":"https://ruhrbin.site/Science/Math/calculus/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/calculus.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Calculus","item":"https://ruhrbin.site/Science/Math/calculus/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a curve with its slope, area and solid of rotation">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Calculus</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Topic" id="mode"><button type="button" aria-pressed="true">Slope</button><button type="button" aria-pressed="false">Area</button><button type="button" aria-pressed="false">Volume</button></div>
+    <label for="func">Curve</label>
+    <select id="func"><option value="0">Hill: 4x − x²</option><option value="1">Square: x² / 4</option><option value="2">Wave: 2 + sin 2x</option><option value="3">Root: 2√x</option><option value="4">Growth: eˣ / 14</option></select>
+    <div id="for-0">
+      <label for="at">Position x: <output id="at-out"></output></label>
+      <input id="at" type="range" min="0.05" max="3.95" step="0.01" value="1">
+      <label for="gap">Second point is further by h: <output id="gap-out"></output></label>
+      <input id="gap" type="range" min="-3" max="0.18" step="0.02" value="0">
+      <label class="check"><input type="checkbox" id="trace" checked> Draw the slope as a new curve</label>
+    </div>
+    <div id="for-1" hidden>
+      <label for="to">Area from 0 to: <output id="to-out"></output></label>
+      <input id="to" type="range" min="0.1" max="4" step="0.05" value="4">
+      <label for="strips">Strips: <output id="strips-out"></output></label>
+      <input id="strips" type="range" min="1" max="100" step="1" value="8">
+      <label for="rule">Height of each strip</label>
+      <select id="rule"><option value="0">at its left edge</option><option value="1">at its right edge</option><option value="0.5">in its middle</option></select>
+    </div>
+    <div id="for-2" hidden>
+      <label for="spin">Turn it by: <output id="spin-out"></output></label>
+      <input id="spin" type="range" min="0" max="360" step="2" value="360">
+      <label for="discs">Discs: <output id="discs-out"></output></label>
+      <input id="discs" type="range" min="2" max="100" step="1" value="12">
+      <label class="check"><input type="checkbox" id="smooth"> Perfectly smooth</label>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Calculus has a frightening reputation, but it asks only two simple questions. <strong>How fast is something changing right now?</strong> And <strong>how much is there altogether?</strong> The first leads to the <em>derivative</em>, the second to the <em>integral</em>. The great surprise, found by Isaac Newton and Gottfried Wilhelm Leibniz in the 17th century, is that each one undoes the other.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Slope:</strong> bring the second point closer and closer. The line through both points turns into the tangent.</li>
+    <li><strong>Area:</strong> thinner strips leave smaller gaps. With enough of them, you cannot see the difference.</li>
+    <li><strong>Volume:</strong> the same trick works with discs. Slice something difficult into many easy pieces.</li>
+  </ul></div>
+
+  <h2>Slope: how steep is it here?</h2>
+  <p>On a straight road, the slope is easy: divide the rise by the run. But on a curved hill the steepness changes with every step. So take two points close together and pretend the piece between them is straight:</p>
+  <p class="formula">slope &asymp; ( <em>f</em>(<em>x</em> + <em>h</em>) &minus; <em>f</em>(<em>x</em>) ) / <em>h</em></p>
+  <p>Now make <em>h</em> smaller. The answer changes less and less and settles on one value. That value is the <strong>derivative</strong>, <em>f</em>&prime;(<em>x</em>). Your speedometer does the same: it shows how far you would get in an hour if you kept going exactly as you are at this moment.</p>
+  <p>Where the curve has a top or a valley, the slope is zero. That is why derivatives are used to find the best of something: the cheapest can, the strongest beam, the settings of a neural network.</p>
+
+  <h2>Area: how much altogether?</h2>
+  <p>The area under a curved line has no simple formula. But rectangles are easy. Cover the area with strips, add them up, and make them thinner. The sum approaches one value, the <strong>integral</strong>:</p>
+  <p class="formula">&int; <em>f</em>(<em>x</em>) d<em>x</em></p>
+  <p>The sign &int; is a stretched S for &ldquo;sum&rdquo;, and d<em>x</em> is the tiny width of a strip. If the curve shows your speed, the area below it is the distance you have covered. Try the three ways to choose the height of a strip. The one with the height in the middle is closest by far, because on each strip its mistakes nearly cancel.</p>
+
+  <h2>Why they are opposites</h2>
+  <p>Move the slider <em>Area from 0 to</em> a little to the right. How much area is added? A thin strip, exactly as high as the curve at that point. So the area grows at a rate given by the curve itself. In other words: <strong>the slope of the area is the curve</strong>. This is the <em>fundamental theorem of calculus</em>. It means you can often find an area without adding any strips, by asking which curve has this slope.</p>
+
+  <h2>Volume: spin it</h2>
+  <p>Turn the area around the horizontal axis and it sweeps out a solid, like clay on a potter's wheel. Cut it into thin discs. Each one is almost a cylinder with radius <em>f</em>(<em>x</em>), so its volume is &pi;<em>f</em>(<em>x</em>)&sup2; times its thickness:</p>
+  <p class="formula"><em>V</em> = &pi; &int; <em>f</em>(<em>x</em>)&sup2; d<em>x</em></p>
+  <p>Archimedes found the volume of the sphere with a similar idea more than 1,800 years before Newton.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The curves are chosen to be smooth. Some functions have corners or jumps, and there the slope does not exist.</li>
+    <li>&ldquo;Closer and closer&rdquo; is made exact by the idea of a <strong>limit</strong>, which was only cleared up in the 19th century.</li>
+    <li>The exact values in the panel are calculated from formulas for each curve, not from the strips.</li>
+    <li>Lengths have no units here. If <em>x</em> and <em>f</em>(<em>x</em>) were in metres, areas would be in square metres and volumes in cubic metres.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>M. Spivak, <em>Calculus</em>, 4th ed. (2008), for limits, derivatives, integrals and the fundamental theorem.</li>
+    <li>G. Strang and E. Herman, <a href="https://openstax.org/details/books/calculus-volume-1"><em>Calculus</em>, Volumes 1 and 2</a>, OpenStax (2016), free to read.</li>
+    <li>G. W. Leibniz, &ldquo;Nova methodus pro maximis et minimis&rdquo;, <em>Acta Eruditorum</em> (1684).</li>
+    <li>C. H. Edwards, <em>The Historical Development of the Calculus</em> (1979).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "How steep is a hill?", text: "Calculus begins with a simple question. On this curve, how steep is it at the marked point? The steepness is different everywhere, so a ruler does not help.", tab: ["mode", 0], set: { func: 0, at: 1, gap: 0.18, trace: 0 }, run: () => { glide(null); fly([0.4, 1.2, 8.2], 0.1); } },
+    { title: "Take two points", text: "Draw a line through two points of the curve and measure its slope. Now watch the second point come closer. The line settles into one position: the tangent.", run: () => glide("gap", 0.18, -3, 6) },
+    { title: "The slope is a curve too", text: "Walk along the hill and write down the slope at each place. Uphill it is positive, at the top it is zero, downhill it is negative. The pink curve keeps the record.", set: { gap: -3, trace: 1 }, run: () => glide("at", 0.1, 3.9, 9) },
+    { title: "How much is below?", text: "The second question: how large is the area under the curve? Fill it with strips. They are easy to measure, but they leave gaps.", tab: ["mode", 1], set: { strips: 6, to: 4, rule: 0 }, run: () => { glide(null); fly([1.6, 1.6, 8], 4); } },
+    { title: "Thinner and thinner", text: "Use more strips, and the gaps shrink. Look at the numbers: the sum creeps towards one exact value. That value is the integral.", run: () => glide("strips", 6, 100, 9) },
+    { title: "Now spin it", text: "Turn the area around its axis, like clay on a potter's wheel. Cut the solid into discs, add up their volumes, and you know how much it holds.", tab: ["mode", 2], set: { spin: 360, discs: 14, smooth: 0 }, run: () => { fly([-4.8, 2.6, 9.6], 5); glide("spin", 0, 360, 6); } },
+    { title: "Your turn", text: "Choose the wave and spin it into a vase. Then go back to the slope and find all the places where it is zero.", set: { func: 2, discs: 40 }, run: () => { glide(null); fly([-4.4, 2.2, 9.8], 4); } },
+  ], { end: () => glide(null) });
+  Learn.intro({ title: "Two simple questions", line: "How fast is it changing? How much is there? Everything in calculus grows from these two. Slide, slice and spin, and see for yourself." });
+  Learn.quiz([
+    { q: "At the very top of a smooth hill, the slope is…", a: ["zero", "at its largest", "impossible to say"], right: 0, why: "At the top the tangent is horizontal: no longer uphill, not yet downhill." },
+    { q: "A curve shows the speed of a car over time. What is the area below it?", a: ["The acceleration", "The distance covered", "The top speed"], right: 1, why: "Each thin strip is speed times a short time, which is a small piece of distance." },
+    { q: "You use more and thinner strips. The sum…", a: ["grows without limit", "gets closer to one exact value", "always stays the same"], right: 1, why: "The strips get smaller as their number grows, and the total settles on the integral." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const v = SceneKit.view(stage, { camera: [0.4, 1.3, 9.2], fov: 42, tall: 64, min: 3, max: 18, inner: 0x241a30, outer: 0x07060c, radius: 4, shadows: true, contact: 0.3, key: 1.4, rim: 0.9 });
+  const { scene } = v, X = x => x - 2, Y = y => y - 1.4; // the picture is centred: x runs from 0 to 4
+  fly = (p, s) => v.fly(p, [0, mode === 2 ? -1.1 : 0.35, 0], s);
+  // Each curve with its slope, its area from 0 and the area of its square from 0, all exact
+  const F = [
+    { t: "4x − x²", d: "4 − 2x", f: x => 4 * x - x * x, s: x => 4 - 2 * x, A: x => 2 * x * x - x ** 3 / 3, Q: x => 16 * x ** 3 / 3 - 2 * x ** 4 + x ** 5 / 5 },
+    { t: "x² / 4", d: "x / 2", f: x => x * x / 4, s: x => x / 2, A: x => x ** 3 / 12, Q: x => x ** 5 / 80 },
+    { t: "2 + sin 2x", d: "2 cos 2x", f: x => 2 + Math.sin(2 * x), s: x => 2 * Math.cos(2 * x), A: x => 2 * x + (1 - Math.cos(2 * x)) / 2, Q: x => 4.5 * x + 2 * (1 - Math.cos(2 * x)) - Math.sin(4 * x) / 8 },
+    { t: "2√x", d: "1 / √x", f: x => 2 * Math.sqrt(x), s: x => 1 / Math.sqrt(x), A: x => 4 / 3 * x ** 1.5, Q: x => 2 * x * x },
+    { t: "eˣ / 14", d: "eˣ / 14", f: x => Math.exp(x) / 14, s: x => Math.exp(x) / 14, A: x => (Math.exp(x) - 1) / 14, Q: x => (Math.exp(2 * x) - 1) / 392 },
+  ];
+  let fn = F[0], mode = 0;
+
+  // ---- Axes and curves
+  const steel = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xaab4c4), metalness: 1, roughness: 0.28 }), V3 = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+  const axes = new THREE.Group(); scene.add(axes);
+  const arrow = (a, b) => { axes.add(SceneKit.rod(a, b, 0.018, steel)); const c = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.17, 20), steel); c.position.copy(b); c.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize()); axes.add(c); };
+  arrow(V3(X(-0.25), Y(0)), V3(X(4.5), Y(0))); arrow(V3(X(0), Y(-0.25)), V3(X(0), Y(4.6)));
+  for (let i = 1; i <= 4; i++) { const a = SceneKit.label(String(i), { height: 0.2, color: "#b9c3d1" }), b = SceneKit.label(String(i), { height: 0.2, color: "#b9c3d1" }); a.position.set(X(i), Y(-0.2), 0); b.position.set(X(-0.2), Y(i), 0); axes.add(a, b, SceneKit.rod(V3(X(i), Y(-0.05)), V3(X(i), Y(0.05)), 0.012, steel), SceneKit.rod(V3(X(-0.05), Y(i)), V3(X(0.05), Y(i)), 0.012, steel)); }
+  const gloss = (c, more) => new THREE.MeshPhysicalMaterial({ color: SceneKit.color(c), roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.6, ...more });
+  const paint = { curve: gloss(0xffb547, { emissive: SceneKit.color(0xff9a1f), emissiveIntensity: 0.18 }), slope: gloss(0xf07fc0, { emissive: SceneKit.color(0xe0559f), emissiveIntensity: 0.2 }), line: gloss(0x7fd6ff, { emissive: SceneKit.color(0x3fb0ff), emissiveIntensity: 0.25 }), dot: gloss(0xffffff) };
+  const made = new THREE.Group(); scene.add(made);
+  const tube = (f, mat, a = 0, b = 4, r = 0.042) => { const pts = []; for (let i = 0; i <= 90; i++) { const x = a + (b - a) * (i / 90) ** (f === fn.f && fn === F[3] ? 2 : 1), y = f(x); if (y > 5 || y < -3) continue; pts.push(V3(X(x), Y(y))); } if (pts.length < 2) return; const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 220, r, 14), mat); m.castShadow = true; m.userData.own = true; made.add(m); };
+  const dot = (x, y, r = 0.09, mat = paint.dot) => { const m = new THREE.Mesh(ball, mat); m.position.set(X(x), Y(y), 0); m.scale.setScalar(r); m.castShadow = true; made.add(m); return m; };
+  const ball = new THREE.SphereGeometry(1, 32, 24), box = new THREE.BoxGeometry(1, 1, 1), cyl = new THREE.CylinderGeometry(1, 1, 1, 96, 1).rotateZ(Math.PI / 2);
+  const glass = c => new THREE.MeshPhysicalMaterial({ color: SceneKit.color(c), roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.7, side: THREE.DoubleSide });
+  const stripA = glass(0x6f6bff), stripB = glass(0x9a5cf0), vase = glass(0x8f7bff);
+  const clear = () => { made.children.forEach(m => { if (m.userData.own) m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); }); made.clear(); };
+  const num = (x, d = 3) => x.toFixed(d).replace("-", "−").replace(/^−(0\.0+)$/, "$1");
+
+  function slope() {
+    const x = +$("at").value, h = 10 ** +$("gap").value, y = fn.f(x), x2 = x + h, y2 = fn.f(x2), m = (y2 - y) / h, tiny = h < 0.02;
+    tube(fn.f, paint.curve);
+    if ($("trace").checked) tube(fn.s, paint.slope, 0.02, 4, 0.026);
+    dot(x, y); if (!tiny) dot(x2, y2, 0.075);
+    // the line through both points, cut to a pleasant length
+    const l = 1.7 / Math.hypot(1, m), mid = tiny ? x : (x + x2) / 2, my = y + m * (mid - x), a = V3(X(mid - l), Y(my - m * l), 0.02), b = V3(X(mid + l), Y(my + m * l), 0.02);
+    const rod = SceneKit.rod(a, b, 0.024, paint.line); rod.castShadow = true; made.add(rod);
+    if (h > 0.12) { made.add(SceneKit.rod(V3(X(x), Y(y)), V3(X(x2), Y(y)), 0.012, steel)); made.add(SceneKit.rod(V3(X(x2), Y(y)), V3(X(x2), Y(y2)), 0.012, steel)); }
+    if ($("trace").checked && Math.abs(fn.s(x)) < 4.5) dot(x, fn.s(x), 0.07, paint.slope);
+    $("at-out").textContent = x.toFixed(2); $("gap-out").textContent = h < 0.01 ? h.toFixed(4) : h.toFixed(3);
+    $("c-title").textContent = `f(x) = ${fn.t}`;
+    $("c-data").innerHTML = rowsOf([["Height f(x)", num(y)], ["Slope with h", num(m)], ["Exact slope", num(fn.s(x))], ["Formula", `f′(x) = ${fn.d}`]]);
+    const e = fn.s(x);
+    $("c-note").textContent = Math.abs(e) < 0.06 ? "Here the curve is level: a top or a valley." : e > 0 ? `Going right by 1 at this steepness would take you up by ${num(e, 2)}.` : `Going right by 1 at this steepness would take you down by ${num(-e, 2)}.`;
+  }
+  const rowsOf = l => l.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+  function area() {
+    const to = +$("to").value, n = +$("strips").value, where = +$("rule").value, w = to / n; let sum = 0;
+    tube(fn.f, paint.curve);
+    const a = new THREE.InstancedMesh(box, stripA, Math.ceil(n / 2)), b = new THREE.InstancedMesh(box, stripB, Math.max(1, Math.floor(n / 2))), M = new THREE.Matrix4();
+    b.count = Math.floor(n / 2);
+    for (let i = 0; i < n; i++) { const h = fn.f((i + where) * w); sum += h * w; (i % 2 ? b : a).setMatrixAt(i >> 1, M.makeScale(w * (n > 40 ? 1 : 0.985), Math.max(1e-4, h), 0.5).setPosition(X((i + 0.5) * w), Y(h / 2), 0)); }
+    [a, b].forEach(m => { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; made.add(m); });
+    const exact = fn.A(to), off = 100 * (sum - exact) / exact;
+    $("to-out").textContent = to.toFixed(2); $("strips-out").textContent = n;
+    $("c-title").textContent = `Area under ${fn.t}`;
+    $("c-data").innerHTML = rowsOf([["Sum of the strips", num(sum, 4)], ["Exact area", num(exact, 4)], ["Difference", `${off > 0 ? "+" : ""}${num(off, Math.abs(off) < 1 ? 2 : 1)}%`]]);
+    $("c-note").textContent = Math.abs(off) < 0.1 ? "With so many strips, the staircase is almost the curve." : "The staircase misses some corners and sticks out at others. Use more strips.";
+  }
+  function volume() {
+    const n = +$("discs").value, angle = $("spin").value * Math.PI / 180, w = 4 / n, full = angle > 6.28; let sum = 0;
+    tube(fn.f, paint.curve);
+    for (let i = 0; i < n; i++) sum += Math.PI * fn.f((i + 0.5) * w) ** 2 * w;
+    if ($("smooth").checked) {
+      const pts = []; for (let i = 0; i <= 120; i++) { const x = 4 * i / 120; pts.push(new THREE.Vector2(Math.max(1e-3, fn.f(x)), x)); }
+      const g = new THREE.LatheGeometry(pts, 128, 0, Math.max(0.01, angle)); g.rotateZ(-Math.PI / 2); g.rotateX(Math.PI); g.translate(X(0), Y(0), 0); // axis of rotation: the x axis
+      const m = new THREE.Mesh(g, vase); m.userData.own = true; m.castShadow = m.receiveShadow = true; made.add(m);
+    } else {
+      const g = full ? cyl : new THREE.CylinderGeometry(1, 1, 1, 96, 1, false, 0, Math.max(0.01, angle)).rotateZ(Math.PI / 2), M = new THREE.Matrix4();
+      [stripA, stripB].forEach((mat, s) => { const m = new THREE.InstancedMesh(g, mat, n); let c = 0; for (let i = s; i < n; i += 2) { const r = Math.max(1e-3, fn.f((i + 0.5) * w)); m.setMatrixAt(c++, M.makeScale(w * 0.985, r, r).setPosition(X((i + 0.5) * w), Y(0), 0)); } m.count = c; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; if (!full && !s) m.userData.own = true; made.add(m); });
+    }
+    const exact = Math.PI * fn.Q(4), off = 100 * (sum - exact) / exact;
+    $("spin-out").textContent = `${$("spin").value}°`; $("discs-out").textContent = n; $("discs").disabled = $("smooth").checked;
+    $("c-title").textContent = `Spinning ${fn.t}`;
+    $("c-data").innerHTML = rowsOf([["Sum of the discs", num(sum, 3)], ["Exact volume", num(exact, 3)], ["Difference", `${off > 0 ? "+" : ""}${num(off, Math.abs(off) < 1 ? 2 : 1)}%`]]);
+    $("c-note").textContent = "Each disc is a flat cylinder: π × radius² × thickness. The radius is the height of the curve.";
+  }
+  const draw = () => { clear(); [slope, area, volume][mode](); };
+  const tabs = [...$("mode").children];
+  tabs.forEach((b, i) => b.addEventListener("click", () => {
+    mode = i; tabs.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i))); [0, 1, 2].forEach(k => { $(`for-${k}`).hidden = k !== i; }); draw();
+    if (i === 2 && !stage.classList.contains("telling")) fly([-4.8, 2.6, 10], 1.6); else if (!stage.classList.contains("telling")) fly([0.4, 1.3, 9.2], 1.2);
+  }));
+  $("func").addEventListener("input", () => { fn = F[+$("func").value]; draw(); });
+  let run = null;
+  ["at", "gap", "trace", "to", "strips", "rule", "spin", "discs", "smooth"].forEach(id => $(id).addEventListener("input", e => { if (e.isTrusted) run = null; draw(); }));
+  // Lets a slider move by itself during the story
+  glide = (id, from, to, seconds) => { run = id ? { id, from, to, seconds, t: 0 } : null; if (id && v.calm) { $(id).value = to; run = null; draw(); } };
+  draw();
+
+  v.run(dt => {
+    if (!run) return;
+    run.t = Math.min(1, run.t + dt / run.seconds);
+    const s = run.t * run.t * (3 - 2 * run.t);
+    $(run.id).value = run.from + (run.to - run.from) * s;
+    draw();
+    if (run.t >= 1) run = null;
+  });
+})();
+</script>
+</body>
+</html>

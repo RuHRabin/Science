@@ -37,6 +37,16 @@ a { color: var(--accent); }
 .tool:hover, .tool[aria-pressed="true"] { border-color: var(--accent); }
 .tool svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tool.icon { padding: 0; }
+/* The "more" menu */
+.more { position: relative; }
+.more-menu { position: absolute; right: 0; top: calc(100% + .5rem); width: 15rem; padding: .4rem; background: #141c28; border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 14px 40px rgba(0, 0, 0, .55); }
+.more-menu span { display: contents; }
+.more-menu .tool { display: flex; width: 100%; height: 2.6rem; justify-content: flex-start; gap: .7rem; padding: 0 .8rem; font-size: .93rem; background: none; border-color: transparent; border-radius: 9px; }
+.more-menu .tool:hover { background: #23324a; }
+.more-menu .embed-btn::before { content: "</>"; width: 1.05rem; font: 600 .7rem/1 ui-monospace, Menlo, monospace; }
+.more-menu .phone { display: none; }
+.more-keys { margin: .3rem .8rem .4rem; font-size: .78rem; color: var(--mute); }
+.card-more { display: none; }
 .tool.main { color: #0b1018; background: var(--accent); border-color: var(--accent); font-weight: 600; }
 :where(.stage) .panel, :where(.stage) .card {
   position: absolute; z-index: 4; padding: .85rem 1rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 14px;
@@ -111,7 +121,7 @@ a { color: var(--accent); }
 .toast { position: absolute; z-index: 8; left: 50%; top: 4rem; transform: translateX(-50%); padding: .5rem 1rem; font-size: .9rem; background: #1f2a3a; border: 1px solid var(--rule); border-radius: 999px; }
 
 /* ---------- Article ---------- */
-.article { max-width: 43rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; color: var(--ink); }
+.article { position: relative; max-width: 43rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; color: var(--ink); }
 .article h2 { margin: 2.4rem 0 .5rem; font: 600 1.6rem/1.25 Spectral, Georgia, serif; text-wrap: balance; }
 .article h2:first-of-type { margin-top: .5rem; }
 .article p, .article li { text-wrap: pretty; }
@@ -127,6 +137,15 @@ a { color: var(--accent); }
 .takeaway { margin: 1.4rem 0; padding: 1rem 1.2rem; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
 .takeaway h2 { margin: 0 0 .4rem; font-size: 1.2rem; }
 .takeaway ul { margin: 0; padding-left: 1.1rem; }
+
+/* Words from the glossary: tap to read what they mean */
+.term { margin: 0; padding: 0; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1.5px dotted var(--accent); cursor: help; }
+.term:hover, .term[aria-expanded="true"] { color: var(--accent); }
+.term-tip {
+  position: absolute; z-index: 20; display: block; width: min(20rem, 82vw); padding: .75rem .95rem; font-size: .95rem; font-weight: 400; font-style: normal; line-height: 1.45; text-align: left; white-space: normal;
+  color: var(--ink); background: var(--card); border: 1px solid var(--accent); border-radius: 12px; box-shadow: var(--lift);
+}
+.term-tip a { display: block; margin-top: .4rem; }
 
 /* ---------- Quiz ---------- */
 .quiz { margin: 2.6rem 0; padding: 1.2rem 1.3rem 1.3rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; }
@@ -150,11 +169,18 @@ a { color: var(--accent); }
   .bar { padding: .55rem .7rem; gap: .5rem; }
   .bar h1 { font-size: .98rem; }
   .tool { padding: 0 .6rem; }
-  .tools .embed-btn, .tools .wide { display: none; }
   :where(.stage) .card { top: auto; bottom: 5rem; left: .75rem; right: auto; width: auto; max-width: calc(100% - 1.5rem); padding: .5rem .8rem; }
   :where(.stage) .card h2 { margin: 0; font-size: 1rem; }
   :where(.stage) .card dl, :where(.stage) .card p, :where(.stage) .card canvas, :where(.stage) .card .legend { display: none; }
-  .card.full dl, .card.full canvas { display: grid; }
+  .tools .find-tool, .tools > .show { display: none; }
+  .stage.clean .tools > .show { display: inline-flex; }
+  .more-menu .phone { display: flex; }
+  .more-keys { display: none; }
+  .card-more { display: inline-flex; float: right; align-items: center; min-height: 2rem; margin: -.2rem -.3rem 0 .8rem; padding: 0 .75rem; font: 500 .84rem/1 system-ui, sans-serif; color: var(--ink); background: #1f2b3d; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; }
+  .stage .card.full { width: calc(100% - 1.5rem); max-height: 58%; overflow-y: auto; }
+  .stage .card.full dl { display: grid; }
+  .stage .card.full p, .stage .card.full canvas { display: block; }
+  .stage .card.full .legend { display: flex; }
   :where(.stage) .panel { left: .75rem; bottom: .75rem; max-height: 62%; }
   .panel[open] ~ .card { display: none; }
   .story { height: min(17rem, 44%); padding: .7rem 1rem .8rem; }

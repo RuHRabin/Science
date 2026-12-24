@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Electric Field Lines in 3D: Charges, Potential &amp; Coulomb's Law | Science</title>
+<meta name="description" content="Drag electric charges around in 3D, watch the field lines rearrange, see the voltage as a landscape of hills and valleys, and let a test charge fly.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/electric-fields/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Electric Field Lines in 3D: Charges, Potential &amp; Coulomb's Law | Science">
+<meta property="og:description" content="Drag electric charges around in 3D, watch the field lines rearrange, see the voltage as a landscape of hills and valleys, and let a test charge fly.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/electric-fields/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/electric-fields.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Glowing electric field lines arching from a red positive charge to a blue negative one above a coloured landscape.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Electric Field Lines in 3D: Charges, Potential &amp; Coulomb's Law | Science">
+<meta name="twitter:description" content="Drag electric charges around in 3D, watch the field lines rearrange, see the voltage as a landscape of hills and valleys, and let a test charge fly.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/electric-fields.jpg">
+<meta name="twitter:image:alt" content="Glowing electric field lines arching from a red positive charge to a blue negative one above a coloured landscape.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/electric-fields/#module","name":"Electric Field Lines in 3D: Charges, Potential & Coulomb's Law","description":"Drag electric charges around in 3D, watch the field lines rearrange, see the voltage as a landscape of hills and valleys, and let a test charge fly.","url":"https://ruhrbin.site/Science/Physics/electric-fields/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/electric-fields.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Electric Fields","item":"https://ruhrbin.site/Science/Physics/electric-fields/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of electric charges and their field lines">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Electric Fields</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="set">Start from</label>
+    <select id="set">
+      <option value="0">Positive and negative</option><option value="1">Two positive</option><option value="2">One charge</option>
+      <option value="3">Four, alternating</option><option value="4">Two charged plates</option><option value="5">Unequal: +3 and −1</option>
+    </select>
+    <div class="row"><button type="button" id="plus">Add +</button><button type="button" id="minus">Add −</button><button type="button" id="gone">Remove</button></div>
+    <label for="size">Chosen charge: <output id="size-out"></output></label>
+    <input id="size" type="range" min="-5" max="5" step="0.5" value="1">
+    <label class="check"><input type="checkbox" id="lines" checked> Field lines</label>
+    <label class="check"><input type="checkbox" id="land" checked> Voltage as a landscape</label>
+    <div class="row"><button type="button" id="shoot">Release a test charge</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2>At the marker</h2>
+    <dl id="c-data"></dl>
+    <p id="c-note" aria-live="polite">Drag a charge to move it. Drag the white marker to measure the field.</p>
+    <ul class="legend"><li style="--k:#ff5c4d"><i></i>positive</li><li style="--k:#4d8dff"><i></i>negative</li></ul>
+  </aside>
+  <p class="hint">Drag a charge to move it &middot; drag elsewhere to rotate &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Rub a balloon on your hair and it sticks to the wall. The balloon has collected extra <strong>charge</strong>, and charges act on each other across empty space. There are two kinds. Equal kinds push each other away, and opposite kinds pull each other together.</p>
+  <p>The <strong>electric field</strong> describes this push for every point in space: which way would a small positive charge be pushed here, and how hard? The glowing lines follow the direction of the field. They start on positive charges and end on negative ones, and the small lights run along them in the direction of the push.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li>Where lines crowd together, the field is <strong>strong</strong>. Where they spread out, it is weak.</li>
+    <li>Two field lines <strong>never cross</strong>. A charge can only be pushed in one direction at a time.</li>
+    <li>In the landscape, positive charges are <strong>hills</strong> and negative ones are <strong>valleys</strong>. A positive test charge rolls downhill.</li>
+  </ul></div>
+
+  <h2>Coulomb's law</h2>
+  <p>How strong is the push between two charges? Charles-Augustin de Coulomb measured it in 1785 with a fine twisted wire:</p>
+  <p class="formula"><em>F</em> = <em>k</em> <em>q</em><sub>1</sub><em>q</em><sub>2</sub> / <em>r</em>&sup2;</p>
+  <p>Double the distance and the force falls to a quarter. Triple it and only a ninth is left. This is the same pattern as in Newton's law of gravity. But the electric force is enormously stronger: between a proton and an electron it beats their gravity by a factor of about 10<sup>39</sup>. We rarely notice, because positive and negative charges almost always cancel.</p>
+
+  <h2>Many charges at once</h2>
+  <p>With several charges, each one makes its own field as if the others were not there. The total is their sum, arrow by arrow. This is called <strong>superposition</strong>, and it is all the page does: at every point it adds up one simple formula for each charge.</p>
+
+  <h2>Voltage: the landscape of energy</h2>
+  <p>The height of the landscape is the electric <strong>potential</strong>, measured in volts. It tells you how much energy each unit of charge would have at that place. The field always points straight downhill, and the steeper the slope, the stronger the field. The thin rings are <strong>equipotential lines</strong>: along them the voltage stays the same, like the contour lines on a hiking map. Field lines always cross them at a right angle.</p>
+  <p>A battery is a machine that keeps two places at different heights. When you connect them with a wire, charge flows downhill, and that is an electric current.</p>
+
+  <h2>Two plates</h2>
+  <p>Choose <em>Two charged plates</em>. Between the plates the lines run straight and evenly spaced: away from the edges, the field there has almost the same strength everywhere. Outside, the two plates nearly cancel each other. This arrangement is called a <strong>capacitor</strong>. It stores energy in its field, and there are billions of tiny ones in the memory of your phone.</p>
+
+  <h2>Things to try</h2>
+  <ul>
+    <li>Put the marker exactly between two equal positive charges. The field there is zero. Now move it a little.</li>
+    <li>Move the marker twice as far from a single charge. The field drops to a quarter, but the voltage only to a half.</li>
+    <li>With +3 and &minus;1, some lines have nowhere to end and run away to infinity. How many of them reach the negative charge?</li>
+  </ul>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The charges are points that are held in place. They are drawn as balls so that you can grab them.</li>
+    <li>Only a few lines are drawn, though the field fills all of space. The number of lines is proportional to the charge.</li>
+    <li>Field lines that leave the picture are cut off.</li>
+    <li>The landscape shows the voltage only in the flat plane where the charges lie. Its height is squeezed for large values, because it would be infinitely high at each point charge.</li>
+    <li>Each plate is a grid of 36 separate small charges, so close to a plate the field is not quite even.</li>
+    <li>The test charge has a mass chosen so that it moves at a comfortable speed. Magnetic effects and radiation are left out.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>D. J. Griffiths, <em>Introduction to Electrodynamics</em>, 5th ed. (2023), ch. 2, for field, potential and field lines.</li>
+    <li>R. P. Feynman, R. B. Leighton and M. Sands, <a href="https://www.feynmanlectures.caltech.edu/II_04.html"><em>The Feynman Lectures on Physics</em></a>, Vol. II, ch. 4.</li>
+    <li>C.-A. de Coulomb, <em>Premier m&eacute;moire sur l'&eacute;lectricit&eacute; et le magn&eacute;tisme</em> (1785).</li>
+    <li>NIST, <a href="https://physics.nist.gov/cuu/Constants/">CODATA 2022</a>, for the electric constant.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, shoot = () => {}, probe = () => {};
+  Learn.story([
+    { title: "Something is in the empty space", text: "A positive charge, red, and a negative one, blue. Between them is nothing but air. Yet a third charge would be pushed at every point here, and the lines show which way.", set: { set: 0, lines: 1, land: 0 }, run: () => fly([1.5, 3.2, 6.5], 0.1) },
+    { title: "From plus to minus", text: "Every line starts on a positive charge and ends on a negative one. Where the lines crowd together, the push is strong.", run: () => fly([0, 1.6, 4.6], 5) },
+    { title: "Equals keep apart", text: "Two positive charges. Their lines bend away from each other. Exactly in the middle the two pushes cancel, and the field is zero.", set: { set: 1 }, run: () => { fly([0, 4.6, 4.6], 5); probe(0, 0); } },
+    { title: "Hills and valleys", text: "Now the voltage is drawn as a landscape. A positive charge makes a hill and a negative one makes a valley. The field always points straight downhill.", set: { set: 0, land: 1 }, run: () => fly([-3.4, 3.0, 5.4], 6) },
+    { title: "Let one go", text: "We release a small positive test charge near the top. It rolls down the slope and swings around the valley, just as a ball would.", run: () => { fly([1.5, 4.2, 5.2], 4); shoot(); } },
+    { title: "Straight lines", text: "Two plates with opposite charge. Between them the field is almost the same everywhere. This is a capacitor, and your phone holds billions of them.", set: { set: 4, land: 0 }, run: () => { fly([5.4, 1.9, 3.2], 6); probe(0, 0); } },
+    { title: "Your turn", text: "Add charges, drag them around, and watch the lines find their new places. Can you build a spot where the field is zero?", set: { set: 0, land: 1 }, run: () => fly([1.5, 3.2, 6.5], 4) },
+  ]);
+  Learn.intro({ title: "The push in empty space", line: "Drag charges with your finger and see the invisible field between them rearrange itself." });
+  Learn.quiz([
+    { q: "You move twice as far from a point charge. The field becomes…", a: ["half as strong", "a quarter as strong", "stronger"], right: 1, why: "The field falls with the square of the distance, so 2 × 2 = 4 times weaker." },
+    { q: "Can two electric field lines cross?", a: ["Yes, between two charges", "No, never"], right: 1, why: "At a crossing, the field would point in two directions at once, and a charge there could not know which way to go." },
+    { q: "Exactly halfway between two equal positive charges, the field is…", a: ["zero", "twice as strong", "pointing upwards"], right: 0, why: "The two pushes are equally strong and opposite, so they cancel. The voltage there is not zero, though." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  // Lengths in metres, charges in nanocoulombs, so that potentials are a few volts. K in V·m/nC.
+  const K = 8.9875517923, v = SceneKit.view(stage, { camera: [1.5, 3.2, 6.5], fov: 42, tall: 60, min: 2, max: 16, inner: 0x141c33, outer: 0x05070d, radius: 3.2, key: 1.4, rim: 0.9, contact: 0.3 });
+  const { renderer, scene, camera, controls } = v;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+
+  const SETS = [
+    [[-1.1, 0, 1], [1.1, 0, -1]], [[-1.1, 0, 1], [1.1, 0, 1]], [[0, 0, 1]], [[-1, -1, 1], [1, -1, -1], [1, 1, 1], [-1, 1, -1]],
+    [-1, 1].flatMap(s => [...Array(36)].map((_, i) => [(i % 6 - 2.5) * 0.42, s * 0.6, -s * 0.25, (Math.floor(i / 6) - 2.5) * 0.42])), [[-0.9, 0, 3], [0.9, 0, -1]],
+  ];
+  let charges = [], chosen = 0;
+  const field = (x, y, z, out) => { let a = 0, b = 0, c = 0; for (const q of charges) { const dx = x - q.x, dy = y - q.y, dz = z - q.z, r2 = dx * dx + dy * dy + dz * dz + 1e-9, k = K * q.q / (r2 * Math.sqrt(r2)); a += k * dx; b += k * dy; c += k * dz; } out[0] = a; out[1] = b; out[2] = c; return out; };
+  const volt = (x, y, z) => charges.reduce((s, q) => s + K * q.q / Math.max(0.02, Math.hypot(x - q.x, y - q.y, z - q.z)), 0);
+
+  // ---- Charges
+  const ball = new THREE.SphereGeometry(1, 48, 32), group = new THREE.Group(); scene.add(group);
+  const paint = c => new THREE.MeshPhysicalMaterial({ color: SceneKit.color(c), roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.6, emissive: SceneKit.color(c), emissiveIntensity: 0.12 });
+  const red = paint(0xff4433), blue = paint(0x2f74ff), grey = paint(0x8f9bad);
+  const signs = { "+": SceneKit.label("+", { height: 0.34, color: "#fff" }), "−": SceneKit.label("−", { height: 0.34, color: "#fff" }) };
+  function rebuild() {
+    group.clear();
+    charges.forEach((q, i) => {
+      const m = new THREE.Mesh(ball, q.q > 0 ? red : q.q < 0 ? blue : grey), r = charges.length > 10 ? 0.055 : 0.13 + 0.035 * Math.abs(q.q);
+      m.position.set(q.x, q.y, q.z); m.scale.setScalar(r); m.userData.i = i; group.add(m); q.r = r;
+      if (q.q && charges.length <= 10) { const s = signs[q.q > 0 ? "+" : "−"].clone(); s.position.set(q.x, 0, q.z); group.add(s); }
+    });
+    [-0.6, 0.6].forEach((z, i) => { slabs[i].visible = charges.length > 10; });
+    ring.visible = charges.length > 0 && charges.length <= 10;
+    if (charges[chosen]) { ring.position.set(charges[chosen].x, 0, charges[chosen].z); ring.scale.setScalar(charges[chosen].r * 1.5); }
+    const single = charges[chosen] && charges.length <= 10;
+    $("size").disabled = $("gone").disabled = !single;
+    $("size-out").textContent = single ? `${charges[chosen].q > 0 ? "+" : charges[chosen].q < 0 ? "−" : ""}${Math.abs(charges[chosen].q)} nC` : charges.length ? "fixed" : "none";
+    if (charges[chosen]) $("size").value = charges[chosen].q;
+    trace(); landscape(); measure();
+  }
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 12, 64), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
+  ring.rotation.x = Math.PI / 2; scene.add(ring);
+
+  const slabs = [red, blue].map((m, i) => { const s = new THREE.Mesh(new THREE.BoxGeometry(2.55, 2.55, 0.03), new THREE.MeshPhysicalMaterial({ color: m.color, transparent: true, opacity: 0.22, roughness: 0.1, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false })); s.position.z = i ? 0.6 : -0.6; scene.add(s); return s; });
+
+  // ---- Field lines: followed step by step with the fourth-order Runge–Kutta method, drawn as ribbons that face the viewer
+  const MOST = 26000, seg = new Float32Array(MOST * 8), buf = new THREE.InstancedInterleavedBuffer(seg, 8, 1);
+  const lineGeo = new THREE.InstancedBufferGeometry();
+  lineGeo.setAttribute("position", new THREE.Float32BufferAttribute([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0], 3)); lineGeo.setIndex([0, 1, 2, 0, 2, 3]);
+  lineGeo.setAttribute("a", new THREE.InterleavedBufferAttribute(buf, 4, 0)); lineGeo.setAttribute("b", new THREE.InterleavedBufferAttribute(buf, 4, 4));
+  const lineU = { view: { value: new THREE.Vector2(1, 1) }, time: { value: 0 } };
+  const lineMesh = new THREE.Mesh(lineGeo, new THREE.ShaderMaterial({
+    uniforms: lineU, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+    vertexShader: `attribute vec4 a, b; uniform vec2 view; varying float along, across, deep;
+      void main() {
+        vec4 A = projectionMatrix * modelViewMatrix * vec4(a.xyz, 1.0), B = projectionMatrix * modelViewMatrix * vec4(b.xyz, 1.0), P = mix(A, B, position.x);
+        along = mix(a.w, b.w, position.x); across = position.y; deep = P.w;
+        if (A.w < 0.05 || B.w < 0.05) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+        vec2 d = (B.xy / B.w - A.xy / A.w) * view; float l = length(d); d = l > 1e-4 ? d / l : vec2(1.0, 0.0);
+        float px = max(0.021 * projectionMatrix[1][1] * view.y * 0.5 / P.w, 1.6);
+        P.xy += (vec2(-d.y, d.x) * position.y + d * (position.x * 2.0 - 1.0) * 0.4) * px / view * P.w; gl_Position = P;
+      }`,
+    fragmentShader: `uniform float time; varying float along, across, deep;
+      void main() {
+        float s = fract(along * 0.9 - time * 0.35), pulse = smoothstep(0.80, 0.97, s) * smoothstep(1.0, 0.985, s);
+        float e = 1.0 - across * across;
+        gl_FragColor = vec4((vec3(0.42, 0.62, 1.0) * 0.85 + vec3(1.0, 0.86, 0.55) * pulse) * e * clamp(9.0 / deep, 0.35, 1.0), 1.0);
+      }`,
+  }));
+  lineMesh.frustumCulled = false; lineMesh.renderOrder = 4; scene.add(lineMesh);
+  const E1 = [0, 0, 0], E2 = [0, 0, 0], E3 = [0, 0, 0], E4 = [0, 0, 0], REACH = 5.2;
+  const dirAt = (x, y, z, out) => { field(x, y, z, out); const l = Math.hypot(...out) || 1; out[0] /= l; out[1] /= l; out[2] /= l; return out; };
+  // Follows one line from (x, y, z); way = 1 along the field, -1 against it. Returns its points and the charge it ends on.
+  function follow(x, y, z, way) {
+    const pts = [[x, y, z]]; let end = null;
+    for (let i = 0; i < 500; i++) {
+      let near = 9;
+      for (const q of charges) { const d = Math.hypot(x - q.x, y - q.y, z - q.z); if (d < near) near = d; if (d < q.r * 0.9 && q.q * way < 0) end = q; }
+      if (end || Math.hypot(x, y, z) > REACH) break;
+      const h = way * Math.min(0.09, 0.03 + 0.12 * near);
+      dirAt(x, y, z, E1); dirAt(x + h / 2 * E1[0], y + h / 2 * E1[1], z + h / 2 * E1[2], E2); dirAt(x + h / 2 * E2[0], y + h / 2 * E2[1], z + h / 2 * E2[2], E3); dirAt(x + h * E3[0], y + h * E3[1], z + h * E3[2], E4);
+      x += h / 6 * (E1[0] + 2 * E2[0] + 2 * E3[0] + E4[0]); y += h / 6 * (E1[1] + 2 * E2[1] + 2 * E3[1] + E4[1]); z += h / 6 * (E1[2] + 2 * E2[2] + 2 * E3[2] + E4[2]);
+      pts.push([x, y, z]);
+    }
+    return { pts, end };
+  }
+  function trace() {
+    let n = 0;
+    const put = (pts, way) => {
+      if (way < 0) pts.reverse();
+      let s = Math.abs(pts[0][0] * 7.1 + pts[0][2] * 3.3 + pts[0][1] * 5.7) % 1; // lights start at different moments
+      for (let i = 1; i < pts.length && n < MOST; i++) {
+        const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
+        seg.set([...pts[i - 1], s, ...pts[i], s + l], n * 8); s += l; n++;
+      }
+    };
+    if ($("lines").checked) {
+      const total = charges.reduce((s, q) => s + q.q, 0), lead = total >= 0 ? 1 : -1; // start from the sign that has more charge: every line of the other sign ends on it
+      const many = 26;
+      charges.forEach(q => {
+        if (q.q * lead <= 0) return;
+        if (charges.length > 10) { [-1, 1].forEach(s => put(follow(q.x, q.y, q.z + s * q.r, lead).pts, lead)); return; } // plates: one line to each side
+        const c = Math.max(4, Math.round(many * Math.abs(q.q)));
+        for (let i = 0; i < c; i++) { // even spread over a sphere
+          const u = 1 - 2 * (i + 0.5) / c, t = i * 2.399963, s = Math.sqrt(1 - u * u), r = q.r * 0.95;
+          put(follow(q.x + r * s * Math.cos(t), r * s * Math.sin(t), q.z + r * u, lead).pts, lead);
+        }
+      });
+    }
+    lineGeo.instanceCount = n; buf.needsUpdate = true;
+  }
+
+  // ---- Voltage landscape
+  const LIFT = 0.055, squeeze = u => 1.25 * Math.tanh(LIFT * u / 1.25), SIDE = 7.2, landU = { q: { value: [...Array(72)].map(() => new THREE.Vector4()) }, n: { value: 0 } };
+  const land = new THREE.Mesh(new THREE.PlaneGeometry(SIDE, SIDE, 220, 220).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+    uniforms: landU, transparent: true, side: THREE.DoubleSide, depthWrite: false, extensions: { derivatives: true },
+    vertexShader: `uniform vec4 q[72]; uniform int n; varying vec3 w; varying vec3 g; varying float u;
+      void main() {
+        vec3 p = position; u = 0.0; vec2 s = vec2(0.0);
+        for (int i = 0; i < 72; i++) { if (i >= n) break; vec2 d = p.xz - q[i].xy; float r = max(length(vec3(d, q[i].w)), 0.02), k = ${K.toFixed(6)} * q[i].z / r; u += k; s -= k * d / (r * r); }
+        float t = tanh(${LIFT} * u / 1.25); p.y = 1.25 * t - 0.02; s *= ${LIFT} * (1.0 - t * t);
+        g = vec3(-s.x, 1.0, -s.y); w = p; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }`,
+    fragmentShader: `varying vec3 w, g; varying float u;
+      void main() {
+        vec3 N = normalize(g), V = normalize(cameraPosition - w); if (dot(N, V) < 0.0) N = -N;
+        float t = tanh(u / 16.0); vec3 base = mix(vec3(0.05, 0.075, 0.15), t > 0.0 ? vec3(0.85, 0.13, 0.08) : vec3(0.05, 0.22, 0.95), pow(abs(t), 0.8));
+        float c = u / 4.0, l = abs(fract(c - 0.5) - 0.5) / max(fwidth(c), 1e-4), ring = 1.0 - smoothstep(0.6, 1.6, l);
+        float dense = smoothstep(1.2, 0.35, fwidth(c));
+        vec3 L = normalize(vec3(-0.5, 0.9, 0.4));
+        vec3 col = base * (0.35 + 0.8 * max(dot(N, L), 0.0)) + 0.35 * pow(max(dot(N, normalize(L + V)), 0.0), 60.0) + ring * dense * (0.25 + base * 1.2);
+        float edge = smoothstep(${(SIDE / 2).toFixed(2)}, ${(SIDE / 2 - 1.3).toFixed(2)}, max(abs(w.x), abs(w.z)));
+        gl_FragColor = vec4(col, 0.80 * edge);
+        #include <tonemapping_fragment>
+        #include <encodings_fragment>
+      }`,
+  }));
+  land.renderOrder = 2; land.frustumCulled = false; scene.add(land);
+  function landscape() {
+    charges.forEach((q, i) => landU.q.value[i].set(q.x, q.z, q.q, q.y)); landU.n.value = charges.length;
+    land.visible = $("land").checked;
+  }
+
+  // ---- Marker with an arrow for the field
+  const mark = { x: 0.2, z: 1.3 }, pin = new THREE.Mesh(ball, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.25, clearcoat: 1, emissive: 0x888888 }));
+  pin.scale.setScalar(0.075); scene.add(pin);
+  const arrowMat = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xffd166), roughness: 0.3, clearcoat: 1, emissive: SceneKit.color(0xffd166), emissiveIntensity: 0.3 });
+  const shaft = new THREE.Mesh(SceneKit.rodGeo, arrowMat), head = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.16, 24), arrowMat); scene.add(shaft, head);
+  const UP = new THREE.Vector3(0, 1, 0), D = new THREE.Vector3(), three = x => Number(x.toPrecision(3)).toLocaleString("en");
+  function measure() {
+    const y = 0; field(mark.x, y, mark.z, E1);
+    const E = Math.hypot(...E1), u = volt(mark.x, y, mark.z), len = E < 0.05 ? 0 : 0.9 * Math.tanh(E / 14) + 0.06;
+    pin.position.set(mark.x, y, mark.z);
+    shaft.visible = head.visible = len > 0;
+    if (len) { D.set(...E1).normalize(); shaft.quaternion.setFromUnitVectors(UP, D); head.quaternion.copy(shaft.quaternion); shaft.scale.set(0.018, len, 0.018); shaft.position.copy(pin.position).addScaledVector(D, len / 2); head.position.copy(pin.position).addScaledVector(D, len + 0.05); }
+    const near = charges.length ? Math.min(...charges.map(q => Math.hypot(mark.x - q.x, q.y, mark.z - q.z))) : 0;
+    $("c-data").innerHTML = [["Field strength", E < 0.05 ? "zero" : `${three(E)} V/m`], ["Voltage", Math.abs(u) < 0.005 ? "zero" : `${three(u).replace("-", "−")} V`], ["Nearest charge", charges.length ? `${near.toFixed(2)} m away` : "none"]].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+  }
+  probe = (x, z) => { mark.x = x; mark.z = z; measure(); };
+
+  // ---- Test charge: +0.1 nC, moves by Newton's second law
+  const test = new THREE.Mesh(ball, new THREE.MeshBasicMaterial({ color: 0xfff1c4, toneMapped: false })), path = SceneKit.trail({ points: 3000, width: 0.03, min: 1.6, step: 0.015, from: 0xffd166 });
+  test.scale.setScalar(0.06); test.visible = false; scene.add(test, path.mesh);
+  const fly1 = { p: [0, 0, 0], u: [0, 0, 0], on: false, start: 0 }, PULL = 0.16; // charge / mass, chosen for a comfortable speed
+  shoot = () => {
+    const plus = charges.filter(q => q.q > 0).sort((a, b) => b.q - a.q)[0] || charges[0];
+    fly1.p = plus && charges.length <= 10 ? [plus.x + 0.12, 0, plus.z + plus.r + 0.32] : [0.2, 0, -0.5]; fly1.u = [0, 0, 0]; fly1.on = true;
+    path.clear(); test.visible = path.mesh.visible = true;
+    $("c-note").textContent = "The test charge is positive, so it is pushed along the field.";
+  };
+  function move(dt) {
+    const { p, u } = fly1;
+    for (let left = dt; left > 0 && fly1.on;) {
+      field(...p, E1);
+      const a = PULL * Math.hypot(...E1), h = Math.min(left, 0.004, 0.02 / Math.sqrt(a + 1));
+      for (let i = 0; i < 3; i++) { u[i] += E1[i] * PULL * h / 2; p[i] += u[i] * h; }
+      field(...p, E1);
+      for (let i = 0; i < 3; i++) u[i] += E1[i] * PULL * h / 2;
+      left -= h;
+      path.push(...p, 0);
+      const hit = charges.find(q => Math.hypot(p[0] - q.x, p[1] - q.y, p[2] - q.z) < q.r);
+      if (hit || Math.hypot(...p) > 7) { fly1.on = false; $("c-note").textContent = hit ? "It hit the negative charge. Release another one, or move a charge first." : "It was pushed away and left the picture."; }
+    }
+    test.position.set(...p); path.commit();
+  }
+
+  // ---- Dragging in the plane of the charges
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), flat = new THREE.Plane(UP, 0), hit = new THREE.Vector3(), canvas = renderer.domElement;
+  let held = null;
+  const aim = e => { const r = canvas.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(mouse, camera); };
+  // What is under the finger: the closest charge or the marker, with a generous margin for touch.
+  function pick(e) {
+    aim(e); let best = e.pointerType === "touch" ? 0.09 : 0.05, found = null;
+    const see = (x, z, r, what) => { D.set(x, 0, z).project(camera); const d = Math.hypot((D.x - mouse.x) * camera.aspect, D.y - mouse.y) / 2 - r / camera.position.distanceTo(hit.set(x, 0, z)); if (d < best) { best = d; found = what; } };
+    see(mark.x, mark.z, 0.06, "mark"); if (charges.length <= 10) charges.forEach((q, i) => see(q.x, q.z, q.r, i));
+    return found;
+  }
+  canvas.addEventListener("pointerdown", e => {
+    held = pick(e);
+    if (held === null) return;
+    controls.enabled = false; canvas.setPointerCapture(e.pointerId);
+    if (held !== "mark") { chosen = held; rebuild(); }
+  }, true);
+  canvas.addEventListener("pointermove", e => {
+    if (held === null) { if (e.pointerType === "mouse" && !e.buttons) canvas.style.cursor = pick(e) === null ? "" : "grab"; return; }
+    aim(e); if (!ray.ray.intersectPlane(flat, hit)) return;
+    const x = Math.max(-3, Math.min(3, hit.x)), z = Math.max(-3, Math.min(3, hit.z));
+    if (held === "mark") probe(x, z);
+    else if (!charges.some((q, i) => i !== held && Math.hypot(q.x - x, q.z - z) < q.r + charges[held].r)) { charges[held].x = x; charges[held].z = z; rebuild(); }
+  });
+  const drop = () => { held = null; controls.enabled = true; };
+  canvas.addEventListener("pointerup", drop); canvas.addEventListener("pointercancel", drop);
+
+  // ---- Panel
+  function load() {
+    if (+$("set").value === 4) { mark.x = 0; mark.z = 0; } charges = SETS[+$("set").value].map(([x, z, q, y]) => ({ x, y: y || 0, z, q, r: 0.13 })); chosen = 0; fly1.on = false; test.visible = path.mesh.visible = false; rebuild(); }
+  function add(q) {
+    if (charges.length > 10) { $("set").value = 2; charges = []; } // from the plates, begin with an empty space
+    if (charges.length >= 10) { $("c-note").textContent = "Ten charges are the most this page can follow. Remove one first."; return; }
+    let x, z, tries = 0; // a free place, tried along a spiral
+    do { const a = tries * 2.4, r = 0.5 + 0.12 * tries; x = r * Math.cos(a); z = r * Math.sin(a); tries++; } while (tries < 60 && charges.some(c => Math.hypot(c.x - x, c.z - z) < 0.6));
+    charges.push({ x, y: 0, z, q, r: 0.13 }); chosen = charges.length - 1; rebuild();
+  }
+  $("set").addEventListener("input", load);
+  $("plus").addEventListener("click", () => add(1)); $("minus").addEventListener("click", () => add(-1));
+  $("gone").addEventListener("click", () => { if (charges.length) { charges.splice(chosen, 1); chosen = Math.max(0, chosen - 1); rebuild(); } });
+  $("size").addEventListener("input", () => { if (charges[chosen]) { charges[chosen].q = +$("size").value; rebuild(); } });
+  $("lines").addEventListener("input", trace); $("land").addEventListener("input", landscape);
+  $("shoot").addEventListener("click", () => shoot());
+  load();
+
+  const size = new THREE.Vector2();
+  v.run((dt, time) => {
+    lineU.view.value.copy(renderer.getDrawingBufferSize(size));
+    lineU.time.value = v.calm ? 0 : time;
+    if (fly1.on) move(dt);
+  });
+})();
+</script>
+</body>
+</html>

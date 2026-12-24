@@ -7,7 +7,8 @@
        opts.start / opts.end: called when the story opens and closes
    Learn.quiz([{ q, a: [...], right: 0, why }])       short quiz at the end of the article
 
-   It also adds the toolbar (story, copy link, hide panels, full screen), the theme menu and "Up next".
+   It also adds the toolbar (story, hide panels, full screen, and a menu with start again, copy link, save picture and
+   embed), a "Details" button for the facts card on phones, explanations for words from glossary.js, the theme menu and "Up next".
    Progress is kept in this browser only (localStorage) and is never sent anywhere. */
 (function () {
   "use strict";
@@ -41,6 +42,7 @@
     play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', link: '<path d="M9.5 14.5l5-5M8 11l-2.5 2.5a3.5 3.5 0 0 0 5 5L13 16M11 8l2.5-2.5a3.5 3.5 0 0 1 5 5L16 13"/>',
     eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/>',
     full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', pause: '<path d="M8 5v14M16 5v14"/>',
+    find: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>', more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>', reset: '<path d="M5 5v5h5M5.6 10A7.5 7.5 0 1 1 4.5 14"/>', photo: '<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/>',
     back: '<path d="M14.5 5.5L8 12l6.5 6.5"/>', next: '<path d="M9.5 5.5L16 12l-6.5 6.5"/>', voice: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'
   };
   function icon(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[name] + "</svg>"; }
@@ -72,7 +74,18 @@
     inputs().forEach(function (i) { q.set(i.id, read(i)); });
     return (u ? u.href : location.href.split(/[?#]/)[0]) + "?" + q.toString();
   }
+  var first = null; // how the page looked when it opened
+  function reset() {
+    if (!first) return;
+    first.tabs.forEach(function (t) { press(t[0], t[1]); });
+    first.inputs.forEach(function (i) { if (i[0].type === "checkbox" || i[0].value !== i[1]) write(i[0], i[1]); });
+    if (window.SceneKit && SceneKit.home) SceneKit.home();
+    toast("Back to the start");
+  }
   if (stage) window.addEventListener("load", function () {
+    var start = inputs();
+    start.sort(function (a, b) { return (b.tagName === "SELECT") - (a.tagName === "SELECT"); });
+    first = { tabs: groups().map(function (g) { return [g, pressed(g)]; }), inputs: start.map(function (i) { return [i, read(i)]; }) };
     groups().forEach(function (g) { if (params.has(g.id)) press(g, +params.get(g.id)); });
     var list = inputs();
     list.filter(function (i) { return i.tagName === "SELECT"; }).concat(list.filter(function (i) { return i.tagName !== "SELECT"; }))
@@ -90,13 +103,6 @@
   var tools = null, begin = null;
   if (stage && stage.querySelector(".bar")) {
     tools = el("div", "tools");
-    if (stage.querySelector(".panel")) {
-      tools.appendChild(button("link", "Copy a link to exactly this view", function () {
-        var url = link(), fail = function () { window.prompt("Copy this link:", url); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { toast("Link to this view copied"); }, fail);
-        else fail();
-      }, "icon wide"));
-    }
     var hide = button("eye", "Hide or show the panels (H)", function () { hide.setAttribute("aria-pressed", String(stage.classList.toggle("clean"))); }, "icon show");
     hide.setAttribute("aria-pressed", "false");
     tools.appendChild(hide);
@@ -106,10 +112,64 @@
     if (document.fullscreenEnabled) tools.appendChild(button("full", "Full screen", function () {
       if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(function () {});
     }));
+    // Everything else sits in one menu, with words next to the icons.
+    var wrap = el("div", "more"), menu = el("div", "more-menu"), more = button("more", "More", function () { openMenu(menu.hidden); });
+    more.setAttribute("aria-expanded", "false");
+    menu.hidden = true;
+    var openMenu = function (yes) { menu.hidden = !yes; more.setAttribute("aria-expanded", String(yes)); };
+    var item = function (name, label, act) {
+      var b = button(name, label, function () { openMenu(false); act(); }, "item");
+      b.appendChild(document.createTextNode(label));
+      b.removeAttribute("aria-label");
+      menu.appendChild(b);
+    };
+    item("find", "Search the site", function () { if (window.Finder) Finder.open(); });
+    item("eye", "Hide panels", function () { hide.click(); });
+    menu.querySelectorAll(".item").forEach(function (b) { b.classList.add("phone"); }); // wider screens have buttons for these two
+    if (stage.querySelector(".panel")) {
+      item("reset", "Start again", reset);
+      item("link", "Copy link to this view", function () {
+        var url = link(), fail = function () { window.prompt("Copy this link:", url); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { toast("Link to this view copied"); }, fail);
+        else fail();
+      });
+    }
+    if (window.SceneKit) item("photo", "Save as picture", function () {
+      if (!SceneKit.photograph) return;
+      SceneKit.photograph(function (blob) {
+        var a = el("a"), url = URL.createObjectURL(blob);
+        a.download = (here.split("/")[1] || "science") + ".png";
+        a.href = url;
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+        toast("Picture saved");
+      });
+    });
     var slot = el("span");
-    slot.setAttribute("data-embed", "tool embed-btn");
-    tools.appendChild(slot);
+    slot.setAttribute("data-embed", "tool item embed-btn");
+    slot.addEventListener("click", function () { openMenu(false); });
+    menu.appendChild(slot);
+    var keysLine = el("p", "more-keys", "Keys: / search, H hide panels");
+    menu.appendChild(keysLine);
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) openMenu(false); });
+    wrap.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { e.stopPropagation(); openMenu(false); more.focus(); } });
+    wrap.appendChild(more); wrap.appendChild(menu); tools.appendChild(wrap);
     stage.querySelector(".bar").appendChild(tools);
+
+    // Phones: the facts card is folded to its title, and this button opens it.
+    var card = stage.querySelector("#c-data") && stage.querySelector(".card");
+    if (card) {
+      var details = el("button", "card-more", "Details");
+      details.type = "button";
+      details.setAttribute("aria-expanded", "false");
+      details.addEventListener("click", function () {
+        var full = card.classList.toggle("full");
+        details.textContent = full ? "Close" : "Details";
+        details.setAttribute("aria-expanded", String(full));
+        window.dispatchEvent(new Event("resize"));
+      });
+      card.insertBefore(details, card.firstChild);
+    }
   }
 
   /* ---------- Title card ---------- */
@@ -311,6 +371,63 @@
     article.insertBefore(reading, article.firstChild);
     window.ScienceTheme.mount(picker);
   }
+  /* ---------- Words that explain themselves ---------- */
+  function explain() {
+    var G = window.GLOSSARY, body = document.querySelector(".article");
+    if (!G || !body) return;
+    var names = {}, all = [];
+    Object.keys(G).forEach(function (k) { [k].concat(G[k].also || []).forEach(function (n) { names[n.toLowerCase()] = k; all.push(n); }); });
+    all.sort(function (a, b) { return b.length - a.length; });
+    var test = new RegExp("(^|[^\\w-])(" + all.map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")(?![\\w-])", "i"), used = {}, count = 0;
+    var walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = walk.nextNode())) if (n.parentNode.closest("p, li, td") && !n.parentNode.closest("a, button, h2, .quiz, .formula, .reading, em, code")) nodes.push(n);
+    nodes.forEach(function (node) {
+      if (count >= 24) return;
+      var m = test.exec(node.data);
+      while (m && count < 24) {
+        var key = names[m[2].toLowerCase()], at = m.index + m[1].length;
+        if (used[key]) { // already explained above: look further on in the same text
+          node = node.splitText(at + m[2].length);
+        } else {
+          used[key] = true; count++;
+          var word = node.splitText(at), rest = word.splitText(m[2].length), b = el("button", "term", m[2]);
+          b.type = "button";
+          b.dataset.term = key;
+          b.setAttribute("aria-expanded", "false");
+          word.parentNode.replaceChild(b, word);
+          node = rest;
+        }
+        m = test.exec(node.data);
+      }
+    });
+    var tip = null, owner = null;
+    function shut() { if (tip) { tip.remove(); owner.setAttribute("aria-expanded", "false"); tip = owner = null; } }
+    body.addEventListener("click", function (e) {
+      var b = e.target.closest(".term"), same = b && b === owner;
+      if (tip && tip.contains(e.target)) return;
+      shut();
+      if (!b || same) return;
+      var g = G[b.dataset.term];
+      owner = b;
+      b.setAttribute("aria-expanded", "true");
+      tip = el("span", "term-tip");
+      tip.setAttribute("role", "status");
+      tip.appendChild(el("span", "", g.d));
+      if (g.see && g.see !== here && window.SCIENCE && SCIENCE.modules[g.see]) {
+        var a = el("a", "", "See it in " + SCIENCE.modules[g.see].title);
+        a.href = root + g.see + "/";
+        tip.appendChild(a);
+      }
+      body.appendChild(tip);
+      var w = b.getBoundingClientRect(), page = body.getBoundingClientRect(), left = Math.max(12, Math.min(w.left - 16, document.documentElement.clientWidth - tip.offsetWidth - 12));
+      tip.style.left = left - page.left + "px";
+      tip.style.top = w.bottom - page.top + 8 + "px";
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && tip) { var o = owner; shut(); o.focus(); } });
+    document.addEventListener("click", function (e) { if (!body.contains(e.target)) shut(); });
+  }
+  if (document.querySelector(".article")) addEventListener("load", explain);
+
   var me = window.SCIENCE && window.SCIENCE.modules[here];
   if (me && article) {
     var nav = el("nav", "upnext"), cards = el("ul", "cards");

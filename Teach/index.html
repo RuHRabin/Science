@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ready-made classroom activities for interactive physics, chemistry and math simulations: a direct link, clear steps and checked answers. Free to print.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Teach/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Science Activities for the Classroom, with Answers | Science">
+<meta property="og:description" content="Ready-made classroom activities for interactive physics, chemistry and math simulations: a direct link, clear steps and checked answers. Free to print.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Teach/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Science: free interactive physics, chemistry and math.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Science Activities for the Classroom, with Answers | Science">
+<meta name="twitter:description" content="Ready-made classroom activities for interactive physics, chemistry and math simulations: a direct link, clear steps and checked answers. Free to print.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/home.jpg">
+<meta name="twitter:image:alt" content="Science: free interactive physics, chemistry and math.">
+<link rel="icon" href="../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../assets/favicon.webp" sizes="192x192">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/ui.css">
+<link rel="stylesheet" href="../style.css"><title>Science Activities for the Classroom, with Answers | Science</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ruhrbin.site/Science/Teach/#page","name":"Science Activities for the Classroom, with Answers","description":"Ready-made classroom activities for interactive physics, chemistry and math simulations: a direct link, clear steps and checked answers. Free to print.","url":"https://ruhrbin.site/Science/Teach/","inLanguage":"en","author":{"@id":"https://ruhrbin.site/#person"},"isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"image":"https://ruhrbin.site/Science/assets/og/home.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"For teachers","item":"https://ruhrbin.site/Science/Teach/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body style="--c:var(--artc)">
+<header class="topbar"><div class="theme-picker" data-theme-picker></div></header>
+<main class="page wide">
+<a class="back" href="../">&larr; All of Science</a>
+<h1>For teachers</h1>
+<p class="lede">Short activities for the classroom, for homework or just for you. Each one opens the simulation with the right settings, asks a real question and comes with a checked answer.</p>
+<div class="finder no-print" role="group" aria-label="Choose activities">
+<button class="btn" type="button" data-show="" aria-pressed="true">All</button><button class="btn" type="button" data-show="Physics" aria-pressed="false">Physics</button><button class="btn" type="button" data-show="Chemistry" aria-pressed="false">Chemistry</button><button class="btn" type="button" data-show="Math" aria-pressed="false">Math</button>
+<button class="btn" type="button" id="answers" aria-pressed="false">Show all answers</button><button class="btn" type="button" id="print">Print</button>
+</div>
+<noscript><p>The activities need JavaScript.</p></noscript>
+<div class="activities" id="list"></div>
+<section class="how no-print">
+<h2>In your classroom</h2>
+<ul>
+<li><strong>Project it.</strong> Press <em>Story</em> on any module and it explains itself, step by step. Pause wherever you like.</li>
+<li><strong>Send a view.</strong> Set the controls as you want them, then choose <em>Copy link to this view</em> in the menu with the three dots. Everyone who opens the link sees the same.</li>
+<li><strong>Put it into a slide or a learning platform.</strong> Choose <em>Embed</em> in the same menu. The code keeps your settings.</li>
+<li><strong>No internet in the room?</strong> Open the <a href="../">home page</a> once at home and press <em>Save everything</em>.</li>
+<li><strong>Privacy.</strong> There are no accounts, no tracking and no calls to other websites. Quiz results stay on the student's own device.</li>
+</ul>
+</section>
+<footer>Part of <a href="../">Science</a>. Free to use, copy and change under the <a href="https://github.com/RuHRabin/Science/blob/main/LICENSE">MIT License</a>.</footer>
+</main>
+<script src="../assets/catalog.js"></script>
+<script src="../assets/activities.js"></script>
+<script>
+(function () {
+  "use strict";
+  var list = document.getElementById("list"), chips = document.querySelectorAll("[data-show]"), all = document.getElementById("answers");
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  ACTIVITIES.forEach(function (a) {
+    var box = el("article", "activity"), module = SCIENCE.modules[a.open.split("/").slice(0, 2).join("/")];
+    box.id = a.id;
+    box.dataset.subject = a.subject;
+    box.style.setProperty("--c", "var(--" + a.subject.toLowerCase() + ")");
+    box.appendChild(el("p", "activity-meta", a.subject + " · " + module.title + " · ages " + a.age + " · " + a.minutes + " minutes"));
+    box.appendChild(el("h2", "", a.title));
+    box.appendChild(el("p", "activity-goal", a.goal + " Topic: " + a.topic + "."));
+    var ol = el("ol");
+    a.steps.forEach(function (s) { ol.appendChild(el("li", "", s)); });
+    box.appendChild(ol);
+    var link = el("a", "btn no-print", "Open with these settings"), url = el("p", "activity-url", "ruhrbin.site/Science/Teach/#" + a.id), d = el("details"), sum = el("summary", "", "Answer");
+    link.href = "../" + a.open;
+    d.appendChild(sum); d.appendChild(el("p", "", a.answer));
+    box.appendChild(link); box.appendChild(url); box.appendChild(d);
+    list.appendChild(box);
+  });
+  chips.forEach(function (b) {
+    b.addEventListener("click", function () {
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      document.querySelectorAll(".activity").forEach(function (a) { a.hidden = !!b.dataset.show && a.dataset.subject !== b.dataset.show; });
+    });
+  });
+  all.addEventListener("click", function () {
+    var open = all.getAttribute("aria-pressed") !== "true";
+    all.setAttribute("aria-pressed", String(open));
+    all.textContent = open ? "Hide all answers" : "Show all answers";
+    document.querySelectorAll(".activity details").forEach(function (d) { d.open = open; });
+  });
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+  // The list is built after the page has loaded, so jump to a linked activity now.
+  function jump() { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t) { t.hidden = false; t.scrollIntoView({ block: "start" }); } }
+  addEventListener("hashchange", jump);
+  jump();
+})();
+</script>
+</body></html>

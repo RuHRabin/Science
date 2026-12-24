@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemical Reactions in 3D: Collisions, Activation Energy &amp; Equilibrium | Science</title>
+<meta name="description" content="Watch molecules collide and swap atoms. Change temperature, energy barrier and catalyst, see equilibrium appear and check the Arrhenius law live.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/reactions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Chemical Reactions in 3D: Collisions, Activation Energy &amp; Equilibrium | Science">
+<meta property="og:description" content="Watch molecules collide and swap atoms. Change temperature, energy barrier and catalyst, see equilibrium appear and check the Arrhenius law live.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/reactions/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/reactions.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Red and blue molecules in a glass box, some carrying a small yellow atom, with bright flashes where they react.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Chemical Reactions in 3D: Collisions, Activation Energy &amp; Equilibrium | Science">
+<meta name="twitter:description" content="Watch molecules collide and swap atoms. Change temperature, energy barrier and catalyst, see equilibrium appear and check the Arrhenius law live.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/reactions.jpg">
+<meta name="twitter:image:alt" content="Red and blue molecules in a glass box, some carrying a small yellow atom, with bright flashes where they react.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/reactions/#module","name":"Chemical Reactions in 3D: Collisions, Activation Energy & Equilibrium","description":"Watch molecules collide and swap atoms. Change temperature, energy barrier and catalyst, see equilibrium appear and check the Arrhenius law live.","url":"https://ruhrbin.site/Science/Chemistry/reactions/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/reactions.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Chemical Reactions","item":"https://ruhrbin.site/Science/Chemistry/reactions/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D simulation of reacting molecules in a glass box">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Chemical Reactions</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="temp">Temperature: <output id="temp-out"></output></label>
+    <input id="temp" type="range" min="200" max="900" step="10" value="400">
+    <label for="wall">Energy barrier: <output id="wall-out"></output></label>
+    <input id="wall" type="range" min="0" max="24" step="0.5" value="10">
+    <label for="gain">Energy released: <output id="gain-out"></output></label>
+    <input id="gain" type="range" min="-8" max="8" step="0.5" value="4">
+    <label class="check"><input type="checkbox" id="cat"> Add a catalyst</label>
+    <label class="check"><input type="checkbox" id="back" checked> The reaction can run backwards</label>
+    <label for="count">Molecules of each kind: <output id="count-out"></output></label>
+    <input id="count" type="range" min="40" max="200" step="10" value="100">
+    <div class="row"><button type="button" id="again">Start over</button><button type="button" id="pause" aria-pressed="false">Pause</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-state" aria-live="polite"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" height="112" role="img" aria-label="Graph of the number of starting molecules and products against time"></canvas>
+    <p class="cap">Yellow: products. Blue: starting molecules. Dashed: the balance that theory predicts.</p>
+    <canvas id="hill" height="96" role="img" aria-label="Energy diagram of the reaction with its barrier"></canvas>
+    <p class="cap" id="hill-text"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A chemical reaction is not a mystery that happens to a liquid in a test tube. It is a huge number of tiny crashes. In this box, each blue molecule carries a small yellow atom. When it hits a red molecule hard enough, the yellow atom jumps across, and a flash marks the spot:</p>
+  <p class="formula">A&ndash;X + B &nbsp;&#8652;&nbsp; A + X&ndash;B</p>
+  <p>The page follows every molecule and every collision. Nobody tells it how fast the reaction should go or where it should stop. Both come out of the crashes.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Most collisions do nothing.</strong> The molecules just bounce off, because they do not have enough energy.</li>
+    <li>A little more heat makes the reaction <strong>much</strong> faster.</li>
+    <li>After a while the graph goes flat. The reaction has not stopped. It runs equally fast in both directions.</li>
+  </ul></div>
+
+  <h2>The energy barrier</h2>
+  <p>Old bonds must be loosened before new ones can form, and that costs energy. This <strong>activation energy</strong> is like a hill between two valleys. A collision only counts if the crash itself, along the line between the two centres, brings enough energy to get over the hill. This is why paper does not burn by itself, although burning would release energy. It needs a match to get the first molecules over the hill.</p>
+
+  <h2>Why heat helps so much</h2>
+  <p>Warming a gas from 300 K to 310 K makes the molecules only about 2% faster. Yet many reactions then run about twice as fast. The reason is the small group of very fast molecules. Only they can cross the barrier, and their number grows steeply with temperature. Svante Arrhenius found the rule in 1889:</p>
+  <p class="formula"><em>k</em> = <em>A</em> e<sup>&minus;<em>E</em><sub>a</sub> / <em>RT</em></sup></p>
+  <p>The panel shows what share of all collisions succeeds, next to the share the formula predicts, e<sup>&minus;<em>E</em><sub>a</sub>/<em>RT</em></sup>. The simulation does not know the formula. It counts.</p>
+
+  <h2>Equilibrium: a busy standstill</h2>
+  <p>At first there are no products, so only the forward reaction runs. As products build up, some of them crash into each other and turn back. Sooner or later both directions are equally fast, and the numbers stop changing. This is <strong>chemical equilibrium</strong>. Nothing seems to happen, but the flashes go on.</p>
+  <p>Where does the balance lie? It depends on the energy released and on the temperature:</p>
+  <p class="formula"><em>K</em> = [A][XB] / ([AX][B]) = e<sup>&Delta;<em>E</em> / <em>RT</em></sup></p>
+  <p>If the reaction releases energy, products win. Heating then pushes the balance back towards the start. This is an example of <strong>Le Chatelier's principle</strong>: a system in balance shifts so as to reduce the change you make.</p>
+
+  <h2>What a catalyst does, and what it cannot do</h2>
+  <p>A <strong>catalyst</strong> offers a different path with a lower hill. Tick the box and watch the flashes multiply. But notice that the graph levels off at the <strong>same</strong> height. A lower hill is easier to cross from both sides, so a catalyst gets you to the balance sooner, and never moves it. Your body is full of catalysts called <strong>enzymes</strong>. Without them, many reactions that keep you alive would take years.</p>
+
+  <h2>Things to try</h2>
+  <ul>
+    <li>Set the barrier to 20 and find a temperature at which the reaction just barely runs. Then add the catalyst.</li>
+    <li>Set the energy released to 0. Where does the balance settle?</li>
+    <li>Make the energy released negative. The reaction now cools its surroundings, like an instant cold pack. What does heating do now?</li>
+  </ul>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Molecules are hard balls of equal size and mass that move in straight lines between collisions. The atom X is tiny and has no mass of its own here.</li>
+    <li>Any collision with enough energy reacts. Real molecules must also be turned the right way, which lowers the rate.</li>
+    <li>The energy barriers are much lower than in most real reactions (typically 50 to 200 kJ/mol), because with a few hundred molecules nothing would happen otherwise.</li>
+    <li>The temperature is held constant by letting the walls exchange energy with the molecules. When many reactions happen at once, the middle of the box can still be a little warmer or cooler than the walls.</li>
+    <li>The catalyst is not drawn. It simply lowers the barrier by 60%.</li>
+    <li>With so few molecules, the numbers jump around the balance. In a real test tube, with 10<sup>20</sup> molecules, they would be perfectly steady.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>P. Atkins, J. de Paula and J. Keeler, <em>Atkins' Physical Chemistry</em>, 12th ed. (2022), for collision theory, activation energy and equilibrium.</li>
+    <li>S. Arrhenius, &ldquo;&Uuml;ber die Reaktionsgeschwindigkeit bei der Inversion von Rohrzucker durch S&auml;uren&rdquo;, <em>Zeitschrift f&uuml;r Physikalische Chemie</em> 4 (1889).</li>
+    <li>IUPAC, <a href="https://goldbook.iupac.org/">Compendium of Chemical Terminology</a> (the &ldquo;Gold Book&rdquo;), entries <em>activation energy</em>, <em>catalyst</em> and <em>equilibrium</em>.</li>
+    <li>NIST, <a href="https://physics.nist.gov/cuu/Constants/">CODATA 2022</a>, for the gas constant, 8.314 462 618 J/(mol K).</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, restart = () => {};
+  Learn.story([
+    { title: "A reaction is a crash", text: "Blue molecules carry a small yellow atom. When one hits a red molecule hard enough, the atom jumps across. Every flash is one successful reaction.", set: { temp: 400, wall: 10, gain: 4, cat: 0, back: 1, count: 100 }, run: () => { fly([6, 3.2, 10.4], 0.1); restart(); } },
+    { title: "Most crashes fail", text: "Look closely: nearly all collisions are harmless bounces. A reaction needs energy to break the old bond first. Only the hardest crashes have enough.", run: () => fly([2.4, 1.0, 5.4], 5) },
+    { title: "Turn up the heat", text: "Warmer molecules are faster. Even a little extra speed puts many more of them over the barrier, so the flashes multiply.", set: { temp: 700 }, run: () => { fly([6, 2.6, 10], 5); restart(); } },
+    { title: "A busy standstill", text: "The graph goes flat. But the flashes continue! Products turn back as fast as new ones form. This is called equilibrium.", run: () => fly([-5.4, 3.0, 10.2], 6) },
+    { title: "Cold and slow", text: "Now it is cold, and almost nothing happens. The energy is there to be released, but hardly any crash gets over the hill.", set: { temp: 260, wall: 14 }, run: () => { restart(); fly([6, 3.2, 10.4], 4); } },
+    { title: "Enter the catalyst", text: "A catalyst offers an easier path with a lower hill. The reaction takes off at the same low temperature, and the catalyst is not used up.", set: { cat: 1 } },
+    { title: "Your turn", text: "Can you find settings where products win almost completely? And others where the reaction prefers to stay at the start?", set: { cat: 0, temp: 400, wall: 10 }, run: () => restart() },
+  ]);
+  Learn.intro({ title: "Chemistry is collisions", line: "Watch molecules crash, swap atoms and settle into a balance. No formulas were given to them." });
+  Learn.quiz([
+    { q: "Why does a small rise in temperature speed up a reaction so much?", a: ["The molecules collide twice as often", "Many more collisions have enough energy to cross the barrier", "The barrier gets lower"], right: 1, why: "The number of collisions hardly changes. But the share with enough energy grows steeply." },
+    { q: "At equilibrium, …", a: ["all reactions have stopped", "forward and backward reactions are equally fast", "there is always half of each"], right: 1, why: "The numbers stand still because both directions balance, not because nothing happens." },
+    { q: "What does a catalyst change?", a: ["How fast the balance is reached", "Where the balance lies", "How much energy is released"], right: 0, why: "It lowers the hill for both directions, so the balance stays where it was." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const v = SceneKit.view(stage, { camera: [6.4, 3.4, 11], fov: 42, tall: 60, min: 3, max: 22, inner: 0x13262c, outer: 0x04090d, radius: 4.6, shadows: true, contact: 0.45, key: 1.4, rim: 0.8, drift: 0.03 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+
+  // ---- Hard spheres. Energies in kJ/mol, so RT is the measure of heat; mass 1; lengths in molecule diameters.
+  const GAS = 8.314462618e-3, BOX = 9, HALF = BOX / 2 - 0.5, MAX = 400;
+  const pos = new Float64Array(MAX * 3), vel = new Float64Array(MAX * 3), kind = new Uint8Array(MAX); // kind: bit 0 = B type (red), bit 1 = carries X
+  let N = 0, RT = 400 * GAS, wall = 10, gain = 4, back = true, clock = 0, hits = 0, good = 0, flashes = [];
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  function place(n) {
+    N = 2 * n; clock = hits = good = 0; flashes = [];
+    const side = Math.ceil(Math.cbrt(N)), gap = 2 * HALF / (side - 1), order = [...Array(N).keys()];
+    for (let i = N - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    for (let i = 0; i < N; i++) {
+      const c = order[i]; kind[i] = i < n ? 2 : 1; // A–X first, then B
+      pos.set([c % side, Math.floor(c / side) % side, Math.floor(c / side / side)].map(x => -HALF + x * gap), i * 3);
+      for (let k = 0; k < 3; k++) vel[i * 3 + k] = Math.sqrt(RT) * gauss();
+    }
+  }
+  const CELL = 1.0, G = Math.ceil(BOX / CELL) + 1, heads = new Int32Array(G * G * G), nextOf = new Int32Array(MAX);
+  function step(dt) {
+    for (let i = 0; i < N * 3; i++) {
+      pos[i] += vel[i] * dt;
+      if (Math.abs(pos[i]) > HALF && pos[i] * vel[i] > 0) { // the walls have the chosen temperature: speeds are drawn afresh
+        const s = -Math.sign(pos[i]), at = i - i % 3;
+        for (let k = 0; k < 3; k++) vel[at + k] = Math.sqrt(RT) * gauss();
+        vel[i] = s * Math.sqrt(-2 * RT * Math.log(1 - Math.random()));
+        pos[i] = -s * HALF;
+      }
+    }
+    heads.fill(-1);
+    const cell = x => Math.max(0, Math.min(G - 1, Math.floor((x + BOX / 2) / CELL)));
+    for (let i = 0; i < N; i++) { const c = cell(pos[i * 3]) + G * (cell(pos[i * 3 + 1]) + G * cell(pos[i * 3 + 2])); nextOf[i] = heads[c]; heads[c] = i; }
+    for (let i = 0; i < N; i++) {
+      const cx = cell(pos[i * 3]), cy = cell(pos[i * 3 + 1]), cz = cell(pos[i * 3 + 2]);
+      for (let x = Math.max(0, cx - 1); x <= Math.min(G - 1, cx + 1); x++) for (let y = Math.max(0, cy - 1); y <= Math.min(G - 1, cy + 1); y++) for (let z = Math.max(0, cz - 1); z <= Math.min(G - 1, cz + 1); z++)
+        for (let j = heads[x + G * (y + G * z)]; j >= 0; j = nextOf[j]) if (j > i) crash(i, j);
+    }
+    clock += dt;
+  }
+  function crash(i, j) {
+    const a = i * 3, b = j * 3, dx = pos[a] - pos[b], dy = pos[a + 1] - pos[b + 1], dz = pos[a + 2] - pos[b + 2], r2 = dx * dx + dy * dy + dz * dz;
+    if (r2 >= 1 || r2 < 1e-9) return;
+    const r = Math.sqrt(r2), nx = dx / r, ny = dy / r, nz = dz / r, u = (vel[a] - vel[b]) * nx + (vel[a + 1] - vel[b + 1]) * ny + (vel[a + 2] - vel[b + 2]) * nz;
+    if (u >= 0) return; // already moving apart
+    let out = -u; // speed at which they part, along the line between the centres
+    const energy = u * u / 4, forward = (kind[i] | kind[j]) === 3 && (kind[i] === 1 || kind[j] === 1), // reduced mass 1/2: energy = ½ · ½ · u²
+      reverse = kind[i] + kind[j] === 3 && (kind[i] === 3 || kind[j] === 3); // A (0) meets X–B (3)
+    if (forward || (reverse && back)) {
+      const hill = forward ? Math.max(wall, -gain) : Math.max(wall, -gain) + gain;
+      if (forward) { hits++; if (energy >= hill) good++; }
+      if (energy >= hill) { // over the barrier: X changes sides, and the energy difference turns into motion or is taken from it
+        out = 2 * Math.sqrt(Math.max(0, energy + (forward ? gain : -gain)));
+        kind[i] ^= 2; kind[j] ^= 2;
+        if (flashes.length < 60) flashes.push([(pos[a] + pos[b]) / 2, (pos[a + 1] + pos[b + 1]) / 2, (pos[a + 2] + pos[b + 2]) / 2, 1, forward ? 1 : 0]);
+      }
+    }
+    const push = (out - u) / 2;
+    vel[a] += push * nx; vel[a + 1] += push * ny; vel[a + 2] += push * nz; vel[b] -= push * nx; vel[b + 1] -= push * ny; vel[b + 2] -= push * nz;
+  }
+  const products = () => { let c = 0; for (let i = 0; i < N; i++) if (kind[i] === 3) c++; return c; };
+  // Balance for equal amounts at the start: (x / (n − x))² = K, with K = exp(ΔE / RT) because all masses and sizes are equal.
+  const balance = () => { if (!back) return N / 2; const s = Math.exp(gain / RT / 2); return N / 2 * s / (1 + s); };
+
+  // ---- Drawing
+  const gloss = more => new THREE.MeshPhysicalMaterial({ roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 0.5, ...more });
+  const big = new THREE.InstancedMesh(new THREE.SphereGeometry(0.42, 28, 20), gloss(), MAX), small = new THREE.InstancedMesh(new THREE.SphereGeometry(0.19, 20, 14), gloss({ color: SceneKit.color(0xffc83d), emissive: SceneKit.color(0xffa800), emissiveIntensity: 0.25 }), MAX);
+  [big, small].forEach(m => { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); });
+  const edge = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x9fb3c8), metalness: 1, roughness: 0.25 }), H = BOX / 2;
+  for (const a of [-H, H]) for (const b of [-H, H]) for (const [p, q] of [[[a, b, -H], [a, b, H]], [[a, -H, b], [a, H, b]], [[-H, a, b], [H, a, b]]]) scene.add(SceneKit.rod(new THREE.Vector3(...p), new THREE.Vector3(...q), 0.03, edge));
+  const sparkGeo = new THREE.BufferGeometry(), sparkPos = new Float32Array(180), sparkCol = new Float32Array(180);
+  sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPos, 3)); sparkGeo.setAttribute("color", new THREE.BufferAttribute(sparkCol, 3));
+  const disc = document.createElement("canvas"); disc.width = disc.height = 64;
+  { const g = disc.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "#fff"); r.addColorStop(0.25, "rgba(255,255,255,.6)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
+  const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ size: 1.7, map: new THREE.CanvasTexture(disc), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  sparks.frustumCulled = false; scene.add(sparks);
+  const M = new THREE.Matrix4(), blue = SceneKit.color(0x3f7fe8), red = SceneKit.color(0xe8503f), face = new THREE.Vector3(), spin = [...Array(MAX)].map(() => new THREE.Vector3(gauss(), gauss(), gauss()).normalize());
+  function draw(dt) {
+    let s = 0;
+    for (let i = 0; i < N; i++) {
+      big.setMatrixAt(i, M.makeTranslation(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2])); big.setColorAt(i, kind[i] & 1 ? red : blue);
+      if (kind[i] & 2) { face.copy(spin[i]).multiplyScalar(0.48); small.setMatrixAt(s++, M.makeTranslation(pos[i * 3] + face.x, pos[i * 3 + 1] + face.y, pos[i * 3 + 2] + face.z)); }
+    }
+    big.count = N; small.count = s; big.instanceMatrix.needsUpdate = small.instanceMatrix.needsUpdate = true; if (big.instanceColor) big.instanceColor.needsUpdate = true;
+    flashes = flashes.filter(f => (f[3] -= dt * 2.6) > 0);
+    sparkPos.fill(1e4);
+    flashes.forEach((f, i) => { const k = f[3] * f[3]; sparkPos.set(f.slice(0, 3), i * 3); sparkCol.set(f[4] ? [1 * k, 0.75 * k, 0.3 * k] : [0.45 * k, 0.55 * k, 1 * k], i * 3); });
+    sparkGeo.attributes.position.needsUpdate = sparkGeo.attributes.color.needsUpdate = true;
+  }
+
+  // ---- Panel
+  let log = [], running = !v.calm, still = 0;
+  const pct = x => x >= 0.0995 ? `${(100 * x).toFixed(0)}%` : x >= 0.001 ? `${(100 * x).toFixed(1)}%` : x > 0 ? "under 0.1%" : "0%";
+  function facts() {
+    const p = products(), n = N / 2, goal = balance(), hill = Math.max(wall, -gain), slow = log.length < 40 ? 1 : Math.abs(log.slice(-20).reduce((s, x) => s + x[1], 0) / 20 - log.slice(-40, -20).reduce((s, x) => s + x[1], 0) / 20) / n;
+    still = slow < 0.02 && p > 0.6 * goal ? still + 1 : 0;
+    const word = p < 0.02 * n && clock > 3 ? "Hardly any reaction" : !back && p > 0.97 * n ? "Finished" : back && still > 6 ? "Equilibrium" : "Reacting";
+    if ($("c-state").textContent !== word) $("c-state").textContent = word;
+    $("c-data").innerHTML = [["Products", `${p} of ${n}`], ["Balance expected", `${goal.toFixed(0)} of ${n}`], ["Crashes that react", hits > 20 ? pct(good / hits) : "counting"], ["Formula predicts", pct(Math.exp(-hill / RT))]].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+    graph(goal); energyHill();
+  }
+  function sheet(id, h) { const c = $(id), w = c.clientWidth, k = Math.min(devicePixelRatio || 1, 2), g = c.getContext("2d"); if (!w) return null; if (c.width !== Math.round(w * k)) { c.width = Math.round(w * k); c.height = h * k; } g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); return [g, w]; }
+  function graph(goal) {
+    const s = sheet("graph", 112); if (!s) return; const [g, w] = s, n = N / 2, T = Math.max(20, clock), X = t => 6 + t / T * (w - 12), Y = c => 104 - c / n * 96;
+    g.setLineDash([4, 4]); g.lineWidth = 1; g.strokeStyle = "#8a97a8"; g.beginPath(); g.moveTo(6, Y(goal)); g.lineTo(w - 6, Y(goal)); g.stroke(); g.setLineDash([]);
+    [["#5b97f5", c => n - c], ["#ffc83d", c => c]].forEach(([col, f]) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); log.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(f(p[1]))) : g.moveTo(X(p[0]), Y(f(p[1])))); g.stroke(); });
+  }
+  function energyHill() {
+    const s = sheet("hill", 96); if (!s) return; const [g, w] = s, base = Math.max(+$("wall").value, -gain), low = Math.max(wall, -gain), top = Math.max(24, base + 2), Y = e => 78 - (e + 8) / (top + 8) * 66, X = x => 8 + x * (w - 16);
+    const curve = (h, col, dash) => { g.setLineDash(dash); g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 80; i++) { const x = i / 80, ramp = x * x * (3 - 2 * x) * -gain, bump = Math.exp(-(((x - 0.5) / 0.13) ** 2)), e = ramp + (h + gain / 2) * bump; i ? g.lineTo(X(x), Y(e)) : g.moveTo(X(x), Y(e)); } g.stroke(); g.setLineDash([]); };
+    if ($("cat").checked) curve(base, "#56657a", [4, 4]);
+    curve(low, "#6fd0bd", []);
+    g.strokeStyle = "rgba(255,138,92,.9)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(0.02), Y(RT)); g.lineTo(X(0.22), Y(RT)); g.stroke(); // typical collision energy
+    g.fillStyle = "#a3b0c0"; g.font = "11px system-ui, sans-serif"; g.fillText("start", X(0), 92); g.textAlign = "right"; g.fillText("products", X(1), 92); g.textAlign = "left";
+    $("hill-text").textContent = `The barrier is ${low.toFixed(1)} kJ/mol high. A typical crash (orange) brings ${RT.toFixed(1)}.`;
+  }
+  function labels() {
+    RT = $("temp").value * GAS; gain = +$("gain").value; back = $("back").checked; wall = +$("wall").value * ($("cat").checked ? 0.4 : 1);
+    $("temp-out").textContent = `${$("temp").value} K (${Math.round($("temp").value - 273.15)} °C)`.replace("-", "−");
+    $("wall-out").textContent = `${$("wall").value} kJ/mol${$("cat").checked ? `, with catalyst ${wall.toFixed(1)}` : ""}`;
+    $("gain-out").textContent = gain > 0 ? `${gain} kJ/mol` : gain < 0 ? `takes in ${-gain} kJ/mol` : "none"; $("count-out").textContent = $("count").value;
+    hits = good = still = 0;
+  }
+  const begin = () => { labels(); place(+$("count").value); log = [[0, 0]]; draw(0); if (v.calm) { for (let i = 0; i < 600; i++) { step(0.008); if (i % 20 === 0) log.push([clock, products()]); } draw(0); } facts(); };
+  restart = begin;
+  ["temp", "wall", "gain", "cat", "back"].forEach(id => $(id).addEventListener("input", () => { labels(); facts(); }));
+  $("count").addEventListener("input", begin); $("again").addEventListener("click", begin);
+  $("pause").addEventListener("click", () => { running = !running; $("pause").textContent = running ? "Pause" : "Play"; $("pause").setAttribute("aria-pressed", String(!running)); });
+  if (!running) { $("pause").textContent = "Play"; $("pause").setAttribute("aria-pressed", "true"); }
+  addEventListener("resize", facts);
+  begin();
+
+  let owed = 0, ticks = 0;
+  v.run(dt => {
+    if (running) {
+      owed += Math.min(dt, 1 / 24); const t0 = performance.now(), h = 0.05 / Math.sqrt(RT) / 2.2; // no molecule moves further than a small part of its size
+      for (; owed > 0; owed -= h * 2.4) { step(h); if (performance.now() - t0 > 12) { owed = 0; break; } }
+      if (clock - log[log.length - 1][0] > Math.max(0.15, clock / 400)) log.push([clock, products()]);
+    }
+    draw(running ? dt : 0);
+    if (ticks++ % 8 === 0) facts();
+  });
+})();
+</script>
+</body>
+</html>

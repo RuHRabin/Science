@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Galton Board in 3D: Probability, Pascal's Triangle &amp; the Bell Curve | Science</title>
+<meta name="description" content="Drop thousands of balls through a 3D Galton board. Every bounce is a coin toss, yet together they always draw the same bell curve. See why.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/probability/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Galton Board in 3D: Probability, Pascal's Triangle &amp; the Bell Curve | Science">
+<meta property="og:description" content="Drop thousands of balls through a 3D Galton board. Every bounce is a coin toss, yet together they always draw the same bell curve. See why.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/probability/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/probability.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hundreds of golden balls falling through rows of steel pins into slots, forming a bell-shaped heap.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Galton Board in 3D: Probability, Pascal's Triangle &amp; the Bell Curve | Science">
+<meta name="twitter:description" content="Drop thousands of balls through a 3D Galton board. Every bounce is a coin toss, yet together they always draw the same bell curve. See why.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/probability.jpg">
+<meta name="twitter:image:alt" content="Hundreds of golden balls falling through rows of steel pins into slots, forming a bell-shaped heap.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/probability/#module","name":"Galton Board in 3D: Probability, Pascal's Triangle & the Bell Curve","description":"Drop thousands of balls through a 3D Galton board. Every bounce is a coin toss, yet together they always draw the same bell curve. See why.","url":"https://ruhrbin.site/Science/Math/probability/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/probability.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Probability","item":"https://ruhrbin.site/Science/Math/probability/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D Galton board with falling balls">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Probability</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="rows">Rows of pins: <output id="rows-out"></output></label>
+    <input id="rows" type="range" min="1" max="14" step="1" value="10">
+    <label for="chance">Chance to go right: <output id="chance-out"></output></label>
+    <input id="chance" type="range" min="0.1" max="0.9" step="0.05" value="0.5">
+    <label for="speed">Balls: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="0" max="5" step="1" value="2">
+    <label class="check"><input type="checkbox" id="curve" checked> Show what theory expects</label>
+    <label class="check"><input type="checkbox" id="paths"> Show the number of ways to each place</label>
+    <div class="row"><button type="button" id="one">Drop one</button><button type="button" id="lots">Drop 1,000</button><button type="button" id="empty">Empty</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title" aria-live="polite"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A ball falls onto a pin and jumps to the left or to the right. Then it meets the next pin, and the next. Each jump is pure chance, like tossing a coin. Nobody can say where one ball will land. But drop a thousand, and they always build the same hill. Francis Galton built such a board in the 1870s to show how <strong>order comes out of chance</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li>One ball: impossible to predict. Ten balls: a mess. A thousand: a clear shape.</li>
+    <li>The middle fills up because there are <strong>more ways</strong> to get there, not because the balls prefer it.</li>
+    <li>The more balls you drop, the closer the heap comes to the line that theory predicts.</li>
+  </ul></div>
+
+  <h2>Counting ways</h2>
+  <p>With 10 rows, a ball lands on the far right only if it jumps right ten times in a row. There is just one way to do that. To reach the middle, it must jump right five times and left five times, in any order, and there are 252 such orders. All single paths are equally likely, so the middle slot collects 252 times as many balls.</p>
+  <p>Tick <em>Show the number of ways</em> to see these numbers on the board. Each one is the sum of the two above it. This is <strong>Pascal's triangle</strong>, known in Persia, India and China centuries before Blaise Pascal wrote about it.</p>
+
+  <h2>The formula</h2>
+  <p>With <em>n</em> rows and a chance <em>p</em> to go right, the chance to end in slot <em>k</em> is</p>
+  <p class="formula"><em>P</em>(<em>k</em>) = <span style="white-space:nowrap"><em>n</em>! / (<em>k</em>! (<em>n</em> &minus; <em>k</em>)!)</span> &middot; <em>p</em><sup><em>k</em></sup> (1 &minus; <em>p</em>)<sup><em>n</em> &minus; <em>k</em></sup></p>
+  <p>This is the <strong>binomial distribution</strong>. It answers many everyday questions: how many heads in 20 tosses, how many faulty lamps in a box, how many patients out of 100 a medicine will help.</p>
+
+  <h2>The bell curve</h2>
+  <p>With more and more rows, the staircase turns into a smooth curve, the famous <strong>bell curve</strong> or normal distribution. It shows up whenever many small, independent effects add up. Your height is the sum of many genes and many meals. A measurement error is the sum of many tiny disturbances. That is why so many things in nature are spread out like this heap of balls. The mathematical reason is called the <strong>central limit theorem</strong>.</p>
+  <p>The width of the curve is measured by the <strong>standard deviation</strong>, &radic;(<em>n p</em> (1 &minus; <em>p</em>)). For a bell curve, about 68% of all balls land within one standard deviation of the average, and about 95% within two.</p>
+
+  <h2>Chance has no memory</h2>
+  <p>Suppose a ball has jumped right five times. Is it now due to go left? No. The pin knows nothing about the past. Believing otherwise is called the <strong>gambler's fallacy</strong>, and it has cost people fortunes. Large numbers come out even because old luck is drowned by new throws, not because it is paid back.</p>
+
+  <h2>Things to try</h2>
+  <ul>
+    <li>Set one row. Now it is a simple coin toss. How many balls do you need before both sides look equal?</li>
+    <li>Set the chance to 70%. The hill moves to the right and becomes slightly lopsided.</li>
+    <li>Empty the board and drop 1,000 again. The single slots differ a little every time. The shape does not.</li>
+  </ul>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The page tosses a computer coin at every pin and then draws the jump. The balls do not hit each other, and their bounces are not calculated from physics.</li>
+    <li>On a real board the chances are never exactly equal, and one jump can influence the next.</li>
+    <li>The page uses numbers that only look random (a pseudo-random generator in your browser). They are more than good enough for this.</li>
+    <li>When the slots get full, the heap is drawn at a smaller scale. The panel always shows the true count.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>F. Galton, <em>Natural Inheritance</em> (1889), ch. 5, where he describes the board.</li>
+    <li>B. Pascal, <em>Trait&eacute; du triangle arithm&eacute;tique</em> (1665).</li>
+    <li>W. Feller, <em>An Introduction to Probability Theory and Its Applications</em>, Vol. 1, 3rd ed. (1968), for the binomial and normal distributions.</li>
+    <li>A. W. F. Edwards, <em>Pascal's Arithmetical Triangle</em> (1987), for its earlier history.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "A coin toss at every pin", text: "One ball. At each pin it jumps left or right, purely by chance. Try to guess where it will land.", set: { rows: 10, chance: 0.5, speed: 0, curve: 0, paths: 0 }, run: () => { act("empty"); fly([1.4, 1.2, 9.5], 0.1); act("one"); } },
+    { title: "A few more", text: "Now a steady stream. The first few land all over the place. There is no pattern yet, and you would be right to call it a mess.", set: { speed: 2 }, run: () => fly([-2.2, 0.6, 8], 5) },
+    { title: "A shape appears", text: "Drop a thousand, and the chaos turns into a hill. It will be the same hill tomorrow, and on every other board in the world.", set: { speed: 4 }, run: () => { act("lots"); fly([2.6, 1.0, 9], 6); } },
+    { title: "Theory knew it", text: "The gold line is a prediction, made without dropping a single ball. The more balls fall, the better they fit.", set: { curve: 1 }, run: () => fly([0.6, -1.0, 6.8], 5) },
+    { title: "Why the middle wins", text: "The numbers count the ways to reach each place. There is just one way to the edge, but 252 ways to the middle. Each number is the sum of the two above it.", set: { paths: 1, speed: 1 }, run: () => fly([0, 1.4, 8.4], 5) },
+    { title: "A loaded coin", text: "Make every jump go right 70 percent of the time. The hill moves over, but it is still a hill.", set: { paths: 0, chance: 0.7, speed: 4 }, run: () => { act("empty"); act("lots"); fly([2.0, 0.8, 9], 5); } },
+    { title: "Your turn", text: "Change the number of rows and the chance. Can you make a hill that is not in the middle, but still narrow?", set: { chance: 0.5, speed: 2 }, run: () => { act("empty"); fly([1.4, 1.2, 9.5], 4); } },
+  ]);
+  Learn.intro({ title: "Order out of chance", line: "No one can predict one falling ball. Yet a thousand of them always draw the same curve. Drop them and see why." });
+  Learn.quiz([
+    { q: "Why do most balls land near the middle?", a: ["The middle is lower", "There are more different paths to the middle", "Balls are attracted by other balls"], right: 1, why: "Every single path is equally likely, and most of them end near the middle." },
+    { q: "A fair coin has shown heads five times in a row. The next toss is…", a: ["more likely tails", "more likely heads", "still fifty-fifty"], right: 2, why: "The coin has no memory. Each toss is independent of the others." },
+    { q: "You drop 10,000 balls instead of 100. The heap…", a: ["fits the predicted curve better", "becomes completely flat", "is exactly the same as the curve"], right: 0, why: "Random differences shrink compared with the total, but they never vanish completely." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const v = SceneKit.view(stage, { camera: [1.4, 1.2, 9.5], fov: 42, tall: 62, min: 3, max: 20, inner: 0x24192f, outer: 0x07060c, radius: 4, shadows: true, contact: 0.25, key: 1.5, rim: 0.9 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+
+  // ---- Board. Pins stand in rows; a ball that has gone right k times after r rows is at x = k − r/2 (in units of GAP).
+  const TOP = 3.0, FLOOR = -3.1, SHOW = 1500, FLY = 260;
+  let rows = 10, p = 0.5, GAP = 0.56, DROP = 0.3, base = 0, counts = new Array(15).fill(0), total = 0;
+  const x = (r, k) => (k - r / 2) * GAP, y = r => TOP - 0.55 - r * DROP;
+  const steel = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xcfd6e0), metalness: 1, roughness: 0.22, envMapIntensity: 1.2 }), wood = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x35283f), roughness: 0.45, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 0.5 });
+  const board = new THREE.Mesh(new THREE.BoxGeometry(9.4, 7.0, 0.16), wood); board.position.set(0, -0.05, -0.36); board.receiveShadow = true; scene.add(board);
+  const ledge = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.14, 0.9), wood); ledge.position.set(0, FLOOR - 0.07, 0); ledge.receiveShadow = true; scene.add(ledge);
+  const pins = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 0.62, 20).rotateX(Math.PI / 2), steel, 130), walls = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), steel, 16);
+  [pins, walls].forEach(m => { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); });
+  const gold = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xffb938), metalness: 0.9, roughness: 0.25, clearcoat: 0.6, envMapIntensity: 1.1 }), ballGeo = new THREE.SphereGeometry(1, 20, 14);
+  const flying = new THREE.InstancedMesh(ballGeo, gold, FLY), resting = new THREE.InstancedMesh(ballGeo, gold, SHOW);
+  [flying, resting].forEach(m => { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); });
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), labels = new THREE.Group(); scene.add(labels);
+  const line = SceneKit.trail({ points: 64, width: 0.05, min: 2, from: 0xffe08a, fade: false }); scene.add(line.mesh);
+  let radius = 0.1, fall = [], drops = 0, per = 1;
+
+  const choose = (n, k) => { let c = 1; for (let i = 1; i <= k; i++) c = c * (n - k + i) / i; return Math.round(c); };
+  const chance = k => choose(rows, k) * p ** k * (1 - p) ** (rows - k);
+  function build() {
+    GAP = Math.min(0.95, 8.4 / (rows + 1)); DROP = Math.min(0.5, 3.0 / rows); base = y(rows) - 0.12; radius = Math.min(0.13, GAP * 0.2, DROP * 0.36);
+    let n = 0; const pin = Math.min(0.055, GAP * 0.1);
+    for (let r = 0; r < rows; r++) for (let k = 0; k <= r; k++) pins.setMatrixAt(n++, M.compose(P.set(x(r, k), y(r), 0), Q, S.set(pin, pin, 1)));
+    pins.count = n; pins.instanceMatrix.needsUpdate = true;
+    for (let k = 0; k <= rows + 1; k++) walls.setMatrixAt(k, M.compose(P.set(x(rows, k) - GAP / 2, (base + FLOOR) / 2 - 0.1, 0), Q, S.set(0.025, base - FLOOR - 0.2, 0.62)));
+    walls.count = rows + 2; walls.instanceMatrix.needsUpdate = true;
+    empty(); numbers();
+  }
+  function numbers() {
+    labels.children.forEach(s => { s.material.map.dispose(); s.material.dispose(); }); labels.clear();
+    if (!$("paths").checked) return;
+    for (let r = 0; r <= rows; r++) for (let k = 0; k <= r; k++) {
+      const s = SceneKit.label(choose(r, k).toLocaleString("en"), { height: Math.min(0.3, DROP * 0.72), color: r === rows ? "#ffd97a" : "#ffffff", outline: "rgba(20,10,28,.95)" });
+      s.position.set(x(r, k), y(r) + (r === rows ? 0.02 : -0.02), 0.42); labels.add(s);
+    }
+  }
+  function empty() { counts = new Array(rows + 1).fill(0); total = 0; fall = []; heap(); facts(); }
+
+  // ---- Falling: each ball gets its whole list of coin tosses at the start
+  function drop() {
+    if (fall.length >= FLY) return;
+    const path = [0]; for (let r = 0; r < rows; r++) path.push(path[r] + (Math.random() < p ? 1 : 0));
+    fall.push({ path, t: -0.35 - Math.random() * 0.1, z: (Math.random() - 0.5) * 0.24 });
+  }
+  function land(k) { counts[k]++; total++; }
+  // The heap: balls stacked in each slot. If a slot would overflow, one drawn ball stands for several.
+  function heap() {
+    const room = base - FLOOR - 0.35, wide = Math.max(1, Math.floor((GAP - 0.03) / (2 * radius))), deep = 2, layer = wide * deep, high = 1.72 * radius, most = Math.max(1, ...counts, ...[...Array(rows + 1).keys()].map(k => chance(k) * total));
+    per = Math.max(1, Math.ceil(most / (layer * Math.floor(room / high))), Math.ceil(total / SHOW));
+    let n = 0;
+    for (let k = 0; k <= rows; k++) {
+      const c = Math.round(counts[k] / per);
+      for (let i = 0; i < c && n < SHOW; i++) { const l = Math.floor(i / layer), j = i % layer, a = j % wide, b = Math.floor(j / wide), o = l % 2 ? 0.25 : -0.25;
+        resting.setMatrixAt(n++, M.compose(P.set(x(rows, k) + (a - (wide - 1) / 2) * 2 * radius + (wide > 1 ? 0 : o * 0.3 * radius), FLOOR + radius + l * high, (b - 0.5 + o * 0.5) * 2.1 * radius), Q, S.setScalar(radius))); }
+    }
+    resting.count = n; resting.instanceMatrix.needsUpdate = true;
+    line.clear(); line.mesh.visible = $("curve").checked && total > 0;
+    for (let k = 0; k <= rows; k++) { const h = FLOOR + chance(k) * total / per / layer * high; line.push(x(rows, k) - GAP / 2 + 0.02, h, 0.4, 0); line.push(x(rows, k) + GAP / 2 - 0.02, h, 0.4, 0); }
+    line.commit();
+  }
+  function facts() {
+    const mean = total ? counts.reduce((s, c, k) => s + c * k, 0) / total : 0, sd = total ? Math.sqrt(counts.reduce((s, c, k) => s + c * (k - mean) ** 2, 0) / total) : 0, far = total ? counts.reduce((s, c, k) => s + Math.abs(c / total - chance(k)), 0) / 2 : 0;
+    $("c-title").textContent = total ? `${total.toLocaleString("en")} ball${total === 1 ? "" : "s"}` : "Empty board";
+    $("c-data").innerHTML = [["Average jumps right", total ? `${mean.toFixed(2)} of ${rows}` : "–"], ["Theory", (rows * p).toFixed(2)], ["Spread (std. dev.)", total > 1 ? sd.toFixed(2) : "–"], ["Theory", Math.sqrt(rows * p * (1 - p)).toFixed(2)], ["In the wrong slot", total ? `${(100 * far).toFixed(1)}%` : "–"]].map(([k, z]) => `<dt>${k}</dt><dd>${z}</dd>`).join("");
+    $("c-note").textContent = total ? `“In the wrong slot” is the share of balls you would have to move to match the theory exactly.${per > 1 ? ` One drawn ball stands for ${per}.` : ""}` : "Drop a ball and try to guess where it will land.";
+  }
+  const RATE = [0, 1.2, 5, 16, 45, 110];
+  function texts() {
+    $("rows-out").textContent = rows; $("chance-out").textContent = `${Math.round(p * 100)}%`; $("speed-out").textContent = ["none", "slowly", "a few per second", "many", "lots", "a flood"][+$("speed").value];
+  }
+  $("rows").addEventListener("input", () => { rows = +$("rows").value; texts(); build(); });
+  $("chance").addEventListener("input", () => { p = +$("chance").value; texts(); empty(); });
+  $("speed").addEventListener("input", texts);
+  $("curve").addEventListener("input", heap); $("paths").addEventListener("input", numbers);
+  const thousand = () => { for (let i = 0; i < 1000; i++) { let k = 0; for (let r = 0; r < rows; r++) if (Math.random() < p) k++; land(k); } heap(); facts(); };
+  act = what => { if (what === "one") drop(); else if (what === "lots") thousand(); else empty(); };
+  $("one").addEventListener("click", () => act("one")); $("lots").addEventListener("click", () => act("lots")); $("empty").addEventListener("click", () => act("empty"));
+  rows = +$("rows").value; texts(); build();
+  if (v.calm) { $("speed").value = 0; texts(); thousand(); }
+
+  v.run(dt => {
+    drops += dt * RATE[+$("speed").value];
+    for (; drops >= 1; drops--) drop();
+    const pace = 5.2; let n = 0, landed = false;
+    fall = fall.filter(b => {
+      b.t += dt * pace;
+      const end = rows + 1.6;
+      if (b.t >= end) { land(b.path[rows]); landed = true; return false; }
+      let px, py;
+      if (b.t < 0) { px = 0; py = y(0) + 0.12 + 1.4 * b.t * b.t * 2; } // from the funnel onto the first pin
+      else if (b.t < rows) { const r = Math.floor(b.t), f = b.t - r, x0 = x(r, b.path[r]), x1 = x(r + 1, b.path[r + 1]); px = x0 + (x1 - x0) * f; py = y(r) + radius + 0.05 + DROP * (0.55 * f - 1.55 * f * f); } // a small hop, then down to the next row
+      else { const f = (b.t - rows) / 1.6; px = x(rows, b.path[rows]); py = y(rows) + radius + (FLOOR + radius * 2 - y(rows)) * f * f; }
+      flying.setMatrixAt(n++, M.compose(P.set(px, py, b.z), Q, S.setScalar(radius)));
+      return true;
+    });
+    flying.count = n; flying.instanceMatrix.needsUpdate = true;
+    if (landed) { heap(); facts(); }
+  });
+})();
+</script>
+</body>
+</html>

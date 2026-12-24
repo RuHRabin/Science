@@ -4,6 +4,7 @@ Interactive 3D chemistry. Each module is a single `index.html` with the scene at
 
 | Module | What it shows | Live |
 |---|---|---|
+| [Chemical Reactions](reactions/) | Colliding molecules swap atoms. Temperature, activation energy, released energy and a catalyst can be changed; rate and equilibrium are compared with theory. | [Open](https://ruhrbin.site/Science/Chemistry/reactions/) |
 | [Atomic Orbitals](atomic-orbitals/) | The exact orbitals of hydrogen for n = 1 to 5 as a cloud, as the 90% surface or as single measurements, with nodes, energies and the radial distribution. | [Open](https://ruhrbin.site/Science/Chemistry/atomic-orbitals/) |
 | [DNA](dna/) | A B-DNA double helix. Type a sequence, unzip it and read it codon by codon. Includes the start of the human insulin and beta-haemoglobin genes and the sickle-cell change. | [Open](https://ruhrbin.site/Science/Chemistry/dna/) |
 | [States of Matter](states-of-matter/) | Molecular dynamics of 343 argon atoms: melting, evaporation and condensation, with live speeds against the Maxwell–Boltzmann curve. | [Open](https://ruhrbin.site/Science/Chemistry/states-of-matter/) |

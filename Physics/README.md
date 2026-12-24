@@ -4,6 +4,8 @@ Interactive 3D physics simulations. Each module is a single `index.html` with th
 
 | Module | What it shows | Live |
 |---|---|---|
+| [Light and Rainbows](rainbow/) | Refraction and dispersion in a prism and in a raindrop, and a calculated double rainbow for any height of the Sun. | [Open](https://ruhrbin.site/Science/Physics/rainbow/) |
+| [Electric Fields](electric-fields/) | Drag point charges and see field lines, voltage as a landscape, the field at any point and the path of a test charge. Includes a capacitor. | [Open](https://ruhrbin.site/Science/Physics/electric-fields/) |
 | [Black Hole](black-hole/) | A ray-traced black hole. Every pixel follows a light path through curved spacetime: shadow, photon ring, lensed disk, Doppler beaming and the real night sky behind. | [Open](https://ruhrbin.site/Science/Physics/black-hole/) |
 | [Aurora](aurora/) | A proton in Earth's dipole field, solved with the relativistic Lorentz force: gyration, mirror points, drift and the loss cone. Raise the Kp index to move the auroral oval. | [Open](https://ruhrbin.site/Science/Physics/aurora/) |
 | [Double Pendulum](double-pendulum/) | 41 nearly identical double pendulums drift apart. Live graph of the gap, an estimate of the Lyapunov exponent and an energy check. | [Open](https://ruhrbin.site/Science/Physics/double-pendulum/) |

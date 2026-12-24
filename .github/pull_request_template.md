@@ -13,7 +13,7 @@ https://htmlpreview.github.io/?https://github.com/RuHRabin/Science/blob/BRANCH/P
 - [ ] It runs locally with no console errors
 - [ ] It works on a mobile-sized screen
 - [ ] Scientific claims have sources, and simplifications are labelled
-- [ ] New libraries are pinned to an exact version
+- [ ] New libraries are included in `assets/vendor/` at an exact version, with their licence
 - [ ] New modules are listed on their subject page and in its README
 - [ ] I wrote or adapted all content myself (or it is properly licensed and credited)
 - [ ] I have read the [Code of Conduct](https://github.com/RuHRabin/Science/blob/main/CODE_OF_CONDUCT.md)
