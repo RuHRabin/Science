@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rainbow &amp; Prism Simulation: Refraction, Dispersion &amp; Raindrops | Science</title>
+<meta name="description" content="Split white light with a glass prism, send rays through a raindrop to find the magic 42 degree angle, then lower the Sun and watch a rainbow rise.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/rainbow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Rainbow &amp; Prism Simulation: Refraction, Dispersion &amp; Raindrops | Science">
+<meta property="og:description" content="Split white light with a glass prism, send rays through a raindrop to find the magic 42 degree angle, then lower the Sun and watch a rainbow rise.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/rainbow/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/rainbow.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A beam of white light splitting into a spectrum inside a glass prism.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Rainbow &amp; Prism Simulation: Refraction, Dispersion &amp; Raindrops | Science">
+<meta name="twitter:description" content="Split white light with a glass prism, send rays through a raindrop to find the magic 42 degree angle, then lower the Sun and watch a rainbow rise.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/rainbow.jpg">
+<meta name="twitter:image:alt" content="A beam of white light splitting into a spectrum inside a glass prism.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/rainbow/#module","name":"Rainbow & Prism Simulation: Refraction, Dispersion & Raindrops","description":"Split white light with a glass prism, send rays through a raindrop to find the magic 42 degree angle, then lower the Sun and watch a rainbow rise.","url":"https://ruhrbin.site/Science/Physics/rainbow/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/rainbow.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Light and Rainbows","item":"https://ruhrbin.site/Science/Physics/rainbow/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="Interactive view of light in a prism, in a raindrop and in the sky">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Light and Rainbows</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Place" id="mode"><button type="button" aria-pressed="true">Prism</button><button type="button" aria-pressed="false">Raindrop</button><button type="button" aria-pressed="false">Sky</button></div>
+    <div id="for-p">
+      <label for="tilt">Light meets the glass at: <output id="tilt-out"></output></label>
+      <input id="tilt" type="range" min="25" max="75" step="0.5" value="60">
+      <label for="glass">Material</label>
+      <select id="glass"><option value="0">Dense flint glass (SF10)</option><option value="1">Window-type crown glass (BK7)</option><option value="2">Water</option></select>
+    </div>
+    <div id="for-d" hidden>
+      <label for="hit">Where the ray hits the drop: <output id="hit-out"></output></label>
+      <input id="hit" type="range" min="0" max="0.99" step="0.005" value="0.86">
+      <label class="check"><input type="checkbox" id="many"> Send many rays at once</label>
+      <label class="check"><input type="checkbox" id="two"> Two reflections (second rainbow)</label>
+    </div>
+    <div id="for-s" hidden>
+      <label for="sun">Height of the Sun: <output id="sun-out"></output></label>
+      <input id="sun" type="range" min="0" max="60" step="0.5" value="12">
+      <label class="check"><input type="checkbox" id="second" checked> Show the second rainbow</label>
+      <label class="check"><input type="checkbox" id="guide"> Show the angles</label>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-name"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Sunlight looks white, but it is a mixture of all colours. A piece of glass or a drop of water can separate them again. In 1666 Isaac Newton let a thin sunbeam into a dark room through a prism and saw a band of colours on the wall. When he sent one of the colours through a second prism, it did not split any further. The colours were not made by the glass. They had been in the light all along.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li>In the <strong>prism</strong>, violet is always bent more than red.</li>
+    <li>In the <strong>raindrop</strong>, whatever part of the drop the ray hits, red light never comes back at more than about 42&deg;. Many rays gather right at that edge, and that is why it is bright.</li>
+    <li>In the <strong>sky</strong>, the rainbow is a circle around the point opposite the Sun. The higher the Sun, the lower the bow.</li>
+  </ul></div>
+
+  <h2>Why light bends</h2>
+  <p>Light travels more slowly in glass and water than in air. When a beam enters at an angle, one side of it slows down first, and the beam turns, like a cart that rolls from a road onto sand. This is <strong>refraction</strong>. How much it turns follows from Snell's law:</p>
+  <p class="formula"><em>n</em><sub>1</sub> sin &theta;<sub>1</sub> = <em>n</em><sub>2</sub> sin &theta;<sub>2</sub></p>
+  <p>The number <em>n</em> is the <strong>refractive index</strong>. It says how many times slower light is in the material. It is also slightly larger for violet than for red light, and this small difference, called <strong>dispersion</strong>, spreads the colours out.</p>
+
+  <h2>Inside a raindrop</h2>
+  <p>A ray of sunlight enters the drop and bends, bounces off the back, and bends again on the way out. Move the slider and watch the angle at which it returns. It grows, reaches a limit at about 42&deg; for red and 41&deg; for violet, and shrinks again. Near the limit, many neighbouring rays come out in almost the same direction. That concentration of light is what you see as a bright coloured line. Ren&eacute; Descartes worked this out in 1637 by calculating ray after ray by hand.</p>
+  <p>Every drop sends its colours in all of these directions, but only one of them reaches your eye. So you see red from drops that lie 42&deg; away from the point opposite the Sun, and violet from drops at 41&deg;. All the places at the same angle form a circle. You carry the centre of that circle with you: nobody else sees exactly your rainbow.</p>
+
+  <h2>The second rainbow and the dark band</h2>
+  <p>Some light bounces twice inside the drop. It comes back at about 50&deg; to 53&deg; and forms a second, fainter bow with the colours <strong>the other way round</strong>. Between the two bows no light is sent to your eye by single or double reflection, so the sky there is darker. This is Alexander's band, named after Alexander of Aphrodisias, who described it around the year 200.</p>
+
+  <h2>When can you see one?</h2>
+  <p>You need the Sun behind you and rain in front of you. The centre of the bow lies as far below the horizon as the Sun is above it. If the Sun is higher than 42&deg;, the whole bow is below the horizon, so in summer you will not see a rainbow at midday. From an aeroplane or a mountain you can sometimes see the full circle.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The prism and the drop show rays for seven chosen wavelengths. Real sunlight contains every wavelength in between.</li>
+    <li>Weak reflections at every surface are left out. For the drop, only the rays that make the bows are drawn.</li>
+    <li>Drops are treated as perfect balls much larger than the light waves. In very small drops, waves interfere, which adds pale extra bows and turns fog bows white.</li>
+    <li>The colours on a screen can only approximate the pure colours of a spectrum.</li>
+    <li>The landscape and the clouds are invented. The position, width, order and relative brightness of the bows are calculated, with the width of the Sun (half a degree) included. The bows are drawn brighter than usual.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>I. Newton, <em>Opticks</em> (1704), and &ldquo;A Letter of Mr. Isaac Newton&hellip; containing his New Theory about Light and Colors&rdquo;, <em>Philosophical Transactions</em> 6 (1672).</li>
+    <li>R. Descartes, <em>Les M&eacute;t&eacute;ores</em> (1637), eighth discourse, for the angle of the rainbow.</li>
+    <li>J. D. Walker, &ldquo;Multiple rainbows from single drops of water and other liquids&rdquo;, <em>American Journal of Physics</em> 44 (1976).</li>
+    <li>M. Daimon and A. Masumura, &ldquo;Measurement of the refractive index of distilled water from the near-infrared region to the ultraviolet region&rdquo;, <em>Applied Optics</em> 46 (2007).</li>
+    <li>SCHOTT, <em>Optical Glass Data Sheets</em>, for the glasses SF10 and N-BK7.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, sweep = () => {};
+  Learn.story([
+    { title: "White is a mixture", text: "A thin beam of white light meets a block of glass. On the other side it has turned into a fan of colours. The glass did not make them. They were in the light all along.", tab: ["mode", 0], set: { tilt: 60, glass: 0 }, run: () => { sweep(false); fly("prism", 0.1); } },
+    { title: "Violet bends more", text: "Light slows down in glass, and that makes it turn. Violet slows down a little more than red, so it turns a little more. That small difference is enough.", run: () => fly("exit", 5) },
+    { title: "Into a raindrop", text: "Now the glass is a drop of water. The light bends as it enters, bounces off the back, and bends again on the way out. It returns almost to where it came from.", tab: ["mode", 1], set: { hit: 0.3, many: 0, two: 0 }, run: () => fly("drop", 3) },
+    { title: "The magic angle", text: "Watch the angle while the ray moves across the drop. It grows, stops at 42 degrees and turns back. Nothing you do can make red light return at a larger angle.", set: { hit: 0.86 }, run: () => sweep(true) },
+    { title: "A crowd at the edge", text: "With many rays you can see why the edge is bright. They pile up at 42 degrees for red, and at 41 for violet.", set: { many: 1 }, run: () => sweep(false) },
+    { title: "Millions of drops", text: "Every raindrop sends you just one colour, depending on where it is. All drops at the same angle light up in the same colour. Together they draw a bow.", tab: ["mode", 2], set: { sun: 12, second: 0, guide: 0 }, run: () => fly("sky", 1) },
+    { title: "The second bow", text: "Light that bounces twice makes a fainter bow outside, with its colours reversed. And between the two, the sky is noticeably darker.", set: { second: 1 } },
+    { title: "Your turn", text: "Raise the Sun and the bow sinks. At what height does the last bit of it disappear below the horizon?", set: { sun: 25, guide: 1 } },
+  ], { end: () => sweep(false) });
+  Learn.intro({ title: "Light, taken apart", line: "Split a sunbeam with a prism, follow it through a raindrop, and find out why every rainbow appears at the same angle of 42 degrees." });
+  Learn.quiz([
+    { q: "Where must the Sun be when you look at a rainbow?", a: ["Behind you", "In front of you", "Straight above you"], right: 0, why: "The drops send the light back, so you stand between the Sun and the rain." },
+    { q: "Why does a prism split white light?", a: ["The glass is coloured", "Each colour is bent by a slightly different angle", "Some colours are swallowed by the glass"], right: 1, why: "The refractive index is a little larger for violet than for red." },
+    { q: "How do the colours of the second rainbow differ?", a: ["They are the same", "Their order is reversed", "It is only red"], right: 1, why: "The extra bounce inside the drop turns the order around: red is on the inside." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const v = SceneKit.view(stage, { camera: [0, 1.6, 6.4], fov: 42, tall: 64, min: 1.5, max: 14, inner: 0x11151f, outer: 0x030406, radius: 2, key: 0.9, rim: 0.7 });
+  const { renderer, scene, camera, controls } = v, DEG = Math.PI / 180;
+  // ---- Refractive index from measured (Sellmeier) formulas; wavelength in nanometres
+  const sell = (B, C) => nm => { const l = (nm / 1000) ** 2; return Math.sqrt(1 + B.reduce((s, b, i) => s + b * l / (l - C[i]), 0)); };
+  const water = sell([5.684027565e-1, 1.726177391e-1, 2.086189578e-2, 1.130748688e-1], [5.101829712e-3, 1.821153936e-2, 2.620722293e-2, 1.069792721e1]);
+  const GLASS = [["Dense flint glass", sell([1.62153902, 0.256287842, 1.64447552], [0.0122241457, 0.0595736775, 147.468793])], ["Crown glass", sell([1.03961212, 0.231792344, 1.01046945], [0.00600069867, 0.0200179144, 103.560653])], ["Water", water]];
+  // Approximate colour of one wavelength on a screen (linear light)
+  function tint(nm) {
+    const c = nm < 440 ? [(440 - nm) / 60 * 0.75, 0, 1] : nm < 490 ? [0, (nm - 440) / 50, 1] : nm < 510 ? [0, 1, (510 - nm) / 20] : nm < 580 ? [(nm - 510) / 70, 1, 0] : nm < 645 ? [1, (645 - nm) / 65, 0] : [1, 0, 0];
+    const k = nm < 420 ? 0.35 + 0.65 * (nm - 380) / 40 : nm > 680 ? 0.35 + 0.65 * (720 - nm) / 40 : 1;
+    return new THREE.Color(...c.map(x => Math.max(0, x * k)));
+  }
+  const WAVES = [660, 610, 580, 540, 490, 450, 410], NAMES = ["red", "orange", "yellow", "green", "cyan", "blue", "violet"];
+
+  // ---- Beams: glowing ribbons in the plane z = 0
+  const rays = new THREE.Group(); scene.add(rays);
+  const beamGeo = new THREE.PlaneGeometry(1, 1);
+  function beam(a, b, color, wide, power, fade) {
+    const m = new THREE.Mesh(beamGeo, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide, toneMapped: false, blending: THREE.AdditiveBlending,
+      uniforms: { c: { value: color }, k: { value: power }, fade: { value: fade || 0 } },
+      vertexShader: "varying vec2 q; void main() { q = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: "varying vec2 q; uniform vec3 c; uniform float k, fade; void main() { float d = abs(q.y - 0.5) * 2.0, e = exp(-d * d * 14.0) + 0.16 * exp(-d * d * 3.0) * (1.0 - d); gl_FragColor = vec4(c * e * k * mix(1.0, 1.0 - q.x, fade), 1.0); }",
+    }));
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0); m.rotation.z = Math.atan2(dy, dx); m.scale.set(Math.hypot(dx, dy), wide, 1); m.renderOrder = 6;
+    rays.add(m);
+  }
+  const clear = () => { rays.children.forEach(m => m.material.dispose()); rays.clear(); };
+  const refract = (d, n, k) => { const c = -(d[0] * n[0] + d[1] * n[1]), s = 1 - k * k * (1 - c * c); if (s < 0) return null; const f = k * c - Math.sqrt(s); return [k * d[0] + f * n[0], k * d[1] + f * n[1]]; }; // n points against d
+  const reflect = (d, n) => { const c = 2 * (d[0] * n[0] + d[1] * n[1]); return [d[0] - c * n[0], d[1] - c * n[1]]; };
+  const at = (p, d, t) => [p[0] + d[0] * t, p[1] + d[1] * t];
+
+  // ---- Prism: equilateral, standing on its base
+  const S = 1.15, TRI = [[-S, -S / Math.sqrt(3)], [S, -S / Math.sqrt(3)], [0, 2 * S / Math.sqrt(3)]];
+  const shape = new THREE.Shape(TRI.map(p => new THREE.Vector2(...p))), body = new THREE.ExtrudeGeometry(shape, { depth: 1.3, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 3 }); body.translate(0, 0, -0.65);
+  const clearMat = more => new THREE.MeshPhysicalMaterial({ color: 0xdfeaff, transparent: true, opacity: 0.16, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6, side: THREE.DoubleSide, depthWrite: false, ...more });
+  const prism = new THREE.Group(); prism.add(new THREE.Mesh(body, clearMat()));
+  const rim = new THREE.MeshPhysicalMaterial({ color: 0xcfe0ff, roughness: 0.1, clearcoat: 1, transparent: true, opacity: 0.55, envMapIntensity: 1.5 });
+  TRI.forEach((p, i) => { const q = TRI[(i + 1) % 3]; [-0.65, 0.65].forEach(z => prism.add(SceneKit.rod(new THREE.Vector3(...p, z), new THREE.Vector3(...q, z), 0.011, rim))); prism.add(SceneKit.rod(new THREE.Vector3(...p, -0.65), new THREE.Vector3(...p, 0.65), 0.011, rim)); });
+  scene.add(prism);
+  const FACE = TRI.map((p, i) => { const q = TRI[(i + 1) % 3], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy); return { p, n: [dy / l, -dx / l] }; }); // normals point outwards
+  // Follows one colour through the prism. Returns the points and the final direction, or null if it is trapped at the far side.
+  function through(n, angle) {
+    const f = FACE[2], start = [(TRI[2][0] + TRI[0][0]) / 2 - 0.06, (TRI[2][1] + TRI[0][1]) / 2 - 0.10], inward = Math.atan2(-f.n[1], -f.n[0]), a = inward + angle; // the light comes from below the normal
+    let d = [Math.cos(a), Math.sin(a)]; const pts = [at(start, d, -4.2), start];
+    let r = refract(d, f.n, 1 / n), p = start, last = 2;
+    for (let i = 0; i < 4; i++) {
+      let t = 1e9, k = -1;
+      FACE.forEach((g, j) => { if (j === last) return; const c = r[0] * g.n[0] + r[1] * g.n[1]; if (c < 1e-9) return; const u = ((g.p[0] - p[0]) * g.n[0] + (g.p[1] - p[1]) * g.n[1]) / c; if (u > 1e-9 && u < t) { t = u; k = j; } });
+      p = at(p, r, t); pts.push(p);
+      const back = [-FACE[k].n[0], -FACE[k].n[1]], out = refract(r, back, n);
+      if (out) return { pts, d: out, first: d, bounced: i };
+      r = reflect(r, back); last = k;
+    }
+    return { pts, d: null, first: d };
+  }
+  function drawPrism() {
+    const n = GLASS[+$("glass").value][1], angle = $("tilt").value * DEG, out = [];
+    WAVES.forEach((nm, i) => {
+      const r = through(n(nm), angle), c = tint(nm);
+      if (!i) beam(r.pts[0], r.pts[1], new THREE.Color(1, 1, 1), 0.13, 1.1);
+      for (let k = 2; k < r.pts.length; k++) beam(r.pts[k - 1], r.pts[k], c, 0.10, 0.42);
+      if (r.d) beam(r.pts[r.pts.length - 1], at(r.pts[r.pts.length - 1], r.d, 6), c, 0.13, 0.95, 0.5);
+      const turn = r.d ? Math.acos(Math.max(-1, Math.min(1, r.d[0] * r.first[0] + r.d[1] * r.first[1]))) / DEG : null;
+      out.push({ turn, bounced: r.bounced });
+    });
+    const straight = out.every(o => o.bounced === 0), red = out[0], vio = out[6];
+    $("tilt-out").textContent = `${(+$("tilt").value).toFixed(1)}°`;
+    $("c-name").textContent = GLASS[+$("glass").value][0];
+    $("c-data").innerHTML = [["Index, red", n(660).toFixed(4)], ["Index, violet", n(410).toFixed(4)], ["Red is turned by", red.bounced === 0 ? `${red.turn.toFixed(1)}°` : "reflected inside"], ["Violet is turned by", vio.bounced === 0 ? `${vio.turn.toFixed(1)}°` : "reflected inside"], ["Spread", straight ? `${Math.abs(vio.turn - red.turn).toFixed(1)}°` : "–"]].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+    $("c-note").textContent = straight ? "Violet light is slowed down a little more than red, so it is turned a little more." : "Some light meets the far side at too flat an angle and cannot get out. It is reflected completely: total internal reflection.";
+  }
+
+  // ---- Raindrop, radius 1.25; the light travels to the right
+  const RAD = 1.25, drop = new THREE.Group(), dropMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+    vertexShader: "varying vec3 n, e; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalMatrix * normal; e = -p.xyz; gl_Position = projectionMatrix * p; }",
+    fragmentShader: "varying vec3 n, e; void main() { vec3 N = normalize(n), V = normalize(e); float f = pow(1.0 - max(dot(N, V), 0.0), 3.0), s = pow(max(dot(reflect(-V, N), normalize(vec3(-0.5, 0.75, 0.45))), 0.0), 70.0), low = pow(max(dot(N, normalize(vec3(0.45, -0.75, 0.25))), 0.0), 3.0); gl_FragColor = vec4(vec3(0.30, 0.52, 0.80) * (0.045 + 0.75 * f + 0.10 * low) + s * 0.8, 1.0); }",
+  }); scene.add(drop);
+  drop.add(new THREE.Mesh(new THREE.SphereGeometry(RAD, 96, 64), dropMat));
+  const outline = new THREE.Mesh(new THREE.TorusGeometry(RAD, 0.008, 12, 160), rim); drop.add(outline);
+  // b: distance of the ray from the axis, in drop radii. Returns the path and the angle back towards the Sun.
+  function inDrop(n, b, bounces) {
+    const y = b * RAD, p0 = [-Math.sqrt(RAD * RAD - y * y), y], d0 = [1, 0], unit = p => [p[0] / RAD, p[1] / RAD];
+    let p = p0, d = refract(d0, unit(p), 1 / n); const pts = [[-5.5, y], p0];
+    for (let i = 0; ; i++) {
+      p = at(p, d, -2 * (p[0] * d[0] + p[1] * d[1])); pts.push(p);
+      const back = [-p[0] / RAD, -p[1] / RAD];
+      if (i === bounces) { d = refract(d, back, n) || d; break; }
+      d = reflect(d, back);
+    }
+    return { pts, d, angle: Math.acos(Math.max(-1, Math.min(1, -d[0]))) / DEG };
+  }
+  function limit(n, bounces) { let best = bounces === 1 ? 0 : 180; for (let b = 0; b < 1; b += 0.0005) { const a = inDrop(n, b, bounces).angle; if (bounces === 1 ? a > best : b > 0.7 && a < best) best = a; } return best; }
+  function drawDrop() {
+    const b = +$("hit").value, k = $("two").checked ? 2 : 1, side = k === 1 ? 1 : -1; // for two reflections the light enters below, so that both bows leave towards the ground
+    const flip = q => [q[0], q[1] * side];
+    if ($("many").checked) {
+      for (const nm of [660, 410]) for (let i = 0; i < 46; i++) { const r = inDrop(water(nm), 0.02 + i / 46 * 0.975, k), e = r.pts[r.pts.length - 1], c = tint(nm); if (nm === 660) beam(flip(r.pts[0]), flip(r.pts[1]), new THREE.Color(1, 1, 1), 0.03, 0.10); beam(flip(e), flip(at(e, r.d, 5)), c, 0.035, 0.5, 0.35); }
+    } else WAVES.forEach((nm, i) => {
+      const r = inDrop(water(nm), b, k), c = tint(nm), e = r.pts[r.pts.length - 1];
+      if (!i) beam(flip(r.pts[0]), flip(r.pts[1]), new THREE.Color(1, 1, 1), 0.09, 1.05);
+      for (let j = 2; j < r.pts.length; j++) beam(flip(r.pts[j - 1]), flip(r.pts[j]), c, 0.07, 0.42);
+      beam(flip(e), flip(at(e, r.d, 5)), c, 0.09, 0.9, 0.45);
+    });
+    const red = inDrop(water(660), b, k).angle, vio = inDrop(water(410), b, k).angle;
+    $("hit-out").textContent = b < 0.02 ? "the middle" : `${Math.round(b * 100)}% of the way out`;
+    $("c-name").textContent = k === 1 ? "One reflection" : "Two reflections";
+    $("c-data").innerHTML = [["Red returns at", `${red.toFixed(1)}°`], ["Violet returns at", `${vio.toFixed(1)}°`], [k === 1 ? "Largest for red" : "Smallest for red", `${limit(water(660), k).toFixed(1)}°`], [k === 1 ? "Largest for violet" : "Smallest for violet", `${limit(water(410), k).toFixed(1)}°`]].map(([a, x]) => `<dt>${a}</dt><dd>${x}</dd>`).join("");
+    $("c-note").textContent = $("many").checked ? "Red and violet rays that hit the drop at different heights. See how they crowd together at the edge." : k === 1 ? "Angles are measured from the direction back to the Sun." : "The second bow comes from light that is reflected twice. Its colours are reversed.";
+  }
+
+  // ---- Sky: brightness of both bows against the angle, from many rays per colour, blurred by the width of the Sun
+  const BINS = 2048, FROM = 0, TO = 62, bow = new Float32Array(BINS * 4), bowTex = new THREE.DataTexture(bow, BINS, 1, THREE.RGBAFormat, THREE.FloatType);
+  bowTex.minFilter = bowTex.magFilter = THREE.NearestFilter;
+  function fresnel(n, b) { // share of unpolarised light reflected at the surface
+    const s = b, t = b / n, ci = Math.sqrt(1 - s * s), ct = Math.sqrt(1 - t * t), rs = ((ci - n * ct) / (ci + n * ct)) ** 2, rp = ((n * ci - ct) / (n * ci + ct)) ** 2; return [rs, rp];
+  }
+  function makeBow(second) {
+    const raw = new Float64Array(BINS * 3);
+    for (let nm = 400; nm <= 700; nm += 3) {
+      const n = water(nm), c = tint(nm), w = [c.r, c.g, c.b];
+      for (const k of second ? [1, 2] : [1]) for (let i = 0; i < 9000; i++) {
+        const b = (i + 0.5) / 9000, a = Math.asin(b), r = Math.asin(b / n), turn = 2 * (a - r) + k * (Math.PI - 2 * r), back = Math.abs(k === 1 ? Math.PI - turn : turn - Math.PI) / DEG; // angle from the point opposite the Sun
+        const x = (back - FROM) / (TO - FROM) * BINS; if (x < 0 || x >= BINS) continue;
+        const [rs, rp] = fresnel(n, b), e = 0.5 * ((1 - rs) ** 2 * rs ** k + (1 - rp) ** 2 * rp ** k) * b / Math.sin(Math.max(1, back) * DEG);
+        for (let j = 0; j < 3; j++) raw[(x | 0) * 3 + j] += e * w[j];
+      }
+    }
+    // The Sun is half a degree wide: average over its disc.
+    const R = 0.267 / (TO - FROM) * BINS, W = []; for (let i = -Math.ceil(R); i <= R; i++) W.push([i, Math.sqrt(Math.max(0, R * R - i * i))]);
+    const total = W.reduce((s, w) => s + w[1], 0); let top = 0;
+    for (let i = 0; i < BINS; i++) for (let j = 0; j < 3; j++) { let s = 0; for (const [o, w] of W) { const x = i + o; if (x >= 0 && x < BINS) s += raw[x * 3 + j] * w; } bow[i * 4 + j] = s / total; top = Math.max(top, bow[i * 4 + j]); }
+    makeBow.top = makeBow.top || top;
+    for (let i = 0; i < BINS * 4; i++) bow[i] /= makeBow.top;
+    bowTex.needsUpdate = true;
+  }
+  const skyU = { bow: { value: bowTex }, sun: { value: 12 * DEG }, guide: { value: 0 }, back: { value: new THREE.Matrix4() }, time: { value: 0 } };
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: skyU, depthTest: false, depthWrite: false, extensions: { derivatives: true },
+    vertexShader: "varying vec2 q; void main() { q = position.xy; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+    fragmentShader: `
+      varying vec2 q; uniform sampler2D bow; uniform float sun, guide, time; uniform mat4 back;
+      float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+      float fbm(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 6; i++) { s += a * n(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.1; a *= 0.5; } return s; }
+      vec3 look(float deg) { float x = clamp((deg - ${FROM}.0) / ${TO - FROM}.0, 0.0, 1.0) * ${BINS - 1}.0, i = floor(x); return mix(texture2D(bow, vec2((i + 0.5) / ${BINS}.0, 0.5)).rgb, texture2D(bow, vec2((i + 1.5) / ${BINS}.0, 0.5)).rgb, x - i) * step(${FROM}.0, deg) * step(deg, ${TO}.0); }
+      void main() {
+        vec4 f = back * vec4(q, 1.0, 1.0); vec3 d = normalize(f.xyz / f.w - cameraPosition);
+        vec3 anti = vec3(0.0, -sin(sun), -cos(sun)); // the point opposite the Sun: the viewer faces away from it
+        float deg = degrees(acos(clamp(dot(d, anti), -1.0, 1.0))), low = 1.0 - smoothstep(0.0, 0.5, sun);
+        vec3 warm = mix(vec3(1.0, 0.95, 0.88), vec3(1.0, 0.62, 0.32), low * low);
+        // Rain clouds in front of the viewer
+        vec2 c = d.xz / (abs(d.y) + 0.16); float cl = fbm(c * 0.7 + 4.0), up = max(d.y, 0.0);
+        vec3 grey = mix(vec3(0.17, 0.20, 0.25), vec3(0.055, 0.07, 0.10), smoothstep(0.0, 0.7, up));
+        vec3 col = grey * (0.75 + 0.6 * cl) + warm * 0.035 * smoothstep(0.35, 0.8, cl) + warm * vec3(0.10, 0.085, 0.07) * exp(-up * 9.0);
+        float rain = 0.75 + 0.25 * n(vec2(d.x * 9.0 + d.y * 2.0, 1.0));
+        vec3 arc = look(deg);
+        float veil = smoothstep(-0.02, 0.10, d.y) * rain;
+        // Land: three ranges of hills, fields in the evening light
+        float x = d.x / max(-d.z, 0.05), side = step(0.0, -d.z);
+        float r1 = 0.030 + 0.030 * fbm(vec2(x * 3.0 + 1.0, 2.0)), r2 = 0.012 + 0.022 * fbm(vec2(x * 5.0 + 9.0, 5.0)), g = 0.0;
+        vec3 land = col;
+        col += arc * warm * 0.44 * veil;
+        if (d.y < r1) col = mix(vec3(0.050, 0.070, 0.085), vec3(0.10, 0.12, 0.13), 0.4) * (0.8 + 0.4 * warm) + arc * warm * 0.16;
+        if (d.y < r2) col = vec3(0.030, 0.052, 0.040) * (1.0 + 1.2 * warm) + arc * warm * 0.10;
+        if (d.y < 0.004) {
+          vec2 w = d.xz / max(-d.y + 0.004, 0.002) * 0.05; float fields = n(floor(w * vec2(1.3, 0.8)) * 7.3), grass = fbm(w * 14.0);
+          col = mix(vec3(0.10, 0.14, 0.035), vec3(0.20, 0.17, 0.05), fields) * (0.35 + 0.9 * grass) * warm * (0.55 + 0.8 * max(sin(sun), 0.12)) * (0.75 + 0.35 * exp(d.y * 8.0));
+          col = mix(col, vec3(0.10, 0.12, 0.13), exp(d.y * 60.0) * 0.6);
+        }
+        if (guide > 0.5) {
+          float w = fwidth(deg);
+          for (int i = 0; i < 2; i++) { float a = i == 0 ? 42.4 : 40.6; col = mix(col, i == 0 ? vec3(1.0, 0.35, 0.25) : vec3(0.65, 0.45, 1.0), 0.8 * (1.0 - smoothstep(0.6, 1.4, abs(deg - a) / w)) * step(0.5, fract(atan(d.x, d.y + sin(sun)) * 40.0))); }
+          float dot0 = 1.0 - smoothstep(0.35, 0.5, deg); col = mix(col, vec3(1.0, 0.85, 0.4), max(dot0, 0.7 * (1.0 - smoothstep(0.6, 1.4, abs(d.y) / fwidth(d.y)))));
+        }
+        gl_FragColor = vec4(col * 1.2, 1.0);
+        #include <tonemapping_fragment>
+        #include <encodings_fragment>
+      }`,
+  }));
+  sky.frustumCulled = false; sky.renderOrder = 50; scene.add(sky);
+  function drawSky() {
+    const s = +$("sun").value, top = 42.4 - s;
+    skyU.sun.value = s * DEG; skyU.guide.value = +$("guide").checked;
+    $("sun-out").textContent = `${s.toFixed(1)}°`;
+    $("c-name").textContent = top > 0 ? "Rainbow" : "No rainbow";
+    $("c-data").innerHTML = [["Centre of the bow", `${s.toFixed(1)}° below the horizon`], ["Top of the bow", top > 0 ? `${top.toFixed(1)}° high` : "below the horizon"], ["Second bow, top", 50.4 - s > 0 ? `${(50.4 - s).toFixed(1)}° high` : "below the horizon"]].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+    $("c-note").textContent = top > 0 ? "The Sun is behind you. Drag to look around." : "The Sun is higher than 42°, so the whole bow lies below the horizon.";
+  }
+
+  // ---- Panel
+  const tabs = [...$("mode").children]; let mode = 0, sweeping = false, phase = 0;
+  const draw = () => { clear(); if (mode === 0) drawPrism(); else if (mode === 1) drawDrop(); else drawSky(); };
+  const HOME = [[[0.2, 1.1, 6.6], [0.25, 0.05, 0]], [[-0.1, 0.5, 8.6], [-0.35, -0.5, 0]]];
+  function choose(i) {
+    mode = i; tabs.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    prism.visible = i === 0; drop.visible = i === 1; sky.visible = i === 2; rays.visible = i < 2;
+    [["for-p", 0], ["for-d", 1], ["for-s", 2]].forEach(([id, k]) => { $(id).hidden = k !== i; });
+    controls.enableZoom = i < 2;
+    if (i === 2) { controls.target.set(0, 0, 0); camera.position.set(0, -0.32, 1); controls.minPolarAngle = Math.PI / 2 - 0.1; controls.maxPolarAngle = Math.PI - 0.6; v.fly([0, -0.32, 1], [0, 0, 0], 0.01); }
+    else { controls.minPolarAngle = 0; controls.maxPolarAngle = Math.PI; v.fly(...HOME[i], 0.01); }
+    draw();
+  }
+  fly = (where, s) => { if (where === "prism") v.fly(...HOME[0], s); else if (where === "exit") v.fly([1.9, 0.7, 3.6], [1.1, 0.1, 0], s); else if (where === "drop") v.fly(...HOME[1], s); };
+  sweep = on => { sweeping = on && !v.calm; phase = 0; };
+  tabs.forEach((b, i) => b.addEventListener("click", () => choose(i)));
+  ["tilt", "glass", "hit", "many", "two", "sun", "guide"].forEach(id => $(id).addEventListener("input", e => { if (e.isTrusted) sweeping = false; draw(); }));
+  $("second").addEventListener("input", () => { makeBow($("second").checked); });
+  makeBow(true); choose(0);
+
+  v.run((dt, time) => {
+    if (sweeping && mode === 1) { phase += dt * 0.55; $("hit").value = 0.5 + 0.49 * Math.sin(phase - 0.5); draw(); }
+    if (mode === 2) skyU.back.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
+  });
+})();
+</script>
+</body>
+</html>

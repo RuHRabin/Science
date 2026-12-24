@@ -7,11 +7,11 @@ abstract: >-
   for physics, chemistry and mathematics that runs in a web browser.
   Each module pairs a three.js (WebGL) scene with a short article that
   cites its sources and states its simplifications. Includes a ray-traced
-  black hole, the aurora, a double pendulum, Kepler orbits of the Solar
+  black hole, rainbows, electric fields, the aurora, a double pendulum, Kepler orbits of the Solar
   System, a wave interference ripple tank, the scale of the universe,
   atomic orbitals, Elementum 3D (an interactive periodic table), a VSEPR
-  molecular shapes viewer, DNA, a molecular dynamics model of melting argon,
-  crystal lattices, fractals, regular 4D polytopes, the Platonic solids,
+  molecular shapes viewer, chemical reactions, DNA, a molecular dynamics model of melting argon,
+  crystal lattices, fractals, probability, calculus, regular 4D polytopes, the Platonic solids,
   parametric surfaces, Fourier series and a gallery of generative number art.
 authors:
   - family-names: "Rabin"

@@ -28,8 +28,8 @@
 <link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
 <script src="../../assets/theme.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
 <link rel="stylesheet" href="../../assets/ui.css">
 <link rel="stylesheet" href="../../assets/module.css">
 <style>
@@ -153,10 +153,11 @@
   <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
 <script src="../../assets/learn.js"></script>
 <script>
   // The guided story moves the controls of this page. See assets/learn.js.
@@ -209,7 +210,7 @@
 
   const stage = document.getElementById("stage");
   if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
-    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
     return;
   }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;

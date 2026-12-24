@@ -3,7 +3,7 @@
 # Science: Free Interactive 3D Simulations for Physics, Chemistry and Math
 
 **Orbit a black hole. Unzip a strand of DNA. Turn a tesseract. Raise a solar storm, melt a crystal, and let the digits of π paint a picture.**
-**Seventeen interactive science modules (sixteen in 3D) with guided stories and quizzes, and nine pieces of generative number art. Free and open source, nothing to install, and they run in any browser.**
+**Twenty-two interactive science modules with guided stories, quizzes and classroom activities, and nine pieces of generative number art. Free and open source, nothing to install, and it also works offline.**
 
 [**Open the live site: ruhrbin.site/Science**](https://ruhrbin.site/Science/) · [MIT License](LICENSE) · Built with [three.js](https://threejs.org/) (WebGL) · [Latest changes](https://github.com/RuHRabin/Science/commits/main) · [Follow @RuHRabin on X](https://x.com/RuHRabin)
 
@@ -27,7 +27,7 @@ The project is created and maintained by **Rakib Ul Hasan Rabin** ([@RuHRabin on
 |---|---|
 | **What it is** | Interactive 3D science simulations, each with an explanatory article |
 | **Subjects** | Physics, Chemistry, Mathematics, plus a gallery of generative number art |
-| **Modules** | 17 interactive modules (16 in 3D, plus the 2D Fourier Series) and 9 number artworks |
+| **Modules** | 22 interactive modules (21 in 3D, plus the 2D Fourier Series), 9 number artworks, 22 classroom activities and a glossary |
 | **Audience** | Secondary school and university students, teachers, science communicators, curious readers |
 | **Cost** | Free, no account, no ads, no tracking |
 | **Runs on** | Any modern browser with WebGL (Chrome, Edge, Firefox, Safari), on desktop and mobile |
@@ -57,6 +57,28 @@ The project is created and maintained by **Rakib Ul Hasan Rabin** ([@RuHRabin on
 ### Physics
 
 <table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://ruhrbin.site/Science/Physics/electric-fields/"><img src="assets/preview/electric-fields.webp" alt="Field lines arching between a positive and a negative charge above a landscape of voltage"></a>
+
+#### [Electric Fields: charges and voltage](https://ruhrbin.site/Science/Physics/electric-fields/)
+Drag charges with your finger and watch the **field lines** rearrange. The **voltage** appears as a landscape of hills and valleys.
+
+- Measure field strength and voltage anywhere with a marker (**Coulomb's law**)
+- Dipole, equal charges, unequal charges and a **capacitor**
+- Release a test charge and watch it roll downhill
+</td>
+<td width="50%" valign="top">
+<a href="https://ruhrbin.site/Science/Physics/rainbow/"><img src="assets/preview/rainbow.webp" alt="A double rainbow over fields, calculated from the refraction of light in raindrops"></a>
+
+#### [Light and Rainbows: refraction](https://ruhrbin.site/Science/Physics/rainbow/)
+Split white light with a **prism**, send a ray through a **raindrop**, then lower the Sun and watch the **rainbow** rise.
+
+- Measured refractive indices for water and two kinds of glass
+- Find the limit at 42° that makes the bow, and the second bow with reversed colours
+- Total internal reflection, dispersion and Alexander's dark band
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://ruhrbin.site/Science/Physics/black-hole/"><img src="assets/preview/black-hole.webp" alt="Black hole with a glowing disk whose far side is bent up over the shadow by gravity"></a>
@@ -132,6 +154,20 @@ Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable univer
 <table>
 <tr>
 <td width="50%" valign="top">
+<a href="https://ruhrbin.site/Science/Chemistry/reactions/"><img src="assets/preview/reactions.webp" alt="Red and blue molecules swapping small yellow atoms in a glass box"></a>
+
+#### [Chemical Reactions: collisions and balance](https://ruhrbin.site/Science/Chemistry/reactions/)
+Molecules crash and swap atoms. Speed and **equilibrium** are not programmed in. They come out of the collisions.
+
+- Change temperature, **activation energy** and the energy released
+- Add a **catalyst**: faster, but the same balance
+- Compare the counted share of successful crashes with the **Arrhenius** formula
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="https://ruhrbin.site/Science/Chemistry/atomic-orbitals/"><img src="assets/preview/atomic-orbitals.webp" alt="Orange and blue lobes of a hydrogen 4f orbital"></a>
 
 #### [Atomic Orbitals: s, p, d, f and g](https://ruhrbin.site/Science/Chemistry/atomic-orbitals/)
@@ -203,6 +239,28 @@ A real **molecular dynamics** simulation of 343 argon atoms. Nothing about melti
 ### Mathematics
 
 <table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://ruhrbin.site/Science/Math/probability/"><img src="assets/preview/probability.webp" alt="Golden balls piling up in a bell shape under a triangle of steel pins"></a>
+
+#### [Probability: the Galton board](https://ruhrbin.site/Science/Math/probability/)
+Every bounce is a coin toss, yet a thousand balls always draw the same **bell curve**.
+
+- Up to 14 rows, any chance from 10% to 90%, one ball or thousands
+- Show **Pascal's triangle** on the pins and the **binomial distribution** on the heap
+- Average and standard deviation, measured and predicted
+</td>
+<td width="50%" valign="top">
+<a href="https://ruhrbin.site/Science/Math/calculus/"><img src="assets/preview/calculus.webp" alt="A curve spun around its axis into a vase made of thin discs"></a>
+
+#### [Calculus: slope, area, volume](https://ruhrbin.site/Science/Math/calculus/)
+The two questions behind calculus: how fast is it changing, and how much is there?
+
+- Bring two points together and see the **derivative** appear
+- Fill an area with strips and watch the sum approach the **integral**
+- Spin the curve into a solid and add up its discs
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://ruhrbin.site/Science/Math/fractals/"><img src="assets/preview/fractals.webp" alt="Spirals deep inside the Mandelbrot set"></a>
@@ -291,9 +349,13 @@ The digits of π, e, φ and √2 are computed exactly in the browser with BigInt
 
 ## Features
 
-- **Guided stories.** Fourteen modules can tell their own story: press *Story* and the page moves its own controls, step by step, with an optional voice (only voices installed on your device are used). The Scale of the Universe has its own cinematic journey.
-- **Quizzes that explain.** Sixteen modules end with three questions, and every answer says why. Elementum 3D has its own element quiz.
-- **Learning paths.** Four routes on the home page lead from atoms to life, out into space, through order and chaos, and into the fourth dimension.
+- **Guided stories.** Nineteen modules can tell their own story: press *Story* and the page moves its own controls, step by step, with an optional voice (only voices installed on your device are used). The Scale of the Universe has its own cinematic journey.
+- **Quizzes that explain.** Twenty-one modules end with three questions, and every answer says why. Elementum 3D has its own element quiz.
+- **Learning paths.** Five routes on the home page lead from atoms to life, out into space, through fields and light, through order and chaos, and into the fourth dimension.
+- **Works offline.** Every page you open keeps working without internet. *Save everything* on the home page stores the whole site (about 7 MB), and it can be installed like an app.
+- **Search from anywhere.** Press `/` on any page to find modules, words and activities.
+- **Words that explain themselves.** Tap a dotted word in an article, or open the [glossary](https://ruhrbin.site/Science/Glossary/).
+- **Save a picture, start again, share the view.** All in the menu with the three dots.
 - **Links that remember.** Set up a view, press the link button, and share exactly what you see. *Embed* keeps the settings too.
 - **Nothing to install.** Open a link and start exploring. No account, download or plug-in.
 - **Mobile-friendly.** Touch controls (drag to rotate, pinch to zoom, tap to select), and control panels that fold away on small screens.
@@ -302,7 +364,7 @@ The digits of π, e, φ and √2 are computed exactly in the browser with BigInt
 - **Nine colour themes.** Auto, Paper, Old book, Night, Aurora, Ember, Blueprint, Chalkboard and High contrast, on every page except Elementum 3D, remembered between visits.
 - **Accessible.** Labelled controls, keyboard shortcuts, readable contrast, and support for the *reduce motion* setting, which pauses animations.
 - **Fast and light.** Each module is one HTML file plus a few small shared scripts. Repeated objects are drawn with instancing, and slow devices get a simpler picture automatically.
-- **Privacy-friendly.** No analytics, cookies or third-party trackers. Your theme, visited modules and quiz results stay in your own browser.
+- **Privacy-friendly.** No analytics, cookies or trackers, and no requests to other websites: libraries and fonts are part of this repository. Your theme, visited modules and quiz results stay in your own browser.
 
 ## For teachers and students
 
@@ -310,6 +372,8 @@ The modules are designed for lessons, homework and self-study, from secondary sc
 
 | Topic in the syllabus | Module to open |
 |---|---|
+| Electric charge, field, voltage, capacitors | [Electric Fields](https://ruhrbin.site/Science/Physics/electric-fields/) |
+| Refraction, dispersion, optics | [Light and Rainbows](https://ruhrbin.site/Science/Physics/rainbow/) |
 | Gravity, relativity, black holes | [Black Hole](https://ruhrbin.site/Science/Physics/black-hole/) |
 | Magnetic fields, Lorentz force, the aurora | [Aurora](https://ruhrbin.site/Science/Physics/aurora/) |
 | Mechanics, energy, chaos | [Double Pendulum](https://ruhrbin.site/Science/Physics/double-pendulum/) |
@@ -317,17 +381,22 @@ The modules are designed for lessons, homework and self-study, from secondary sc
 | Waves, superposition, interference, double-slit | [Wave Interference](https://ruhrbin.site/Science/Physics/wave-interference/) |
 | Orders of magnitude, standard form, units, the size of things | [The Scale of the Universe](https://ruhrbin.site/Science/Physics/scale-of-universe/) |
 | Quantum mechanics, orbitals, quantum numbers | [Atomic Orbitals](https://ruhrbin.site/Science/Chemistry/atomic-orbitals/) |
+| Reaction rate, activation energy, equilibrium, catalysts | [Chemical Reactions](https://ruhrbin.site/Science/Chemistry/reactions/) |
 | Genes, the genetic code, mutations | [DNA](https://ruhrbin.site/Science/Chemistry/dna/) |
 | Kinetic theory, melting, boiling, gases | [States of Matter](https://ruhrbin.site/Science/Chemistry/states-of-matter/) |
 | Periodic table, electron shells, groups and periods | [Elementum 3D](https://ruhrbin.site/Science/Chemistry/periodic-table/) |
 | Molecular geometry, VSEPR, bond angles, polarity | [Molecular Shapes](https://ruhrbin.site/Science/Chemistry/molecules/) |
 | Solid state, unit cells, ionic and metallic crystals | [Crystal Lattices](https://ruhrbin.site/Science/Chemistry/crystal-lattices/) |
+| Probability, binomial and normal distribution | [Probability](https://ruhrbin.site/Science/Math/probability/) |
+| Derivatives, integrals, solids of rotation | [Calculus](https://ruhrbin.site/Science/Math/calculus/) |
 | Complex numbers, iteration, fractals | [Fractals](https://ruhrbin.site/Science/Math/fractals/) |
 | Higher dimensions, projections, sections | [The Fourth Dimension](https://ruhrbin.site/Science/Math/fourth-dimension/) |
 | 3D geometry, polyhedra, Euler's formula | [Platonic Solids](https://ruhrbin.site/Science/Math/platonic-solids/) |
 | Topology, curvature, parametric equations | [Surfaces](https://ruhrbin.site/Science/Math/parametric-surfaces/) |
 | Fourier series, harmonics, sound and signals | [Fourier Series](https://ruhrbin.site/Science/Math/fourier-series/) |
 | Irrational numbers, primes, chaos, the golden ratio | [Number Art](https://ruhrbin.site/Science/Art/) |
+
+**[Twenty-two ready-made activities](https://ruhrbin.site/Science/Teach/)** open a simulation with the right settings, ask a real question and come with a checked answer. You can print them.
 
 **Project a module in class**, or **embed it** in a learning platform or slide deck:
 
@@ -350,13 +419,19 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Any static file server works (for example `npx serve`). The 3D modules load three.js from the jsDelivr CDN at a pinned version with Subresource Integrity, so they need an internet connection on first load. The contents pages and the Number Art gallery need no libraries at all.
+Any static file server works (for example `npx serve`). Nothing is loaded from other websites: [three.js](https://threejs.org/) r128 and the Spectral typeface are included in `assets/`, so the project also runs without internet.
 
 ## How it works
 
 | Piece | How it is built |
 |---|---|
 | **3D rendering** | [three.js](https://threejs.org/) r128 (WebGL), with OrbitControls for rotate, zoom and pan |
+| **Electric Fields** | Field lines followed with fourth-order Runge–Kutta from evenly spread starting points, as many as the charge demands; the landscape is evaluated on the graphics card |
+| **Light and Rainbows** | Ray tracing with measured (Sellmeier) refractive indices; the bows are summed from two million rays, with surface reflection and the width of the Sun |
+| **Chemical Reactions** | Hard spheres; a collision reacts if its energy along the line of centres exceeds the barrier |
+| **Probability** | One random choice per pin; counts compared with the exact binomial distribution |
+| **Calculus** | Strips and discs summed live and compared with exact formulas |
+| **Offline use** | A service worker (`sw.js`) takes the newest file when there is a connection and the saved copy when there is none |
 | **Black Hole** | A fragment shader integrates the Schwarzschild light path for every pixel and adds the thin-disk temperature, Doppler and gravity shifts where it meets the disk |
 | **Aurora** | The relativistic Lorentz force in a dipole field, solved with the Boris method; the curtains are folded ribbons between 95 and 330 km |
 | **Double Pendulum** | Fourth-order Runge–Kutta with steps of 0.5 ms for all 41 copies |
@@ -366,7 +441,7 @@ Any static file server works (for example `npx serve`). The 3D modules load thre
 | **The Fourth Dimension** | Edges are rotated, projected and thickened in 4D by the vertex shader; slices cut every cell into a polygon |
 | **Solar System** | Kepler's equation solved with Newton's method every frame, using J2000 orbital elements. The planets' axes follow the IAU pole directions, and their faces are painted by noise shaders (Earth is a NASA map) |
 | **Wave Interference** | The sum of two circular waves, with its slopes, evaluated on the graphics card for every vertex and pixel |
-| **Shared look** | `assets/scene-kit.js`: light and reflections from a photographed room, soft shadows, contact shading, backdrop and labels, used by fourteen of the 3D modules |
+| **Shared look** | `assets/scene-kit.js`: light and reflections from a photographed room, soft shadows, contact shading, backdrop and labels, used by nineteen of the 3D modules |
 | **Stories and quizzes** | `assets/learn.js`: a story is a list of steps that set the page's own controls, so it always shows the real simulation |
 | **Scale of the Universe** | One logarithmic zoom value; each object is scaled by its size divided by the view width and fades out when it outgrows the screen. Earth and the Moon use NASA maps (Blue Marble, Black Marble, LRO) in custom shaders, the person is NASA's astronaut model (GLTFLoader), and the Sun is a granulation shader with limb darkening |
 | **Crystal Lattices** | `InstancedMesh`, one draw call per species, for up to hundreds of atoms |
@@ -384,6 +459,11 @@ Correct information is the core promise of this project. Each module's article l
 
 | Module | Main sources |
 |---|---|
+| Electric Fields | Griffiths, *Introduction to Electrodynamics*; *The Feynman Lectures on Physics*, Vol. II |
+| Light and Rainbows | Newton (1704); Descartes (1637); Walker (1976); Daimon and Masumura (2007) |
+| Chemical Reactions | *Atkins' Physical Chemistry*; Arrhenius (1889); IUPAC Gold Book |
+| Probability | Galton (1889); Pascal (1665); Feller (1968) |
+| Calculus | Spivak, *Calculus*; Strang and Herman, OpenStax |
 | Black Hole | Misner, Thorne and Wheeler, *Gravitation*; Luminet (1979); Shakura and Sunyaev (1973); Event Horizon Telescope (2019, 2022) |
 | Aurora | Walt, *Introduction to Geomagnetically Trapped Radiation*; NOAA SWPC; IGRF-14 |
 | Double Pendulum | Shinbrot et al. (1992); Strogatz, *Nonlinear Dynamics and Chaos* |
@@ -414,10 +494,13 @@ A free, open-source collection of interactive 3D simulations for physics, chemis
 Yes. It is free to use, with no account, ads or tracking, and the source code is MIT-licensed.
 
 **What can I explore right now?**
-Seventeen modules. Physics: a black hole, the aurora, a double pendulum, the Solar System, a ripple tank and the scale of the universe. Chemistry: atomic orbitals, the periodic table (Elementum 3D), molecular shapes, DNA, states of matter and crystal lattices. Mathematics: fractals, the fourth dimension, the Platonic solids, surfaces and Fourier series. There is also a Number Art gallery of nine generative artworks.
+Twenty-two modules. Physics: a black hole, light and rainbows, the Solar System, electric fields, the aurora, a double pendulum, a ripple tank and the scale of the universe. Chemistry: atomic orbitals, the periodic table (Elementum 3D), molecular shapes, chemical reactions, DNA, states of matter and crystal lattices. Mathematics: fractals, probability, calculus, the fourth dimension, the Platonic solids, surfaces and Fourier series. There is also a Number Art gallery of nine generative artworks, a page with classroom activities and a glossary.
 
 **Do I need to install anything?**
 No. Open [ruhrbin.site/Science](https://ruhrbin.site/Science/) in any modern browser with WebGL.
+
+**Does it work without internet?**
+Yes. Pages you have opened once keep working offline, and *Save everything* on the home page stores the whole site on your device.
 
 **Does it work on phones and tablets?**
 Yes. All modules support touch: drag to rotate, pinch to zoom, tap to select.
@@ -445,6 +528,8 @@ Science/
 ├── style.css                   # Layout of the contents, subject and gallery pages
 ├── 404.html                    # "Page not found" page
 ├── llms.txt                    # Plain-text project summary for AI assistants and search
+├── sw.js, offline.json         # Offline support and the list of files it can save
+├── manifest.webmanifest        # Lets the site be installed like an app
 ├── sitemap.xml                 # Every public page and its share image, for search engines
 ├── CITATION.cff                # Citation metadata ("Cite this repository" on GitHub)
 ├── assets/
@@ -454,6 +539,10 @@ Science/
 │   ├── theme.js                # Theme menu
 │   ├── catalog.js              # List of all modules and the learning paths
 │   ├── learn.js                # Guided story, quiz, toolbar and "Up next" on module pages
+│   ├── site.js                 # Search window and offline support, on every page
+│   ├── glossary.js             # Scientific words in plain language
+│   ├── activities.js           # Classroom activities
+│   ├── vendor/, fonts/         # three.js r128 (MIT) and Spectral (SIL OFL), with their licences
 │   ├── progress.js             # Marks visited modules on the contents pages
 │   ├── cover/                  # Pictures for the cards (-s) and the opening screens
 │   ├── embed.js                # The Embed button on module pages
@@ -466,10 +555,12 @@ Science/
 │   └── og/                     # Link-sharing images (1200×630 .jpg) and the GitHub social preview (.png)
 ├── templates/
 │   └── module-template.html    # Starter file for a new 3D module
-├── Physics/                    # black-hole/, aurora/, double-pendulum/, solar-system/, wave-interference/, scale-of-universe/
-├── Chemistry/                  # atomic-orbitals/, dna/, states-of-matter/, periodic-table/ (Elementum 3D), molecules/, crystal-lattices/
-├── Math/                       # fractals/, fourth-dimension/, platonic-solids/, parametric-surfaces/, fourier-series/
+├── Physics/                    # black-hole/, rainbow/, electric-fields/, aurora/, double-pendulum/, solar-system/, wave-interference/, scale-of-universe/
+├── Chemistry/                  # atomic-orbitals/, reactions/, dna/, states-of-matter/, periodic-table/ (Elementum 3D), molecules/, crystal-lattices/
+├── Math/                       # fractals/, probability/, calculus/, fourth-dimension/, platonic-solids/, parametric-surfaces/, fourier-series/
 ├── Art/                        # Number Art gallery
+├── Teach/                      # Classroom activities
+├── Glossary/                   # Glossary
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 └── LICENSE
@@ -487,9 +578,9 @@ Each subject folder has an `index.html` that lists its modules and a `README.md`
 - [x] Sitemap, link-sharing images for every page and a GitHub social preview
 - [x] Guided stories, quizzes and learning paths
 - [x] Atomic orbitals, DNA, the pendulum and chaos, fractals, Earth's magnetic field
-- [ ] Optional offline mode with bundled libraries
+- [x] Offline mode with bundled libraries, search, glossary and classroom activities
 - [ ] Translations of the articles
-- [ ] More modules: electric fields and circuits, optics, chemical reactions, probability
+- [ ] More modules: electric circuits, sound, acids and bases, evolution
 
 Have an idea? [Suggest a topic](https://github.com/RuHRabin/Science/issues).
 
@@ -510,7 +601,7 @@ Contributions are very welcome: bug fixes, corrections, articles, translations a
 | **Rakib Ul Hasan Rabin** ([@RuHRabin](https://github.com/RuHRabin)) | Creator and maintainer · [ruhrbin.site](https://ruhrbin.site) · [X @RuHRabin](https://x.com/RuHRabin) |
 | **Arbin** | Co-builder; verifies that the information is correct |
 
-Thank you to everyone who reports issues, corrects data and adds modules. Contributors are welcome to add themselves here in their pull request. 3D rendering by [three.js](https://threejs.org/) (MIT).
+Thank you to everyone who reports issues, corrects data and adds modules. Contributors are welcome to add themselves here in their pull request. 3D rendering by [three.js](https://threejs.org/) (MIT). Typeface: Spectral by Production Type (SIL Open Font License).
 
 ## Licence
 
@@ -533,6 +624,6 @@ https://github.com/RuHRabin/Science
 
 **New modules and number art are posted first on X: [follow @RuHRabin](https://x.com/RuHRabin).**
 
-<sub>Keywords: interactive 3D science simulations · black hole simulation · aurora · double pendulum · chaos theory · atomic orbitals · DNA double helix · molecular dynamics · Mandelbrot set · tesseract · physics simulation · chemistry visualization · math visualization · 3D periodic table · Bohr model · VSEPR molecular geometry · crystal lattice unit cell · Kepler orbits solar system · wave interference ripple tank · scale of the universe · powers of ten · Planck length · Platonic solids · Möbius strip · Klein bottle · Gaussian curvature · generative art · digits of pi · golden ratio · Lorenz attractor · Ulam spiral · Collatz · three.js · WebGL · STEM education · free teaching resources</sub>
+<sub>Keywords: interactive 3D science simulations · electric field lines · rainbow · prism · chemical equilibrium · activation energy · Galton board · binomial distribution · calculus visualization · offline science app · black hole simulation · aurora · double pendulum · chaos theory · atomic orbitals · DNA double helix · molecular dynamics · Mandelbrot set · tesseract · physics simulation · chemistry visualization · math visualization · 3D periodic table · Bohr model · VSEPR molecular geometry · crystal lattice unit cell · Kepler orbits solar system · wave interference ripple tank · scale of the universe · powers of ten · Planck length · Platonic solids · Möbius strip · Klein bottle · Gaussian curvature · generative art · digits of pi · golden ratio · Lorenz attractor · Ulam spiral · Collatz · three.js · WebGL · STEM education · free teaching resources</sub>
 
 </div>

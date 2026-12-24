@@ -92,6 +92,39 @@ footer { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--rule);
   .now-showing { flex-basis: 100%; margin: .6rem 0 0; }
 }
 
+/* ---------- Teachers, offline, glossary ---------- */
+.tools-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.2rem 3rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+.tools-band h2 { font-size: 1.5rem; }
+.tools-band p { margin: .5rem 0 1rem; color: var(--mute); }
+.activities { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr)); gap: 1.4rem; margin: 2rem 0 4rem; }
+.activity { padding: 1.3rem 1.4rem 1.1rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; scroll-margin-top: 1rem; }
+.activity:target { border-color: var(--c); }
+.activity h2 { margin: .2rem 0 .3rem; font-size: 1.45rem; font-weight: 600; }
+.activity-meta { margin: 0; font: .84rem/1.4 system-ui, sans-serif; color: var(--c); }
+.activity-goal { margin: 0 0 .7rem; color: var(--mute); }
+.activity ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+.activity li { margin: .35rem 0; }
+.activity-url { display: none; }
+.activity details { margin-top: 1rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
+.activity summary { cursor: pointer; font-weight: 600; }
+.activity details p { margin: .4rem 0 0; }
+.how { max-width: 44rem; }
+.how li { margin: .7rem 0; }
+.glossary { columns: 2 24rem; column-gap: 3rem; margin: 2rem 0 0; }
+.glossary div { break-inside: avoid; margin: 0 0 1.1rem; padding: .1rem 0 .1rem .9rem; border-left: 3px solid transparent; }
+.glossary div.here { border-color: var(--c); }
+.glossary dt { font-size: 1.15rem; font-weight: 600; }
+.glossary dd { margin: 0; color: var(--mute); }
+.glossary a { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: .2em; }
+@media print {
+  .page { max-width: none; padding: 0; }
+  h1 { margin: 0 0 .5rem; font-size: 2rem; color: #000; }
+  .activities { display: block; }
+  .activity { break-inside: avoid; margin: 0 0 1.2rem; background: none; border-color: #999; }
+  .activity-url { display: block; font-size: .9rem; }
+  .activity details:not([open]) { display: none; }
+}
+
 /* ---------- Gallery ---------- */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem 2rem; margin-top: 1rem; }
 .art-card { margin: 0; }

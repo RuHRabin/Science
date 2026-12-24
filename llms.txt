@@ -1,6 +1,6 @@
 # Science
 
-> Science is a free, open-source collection of interactive 3D simulations for physics, chemistry and mathematics that runs in a web browser. Each module is a single web page with a 3D scene the reader can rotate and control, usually with a guided story and a short quiz, followed by a short article that explains the science, lists its sources and states its simplifications. Built with three.js (WebGL). No installation or account needed. MIT License. Created by Rakib Ul Hasan Rabin; content verified by Arbin.
+> Science is a free, open-source collection of interactive 3D simulations for physics, chemistry and mathematics that runs in a web browser. Each module is a single web page with a 3D scene the reader can rotate and control, usually with a guided story and a short quiz, followed by a short article that explains the science, lists its sources and states its simplifications. Built with three.js (WebGL). No installation or account needed. Works offline after the first visit. MIT License. Created by Rakib Ul Hasan Rabin; content verified by Arbin.
 
 Live site: https://ruhrbin.site/Science/
 Source code: https://github.com/RuHRabin/Science
@@ -8,6 +8,8 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 
 ## Physics
 
+- [Light and Rainbows](https://ruhrbin.site/Science/Physics/rainbow/): Refraction and dispersion in a prism and in a raindrop, and a calculated double rainbow for any height of the Sun.
+- [Electric Fields](https://ruhrbin.site/Science/Physics/electric-fields/): Drag point charges and see field lines, voltage as a landscape, the field at any point and the path of a test charge. Includes a capacitor.
 - [Black Hole](https://ruhrbin.site/Science/Physics/black-hole/): A ray-traced black hole. Every pixel follows a light path through curved spacetime: shadow, photon ring, lensed disk, Doppler beaming and the real night sky behind.
 - [Aurora](https://ruhrbin.site/Science/Physics/aurora/): A proton in Earth's dipole field, solved with the relativistic Lorentz force: gyration, mirror points, drift and the loss cone. Raise the Kp index to move the auroral oval.
 - [Double Pendulum](https://ruhrbin.site/Science/Physics/double-pendulum/): 41 nearly identical double pendulums drift apart. Live graph of the gap, an estimate of the Lyapunov exponent and an energy check.
@@ -17,6 +19,7 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 
 ## Chemistry
 
+- [Chemical Reactions](https://ruhrbin.site/Science/Chemistry/reactions/): Colliding molecules swap atoms. Temperature, activation energy, released energy and a catalyst can be changed; rate and equilibrium are compared with theory.
 - [Atomic Orbitals](https://ruhrbin.site/Science/Chemistry/atomic-orbitals/): The exact orbitals of hydrogen for n = 1 to 5 as a cloud, as the 90% surface or as single measurements, with nodes, energies and the radial distribution.
 - [DNA](https://ruhrbin.site/Science/Chemistry/dna/): A B-DNA double helix. Type a sequence, unzip it and read it codon by codon. Includes the start of the human insulin and beta-haemoglobin genes and the sickle-cell change.
 - [States of Matter](https://ruhrbin.site/Science/Chemistry/states-of-matter/): Molecular dynamics of 343 argon atoms: melting, evaporation and condensation, with live speeds against the Maxwell–Boltzmann curve.
@@ -26,11 +29,18 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 
 ## Mathematics
 
+- [Probability](https://ruhrbin.site/Science/Math/probability/): A 3D Galton board with up to 14 rows and any chance per pin, compared with the binomial distribution.
+- [Calculus](https://ruhrbin.site/Science/Math/calculus/): Slope of a curve, area under it and the solid it makes when it spins, each approached step by step and compared with the exact value.
 - [Fractals](https://ruhrbin.site/Science/Math/fractals/): The Mandelbrot set down to a zoom of 10¹⁵, the path of any point, Julia sets and the 3D Mandelbulb.
 - [The Fourth Dimension](https://ruhrbin.site/Science/Math/fourth-dimension/): The six regular convex 4D polytopes as rotating shadows (perspective or curved) and as slices, with counts checked by Euler's formula in 4D.
 - [The Five Platonic Solids](https://ruhrbin.site/Science/Math/platonic-solids/): Tetrahedron, cube, octahedron, dodecahedron and icosahedron, with vertex, edge and face counts computed from the model to verify Euler's formula V − E + F = 2, exploded faces, dual solids and the proof that there are exactly five.
 - [Surfaces: from the torus to the Klein bottle](https://ruhrbin.site/Science/Math/parametric-surfaces/): Sphere, torus, saddle, Möbius strip, Klein bottle and the helicoid–catenoid morph, coloured by Gaussian curvature or by side, with a normal vector walked around to show orientability.
 - [Fourier Series: draw anything with circles](https://ruhrbin.site/Science/Math/fourier-series/): Draw any shape and watch a chain of spinning circles (a discrete Fourier transform) redraw it, build a square wave from odd harmonics, see the Gibbs overshoot settle near 9%, and hear the harmonics as tones.
+
+## For teachers and readers
+
+- [Classroom activities](https://ruhrbin.site/Science/Teach/): Twenty-two short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
+- [Glossary](https://ruhrbin.site/Science/Glossary/): About eighty scientific words in one or two plain sentences.
 
 ## Number Art
 

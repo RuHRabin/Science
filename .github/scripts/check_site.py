@@ -5,9 +5,12 @@
 2. Every local link and asset (href/src) points to a file that exists.
 3. Every module folder (<Subject>/<module>/index.html) is listed on its subject page,
    on the home page and in assets/catalog.js.
+4. offline.json, the list of files that the site can save for offline use, is complete.
+   Run this script with --write-offline to bring the list up to date.
 
 Standard library only. Exit code 1 if anything fails.
 """
+import json
 import os
 import re
 import subprocess
@@ -16,7 +19,9 @@ import tempfile
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
-ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
+WRITE_OFFLINE = "--write-offline" in sys.argv
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+ROOT = os.path.abspath(ARGS[0] if ARGS else ".")
 SUBJECTS = ["Physics", "Chemistry", "Math", "Art"]
 SKIP_DIRS = {".git", "node_modules", "templates"}
 # The site is served from ruhrbin.site/Science/, so "/Science/x" means "<repo>/x".
@@ -135,6 +140,36 @@ def check_listing():
                     errors.append(f"{subject}/{name}/ is not listed on index.html")
 
 
+def offline_files():
+    """Everything a visitor needs. Share images, README pictures, documents and tools are left out."""
+    wanted = (".html", ".js", ".css", ".json", ".webmanifest", ".webp", ".jpg", ".png", ".ico", ".glb", ".bin", ".woff2")
+    skip = {"404.html", "sw.js", "offline.json"}
+    found = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = sorted(d for d in dirnames if not d.startswith(".") and d not in SKIP_DIRS)
+        for name in filenames:
+            path = rel(os.path.join(dirpath, name)).replace(os.sep, "/")
+            if name.endswith(wanted) and path not in skip and not path.startswith(("assets/og/", "assets/preview/")):
+                found.append(path)
+    return sorted(found)
+
+
+def check_offline():
+    path = os.path.join(ROOT, "offline.json")
+    if not os.path.isfile(os.path.join(ROOT, "sw.js")):
+        return
+    files = offline_files()
+    if WRITE_OFFLINE:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(files, f, indent=0)
+            f.write("\n")
+    listed = json.loads(read("offline.json")) if os.path.isfile(path) else []
+    for name in sorted(set(files) - set(listed)):
+        errors.append(f"offline.json: {name} is missing (run check_site.py --write-offline)")
+    for name in sorted(set(listed) - set(files)):
+        errors.append(f"offline.json: {name} does not exist any more (run check_site.py --write-offline)")
+
+
 def main():
     count = 0
     for path in html_files():
@@ -145,6 +180,7 @@ def main():
         check_scripts(path, page)
         check_refs(path, page)
     check_listing()
+    check_offline()
     print(f"Checked {count} HTML files.")
     if errors:
         print()

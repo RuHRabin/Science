@@ -65,6 +65,10 @@ Science/
 │   ├── ui.css                  # Colour themes, theme menu, module cards
 │   ├── module.css              # Layout of module pages
 │   ├── catalog.js              # List of all modules and learning paths
+│   ├── site.js                 # Search window and offline support
+│   ├── glossary.js             # Words that explain themselves
+│   ├── activities.js           # Classroom activities
+│   ├── vendor/, fonts/         # Libraries and typeface, with licences
 │   ├── learn.js                # Guided story, quiz, toolbar, "Up next"
 │   ├── scene-kit.js            # Shared 3D look: lighting, reflections, backdrop, trails, sky
 │   └── cover/                  # Pictures for cards and opening screens
@@ -87,7 +91,10 @@ Science/
 2. Replace every `TODO` in the copy: title, meta description, subject, scene code, story, quiz and article.
 3. Add a line to `assets/catalog.js` and a picture `assets/cover/<module-name>-s.webp` (720 × 405, without panels or text).
 4. Add a card to `<Subject>/index.html` and to the root `index.html` (copy one that is there), and a row to `<Subject>/README.md`.
-5. Serve the repository locally and check the module on a desktop and a phone-sized viewport.
+5. Run `python3 .github/scripts/check_site.py --write-offline`. It checks the links and brings `offline.json` up to date, the list of files that visitors can save for offline use.
+6. Explain new scientific words in `assets/glossary.js`. They become tappable in every article.
+7. If you can, add a classroom activity to `assets/activities.js`. Try it yourself and check the answer in the simulation.
+8. Serve the repository locally and check the module on a desktop and a phone-sized viewport.
 
 Keep a module and its article together in the same folder so the visual and the explanation stay in sync.
 
@@ -112,7 +119,7 @@ Scientific changes are reviewed by the maintainers, including Arbin, who helps v
 - **Performance.** Keep draw calls, texture sizes and geometry light enough for mid-range phones. Reuse geometries and materials, dispose of what you no longer need, and avoid creating new WebGL contexts repeatedly.
 - **Time-based animation.** Use elapsed time, not fixed per-frame steps, so speed is the same on 60 Hz and 120 Hz screens.
 - **Accessibility.** Give controls readable labels, keep text legible with enough contrast, support keyboard use where possible, and respect `prefers-reduced-motion`.
-- **Pin dependencies.** Load libraries from a CDN at an exact version (for example `three@0.128.0`), never from a floating tag such as `@latest`.
+- **No outside requests.** The site must work offline and must not contact other websites. Libraries live in `assets/vendor/<name>-<version>/` with their licence, fonts in `assets/fonts/`.
 - **No secrets or tracking.** Do not add API keys, analytics or third-party trackers.
 - **Readable code.** Format your code (Prettier is fine) and use clear names. Long unformatted lines make reviews and diffs hard.
 - **Page basics.** Include a descriptive `<title>`, a meta description and `lang` attribute, and a short plain-text description of what the module shows.
@@ -152,7 +159,7 @@ Before you open a pull request, check that:
 - [ ] It runs locally with no console errors
 - [ ] It works on a mobile-sized screen
 - [ ] Scientific claims have sources, and simplifications are labelled
-- [ ] New libraries are pinned to an exact version
+- [ ] New libraries are included in `assets/vendor/` at an exact version, with their licence
 - [ ] You wrote or adapted all content yourself (or it is properly licensed and credited)
 - [ ] You have read the [Code of Conduct](CODE_OF_CONDUCT.md)
 
