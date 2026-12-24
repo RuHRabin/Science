@@ -49,6 +49,7 @@
   .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
   .panel:not([open]) { width: auto; }
   .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .45rem 0 .15rem; }
+  .panel input[type=checkbox] { accent-color: var(--accent); }
   .panel label.check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; color: var(--ink); }
   .panel input[type=range] { width: 100%; accent-color: var(--accent); }
   .panel output { color: var(--ink); }
@@ -73,7 +74,7 @@
   .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
   @media (max-width: 640px) {
     .hint { display: none; }
-    .card { top: auto; bottom: 4.2rem; left: 1rem; right: auto; width: auto; padding: .5rem .8rem; }
+    .card { top: auto; bottom: 5rem; left: 1rem; right: auto; width: auto; padding: .5rem .8rem; }
     .card h2 { font-size: 1rem; margin: 0; }
     .card dl, .card p, .card code { display: none; }
     .panel[open] ~ .card { display: none; }
@@ -103,7 +104,7 @@
       <option value="curvature">Gaussian curvature</option>
       <option value="grid">Parameter grid</option>
     </select>
-    <label class="check"><input type="checkbox" id="wire"> Show mesh lines</label>
+    <label class="check"><input type="checkbox" id="wire"> Show parameter lines</label>
     <label class="check"><input type="checkbox" id="walk"> Walk a normal vector around</label>
   </details>
   <aside class="card" id="card" aria-live="polite">
@@ -140,7 +141,7 @@
 
   <h2>Simplifications</h2>
   <ul>
-    <li>The surfaces are drawn as a fine mesh of flat triangles, so curves are approximations.</li>
+    <li>The surfaces are drawn as a fine mesh of flat triangles, so curves are approximations. The thin rods along the edges are only there to make the edges easy to see.</li>
     <li>Curvature is estimated with finite differences, so values very close to seams or to the Klein bottle's self-intersection can be slightly off.</li>
     <li>The helicoid and catenoid really extend forever. Only a finite piece is shown.</li>
   </ul>
@@ -156,6 +157,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/scene-kit.js"></script>
 <script>
 (() => {
   "use strict";
@@ -167,16 +169,17 @@
       note: "The simplest closed surface. Its curvature is the same positive number at every point.",
       f: (u, v) => { const th = PI * v, ph = TAU * u; return [1.3 * sin(th) * cos(ph), 1.3 * cos(th), 1.3 * sin(th) * sin(ph)]; }, walkV: 0.5 },
     { name: "Torus", orientable: "Yes", chi: "0", K: "Positive outside, negative inside, zero on the top and bottom circles", eq: "x = (R + r cos 2πv) cos 2πu\ny = r sin 2πv\nz = (R + r cos 2πv) sin 2πu",
+      flip: true, // (u, v) runs clockwise seen from outside
       param: { name: "Tube radius r", min: 0.15, max: 0.95, def: 0.5, fmt: t => t.toFixed(2) },
       note: "A doughnut. The total curvature over the whole torus is exactly 0, as the Gauss–Bonnet theorem predicts for Euler characteristic 0.",
       f: (u, v, t) => { const R = 1.1, r = t, a = TAU * u, b = TAU * v; return [(R + r * cos(b)) * cos(a), r * sin(b), (R + r * cos(b)) * sin(a)]; }, walkV: 0 },
-    { name: "Saddle (hyperbolic paraboloid)", orientable: "Yes", chi: "1 (a disc)", K: "Negative everywhere", eq: "y = x² − z²",
+    { name: "Saddle (hyperbolic paraboloid)", flip: true, orientable: "Yes", chi: "1 (a disc)", K: "Negative everywhere", eq: "y = x² − z²",
       note: "Curves up in one direction and down in the other. Used for roofs because it is stiff and can be built from straight beams.",
-      f: (u, v) => { const x = 2.4 * (u - 0.5), z = 2.4 * (v - 0.5); return [x, 0.7 * (x * x - z * z), z]; }, walkV: 0.5, open: true },
+      f: (u, v) => { const x = 2.4 * (u - 0.5), z = 2.4 * (v - 0.5); return [x, 0.7 * (x * x - z * z), z]; }, walkV: 0.5, edges: [s => [s, 0], s => [s, 1], s => [0, s], s => [1, s]] },
     { name: "Möbius strip", orientable: "No (one side)", chi: "0", K: "Negative (slightly)", eq: "x = (R + s cos(πku)) cos 2πu\ny = s sin(πku)\nz = (R + s cos(πku)) sin 2πu\n(s from −w to w, k half-twists)",
       param: { name: "Half-twists k", min: 1, max: 4, def: 1, step: 1, fmt: t => `${t} (${t % 2 ? "one side" : "two sides"})` },
       note: "One side and one edge. With an even number of half-twists the strip becomes two-sided again: try k = 2.",
-      f: (u, v, k) => { const s = 0.55 * (2 * v - 1), a = TAU * u, h = PI * u * k; return [(1.2 + s * cos(h)) * cos(a), s * sin(h), (1.2 + s * cos(h)) * sin(a)]; }, walkV: 0.5, open: true },
+      f: (u, v, k) => { const s = 0.55 * (2 * v - 1), a = TAU * u, h = PI * u * k; return [(1.2 + s * cos(h)) * cos(a), s * sin(h), (1.2 + s * cos(h)) * sin(a)]; }, walkV: 0.5, edges: [s => [s, 0], s => [s, 1]] },
     { name: "Klein bottle (figure-8)", orientable: "No (one side)", chi: "0", K: "Both signs", eq: "x = (r + cos(πu) sin 2πv − sin(πu) sin 4πv) cos 2πu\ny = sin(πu) sin 2πv + cos(πu) sin 4πv\nz = (r + …) sin 2πu",
       note: "A closed surface with no inside. In 3D it must pass through itself; in 4D it would not.",
       f: (u, v) => { const r = 1.6, a = TAU * u, b = TAU * v, c = cos(a / 2), s = sin(a / 2), w = r + c * sin(b) - s * sin(2 * b); return [0.7 * w * cos(a), 0.7 * (s * sin(b) + c * sin(2 * b)), 0.7 * w * sin(a)]; }, walkV: 0.25 },
@@ -184,11 +187,11 @@
       param: { name: "Bend α", min: 0, max: 1, def: 0, fmt: t => `${Math.round(t * 90)}° (${t < 0.02 ? "helicoid" : t > 0.98 ? "catenoid" : "in between"})` },
       note: "Two soap-film shapes that bend into each other without stretching. Watch the curvature colours stay put as you morph.",
       f: (u, v, t) => { const al = t * PI / 2, U = TAU * (u - 0.5), V = 2.4 * (v - 0.5), ca = cos(al), sa = sin(al); const k = 0.55;
-        return [k * (ca * sinh(V) * sin(U) + sa * cosh(V) * cos(U)), k * (U * ca + V * sa), k * (-ca * sinh(V) * cos(U) + sa * cosh(V) * sin(U))]; }, walkV: 0.5, open: true },
+        return [k * (ca * sinh(V) * sin(U) + sa * cosh(V) * cos(U)), k * (U * ca + V * sa), k * (-ca * sinh(V) * cos(U) + sa * cosh(V) * sin(U))]; }, walkV: 0.5, edges: [s => [s, 0], s => [s, 1], s => [0, s], s => [1, s]] },
   ];
 
   const stage = document.getElementById("stage");
-  if (!window.THREE || !window.WebGLRenderingContext) {
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
     stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
     return;
   }
@@ -197,29 +200,28 @@
   if (matchMedia("(max-width: 640px)").matches) panel.open = false;
   const $ = id => document.getElementById(id);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  stage.prepend(renderer.domElement);
+  const renderer = SceneKit.createRenderer(stage);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b1018);
+  SceneKit.backdrop(scene, 0x2a2338, 0x090b13);
+  SceneKit.studio(renderer, scene);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   camera.position.set(3.2, 2.6, 4.6);
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.minDistance = 2;
   controls.maxDistance = 20;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2230, 0.55));
-  const key = new THREE.DirectionalLight(0xffffff, 0.75);
-  key.position.set(3, 5, 4);
-  camera.add(key);
-  scene.add(camera);
+  const lights = SceneKit.lights(scene, camera, controls.target, { key: 0.65, rim: 0.4 });
+  lights.setRadius(2);
 
   // One reusable grid geometry; positions and colours are rewritten when the surface changes.
   const NU = 160, NV = 120, N = (NU + 1) * (NV + 1);
   const geo = new THREE.BufferGeometry();
-  const posArr = new Float32Array(N * 3), colArr = new Float32Array(N * 3);
+  const posArr = new Float32Array(N * 3), colArr = new Float32Array(N * 3), norArr = new Float32Array(N * 3), uvArr = new Float32Array(N * 2);
   geo.setAttribute("position", new THREE.BufferAttribute(posArr, 3));
   geo.setAttribute("color", new THREE.BufferAttribute(colArr, 3));
+  geo.setAttribute("normal", new THREE.BufferAttribute(norArr, 3));
+  geo.setAttribute("uvp", new THREE.BufferAttribute(uvArr, 2));
+  for (let i = 0; i <= NU; i++) for (let j = 0; j <= NV; j++) uvArr.set([i / NU, j / NV], (i * (NV + 1) + j) * 2);
   const index = [];
   for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
     const a = i * (NV + 1) + j, b = a + NV + 1;
@@ -228,14 +230,43 @@
   geo.setIndex(index);
 
   // Front and back faces get different materials so the "two sides" colouring works.
-  const front = new THREE.MeshStandardMaterial({ side: THREE.FrontSide, roughness: 0.55, metalness: 0.05, vertexColors: true });
-  const back = new THREE.MeshStandardMaterial({ side: THREE.BackSide, roughness: 0.55, metalness: 0.05, vertexColors: true });
-  const meshF = new THREE.Mesh(geo, front), meshB = new THREE.Mesh(geo, back);
-  const wire = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x0b1018, wireframe: true, transparent: true, opacity: 0.25 }));
-  scene.add(meshF, meshB, wire);
+  // Lines of constant u and v are drawn in the shader, so they stay thin and smooth at any zoom.
+  const lines = { value: 0 };
+  function surfaceMaterial(side) {
+    const m = new THREE.MeshPhysicalMaterial({ side, vertexColors: true, roughness: 0.36, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.2, envMapIntensity: 0.8 });
+    m.onBeforeCompile = s => {
+      s.uniforms.uLines = lines;
+      s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec2 uvp; varying vec2 vUvp;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvUvp = uvp;");
+      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vUvp; uniform float uLines;")
+        .replace("#include <color_fragment>", `#include <color_fragment>
+          vec2 g = vUvp * vec2(32.0, 16.0), w = max(fwidth(g), 1e-5);
+          vec2 d = abs(fract(g - 0.5) - 0.5) / w;
+          vec2 fade = 1.0 - smoothstep(0.2, 0.6, w); // drop lines that crowd together, for example at a pole
+          float line = max((1.0 - smoothstep(0.4, 1.5, d.x)) * fade.x, (1.0 - smoothstep(0.4, 1.5, d.y)) * fade.y);
+          diffuseColor.rgb *= 1.0 - 0.8 * line * uLines;`);
+    };
+    return m;
+  }
+  const front = surfaceMaterial(THREE.FrontSide), back = surfaceMaterial(THREE.BackSide);
+  scene.add(new THREE.Mesh(geo, front), new THREE.Mesh(geo, back));
 
-  const ORANGE = new THREE.Color(0xf2a35e), BLUE = new THREE.Color(0x5b8fe6);
-  const NEG = new THREE.Color(0x3a6fd8), ZERO = new THREE.Color(0xe6ebf1), POS = new THREE.Color(0xe0604a);
+  // The free edges of open surfaces, drawn as thin rods.
+  const edgeMat = new THREE.MeshStandardMaterial({ color: SceneKit.color(0xf2f5fa), roughness: 0.25, metalness: 0.6, envMapIntensity: 1.3 });
+  const edges = new THREE.Group();
+  scene.add(edges);
+  function drawEdges(tv) {
+    edges.children.forEach(m => m.geometry.dispose());
+    edges.clear();
+    (S.edges || []).forEach(path => {
+      const pts = [...Array(121)].map((_, k) => new THREE.Vector3(...S.f(...path(k / 120), tv)));
+      edges.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.014, 8), edgeMat));
+    });
+  }
+
+  const ORANGE = SceneKit.color(0xf2954a), BLUE = SceneKit.color(0x4a80e0);
+  const NEG = SceneKit.color(0x3a6fd8), ZERO = SceneKit.color(0xe6ebf1), POS = SceneKit.color(0xe0604a);
+  const WHITE = new THREE.Color(0.74, 0.74, 0.74); // leaves room for highlights on the vertex colours
   const c = new THREE.Color();
 
   // Numerical Gaussian curvature from first and second derivatives.
@@ -257,6 +288,7 @@
 
   const sel = $("surface"), param = $("param"), colour = $("colour"), anim = $("animate");
   sel.innerHTML = SURFACES.map((s, i) => `<option value="${i}">${s.name}</option>`).join("");
+  sel.value = "3"; // open on the Möbius strip
   let S = SURFACES[0], t = 0;
 
   function evaluate() {
@@ -268,6 +300,12 @@
       const k = i * (NV + 1) + j, u = i / NU, v = j / NV;
       const p = S.f(u, v, tv);
       posArr[k * 3] = p[0]; posArr[k * 3 + 1] = p[1]; posArr[k * 3 + 2] = p[2];
+      // Smooth shading: the normal comes from the formula, so there is no seam where the grid closes.
+      const un = Math.min(Math.max(u, 2e-3), 1 - 2e-3), vn = Math.min(Math.max(v, 2e-3), 1 - 2e-3), e = 1e-3;
+      const a1 = S.f(un + e, vn, tv), a0 = S.f(un - e, vn, tv), b1 = S.f(un, vn + e, tv), b0 = S.f(un, vn - e, tv);
+      const ax = a1[0] - a0[0], ay = a1[1] - a0[1], az = a1[2] - a0[2], bx = b1[0] - b0[0], by = b1[1] - b0[1], bz = b1[2] - b0[2];
+      const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, nl = Math.hypot(nx, ny, nz) || 1;
+      norArr[k * 3] = nx / nl; norArr[k * 3 + 1] = ny / nl; norArr[k * 3 + 2] = nz / nl;
       if (Ks) {
         // Sample slightly inside the parameter domain so the derivatives stay on the surface.
         const K = curvature(S.f, Math.min(Math.max(u, 2e-3), 1 - 2e-3), Math.min(Math.max(v, 2e-3), 1 - 2e-3), tv);
@@ -283,19 +321,21 @@
         const x = Math.max(-1, Math.min(1, Math.sign(Ks[k]) * Math.sqrt(Math.abs(Ks[k]) / scaleK)));
         c.copy(ZERO).lerp(x < 0 ? NEG : POS, Math.abs(x));
       } else if (mode === "grid") {
-        const gu = (i % 10 === 0), gv = (j % 10 === 0);
-        c.setHSL(i / NU, 0.55, gu || gv ? 0.35 : 0.62);
+        c.setHSL(i / NU, 0.55, 0.62).convertSRGBToLinear();
       } else {
         c.setRGB(1, 1, 1);
       }
       colArr[k * 3] = c.r; colArr[k * 3 + 1] = c.g; colArr[k * 3 + 2] = c.b;
     }
-    front.color.copy(mode === "sides" ? ORANGE : new THREE.Color(1, 1, 1));
-    back.color.copy(mode === "sides" ? BLUE : new THREE.Color(0.8, 0.8, 0.8));
+    const out = S.flip ? back : front, inside = S.flip ? front : back;
+    out.color.copy(mode === "sides" ? ORANGE : WHITE);
+    inside.color.copy(mode === "sides" ? BLUE : WHITE);
+    lines.value = $("wire").checked || mode === "grid" ? 1 : 0;
     geo.attributes.position.needsUpdate = true;
     geo.attributes.color.needsUpdate = true;
-    geo.computeVertexNormals();
+    geo.attributes.normal.needsUpdate = true;
     geo.computeBoundingSphere();
+    drawEdges(tv);
   }
 
   function syncParam() {
@@ -326,18 +366,26 @@
   sel.addEventListener("change", selectSurface);
   param.addEventListener("input", () => { syncParam(); evaluate(); });
   colour.addEventListener("change", () => { $("c-scale").hidden = colour.value !== "curvature"; evaluate(); });
-  $("wire").addEventListener("change", e => { wire.visible = e.target.checked; });
-  wire.visible = false;
+  $("wire").addEventListener("change", evaluate);
 
   // Normal-vector walk: an arrow that travels along u at fixed v and always points along the surface normal.
-  const arrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 0.7, 0xffd27a, 0.2, 0.12);
-  const trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffd27a }));
+  const gold = new THREE.MeshStandardMaterial({ color: SceneKit.color(0xffcf70), emissive: SceneKit.color(0x5a3c08), roughness: 0.3, metalness: 0.4 });
+  const arrow = new THREE.Group();
+  {
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.52, 16), gold);
+    const head = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.2, 24), gold);
+    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.045, 24, 16), gold);
+    shaft.position.y = 0.26; head.position.y = 0.62;
+    arrow.add(shaft, head, foot);
+  }
+  const trail = new THREE.Mesh(new THREE.BufferGeometry(), gold);
   scene.add(arrow, trail);
+  const UP = new THREE.Vector3(0, 1, 0);
   let walkT = 0;
   function normalAt(u, v, tv) {
     const e = 1e-4, p = S.f(u, v, tv), a = S.f(Math.min(u + e, 1), v, tv), b = S.f(u, Math.min(v + e, 1), tv);
     const du = new THREE.Vector3(a[0] - p[0], a[1] - p[1], a[2] - p[2]), dv = new THREE.Vector3(b[0] - p[0], b[1] - p[1], b[2] - p[2]);
-    return { p: new THREE.Vector3(...p), n: du.cross(dv).normalize() };
+    return { p: new THREE.Vector3(...p), n: du.cross(dv).normalize().multiplyScalar(S.flip ? -1 : 1) };
   }
   function updateWalk() {
     const on = $("walk").checked;
@@ -347,11 +395,13 @@
     const u = Math.min(walkT, 0.999);
     const { p, n } = normalAt(u, S.walkV, tv);
     arrow.position.copy(p);
-    arrow.setDirection(n);
-    const pts = [];
-    for (let s = 0; s <= 120 && s / 120 <= walkT; s++) pts.push(new THREE.Vector3(...S.f(s / 120, S.walkV, tv)));
+    arrow.quaternion.setFromUnitVectors(UP, n);
+    const end = Math.min(walkT, 1), count = Math.ceil(end * 120);
     trail.geometry.dispose();
-    trail.geometry = new THREE.BufferGeometry().setFromPoints(pts.length > 1 ? pts : [p, p]);
+    trail.visible = count > 1;
+    if (count < 2) { trail.geometry = new THREE.BufferGeometry(); return; }
+    const pts = [...Array(count + 1)].map((_, s) => new THREE.Vector3(...S.f(end * s / count, S.walkV, tv)));
+    trail.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), count, 0.014, 8);
   }
 
   function resize() {
@@ -383,6 +433,8 @@
     }
     updateWalk();
     controls.update();
+    camera.updateMatrixWorld();
+    lights.update();
     renderer.render(scene, camera);
   });
 })();

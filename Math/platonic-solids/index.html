@@ -49,6 +49,7 @@
   .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
   .panel:not([open]) { width: auto; }
   .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .45rem 0 .15rem; }
+  .panel input[type=checkbox] { accent-color: var(--accent); }
   .panel label.check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; color: var(--ink); }
   .panel input[type=range] { width: 100%; accent-color: var(--accent); }
   .panel output { color: var(--ink); }
@@ -73,7 +74,7 @@
   .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
   @media (max-width: 640px) {
     .hint { display: none; }
-    .card { top: auto; bottom: 4.2rem; left: 1rem; right: auto; width: auto; padding: .5rem .8rem; }
+    .card { top: auto; bottom: 5rem; left: 1rem; right: auto; width: auto; padding: .5rem .8rem; }
     .card h2 { font-size: 1rem; margin: 0; }
     .card dl, .card p { display: none; }
     .euler { margin-top: .3rem; font-size: .85rem; }
@@ -95,7 +96,7 @@
     <label for="explode">Explode faces: <output id="explode-out"></output></label>
     <input id="explode" type="range" min="0" max="1" step="0.02" value="0">
     <label for="opacity">Face opacity: <output id="opacity-out"></output></label>
-    <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.9">
+    <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.75">
     <label class="check"><input type="checkbox" id="vertices" checked> Mark vertices</label>
     <label class="check"><input type="checkbox" id="dual"> Overlay the dual solid</label>
     <label class="check"><input type="checkbox" id="spin" checked> Slow spin</label>
@@ -149,6 +150,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/scene-kit.js"></script>
 <script>
 (() => {
   "use strict";
@@ -220,7 +222,7 @@
     `<tr><td>${S.name}</td><td>${S.face}</td><td>${S.V}</td><td>${S.E}</td><td>${S.F}</td><td>${S.perVertex}</td><td>${S.dihedral.toFixed(2)}°</td><td>${S.dual.name}</td></tr>`).join("");
 
   const stage = document.getElementById("stage");
-  if (!window.THREE || !window.WebGLRenderingContext) {
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
     stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
     return;
   }
@@ -229,43 +231,55 @@
   if (matchMedia("(max-width: 640px)").matches) panel.open = false;
   const $ = id => document.getElementById(id);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  stage.prepend(renderer.domElement);
+  const renderer = SceneKit.createRenderer(stage);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b1018);
+  SceneKit.backdrop(scene, 0x2a2338, 0x090b13);
+  SceneKit.studio(renderer, scene);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   camera.position.set(2.2, 1.6, 3.6);
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.minDistance = 2;
   controls.maxDistance = 15;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2230, 0.6));
-  const key = new THREE.DirectionalLight(0xffffff, 0.8);
-  key.position.set(3, 5, 4);
-  camera.add(key);
-  scene.add(camera);
+  const lights = SceneKit.lights(scene, camera, controls.target, { key: 0.6, rim: 0.5 });
+  lights.setRadius(2);
 
   const group = new THREE.Group();
   scene.add(group);
-  const dotGeo = new THREE.SphereGeometry(0.045, 16, 12);
+  const dotGeo = new THREE.SphereGeometry(0.048, 32, 24);
+  const steel = new THREE.MeshStandardMaterial({ color: SceneKit.color(0xf2f5fa), roughness: 0.22, metalness: 0.7, envMapIntensity: 1.4 });
+  const gold = new THREE.MeshStandardMaterial({ color: SceneKit.color(0xffcf70), roughness: 0.25, metalness: 0.7, envMapIntensity: 1.4 });
 
-  function polyMeshes(S, radius, color, opacity, explode, lineColor) {
-    const g = new THREE.Group();
-    const faceMat = new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.05, transparent: opacity < 1, opacity, side: THREE.DoubleSide, depthWrite: opacity >= 1, flatShading: true });
-    const lineMat = new THREE.LineBasicMaterial({ color: lineColor });
+  // Glass-like faces and solid edges. The far side is drawn before the near side,
+  // so see-through faces always blend in the right order.
+  function polyMeshes(S, radius, color, opacity, explode, edgeMat, order) {
+    const g = new THREE.Group(), pos = [], P = q => new THREE.Vector3(...S.h.P[q]).multiplyScalar(radius);
     S.h.faces.forEach(f => {
-      const off = f.normal.map(c => c * explode * 0.6);
-      const pts = f.idx.map(q => S.h.P[q].map((c, i) => c * radius + off[i]));
-      const pos = [];
-      for (let t = 1; t < pts.length - 1; t++) pos.push(...pts[0], ...pts[t], ...pts[t + 1]);
+      const off = new THREE.Vector3(...f.normal).multiplyScalar(explode * 0.6);
+      const pts = f.idx.map(q => P(q).add(off));
+      for (let t = 1; t < pts.length - 1; t++) pos.push(...pts[0].toArray(), ...pts[t].toArray(), ...pts[t + 1].toArray());
+      if (explode) pts.forEach((p, t) => g.add(SceneKit.rod(p, pts[(t + 1) % pts.length], 0.01, edgeMat)));
+    });
+    if (!explode) S.h.edges.forEach(([a, b]) => g.add(SceneKit.rod(P(a), P(b), 0.016, edgeMat)));
+    // Round off the rod ends where edges meet.
+    const cap = explode ? 0.01 : 0.016;
+    (explode ? S.h.faces.flatMap(f => f.idx.map(q => P(q).add(new THREE.Vector3(...f.normal).multiplyScalar(explode * 0.6)))) : S.h.P.map((_, q) => P(q)))
+      .forEach(p => { const m = new THREE.Mesh(dotGeo, edgeMat); m.position.copy(p); m.scale.setScalar(cap / 0.048); g.add(m); });
+    if (opacity > 0) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
       geo.computeVertexNormals();
-      if (opacity > 0) g.add(new THREE.Mesh(geo, faceMat));
-      const outline = new THREE.BufferGeometry().setFromPoints([...pts, pts[0]].map(p => new THREE.Vector3(...p)));
-      g.add(new THREE.Line(outline, lineMat));
-    });
+      [THREE.BackSide, THREE.FrontSide].forEach((side, k) => {
+        const mat = new THREE.MeshPhysicalMaterial({
+          color: SceneKit.color(color), side, transparent: opacity < 1, opacity, depthWrite: opacity >= 1, flatShading: true,
+          roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.9,
+        });
+        const m = new THREE.Mesh(geo, mat);
+        m.userData.own = true;
+        m.renderOrder = k ? order : -order; // back faces from the outside in, then front faces from the inside out
+        g.add(m);
+      });
+    }
     return g;
   }
 
@@ -279,16 +293,15 @@
   });
 
   function build() {
-    group.traverse(o => { if (o.geometry && o.geometry !== dotGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+    group.traverse(o => { if (o.userData.own) { o.geometry.dispose(); o.material.dispose(); } }); // the rest is shared
     group.clear();
     const S = SOLIDS[current], ex = +$("explode").value, op = +$("opacity").value;
     $("explode-out").textContent = ex ? `${Math.round(ex * 100)}%` : "off";
     $("opacity-out").textContent = `${Math.round(op * 100)}%`;
     [...tabs.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === current)));
-    group.add(polyMeshes(S, 1, S.color, op, ex, 0xe6ebf1));
+    group.add(polyMeshes(S, 1, S.color, op, ex, steel, 2));
     if ($("vertices").checked && ex === 0) {
-      const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      S.h.P.forEach(p => { const d = new THREE.Mesh(dotGeo, mat); d.position.set(...p); group.add(d); });
+      S.h.P.forEach(p => { const d = new THREE.Mesh(dotGeo, steel); d.position.set(...p); group.add(d); });
     }
     if ($("dual").checked) {
       // Reciprocal with respect to the midsphere: dual vertices at distance midradius² / inradius.
@@ -296,7 +309,7 @@
       // Use this solid's own face normals as the dual's vertex directions so the two line up exactly.
       const dualHull = hull(S.h.faces.map(f => f.normal));
       const fake = { h: dualHull };
-      group.add(polyMeshes(fake, rDual, D.color, Math.min(op, 0.35), 0, 0xffd27a));
+      group.add(polyMeshes(fake, rDual, D.color, Math.min(op, 0.35), 0, gold, 1));
     }
     $("c-name").textContent = S.name;
     $("c-data").innerHTML = [
@@ -329,6 +342,8 @@
     const dt = Math.min(clock.getDelta(), 0.05);
     if (spin.checked) { group.rotation.y += dt * 0.3; group.rotation.x += dt * 0.08; }
     controls.update();
+    camera.updateMatrixWorld();
+    lights.update();
     renderer.render(scene, camera);
   });
 })();

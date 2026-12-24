@@ -49,6 +49,7 @@
   .panel summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
   .panel:not([open]) { width: auto; }
   .panel label { display: block; font-size: .9rem; color: var(--mute); margin: .45rem 0 .15rem; }
+  .panel input[type=checkbox] { accent-color: var(--accent); }
   .panel label.check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; color: var(--ink); }
   .panel input[type=range] { width: 100%; accent-color: var(--accent); }
   .panel output { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -113,7 +114,7 @@
   </ul>
 
   <h2>Simplifications</h2>
-  <p>The sources are ideal points that oscillate forever. Each circular wave weakens with distance as 1/&radic;<em>r</em>, which is what conserving energy on a two-dimensional surface requires, but the model ignores friction, reflections from the tank walls and the fact that real water waves of different lengths travel at different speeds (dispersion). The height of the waves is exaggerated so the pattern is easy to see.</p>
+  <p>The sources are ideal points that oscillate forever. Each circular wave weakens with distance as 1/&radic;<em>r</em>, which is what conserving energy on a two-dimensional surface requires, but the model ignores friction, reflections from the tank walls and the fact that real water waves of different lengths travel at different speeds (dispersion). The height of the waves is exaggerated so the pattern is easy to see, and short waves are drawn a little lower so that their slopes do not hide each other.</p>
 
   <h2>Sources</h2>
   <ul>
@@ -126,11 +127,12 @@
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/scene-kit.js"></script>
 <script>
 (() => {
   "use strict";
   const stage = document.getElementById("stage");
-  if (!window.THREE || !window.WebGLRenderingContext) {
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
     stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
     return;
   }
@@ -139,45 +141,144 @@
   if (matchMedia("(max-width: 640px)").matches) panel.open = false;
   const $ = id => document.getElementById(id);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  stage.prepend(renderer.domElement);
+  const renderer = SceneKit.createRenderer(stage);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b1018);
+  SceneKit.backdrop(scene, 0x1a2a40, 0x070b12);
+  SceneKit.studio(renderer, scene);
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
-  camera.position.set(0, 20, 24);
+  camera.position.set(0, 19, 28);
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.minDistance = 6;
   controls.maxDistance = 80;
+  const lights = SceneKit.lights(scene, camera, controls.target, { key: 0.8, rim: 0.4 });
 
-  scene.add(new THREE.HemisphereLight(0xbcd4ff, 0x10141c, 0.55));
-  const key = new THREE.DirectionalLight(0xffffff, 0.8);
-  key.position.set(-6, 12, 8);
-  scene.add(key);
-
-  // Water surface: a grid whose heights are recomputed on the CPU each frame.
-  const SIZE = 24, SEG = 150;
-  const geo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
+  // The water. Heights, slopes and colours are calculated on the graphics card from the wave formula,
+  // for every pixel, so crests stay smooth at any zoom.
+  const SIZE = 24, DEPTH = 1.7;
+  const U = {
+    k: { value: 1 }, wt: { value: 0 }, phi: { value: 0 }, amp: { value: 0.3 },
+    ax: { value: 0 }, bx: { value: 0 }, two: { value: 1 }, nodal: { value: 0 },
+  };
+  const WAVE = `
+    uniform float k, wt, phi, amp, ax, bx, two, nodal;
+    // One circular wave: x = height, yz = slope along x and z, w = strength.
+    vec4 ripple(vec2 p, float sx, float lead) {
+      vec2 q = p - vec2(sx, 0.0);
+      float r = length(q), a = 1.0 / sqrt(1.0 + r), ph = k * r - wt - lead; // 1/sqrt(r) spreading, softened at the source
+      float slope = -0.5 * a / (1.0 + r) * cos(ph) - a * k * sin(ph);
+      return vec4(a * cos(ph), slope * q / max(r, 1e-3), a);
+    }
+    vec3 water(vec2 p) {
+      vec4 s = ripple(p, ax, 0.0);
+      if (two > 0.5) s += ripple(p, bx, phi);
+      return 2.0 * amp * s.xyz;
+    }`;
+  const SHADE = `
+    vec3 tint(float h) {
+      float t = clamp(0.5 + h / (3.2 * amp), 0.0, 1.0);
+      vec3 trough = vec3(0.006, 0.040, 0.13), level = vec3(0.022, 0.17, 0.40), crest = vec3(0.42, 0.76, 0.94);
+      return t < 0.5 ? mix(trough, level, t * 2.0) : mix(level, crest, (t - 0.5) * 2.0);
+    }
+    // How far the two waves cancel here: 0 = completely calm, 1 = fully reinforced.
+    float reinforcement(vec2 p) {
+      float r1 = distance(p, vec2(ax, 0.0)), r2 = distance(p, vec2(bx, 0.0));
+      float a1 = 1.0 / sqrt(1.0 + r1), a2 = 1.0 / sqrt(1.0 + r2);
+      float d = k * (r1 - r2) + phi;
+      return sqrt(max(a1 * a1 + a2 * a2 + 2.0 * a1 * a2 * cos(d), 0.0)) / (a1 + a2);
+    }`;
+  const geo = new THREE.PlaneGeometry(SIZE, SIZE, 240, 240);
   geo.rotateX(-Math.PI / 2);
-  const pos = geo.attributes.position;
-  const N = pos.count;
-  const colors = new Float32Array(N * 3);
-  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  const surface = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 60, specular: 0x334455, side: THREE.DoubleSide }));
+  const surface = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+    uniforms: U,
+    vertexShader: `${WAVE}
+      varying vec3 world;
+      void main() {
+        world = position;
+        world.y = water(position.xz).x;
+        gl_Position = projectionMatrix * viewMatrix * vec4(world, 1.0);
+      }`,
+    fragmentShader: `${WAVE}${SHADE}
+      varying vec3 world;
+      // A dim room with one long window: gives the ripples something to reflect.
+      vec3 sky(vec3 d) {
+        vec3 c = mix(vec3(0.05, 0.09, 0.16), vec3(0.30, 0.44, 0.62), smoothstep(0.0, 0.9, d.y));
+        vec2 w = abs(vec2(d.x + 0.25, d.z + 0.55)) - vec2(0.42, 0.10);
+        return c + vec3(1.0, 0.97, 0.9) * 1.5 * (1.0 - smoothstep(0.0, 0.10, max(w.x, w.y))) * step(0.0, d.y);
+      }
+      void main() {
+        vec3 s = water(world.xz);
+        vec3 n = normalize(vec3(-s.y, 1.0, -s.z)), v = normalize(cameraPosition - world);
+        vec3 light = normalize(vec3(-0.45, 0.75, 0.35));
+        vec3 base = tint(s.x) * (0.45 + 0.65 * max(dot(n, light), 0.0));
+        if (nodal > 0.5 && two > 0.5) {
+          float calm = 1.0 - smoothstep(0.12, 0.20, reinforcement(world.xz));
+          base = mix(base, vec3(0.95, 0.42, 0.78) * (0.55 + 0.45 * n.y), 0.9 * calm);
+        }
+        float facing = max(dot(n, v), 0.0);
+        float fresnel = 0.02 + 0.98 * pow(1.0 - facing, 5.0); // Schlick, water n = 1.33
+        vec3 r = reflect(-v, n);
+        r.y = abs(r.y);
+        vec3 col = mix(base, sky(r), min(fresnel * 1.6 + 0.05, 0.75));
+        col += vec3(1.0, 0.96, 0.88) * 0.55 * pow(max(dot(n, normalize(light + v)), 0.0), 180.0);
+        gl_FragColor = linearToOutputTexel(vec4(col, 1.0));
+      }`,
+  }));
+  surface.frustumCulled = false;
   scene.add(surface);
 
-  // Tank rim
-  const rim = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(SIZE, 1.6, SIZE)), new THREE.LineBasicMaterial({ color: 0x2c3848 }));
-  rim.position.y = -0.4;
-  scene.add(rim);
+  // The four sides of the tank, cut through the water so you can see the wave profile.
+  const sideGeo = new THREE.PlaneGeometry(SIZE, 1, 240, 1);
+  const sideMat = new THREE.ShaderMaterial({
+    uniforms: U,
+    vertexShader: `${WAVE}
+      varying float depth, h;
+      void main() {
+        vec3 p = (modelMatrix * vec4(position.x, 0.0, 0.0, 1.0)).xyz;
+        h = water(p.xz).x;
+        p.y = position.y > 0.0 ? h : -${DEPTH.toFixed(1)};
+        depth = h - p.y;
+        gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+      }`,
+    fragmentShader: `${WAVE}${SHADE}
+      varying float depth, h;
+      void main() {
+        vec3 c = mix(tint(h) * 0.85, vec3(0.008, 0.035, 0.085), clamp(depth / 1.5, 0.0, 1.0));
+        float rim = 1.0 - smoothstep(0.0, 0.07, depth);
+        gl_FragColor = linearToOutputTexel(vec4(mix(c, vec3(0.65, 0.9, 1.0), 0.7 * rim), 1.0));
+      }`,
+  });
+  for (let q = 0; q < 4; q++) {
+    const side = new THREE.Mesh(sideGeo, sideMat), a = q * Math.PI / 2;
+    side.position.set(Math.sin(a) * SIZE / 2, 0, Math.cos(a) * SIZE / 2);
+    side.rotation.y = a;
+    side.frustumCulled = false;
+    scene.add(side);
+  }
 
-  // Sources
-  const srcGeo = new THREE.SphereGeometry(0.22, 24, 16);
-  const srcA = new THREE.Mesh(srcGeo, new THREE.MeshBasicMaterial({ color: 0xffd27a }));
-  const srcB = new THREE.Mesh(srcGeo, new THREE.MeshBasicMaterial({ color: 0xffd27a }));
-  scene.add(srcA, srcB);
+  // Tank frame
+  const frameMat = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x9fb0c4), roughness: 0.3, metalness: 0.8 });
+  {
+    const H = SIZE / 2 + 0.1, V = (x, y, z) => new THREE.Vector3(x, y, z), top = 1.1, low = -DEPTH;
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([x, z], i, all) => {
+      const [x2, z2] = all[(i + 1) % 4];
+      scene.add(SceneKit.rod(V(x * H, low, z * H), V(x2 * H, low, z2 * H), 0.09, frameMat));
+      scene.add(SceneKit.rod(V(x * H, low, z * H), V(x * H, top, z * H), 0.06, frameMat));
+    });
+  }
+
+  // Sources: two dippers, each a rod with a gold ball that follows its own driving motion.
+  const goldMat = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xffc65c), emissive: SceneKit.color(0x8a5a10), roughness: 0.25, metalness: 0.3, clearcoat: 1 });
+  function dipper() {
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(0.26, 40, 28), goldMat));
+    g.add(SceneKit.rod(new THREE.Vector3(0, 0.2, 0), new THREE.Vector3(0, 1.7, 0), 0.035, frameMat));
+    scene.add(g);
+    return g;
+  }
+  const srcA = dipper(), srcB = dipper();
+  lights.setRadius(14);
 
   const lambda = $("lambda"), sep = $("sep"), phase = $("phase"), second = $("second"), nodal = $("nodal");
   let paused = reduceMotion, t = 0;
@@ -185,7 +286,7 @@
   const syncPause = () => { pauseBtn.setAttribute("aria-pressed", String(paused)); pauseBtn.textContent = paused ? "Play" : "Pause"; };
   syncPause();
   pauseBtn.addEventListener("click", () => { paused = !paused; syncPause(); });
-  $("top").addEventListener("click", () => { camera.position.set(0, 34, 0.01); controls.target.set(0, 0, 0); });
+  $("top").addEventListener("click", () => { camera.position.set(0, 36, 0.01); controls.target.set(0, 0, 0); });
 
   function syncLabels() {
     const L = +lambda.value, d = +sep.value;
@@ -205,37 +306,22 @@
   [lambda, sep, phase, second].forEach(el => el.addEventListener("input", syncLabels));
   syncLabels();
 
-  const AMP = 0.55, SPEED = 2.2; // wave speed in scene units per second
-  const deep = new THREE.Color(0x0e3a6b), crest = new THREE.Color(0x9fd8ff), calm = new THREE.Color(0xd99acb), c = new THREE.Color();
+  const SPEED = 2.2; // wave speed in scene units per second
 
   function update() {
-    const L = +lambda.value, k = 2 * Math.PI / L, w = k * SPEED, d = +sep.value, phi = (+phase.value) * Math.PI / 180;
-    const two = second.checked;
-    const ax = two ? -d / 2 : 0, bx = d / 2;
-    srcA.position.set(ax, 0.25, 0);
-    srcB.position.set(bx, 0.25, 0);
+    const L = +lambda.value, k = 2 * Math.PI / L, d = +sep.value, two = second.checked;
+    U.k.value = k;
+    U.wt.value = (k * SPEED * t) % (2 * Math.PI);
+    U.phi.value = (+phase.value) * Math.PI / 180;
+    U.amp.value = Math.min(0.3, 0.2 * L);
+    U.ax.value = two ? -d / 2 : 0;
+    U.bx.value = d / 2;
+    U.two.value = two ? 1 : 0;
+    U.nodal.value = nodal.checked ? 1 : 0;
+    // Each ball moves in step with the wave it sends out: cos(wt) and cos(wt + phase).
+    srcA.position.set(U.ax.value, 0.2 + 1.4 * U.amp.value * Math.cos(U.wt.value), 0);
+    srcB.position.set(U.bx.value, 0.2 + 1.4 * U.amp.value * Math.cos(U.wt.value + U.phi.value), 0);
     srcB.visible = two;
-    for (let i = 0; i < N; i++) {
-      const x = pos.getX(i), z = pos.getZ(i);
-      const r1 = Math.hypot(x - ax, z), r2 = Math.hypot(x - bx, z);
-      // Complex amplitude of each wave; 1/sqrt(r) spreading, softened near the source.
-      const a1 = 1 / Math.sqrt(1 + r1), p1 = k * r1;
-      let re = a1 * Math.cos(p1), im = a1 * Math.sin(p1), sum = a1;
-      if (two) { const a2 = 1 / Math.sqrt(1 + r2), p2 = k * r2 - phi; re += a2 * Math.cos(p2); im += a2 * Math.sin(p2); sum += a2; }
-      // Height at time t is the real part of A * e^{-i w t}.
-      const h = AMP * 2 * (re * Math.cos(w * t) + im * Math.sin(w * t));
-      pos.setY(i, h);
-      const env = Math.hypot(re, im) / sum; // 0 = fully cancelled, 1 = fully reinforced
-      c.copy(deep).lerp(crest, Math.min(1, Math.max(0, 0.5 + h / (AMP * 2.2))));
-      if (nodal.checked && two && env < 0.18) c.lerp(calm, 0.85);
-      colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
-    }
-    pos.needsUpdate = true;
-    geo.attributes.color.needsUpdate = true;
-    geo.computeVertexNormals();
-    const bob = AMP * 0.6 * Math.sin(-w * t);
-    srcA.position.y = 0.25 + bob;
-    srcB.position.y = 0.25 + Math.sin(-w * t + phi) * AMP * 0.6;
   }
 
   function resize() {
@@ -256,6 +342,8 @@
     if (!paused) { t += dt; dirty = true; }
     if (dirty) { update(); dirty = false; }
     controls.update();
+    camera.updateMatrixWorld();
+    lights.update();
     renderer.render(scene, camera);
   });
 })();

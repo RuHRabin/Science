@@ -12,3 +12,5 @@
 
 NASA material is generally not subject to copyright in the United States. Credit: NASA. NASA does not endorse this project.
 The images were resized and re-compressed for the web; nothing else was changed.
+
+`earth-day.jpg` is also used for Earth in the Solar System module.
