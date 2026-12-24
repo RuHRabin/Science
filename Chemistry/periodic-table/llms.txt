@@ -1,14 +1,15 @@
 # Elementum 3D
 
-> Free interactive 3D periodic table of all 118 confirmed chemical elements, for students, teachers, enthusiasts and researchers.
+> Free 3D periodic table that shows what all 118 chemical elements look like, for students, teachers and anyone curious.
 
-Elementum 3D shows each element with its atomic number, symbol, name, standard atomic mass, category, group, period, block, electron shells and a Bohr model. The page also contains a plain-text FAQ and a full data table of all 118 elements.
+Each element has five views: Look (a realistic 3D sample), Heat (melting and boiling, with the atoms magnified), Atom (protons, neutrons and electron shells), Weight (a 10 cm cube against bottles of water, or a balloon of the gas against air) and Uses (an everyday object with a label where the element is). The samples are 3D models made from descriptions and measured data, not photographs. The page also contains a plain-text FAQ and a full data table of all 118 elements.
 
 Page: https://ruhrbin.site/Science/Chemistry/periodic-table/
 
 ## Key facts
 - 118 elements, atomic numbers 1 (hydrogen) to 118 (oganesson)
-- Layouts: table, sphere, helix, rings
-- Colour modes: category, s/p/d/f block, stability
+- At 20 C: 11 gases, 2 liquids (bromine and mercury), 84 solids; 21 elements have never been measured
+- No visible piece of astatine, francium or any element from fermium (100) onwards has ever been seen
+- Table modes: samples, uses or symbols; colours by family, state at any temperature, block or stability; heights by density, melting point, atom size, electronegativity or amount in the ground
 - Every element has a link such as #Fe (iron)
 - Atomic masses follow IUPAC abridged standard atomic weights; bracketed values are the mass number of the longest-lived isotope

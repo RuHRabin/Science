@@ -190,14 +190,14 @@ A B-DNA double helix in the right proportions, with the real start of the human 
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Chemistry/periodic-table/"><img src="assets/preview/periodic-table.webp" alt="Elementum 3D, an interactive 3D periodic table of all 118 chemical elements colour-coded by category"></a>
+<a href="https://ruhrbin.site/Science/Chemistry/periodic-table/"><img src="assets/preview/periodic-table.webp" alt="Elementum 3D: realistic 3D samples of gold, bismuth, sulfur, neon, mercury, osmium, iodine and copper"></a>
 
-#### [Elementum 3D: the interactive periodic table](https://ruhrbin.site/Science/Chemistry/periodic-table/)
-All **118 chemical elements** as a 3D scene, each with its atomic number, standard atomic mass, group, period, block, electron shells and a rotatable **Bohr model**.
+#### [Elementum 3D: see what every element looks like](https://ruhrbin.site/Science/Chemistry/periodic-table/)
+All **118 chemical elements** with a realistic 3D sample on every card. Open one and see it in five ways, or press *Show me* and watch.
 
-- **Table, Sphere, Helix and Rings** layouts (keys `G`, `S`, `H`, `R`)
-- Colour by **category, s/p/d/f block or stability**, plus search by name, symbol or number
-- **Play** mode: a quiz that asks you to find elements
+- **Look** (gas tubes, crystals, flame colours), **Heat** (melt and boil it, with its atoms magnified beside it), **Atom**, **Weight** (a balance with bottles of water) and **Uses** (an everyday object, with a label where the element is)
+- The table can show solids, liquids and gases **at any temperature**, or grow into **towers** by density, melting point, atom size and more
+- Table, sphere, helix and rings, search, and a find-the-element game
 - Direct links to any element, such as [`#Fe`](https://ruhrbin.site/Science/Chemistry/periodic-table/#Fe) for iron
 </td>
 <td width="50%" valign="top">
@@ -352,7 +352,7 @@ The digits of π, e, φ and √2 are computed exactly in the browser with BigInt
 - **Guided stories.** Nineteen modules can tell their own story: press *Story* and the page moves its own controls, step by step, with an optional voice (only voices installed on your device are used). The Scale of the Universe has its own cinematic journey.
 - **Quizzes that explain.** Twenty-one modules end with three questions, and every answer says why. Elementum 3D has its own element quiz.
 - **Learning paths.** Five routes on the home page lead from atoms to life, out into space, through fields and light, through order and chaos, and into the fourth dimension.
-- **Works offline.** Every page you open keeps working without internet. *Save everything* on the home page stores the whole site (about 7 MB), and it can be installed like an app.
+- **Works offline.** Every page you open keeps working without internet. *Save everything* on the home page stores the whole site (about 8 MB), and it can be installed like an app.
 - **Search from anywhere.** Press `/` on any page to find modules, words and activities.
 - **Words that explain themselves.** Tap a dotted word in an article, or open the [glossary](https://ruhrbin.site/Science/Glossary/).
 - **Save a picture, start again, share the view.** All in the menu with the three dots.
@@ -475,7 +475,7 @@ Correct information is the core promise of this project. Each module's article l
 | Solar System | E. M. Standish, *Keplerian Elements for Approximate Positions of the Major Planets*, NASA JPL; NASA *Planetary Fact Sheet* |
 | Wave Interference | *The Feynman Lectures on Physics*, Vol. I ch. 29; Halliday, Resnick and Walker, *Fundamentals of Physics* |
 | Scale of the Universe | CODATA 2022; NASA fact sheets; IAU 2012 and 2015 resolutions; ZEUS (2016); Angeli and Marinova (2013); Gaia DR3; Tully et al. (2014); Davis and Lineweaver (2004); Planck 2018 |
-| Elementum 3D | IUPAC standard atomic weights |
+| Elementum 3D | IUPAC standard atomic weights; *CRC Handbook of Chemistry and Physics* through the open [mendeleev](https://github.com/lmmentel/mendeleev) data set; Pyykkö and Atsumi (2009) atom sizes; Emsley, *Nature's Building Blocks*; Asplund et al. (2009) for the Sun |
 | Molecular Shapes | NIST CCCBDB; *CRC Handbook of Chemistry and Physics*; Gillespie and Nyholm (1957); Bondi (1964) |
 | Crystal Lattices | Kittel, *Introduction to Solid State Physics*; Shannon (1976) ionic radii; Hales (2005) |
 | Platonic Solids | Euclid, *Elements* Book XIII; Coxeter, *Regular Polytopes* |
@@ -515,7 +515,7 @@ Yes. You can project it, link to it or embed it with an `<iframe>` (see [For tea
 HTML, CSS and plain JavaScript, with three.js (WebGL) for the 3D modules and Canvas 2D for the Fourier Series and the Number Art. There is no framework and no build step.
 
 **Why is the 3D periodic table called Elementum 3D?**
-*Elementum* is Latin for "element". Elementum 3D is the project's interactive 3D periodic table of all 118 elements.
+*Elementum* is Latin for "element". Elementum 3D is the project's interactive 3D periodic table, with a realistic sample of each of the 118 elements.
 
 **How can I contribute?**
 Report a bug, correct a fact, suggest a topic, or build a new module from the starter template. See [CONTRIBUTING.md](CONTRIBUTING.md).
