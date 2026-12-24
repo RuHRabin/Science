@@ -27,17 +27,17 @@
 <meta name="theme-color" content="#0b1018">
 <link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
 <style>
-  :root {
+  .stage {
     --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
     --rule: #2c3848; --accent: #6fd0bd;
   }
-  * { box-sizing: border-box; }
-  html { color-scheme: dark; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .stage { position: relative; height: 88svh; min-height: 480px; overflow: hidden; }
+  .stage { position: relative; height: 92svh; min-height: 480px; overflow: hidden; }
   .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
          background: linear-gradient(var(--bg), transparent); pointer-events: none; }
@@ -65,8 +65,6 @@
   .legend { display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin-top: .6rem; font-size: .8rem; color: var(--mute); }
   .legend span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; background: var(--c); }
   .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
-  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
   .article table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
   .article th, .article td { border-bottom: 1px solid var(--rule); padding: .35rem .5rem; text-align: left; }
   .scroll { overflow-x: auto; }
@@ -82,7 +80,7 @@
 <script src="../../assets/embed.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/crystal-lattices/#module","name":"Crystal Lattices in 3D: Unit Cells & Packing","description":"Explore seven crystal structures in 3D, from simple cubic to diamond. Grow the lattice, see each atom's neighbours and compare packing efficiency.","url":"https://ruhrbin.site/Science/Chemistry/crystal-lattices/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/crystal-lattices.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Crystal Lattices","item":"https://ruhrbin.site/Science/Chemistry/crystal-lattices/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
-<body>
+<body data-subject="chemistry">
 <section class="stage" id="stage" aria-label="3D model of the selected crystal structure">
   <header class="bar">
     <a href="../">&larr; Chemistry</a>
@@ -153,6 +151,25 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
 <script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+  // The guided story moves the controls of this page. See assets/learn.js.
+  Learn.story([
+    { title: "A pattern without end", text: "In a crystal, the same small block of atoms is repeated in every direction. This block is the unit cell. A grain of salt holds more than a million billion of them.", set: { lattice: 4, cells: 2, size: 0.35, box: 1, coord: 0, spin: 1 } },
+    { title: "Salt", text: "Every sodium ion, violet, is surrounded by six chloride ions, green, and the other way round. Opposite charges attract, and this pattern keeps them close.", set: { coord: 1 } },
+    { title: "The loosest", text: "Stack atoms straight above each other and almost half of the space stays empty. Hardly any element does this. Polonium is the exception.", set: { lattice: 0, size: 1, coord: 0 } },
+    { title: "Iron", text: "Put one more atom in the centre of each cube and the packing gets better: 68 percent. This is how iron is built at room temperature.", set: { lattice: 1, size: 1 } },
+    { title: "As tight as it gets", text: "Copper, gold and silver pack like oranges at a market stall, with 74 percent of the space filled. No arrangement of equal balls can do better.", set: { lattice: 2, size: 1 } },
+    { title: "Diamond", text: "Diamond fills only 34 percent of its space. Yet it is the hardest natural material, because every atom is held by four strong bonds.", set: { lattice: 6, size: 0.4, coord: 1 } },
+    { title: "Your turn", text: "Choose a structure, grow it, and pull the atom size up until the atoms touch.", set: { lattice: 4, size: 0.35 } },
+  ]);
+  Learn.quiz([
+    { q: "How many nearest neighbours has an atom in a face-centred cubic crystal such as copper?", a: ["6", "8", "12"], right: 2, why: "Six in its own layer, three above and three below. More than 12 equal balls cannot touch one ball." },
+    { q: "Diamond is very hard but fills only 34% of its space. Why is it so hard?", a: ["Its atoms are packed tightly", "Each atom is held by four strong covalent bonds", "Carbon atoms are very heavy"], right: 1, why: "Hardness comes from strong, directed bonds, not from tight packing." },
+    { q: "What is a unit cell?", a: ["The smallest block that builds the crystal when repeated", "One atom", "The whole crystal"], right: 0, why: "Copy it side by side in three directions and you get the entire crystal." },
+  ]);
+</script>
 <script>
 (() => {
   "use strict";

@@ -1,99 +1,175 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Free interactive 3D science in the browser: physics, chemistry and math models you can rotate and run, with short explanations and generative number art.">
+<meta name="description" content="Free interactive 3D science in the browser: orbit a black hole, unzip DNA, turn a tesseract. Guided stories, quizzes and cited sources. Nothing to install.">
 <link rel="canonical" href="https://ruhrbin.site/Science/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Science">
 <meta property="og:title" content="Science: Interactive 3D Physics, Chemistry &amp; Math">
-<meta property="og:description" content="Free interactive 3D science in the browser: physics, chemistry and math models you can rotate and run, with short explanations and generative number art.">
+<meta property="og:description" content="Free interactive 3D science in the browser: orbit a black hole, unzip DNA, turn a tesseract. Guided stories, quizzes and cited sources. Nothing to install.">
 <meta property="og:url" content="https://ruhrbin.site/Science/">
 <meta property="og:locale" content="en">
 <meta property="og:image" content="https://ruhrbin.site/Science/assets/og/home.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Science: free interactive 3D simulations for physics, chemistry and math. Planets, molecules, waves and art drawn by π.">
+<meta property="og:image:alt" content="Science: free interactive 3D simulations for physics, chemistry and math. A black hole, DNA, the aurora and a four-dimensional shape.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@RuHRabin">
 <meta name="twitter:creator" content="@RuHRabin">
 <meta name="twitter:title" content="Science: Interactive 3D Physics, Chemistry &amp; Math">
-<meta name="twitter:description" content="Free interactive 3D science in the browser: physics, chemistry and math models you can rotate and run, with short explanations and generative number art.">
+<meta name="twitter:description" content="Free interactive 3D science in the browser: orbit a black hole, unzip DNA, turn a tesseract. Guided stories, quizzes and cited sources. Nothing to install.">
 <meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/home.jpg">
-<meta name="twitter:image:alt" content="Science: free interactive 3D simulations for physics, chemistry and math. Planets, molecules, waves and art drawn by π.">
+<meta name="twitter:image:alt" content="Science: free interactive 3D simulations for physics, chemistry and math. A black hole, DNA, the aurora and a four-dimensional shape.">
 <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/webp" href="assets/favicon.webp" sizes="192x192">
 <script src="assets/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
-<link rel="stylesheet" href="style.css"><title>Science: Interactive 3D Physics, Chemistry &amp; Math</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ruhrbin.site/Science/#page","name":"Science: Interactive 3D Physics, Chemistry & Math","description":"Free interactive 3D science in the browser: physics, chemistry and math models you can rotate and run, with short explanations and generative number art.","url":"https://ruhrbin.site/Science/","inLanguage":"en","author":{"@id":"https://ruhrbin.site/#person"},"isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"image":"https://ruhrbin.site/Science/assets/og/home.jpg"},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/cover/black-hole.webp"><title>Science: Interactive 3D Physics, Chemistry &amp; Math</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ruhrbin.site/Science/#page","name":"Science: Interactive 3D Physics, Chemistry & Math","description":"Free interactive 3D science in the browser: orbit a black hole, unzip DNA, turn a tesseract. Guided stories, quizzes and cited sources. Nothing to install.","url":"https://ruhrbin.site/Science/","inLanguage":"en","author":{"@id":"https://ruhrbin.site/#person"},"isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"image":"https://ruhrbin.site/Science/assets/og/home.jpg"},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
 <body>
 <header class="topbar"><div class="theme-picker" data-theme-picker></div></header>
-<main class="page home">
-<p class="eyebrow">An open book of things you can turn over in your hands</p>
+
+<div class="cinema" id="cinema">
+<div class="slide on" data-href="Physics/black-hole/" data-name="Black Hole"><img src="assets/cover/black-hole.webp" width="1600" height="900" alt=""></div>
+<div class="slide" data-href="Chemistry/dna/" data-name="DNA"><img data-src="assets/cover/dna.webp" width="1600" height="900" alt=""></div>
+<div class="slide" data-href="Physics/aurora/" data-name="Aurora"><img data-src="assets/cover/aurora.webp" width="1600" height="900" alt=""></div>
+<div class="slide" data-href="Math/fourth-dimension/" data-name="The Fourth Dimension"><img data-src="assets/cover/fourth-dimension.webp" width="1600" height="900" alt=""></div>
+<div class="slide" data-href="Math/fractals/" data-name="Fractals"><img data-src="assets/cover/fractals.webp" width="1600" height="900" alt=""></div>
+<div class="slide" data-href="Physics/solar-system/" data-name="Solar System"><img data-src="assets/cover/solar-system.webp" width="1600" height="900" alt=""></div>
+<div class="slide" data-href="Chemistry/states-of-matter/" data-name="States of Matter"><img data-src="assets/cover/states-of-matter.webp" width="1600" height="900" alt=""></div>
+<div class="cinema-in">
 <h1>Science</h1>
-<p class="lede">Physics, chemistry and math as things you can open, rotate and run in the browser. And the numbers underneath them, drawn as art.</p>
-
-<figure class="hero-art" style="--c:var(--artc)">
-<canvas id="hero" role="img" aria-label="Generative artwork drawn from a mathematical constant"></canvas>
-<figcaption>
-<span><strong id="hero-title">Golden Sunflower</strong> &middot; <span id="hero-number">137.50776…° = 360° / φ²</span></span>
-<span class="btn-row"><button class="btn" id="hero-next" type="button">Next artwork</button><a class="btn" href="Art/">Open the gallery</a></span>
-</figcaption>
-</figure>
-
-<div class="stats" id="stats" aria-label="At a glance">
-<div><b id="stat-modules">8</b><span>3D modules</span></div>
-<div><b>3</b><span>subjects</span></div>
-<div><b id="stat-art">7</b><span>number artworks</span></div>
-<div><b>0</b><span>things to install</span></div>
+<p class="lede">Orbit a black hole. Unzip a strand of DNA. Turn a cube through the fourth dimension. Seventeen worlds to explore, right here in the browser.</p>
+<div class="cinema-row">
+<a class="btn big first" href="#modules">Start exploring</a>
+<button class="btn big clear" id="surprise" type="button">Surprise me</button>
+<span class="now-showing">Now showing: <a id="showing" href="Physics/black-hole/">Black Hole</a></span>
+</div>
+</div>
 </div>
 
-<nav aria-label="Contents">
-<h2>Contents</h2>
-<ul>
-<li class="chapter" style="--c:var(--physics)">
-<a class="head" href="Physics/"><span class="title">Physics</span><span class="leader"></span><span class="count">3 entries</span></a>
-<p>Motion, forces and fields, simulated live.</p>
-<ul class="entries"><li><a href="Physics/solar-system/">Solar System, Kepler orbits in 3D</a></li><li><a href="Physics/wave-interference/">Wave interference, a 3D ripple tank</a></li><li><a href="Physics/scale-of-universe/">The scale of the universe, 62 powers of ten</a></li></ul>
-</li>
-<li class="chapter" style="--c:var(--chemistry)">
-<a class="head" href="Chemistry/"><span class="title">Chemistry</span><span class="leader"></span><span class="count">3 entries</span></a>
-<p>Elements, atoms and materials in 3D.</p>
-<ul class="entries"><li><a href="Chemistry/periodic-table/">Elementum 3D, the periodic table</a></li><li><a href="Chemistry/molecules/">Molecular shapes, a VSEPR viewer</a></li><li><a href="Chemistry/crystal-lattices/">Crystal lattices, unit cells in 3D</a></li></ul>
-</li>
-<li class="chapter" style="--c:var(--math)">
-<a class="head" href="Math/"><span class="title">Math</span><span class="leader"></span><span class="count">3 entries</span></a>
-<p>Shapes, functions and proofs you can see.</p>
-<ul class="entries"><li><a href="Math/platonic-solids/">The five Platonic solids</a></li><li><a href="Math/parametric-surfaces/">Surfaces, from the torus to the Klein bottle</a></li><li><a href="Math/fourier-series/">Fourier series, drawing with circles</a></li></ul>
-</li>
-<li class="chapter" style="--c:var(--artc)">
-<a class="head" href="Art/"><span class="title">Number Art</span><span class="leader"></span><span class="count">7 works</span></a>
-<p>π, φ, the primes and chaos, painted by their own digits.</p>
-<ul class="entries"><li><a href="Art/#sunflower">Golden Sunflower</a></li><li><a href="Art/#chords">Threads of a Constant</a></li><li><a href="Art/#lorenz">The Butterfly</a></li><li><a href="Art/">and four more</a></li></ul>
-</li>
-</ul>
-</nav>
+<main class="page wide home-body">
+<div class="resume" id="resume" hidden><p id="resume-text"></p><a class="btn" id="resume-link" href="./">Continue</a></div>
 
+<section class="band" id="modules" aria-labelledby="h-modules">
+<div class="band-head">
+<div><h2 id="h-modules">Choose a world</h2><p>Follow the story, play with the controls, then check yourself. Every page ends with its sources.</p></div>
+<div class="finder" role="search">
+<input id="find" type="search" placeholder="Search: gravity, atoms, chaos&hellip;" aria-label="Search the modules" autocomplete="off">
+<button class="btn" type="button" data-show="" aria-pressed="true">All</button><button class="btn" type="button" data-show="Physics" aria-pressed="false">Physics</button><button class="btn" type="button" data-show="Chemistry" aria-pressed="false">Chemistry</button><button class="btn" type="button" data-show="Math" aria-pressed="false">Math</button>
+</div>
+</div>
+<ul class="cards" id="cards">
+<li data-words="black hole every pixel follows a real light path through curved space. see the shadow, the ring of light and why one side glows brighter. gravity relativity einstein light space time accretion disk event horizon physics" data-subject="Physics" data-key="Physics/black-hole"><a class="mcard" href="Physics/black-hole/" style="--c:var(--physics)"><span class="mcard-pic"><img src="assets/cover/black-hole-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Black Hole</strong><span class="mcard-line">Every pixel follows a real light path through curved space. See the shadow, the ring of light and why one side glows brighter.</span><span class="mcard-meta">Physics</span></span><span class="badge">New</span></a></li>
+<li data-words="solar system the eight planets on their real orbits, with maps made from spacecraft images. speed up time or jump to any date. planets orbit kepler gravity sun earth mars saturn space physics" data-subject="Physics" data-key="Physics/solar-system"><a class="mcard" href="Physics/solar-system/" style="--c:var(--physics)"><span class="mcard-pic"><img src="assets/cover/solar-system-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Solar System</strong><span class="mcard-line">The eight planets on their real orbits, with maps made from spacecraft images. Speed up time or jump to any date.</span><span class="mcard-meta">Physics</span></span></a></li>
+<li data-words="aurora launch a proton into earth&#x27;s magnetic field, watch it spiral and bounce, then raise a storm and see the northern lights grow. magnetic field lorentz force northern lights charge radiation belts earth physics" data-subject="Physics" data-key="Physics/aurora"><a class="mcard" href="Physics/aurora/" style="--c:var(--physics)"><span class="mcard-pic"><img src="assets/cover/aurora-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Aurora</strong><span class="mcard-line">Launch a proton into Earth&#x27;s magnetic field, watch it spiral and bounce, then raise a storm and see the northern lights grow.</span><span class="mcard-meta">Physics</span></span><span class="badge">New</span></a></li>
+<li data-words="double pendulum release 41 pendulums that start almost exactly alike. seconds later they have nothing in common. this is chaos. chaos butterfly effect mechanics energy lyapunov physics" data-subject="Physics" data-key="Physics/double-pendulum"><a class="mcard" href="Physics/double-pendulum/" style="--c:var(--physics)"><span class="mcard-pic"><img src="assets/cover/double-pendulum-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Double Pendulum</strong><span class="mcard-line">Release 41 pendulums that start almost exactly alike. Seconds later they have nothing in common. This is chaos.</span><span class="mcard-meta">Physics</span></span><span class="badge">New</span></a></li>
+<li data-words="wave interference two sources in a clear water tank. their waves add up here and cancel there. change the wavelength, spacing and phase. waves superposition ripple tank double slit light optics physics" data-subject="Physics" data-key="Physics/wave-interference"><a class="mcard" href="Physics/wave-interference/" style="--c:var(--physics)"><span class="mcard-pic"><img src="assets/cover/wave-interference-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Wave Interference</strong><span class="mcard-line">Two sources in a clear water tank. Their waves add up here and cancel there. Change the wavelength, spacing and phase.</span><span class="mcard-meta">Physics</span></span></a></li>
+<li data-words="the scale of the universe zoom through 62 powers of ten, from the planck length past atoms, cells and earth to the whole observable universe. size powers of ten planck atom galaxy universe physics" data-subject="Physics" data-key="Physics/scale-of-universe"><a class="mcard" href="Physics/scale-of-universe/" style="--c:var(--physics)"><span class="mcard-pic"><img src="assets/cover/scale-of-universe-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>The Scale of the Universe</strong><span class="mcard-line">Zoom through 62 powers of ten, from the Planck length past atoms, cells and Earth to the whole observable universe.</span><span class="mcard-meta">Physics</span></span></a></li>
+<li data-words="atomic orbitals the exact quantum clouds of the hydrogen atom, as glowing fog, solid shapes or thousands of measured electrons. quantum electron atom s p d f hydrogen wave probability chemistry" data-subject="Chemistry" data-key="Chemistry/atomic-orbitals"><a class="mcard" href="Chemistry/atomic-orbitals/" style="--c:var(--chemistry)"><span class="mcard-pic"><img src="assets/cover/atomic-orbitals-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Atomic Orbitals</strong><span class="mcard-line">The exact quantum clouds of the hydrogen atom, as glowing fog, solid shapes or thousands of measured electrons.</span><span class="mcard-meta">Chemistry</span></span><span class="badge">New</span></a></li>
+<li data-words="elementum 3d, the periodic table all 118 elements in 3d, with electron shells, search, four layouts and a quiz. elements atoms bohr model groups periods chemistry" data-subject="Chemistry" data-key="Chemistry/periodic-table"><a class="mcard" href="Chemistry/periodic-table/" style="--c:var(--chemistry)"><span class="mcard-pic"><img src="assets/cover/periodic-table-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Elementum 3D, the Periodic Table</strong><span class="mcard-line">All 118 elements in 3D, with electron shells, search, four layouts and a quiz.</span><span class="mcard-meta">Chemistry</span></span></a></li>
+<li data-words="molecular shapes eleven molecules built from measured bond lengths and angles. find out why water is bent. vsepr bonds water methane benzene lone pairs polarity chemistry" data-subject="Chemistry" data-key="Chemistry/molecules"><a class="mcard" href="Chemistry/molecules/" style="--c:var(--chemistry)"><span class="mcard-pic"><img src="assets/cover/molecules-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Molecular Shapes</strong><span class="mcard-line">Eleven molecules built from measured bond lengths and angles. Find out why water is bent.</span><span class="mcard-meta">Chemistry</span></span></a></li>
+<li data-words="dna type your own sequence, unzip the double helix and read real human genes three letters at a time. genes biology double helix base pairs protein codon insulin sickle cell chemistry" data-subject="Chemistry" data-key="Chemistry/dna"><a class="mcard" href="Chemistry/dna/" style="--c:var(--chemistry)"><span class="mcard-pic"><img src="assets/cover/dna-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>DNA</strong><span class="mcard-line">Type your own sequence, unzip the double helix and read real human genes three letters at a time.</span><span class="mcard-meta">Chemistry</span></span><span class="badge">New</span></a></li>
+<li data-words="states of matter heat 343 argon atoms and watch a crystal melt and boil. every push and pull between the atoms is calculated. solid liquid gas melting boiling temperature heat atoms molecular dynamics chemistry" data-subject="Chemistry" data-key="Chemistry/states-of-matter"><a class="mcard" href="Chemistry/states-of-matter/" style="--c:var(--chemistry)"><span class="mcard-pic"><img src="assets/cover/states-of-matter-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>States of Matter</strong><span class="mcard-line">Heat 343 argon atoms and watch a crystal melt and boil. Every push and pull between the atoms is calculated.</span><span class="mcard-meta">Chemistry</span></span><span class="badge">New</span></a></li>
+<li data-words="crystal lattices seven crystal structures, from salt to diamond. count neighbours and compare how tightly atoms pack. crystal salt diamond metal unit cell solid chemistry" data-subject="Chemistry" data-key="Chemistry/crystal-lattices"><a class="mcard" href="Chemistry/crystal-lattices/" style="--c:var(--chemistry)"><span class="mcard-pic"><img src="assets/cover/crystal-lattices-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Crystal Lattices</strong><span class="mcard-line">Seven crystal structures, from salt to diamond. Count neighbours and compare how tightly atoms pack.</span><span class="mcard-meta">Chemistry</span></span></a></li>
+<li data-words="fractals dive a quadrillion times deep into the mandelbrot set, make julia sets and fly around the 3d mandelbulb. mandelbrot julia set complex numbers infinity zoom mandelbulb math" data-subject="Math" data-key="Math/fractals"><a class="mcard" href="Math/fractals/" style="--c:var(--math)"><span class="mcard-pic"><img src="assets/cover/fractals-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Fractals</strong><span class="mcard-line">Dive a quadrillion times deep into the Mandelbrot set, make Julia sets and fly around the 3D Mandelbulb.</span><span class="mcard-meta">Math</span></span><span class="badge">New</span></a></li>
+<li data-words="the fourth dimension turn a tesseract with your own hands, slice it with our world and meet all six regular 4d shapes. 4d tesseract hypercube geometry polytope 24-cell 120-cell math" data-subject="Math" data-key="Math/fourth-dimension"><a class="mcard" href="Math/fourth-dimension/" style="--c:var(--math)"><span class="mcard-pic"><img src="assets/cover/fourth-dimension-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>The Fourth Dimension</strong><span class="mcard-line">Turn a tesseract with your own hands, slice it with our world and meet all six regular 4D shapes.</span><span class="mcard-meta">Math</span></span><span class="badge">New</span></a></li>
+<li data-words="platonic solids five perfect solids in real glass. take them apart and see why there is no sixth. geometry polyhedra cube icosahedron euler dual math" data-subject="Math" data-key="Math/platonic-solids"><a class="mcard" href="Math/platonic-solids/" style="--c:var(--math)"><span class="mcard-pic"><img src="assets/cover/platonic-solids-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Platonic Solids</strong><span class="mcard-line">Five perfect solids in real glass. Take them apart and see why there is no sixth.</span><span class="mcard-meta">Math</span></span></a></li>
+<li data-words="surfaces from the torus to the möbius strip and the klein bottle, a bottle with no inside. topology mobius klein bottle torus curvature math" data-subject="Math" data-key="Math/parametric-surfaces"><a class="mcard" href="Math/parametric-surfaces/" style="--c:var(--math)"><span class="mcard-pic"><img src="assets/cover/parametric-surfaces-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Surfaces</strong><span class="mcard-line">From the torus to the Möbius strip and the Klein bottle, a bottle with no inside.</span><span class="mcard-meta">Math</span></span></a></li>
+<li data-words="fourier series draw anything and watch a chain of spinning circles redraw it. hear the waves as tones. waves sound circles harmonics square wave signal math" data-subject="Math" data-key="Math/fourier-series"><a class="mcard" href="Math/fourier-series/" style="--c:var(--math)"><span class="mcard-pic"><img src="assets/cover/fourier-series-s.webp" width="720" height="405" loading="lazy" alt=""></span><span class="mcard-text"><strong>Fourier Series</strong><span class="mcard-line">Draw anything and watch a chain of spinning circles redraw it. Hear the waves as tones.</span><span class="mcard-meta">Math</span></span></a></li>
+</ul>
+<p class="none" id="none" role="status" hidden>Nothing matches. Try a simpler word, such as &ldquo;light&rdquo; or &ldquo;atom&rdquo;.</p>
+</section>
+
+<section class="band" aria-labelledby="h-paths">
+<div class="band-head"><div><h2 id="h-paths">Follow a path</h2><p>Not sure where to begin? These routes build on each other, step by step.</p></div></div>
+<ul class="paths">
+<li class="path" style="--c:var(--chemistry)"><h3>From atoms to life</h3><p>How matter builds itself up, one level at a time.</p><ol><li data-key="Chemistry/atomic-orbitals"><a href="Chemistry/atomic-orbitals/">Atomic Orbitals</a></li><li data-key="Chemistry/periodic-table"><a href="Chemistry/periodic-table/">Elementum 3D</a></li><li data-key="Chemistry/molecules"><a href="Chemistry/molecules/">Molecular Shapes</a></li><li data-key="Chemistry/states-of-matter"><a href="Chemistry/states-of-matter/">States of Matter</a></li><li data-key="Chemistry/dna"><a href="Chemistry/dna/">DNA</a></li></ol></li>
+<li class="path" style="--c:var(--physics)"><h3>Out into space</h3><p>Leave home, and keep going until light itself turns back.</p><ol><li data-key="Physics/aurora"><a href="Physics/aurora/">Aurora</a></li><li data-key="Physics/solar-system"><a href="Physics/solar-system/">Solar System</a></li><li data-key="Physics/scale-of-universe"><a href="Physics/scale-of-universe/">The Scale of the Universe</a></li><li data-key="Physics/black-hole"><a href="Physics/black-hole/">Black Hole</a></li></ol></li>
+<li class="path" style="--c:var(--artc)"><h3>Order and chaos</h3><p>Simple rules, repeated, and what they turn into.</p><ol><li data-key="Physics/wave-interference"><a href="Physics/wave-interference/">Wave Interference</a></li><li data-key="Math/fourier-series"><a href="Math/fourier-series/">Fourier Series</a></li><li data-key="Physics/double-pendulum"><a href="Physics/double-pendulum/">Double Pendulum</a></li><li data-key="Math/fractals"><a href="Math/fractals/">Fractals</a></li></ol></li>
+<li class="path" style="--c:var(--math)"><h3>The shape of things</h3><p>From five solids to a direction you cannot point in.</p><ol><li data-key="Math/platonic-solids"><a href="Math/platonic-solids/">Platonic Solids</a></li><li data-key="Chemistry/crystal-lattices"><a href="Chemistry/crystal-lattices/">Crystal Lattices</a></li><li data-key="Math/parametric-surfaces"><a href="Math/parametric-surfaces/">Surfaces</a></li><li data-key="Math/fourth-dimension"><a href="Math/fourth-dimension/">The Fourth Dimension</a></li></ol></li>
+</ul>
+</section>
+
+<section class="band duo" aria-labelledby="h-art">
+<figure class="hero-art" style="--c:var(--artc)">
+<canvas id="hero" role="img" aria-label="Generative artwork drawn from a mathematical constant"></canvas>
+<figcaption><strong id="hero-title">Golden Sunflower</strong> &middot; <span id="hero-number">137.50776…° = 360° / φ²</span></figcaption>
+</figure>
+<div>
+<h2 id="h-art">Drawn by numbers</h2>
+<p>Nobody drew this picture. A number did. The gallery holds nine works made by π, the golden ratio, the primes and chaos. Change one digit and the whole picture answers.</p>
+<div class="btn-row"><button class="btn" id="hero-next" type="button">Next artwork</button><a class="btn" href="Art/">Open the gallery</a></div>
 <aside class="constant" id="constant" aria-live="polite">
 <p class="kicker">Number of the day</p>
 <p class="symbol" id="k-symbol">π</p>
 <p class="value" id="k-value">3.14159 26535 89793 23846 …</p>
 <p class="about" id="k-about">The ratio of any circle's circumference to its diameter.</p>
-<p><button class="btn" id="k-next" type="button">Another number</button></p>
+<button class="btn" id="k-next" type="button">Another number</button>
 </aside>
+</div>
+</section>
 
-<footer>Released under the MIT license. Source on <a href="https://github.com/RuHRabin/Science">GitHub</a>.</footer>
+<footer><a href="Physics/">Physics</a> &middot; <a href="Chemistry/">Chemistry</a> &middot; <a href="Math/">Math</a> &middot; <a href="Art/">Number Art</a> &middot; Free, no account, no tracking. MIT license, source on <a href="https://github.com/RuHRabin/Science">GitHub</a>.</footer>
 </main>
 
+<script src="assets/progress.js"></script>
 <script src="assets/number-art.js"></script>
 <script>
 (function () {
   "use strict";
   if (!window.NumberArt) return;
 
-  // Hero: cycle through the artworks.
-  var ORDER = ["sunflower", "chords", "lorenz", "walk", "collatz", "harmonograph", "ulam"];
+  // Opening pictures: one after the other. Each is loaded only when it is about to be shown.
+  var slides = Array.prototype.slice.call(document.querySelectorAll("#cinema .slide")), at = 0, link = document.getElementById("showing");
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ready(slide, then) {
+    var img = slide.querySelector("img");
+    if (!img.dataset.src) return then();
+    img.onload = function () { delete img.dataset.src; then(); };
+    img.src = img.dataset.src;
+  }
+  if (!calm) setInterval(function () {
+    if (document.hidden || window.scrollY > window.innerHeight) return;
+    var next = (at + 1) % slides.length;
+    ready(slides[next], function () {
+      slides[at].classList.remove("on");
+      at = next;
+      slides[at].classList.add("on");
+      link.textContent = slides[at].dataset.name;
+      link.href = slides[at].dataset.href;
+    });
+  }, 7000);
+  document.getElementById("surprise").addEventListener("click", function () {
+    var all = document.querySelectorAll("#cards a"), fresh = document.querySelectorAll("#cards li:not(.seen) a"), from = fresh.length ? fresh : all;
+    location.href = from[Math.floor(Math.random() * from.length)].href;
+  });
+
+  // Search and subject buttons
+  var find = document.getElementById("find"), subject = "", cards = Array.prototype.slice.call(document.querySelectorAll("#cards > li")), chips = document.querySelectorAll("[data-show]");
+  function filter() {
+    var words = find.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    cards.forEach(function (c) {
+      var ok = (!subject || c.dataset.subject === subject) && words.every(function (w) { return c.dataset.words.indexOf(w) >= 0; });
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    document.getElementById("none").hidden = shown > 0;
+  }
+  find.addEventListener("input", filter);
+  chips.forEach(function (b) {
+    b.addEventListener("click", function () {
+      subject = b.dataset.show;
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      filter();
+    });
+  });
+
+  // Number art: cycle through the works.
+  var ORDER = ["sunflower", "chords", "lorenz", "walk", "collatz", "harmonograph", "ulam", "gasket", "penrose"];
   var canvas = document.getElementById("hero"), i = 0, art = null;
   function show() {
     if (art) art.destroy();
@@ -104,11 +180,6 @@
   }
   document.getElementById("hero-next").addEventListener("click", function () { i = (i + 1) % ORDER.length; show(); });
   show();
-
-  // Counts straight from the contents, so they never go stale.
-  document.getElementById("stat-modules").textContent =
-    document.querySelectorAll('nav .chapter:not([style*="artc"]) .entries li').length;
-  document.getElementById("stat-art").textContent = ORDER.length;
 
   // Number of the day. Exact values are SI defining constants (2019); G and alpha are CODATA 2022.
   var group = function (s) { return s.replace(/(\d{5})(?=\d)/g, "$1 "); };

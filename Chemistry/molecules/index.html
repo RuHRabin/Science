@@ -27,17 +27,17 @@
 <meta name="theme-color" content="#0b1018">
 <link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
 <style>
-  :root {
+  .stage {
     --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
     --rule: #2c3848; --accent: #6fd0bd;
   }
-  * { box-sizing: border-box; }
-  html { color-scheme: dark; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .stage { position: relative; height: 88svh; min-height: 480px; overflow: hidden; }
+  .stage { position: relative; height: 92svh; min-height: 480px; overflow: hidden; }
   .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
          background: linear-gradient(var(--bg), transparent); pointer-events: none; }
@@ -66,8 +66,6 @@
   .legend { display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin-top: .6rem; font-size: .8rem; color: var(--mute); }
   .legend span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; background: var(--c); }
   .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
-  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
   .article table { border-collapse: collapse; width: 100%; font-size: .9rem; }
   .article th, .article td { border-bottom: 1px solid var(--rule); padding: .35rem .5rem; text-align: left; }
   .scroll { overflow-x: auto; }
@@ -83,7 +81,7 @@
 <script src="../../assets/embed.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/molecules/#module","name":"Molecular Shapes in 3D: VSEPR Geometry Viewer","description":"Rotate eleven molecules in 3D, from water to benzene. See bond angles, lone pairs and polarity, and learn how VSEPR theory predicts each molecule's shape.","url":"https://ruhrbin.site/Science/Chemistry/molecules/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/molecules.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Molecular Shapes","item":"https://ruhrbin.site/Science/Chemistry/molecules/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
-<body>
+<body data-subject="chemistry">
 <section class="stage" id="stage" aria-label="3D model of the selected molecule">
   <header class="bar">
     <a href="../">&larr; Chemistry</a>
@@ -157,6 +155,25 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
 <script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+  // The guided story moves the controls of this page. See assets/learn.js.
+  Learn.story([
+    { title: "Pairs that push each other away", text: "Electrons sit in pairs around an atom, and the pairs keep as far apart as they can. That simple idea predicts the shape of most small molecules.", set: { mol: 3, lone: 1, angles: 1, labels: 1, spin: 1 } },
+    { title: "Four pairs, four corners", text: "Methane has four bonds. In a flat cross they would be 90 degrees apart. In three dimensions they manage 109.5: a tetrahedron.", set: { mol: 2 } },
+    { title: "The hidden pair", text: "Ammonia also has four pairs, but one of them forms no bond. This lone pair takes a little more room and pushes the three bonds together.", set: { mol: 1 } },
+    { title: "Why water is bent", text: "Water has two lone pairs. They squeeze its two bonds to 104.5 degrees. Because it is bent, one side is slightly negative, and that makes water sticky, wet and good at dissolving salt.", set: { mol: 0 } },
+    { title: "Five and six", text: "Larger atoms can hold more neighbours. Here five chlorine atoms surround phosphorus, three around the middle, and one above and one below.", set: { mol: 5 } },
+    { title: "A ring that shares", text: "In benzene, some electrons belong to no single bond. They are shared by the whole ring, so all six sides are exactly equal.", set: { mol: 10 } },
+    { title: "Your turn", text: "Choose a molecule and hide the lone pairs. Can you still explain its shape?", set: { mol: 0 } },
+  ]);
+  Learn.quiz([
+    { q: "Why is the angle in water smaller than in methane?", a: ["Oxygen is heavier than carbon", "Two lone pairs push the bonds together", "Hydrogen atoms attract each other"], right: 1, why: "Lone pairs take up more room than bonds, so the bonds are squeezed from 109.5° to 104.5°." },
+    { q: "Carbon dioxide has two polar bonds. Why is the molecule not polar?", a: ["It is straight, so the two pulls cancel", "Oxygen and carbon pull equally hard", "It is a gas"], right: 0, why: "The two bonds pull in exactly opposite directions." },
+    { q: "Which shape do four bonds and no lone pairs give?", a: ["A flat square", "A tetrahedron", "A straight line"], right: 1, why: "In a tetrahedron the four pairs are 109.5° apart, further than the 90° of a square." },
+  ]);
+</script>
 <script>
 (() => {
   "use strict";

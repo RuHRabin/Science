@@ -27,17 +27,17 @@
 <meta name="theme-color" content="#0b1018">
 <link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
 <style>
-  :root {
+  .stage {
     --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
     --rule: #2c3848; --accent: #8ba6ee;
   }
-  * { box-sizing: border-box; }
-  html { color-scheme: dark; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .stage { position: relative; height: 88svh; min-height: 460px; overflow: hidden; }
+  .stage { position: relative; height: 92svh; min-height: 460px; overflow: hidden; }
   .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
          background: linear-gradient(var(--bg), transparent); pointer-events: none; }
@@ -60,16 +60,13 @@
   .panel button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
   .readout { margin: .6rem 0 0; min-height: 4.3em; font-size: .85rem; line-height: 1.45; color: var(--mute); }
   .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
-  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
-  .formula { font-family: Georgia, serif; font-size: 1.1rem; text-align: center; margin: 1rem 0; }
   .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--mute); }
   @media (max-width: 640px) { .hint { display: none; } }
 </style>
 <script src="../../assets/embed.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/wave-interference/#module","name":"Wave Interference in 3D: Two-Source Ripple Tank","description":"An interactive 3D ripple tank: two sources make bright and dark fringes. Change wavelength, spacing and phase to see constructive and destructive interference.","url":"https://ruhrbin.site/Science/Physics/wave-interference/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/wave-interference.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Wave Interference","item":"https://ruhrbin.site/Science/Physics/wave-interference/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
-<body>
+<body data-subject="physics">
 <section class="stage" id="stage" aria-label="3D water-surface simulation of circular waves from two sources interfering">
   <header class="bar">
     <a href="../">&larr; Physics</a>
@@ -131,6 +128,24 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
 <script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+  // The guided story moves the controls of this page. See assets/learn.js.
+  Learn.story([
+    { title: "One source", text: "A single ball dips into the water and sends out rings. The distance from one crest to the next is the wavelength.", set: { second: 0, nodal: 0, lambda: 1.4, sep: 4, phase: 0 } },
+    { title: "Two sources", text: "Now two balls dip in step. Their waves pass straight through each other, and wherever they meet, their heights simply add up.", set: { second: 1 } },
+    { title: "Lines of calm", text: "Along the pink lines, a crest from one side always meets a trough from the other. They cancel, and the water hardly moves. These are the nodal lines.", set: { nodal: 1 } },
+    { title: "Shorter waves, more lines", text: "Make the waves shorter and more lines fit between the sources. Scientists use this backwards: from the pattern, they work out wavelengths far too small to see.", set: { lambda: 0.8 } },
+    { title: "Out of step", text: "Let one ball dip exactly when the other rises. The whole pattern shifts, and the middle, where the water moved most, is now still. Headphones that cancel noise use this trick.", set: { lambda: 1.4, phase: 180 } },
+    { title: "Your turn", text: "Bring the sources closer together, or pull them apart. How many calm lines can you make?", set: { phase: 0 } },
+  ]);
+  Learn.quiz([
+    { q: "At one point, a crest from one source always meets a trough from the other. What do you see?", a: ["Very high waves", "Almost still water", "Waves moving twice as fast"], right: 1, why: "The heights add up to nearly zero. This is destructive interference." },
+    { q: "Both sources move in step. The path difference at a point is exactly one wavelength. What happens there?", a: ["The waves add up", "The waves cancel"], right: 0, why: "Shifted by a whole wavelength, crests still meet crests, so the point is on a bright, antinodal line." },
+    { q: "How do you get more nodal lines?", a: ["Longer waves", "Sources closer together", "Shorter waves or sources further apart"], right: 2, why: "The number of lines depends on how many wavelengths fit into the distance between the sources." },
+  ]);
+</script>
 <script>
 (() => {
   "use strict";

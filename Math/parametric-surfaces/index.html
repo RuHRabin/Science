@@ -27,17 +27,17 @@
 <meta name="theme-color" content="#0b1018">
 <link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
 <style>
-  :root {
+  .stage {
     --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
     --rule: #2c3848; --accent: #d99acb;
   }
-  * { box-sizing: border-box; }
-  html { color-scheme: dark; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .stage { position: relative; height: 88svh; min-height: 480px; overflow: hidden; }
+  .stage { position: relative; height: 92svh; min-height: 480px; overflow: hidden; }
   .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   .bar { position: absolute; inset: 0 0 auto; display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
          background: linear-gradient(var(--bg), transparent); pointer-events: none; }
@@ -66,8 +66,6 @@
   .scale { height: .5rem; border-radius: 4px; margin-top: .6rem; background: linear-gradient(90deg, #3a6fd8, #e6ebf1, #e0604a); }
   .scale-l { display: flex; justify-content: space-between; font-size: .75rem; color: var(--mute); }
   .hint { position: absolute; right: 1rem; bottom: 1rem; font-size: .8rem; color: var(--mute); margin: 0; }
-  .article { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  .article h2 { font-size: 1.4rem; margin: 2rem 0 .5rem; }
   .article table { border-collapse: collapse; width: 100%; font-size: .9rem; }
   .article th, .article td { border-bottom: 1px solid var(--rule); padding: .35rem .5rem; text-align: left; }
   .scroll { overflow-x: auto; }
@@ -83,7 +81,7 @@
 <script src="../../assets/embed.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/parametric-surfaces/#module","name":"Möbius Strip, Klein Bottle & Torus in 3D","description":"Explore famous surfaces in 3D: torus, saddle, Möbius strip, Klein bottle and the helicoid–catenoid morph. Colour them by curvature and find one-sided ones.","url":"https://ruhrbin.site/Science/Math/parametric-surfaces/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/surfaces.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Parametric Surfaces","item":"https://ruhrbin.site/Science/Math/parametric-surfaces/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
-<body>
+<body data-subject="math">
 <section class="stage" id="stage" aria-label="3D model of the selected mathematical surface">
   <header class="bar">
     <a href="../">&larr; Math</a>
@@ -158,6 +156,25 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
 <script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+  // The guided story moves the controls of this page. See assets/learn.js.
+  Learn.story([
+    { title: "Two sides, two colours", text: "A torus has an outside, orange, and an inside, blue. An ant on the outside can never reach the inside without making a hole.", set: { surface: 1, colour: "sides", wire: 0, walk: 0 } },
+    { title: "One twist changes everything", text: "Join a strip of paper with a half twist and you get a Möbius strip. Follow the orange side round once, and you are on the blue side. It has only one side.", set: { surface: 3 } },
+    { title: "Follow the arrow", text: "This arrow always stands straight up from the surface. After one full lap it points the other way. A surface where that can happen is called non-orientable.", set: { walk: 1 } },
+    { title: "A bottle without an inside", text: "Close up the edge of a one-sided surface, and you get the Klein bottle. In three dimensions it has to pass through itself. In four, it would not.", set: { surface: 4, walk: 0 } },
+    { title: "Domes and saddles", text: "Now colour shows curvature. Where the surface bends like a dome it is red, and where it bends like a saddle it is blue. On a torus, the two balance exactly.", set: { surface: 1, colour: "curvature" } },
+    { title: "Bend without stretching", text: "A spiral staircase turns into an hourglass, and no part is stretched, not even a little. That is why the colours do not change along the way.", set: { surface: 5, animate: 1 } },
+    { title: "Your turn", text: "Give the Möbius strip two half twists. How many sides does it have now?", set: { animate: 0, surface: 3, colour: "sides" } },
+  ]);
+  Learn.quiz([
+    { q: "How many edges does a Möbius strip have?", a: ["One", "Two", "None"], right: 0, why: "Follow the edge with a finger. After two laps you have touched all of it and are back at the start." },
+    { q: "Where is the curvature of a torus negative?", a: ["On the outside", "Around the hole, on the inside", "Nowhere"], right: 1, why: "Around the hole it bends in opposite directions, like a saddle." },
+    { q: "Why can no flat map show the whole Earth without distortion?", a: ["Maps are too small", "A sphere is curved and a plane is not, and bending cannot change that", "Earth is not a perfect sphere"], right: 1, why: "This is Gauss's Theorema Egregium: curvature cannot be removed without stretching." },
+  ]);
+</script>
 <script>
 (() => {
   "use strict";

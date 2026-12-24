@@ -328,6 +328,92 @@
     }
   };
 
+  // Four circles that touch each other: Descartes' theorem links their curvatures (1 / radius), and swapping
+  // one circle for its mirror partner keeps every curvature a whole number.
+  PIECES.gasket = {
+    title: "Apollonian Gasket",
+    number: "(a + b + c + d)² = 2(a² + b² + c² + d²)",
+    defaults: { start: "-1,2,2,3" },
+    prepare: function (s) {
+      var k = s.start.split(",").map(Number), R = -1 / k[0], r = k.map(function (c) { return 1 / Math.abs(c); });
+      var spot = function (d0, x1, d1) { // the point at distance d0 from the centre and d1 from (x1, 0)
+        var x = (d0 * d0 - d1 * d1 + x1 * x1) / (2 * x1); return [x, Math.sqrt(Math.max(0, d0 * d0 - x * x))]; };
+      var p1 = [R - r[1], 0], p2 = spot(R - r[2], p1[0], r[1] + r[2]), p3 = spot(R - r[3], p1[0], r[1] + r[3]);
+      if (Math.abs(Math.hypot(p3[0] - p2[0], p3[1] - p2[1]) - r[2] - r[3]) > 1e-6) p3[1] = -p3[1];
+      var first = [[k[0], 0, 0], [k[1], p1[0], p1[1]], [k[2], p2[0], p2[1]], [k[3], p3[0], p3[1]]]; // curvature, centre
+      var most = 420 * Math.abs(k[0]), list = first.slice(), queue = [[first, -1]];
+      while (queue.length) {
+        var item = queue.pop(), q = item[0];
+        for (var i = 0; i < 4; i++) {
+          if (i === item[1]) continue; // that swap would only undo the last one
+          var c = 0, x = 0, y = 0;
+          for (var j = 0; j < 4; j++) if (j !== i) { c += 2 * q[j][0]; x += 2 * q[j][0] * q[j][1]; y += 2 * q[j][0] * q[j][2]; }
+          c -= q[i][0]; x -= q[i][0] * q[i][1]; y -= q[i][0] * q[i][2];
+          if (c > most || c <= 0) continue;
+          var next = q.slice(); next[i] = [c, x / c, y / c];
+          list.push(next[i]); queue.push([next, i]);
+        }
+      }
+      list.sort(function (a, b) { return a[0] - b[0]; });
+      return { list: list, R: R, low: Math.log(-k[0]), high: Math.log(most) };
+    },
+    frame: function (ctx, size, s, d, step, pal) {
+      var per = reduceMotion ? d.list.length : Math.ceil(4 + step * 1.2), from = d.at || 0, to = Math.min(d.list.length, from + per), S = size * 0.47 / d.R;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      for (var i = from; i < to; i++) {
+        var c = d.list[i], r = S / Math.abs(c[0]), x = size / 2 + c[1] * S, y = size / 2 - c[2] * S;
+        ctx.beginPath(); ctx.arc(x, y, Math.max(0.3, r - size / 1600), 0, TAU);
+        if (i === 0) { ctx.strokeStyle = pal.mute; ctx.lineWidth = Math.max(1, size / 500); ctx.stroke(); continue; }
+        var col = ramp(pal, (Math.log(c[0]) - d.low) / (d.high - d.low) * 1.15);
+        ctx.fillStyle = css(col, 0.92); ctx.fill();
+        if (r > size / 45) { ctx.fillStyle = pal.paper; ctx.font = "600 " + Math.round(r * (c[0] > 99 ? 0.6 : 0.75)) + "px Spectral, Georgia, serif"; ctx.fillText(Math.round(c[0]), x, y + r * 0.05); }
+      }
+      d.at = to;
+      return to >= d.list.length;
+    }
+  };
+
+  // Penrose's rhombs, made by cutting triangles again and again in the golden ratio.
+  PIECES.penrose = {
+    title: "Penrose Tiling",
+    number: "thick tiles : thin tiles → φ",
+    defaults: { cuts: 6 },
+    prepare: function (s) {
+      var phi = (1 + Math.sqrt(5)) / 2, tris = [], i, n;
+      for (i = 0; i < 10; i++) {
+        var a = (2 * i - 1) * Math.PI / 10, b = (2 * i + 1) * Math.PI / 10, B = [Math.cos(a), Math.sin(a)], C = [Math.cos(b), Math.sin(b)];
+        tris.push(i % 2 ? [0, [0, 0], B, C] : [0, [0, 0], C, B]);
+      }
+      var cut = function (p, q) { return [p[0] + (q[0] - p[0]) / phi, p[1] + (q[1] - p[1]) / phi]; };
+      for (n = 0; n < s.cuts; n++) {
+        var out = [];
+        tris.forEach(function (t) {
+          var A = t[1], B = t[2], C = t[3];
+          if (t[0] === 0) { var P = cut(A, B); out.push([0, C, P, B], [1, P, C, A]); }
+          else { var Q = cut(B, A), R = cut(B, C); out.push([1, R, C, A], [1, Q, R, B], [0, R, Q, A]); }
+        });
+        tris = out;
+      }
+      tris.forEach(function (t) { t.d = Math.hypot(t[2][0] + t[3][0], t[2][1] + t[3][1]) / 2; t.a = Math.atan2(t[2][1] + t[3][1] - 2 * t[1][1], t[2][0] + t[3][0] - 2 * t[1][0]); });
+      tris.sort(function (p, q) { return p.d - q.d; });
+      return { tris: tris };
+    },
+    frame: function (ctx, size, s, d, step, pal) {
+      var per = reduceMotion ? d.tris.length : Math.ceil(d.tris.length / 260), from = step * per, to = Math.min(d.tris.length, from + per), S = size * 0.49, P = function (p) { return [size / 2 + p[0] * S, size / 2 + p[1] * S]; };
+      ctx.lineJoin = "round";
+      for (var i = from; i < to; i++) {
+        var t = d.tris[i], a = P(t[1]), b = P(t[2]), c = P(t[3]);
+        // Two halves of one rhomb share the side b–c, so it is filled but not outlined. The colour depends on the direction of the tile.
+        var turn = Math.abs(Math.cos(t.a * 2.5)), col = css(ramp(pal, t[0] ? 0.45 + 0.5 * turn : 0.35 * turn), 0.95);
+        ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.closePath();
+        ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 0.8; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(a[0], a[1]); ctx.lineTo(c[0], c[1]);
+        ctx.strokeStyle = pal.paper; ctx.lineWidth = Math.max(1, size / 80 / Math.pow(1.35, s.cuts)); ctx.stroke();
+      }
+      return to >= d.tris.length;
+    }
+  };
+
   /* ---------- Mounting ---------- */
   function mount(canvas, id, opts) {
     var piece = PIECES[id];

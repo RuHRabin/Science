@@ -29,16 +29,18 @@
 <link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
 <script src="../../assets/theme.js"></script>
 <script src="../../assets/embed.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
 <style>@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
 <style>
-  /* Themes match the rest of the site: Auto follows the system, or Paper, Night, Blueprint, Chalkboard. */
-  :root,[data-theme="paper"]{color-scheme:light;--bg:#eceff3;--panel:#f6f8fa;--canvas:#ffffff;--ink:#16212f;--text:#2a3644;--mute:#586779;--line:#c3ccd6;--btn:#e4e9ef;--btn-line:#a9b4c0;--a:#b0532a;--on-a:#ffffff;--link:#1b7566;--c1:#2b4c9b;--c2:#1b7566;--c3:#7d3a70;--c4:#c0612b;--faint:22,33,47}
-  [data-theme="night"]{color-scheme:dark;--bg:#171b24;--panel:#1f2430;--canvas:#12151c;--ink:#e8eaf0;--text:#cfd4df;--mute:#9aa3b5;--line:#2d3342;--btn:#2a3040;--btn-line:#3a4154;--a:#f2b45c;--on-a:#171b24;--link:#6cc4c0;--c1:#f2b45c;--c2:#6cc4c0;--c3:#e48fb0;--c4:#7f9cf5;--faint:232,234,240}
-  [data-theme="blueprint"]{color-scheme:dark;--bg:#123a64;--panel:#164576;--canvas:#0f3157;--ink:#eef5ff;--text:#dbe8f7;--mute:#a9c3e2;--line:#4d7aab;--btn:#1b4f86;--btn-line:#4d7aab;--a:#ffe08a;--on-a:#123a64;--link:#9fd3ff;--c1:#ffffff;--c2:#9fd3ff;--c3:#ffe08a;--c4:#ffb3c7;--faint:238,245,255}
-  [data-theme="chalk"]{color-scheme:dark;--bg:#243328;--panel:#2b3d30;--canvas:#1f2c23;--ink:#f3f1e7;--text:#e4e2d6;--mute:#bac3b4;--line:#5f7262;--btn:#34493a;--btn-line:#5f7262;--a:#ffe08a;--on-a:#243328;--link:#cdf1a6;--c1:#f3f1e7;--c2:#ffe08a;--c3:#acd6ff;--c4:#ffc7df;--faint:243,241,231}
-  @media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#171b24;--panel:#1f2430;--canvas:#12151c;--ink:#e8eaf0;--text:#cfd4df;--mute:#9aa3b5;--line:#2d3342;--btn:#2a3040;--btn-line:#3a4154;--a:#f2b45c;--on-a:#171b24;--link:#6cc4c0;--c1:#f2b45c;--c2:#6cc4c0;--c3:#e48fb0;--c4:#7f9cf5;--faint:232,234,240}}
+  /* This page uses the shared theme colours from assets/ui.css under its own names. */
+  :root{--bg:var(--paper);--panel:var(--card);--canvas:var(--card);--text:var(--ink);--line:var(--rule);--btn:var(--card);--btn-line:var(--rule);--a:var(--artc);--on-a:var(--paper);--link:var(--chemistry);--c1:var(--art-1);--c2:var(--art-2);--c3:var(--art-3);--c4:var(--art-4);--faint:22,33,47}
+  [data-theme="night"],[data-theme="blueprint"],[data-theme="chalk"],[data-theme="aurora"],[data-theme="ember"],[data-theme="contrast"]{--faint:236,240,246}
+  @media (prefers-color-scheme:dark){:root:not([data-theme]){--faint:236,240,246}}
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
+  html,body{margin:0;color:var(--ink);font-family:Spectral,Georgia,"Iowan Old Style",serif}
   main{max-width:860px;margin:0 auto;padding:48px 20px 80px}
   .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--mute)}
   h1{font-size:clamp(34px,6vw,54px);font-weight:400;margin:.2em 0 .3em;line-height:1.05}
@@ -60,15 +62,11 @@
   a{color:var(--link)}
   footer{margin-top:48px;font-family:system-ui,sans-serif;font-size:13px;color:var(--mute)}
   .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-  .theme-picker{display:flex;align-items:center;gap:.4rem;font-family:system-ui,sans-serif;font-size:13px;color:var(--mute)}
-  .theme-picker .label{margin-right:.2rem}
-  .theme-picker button{width:1.5rem;height:1.5rem;border-radius:50%;padding:0;border:2px solid var(--line);background:var(--swatch)}
-  .theme-picker button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
   .embed-btn{color:var(--ink)!important;border-color:var(--btn-line)!important;background:var(--btn)!important;opacity:1!important;padding:7px 14px!important;font-size:14px!important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/fourier-series/#module","name":"Fourier Series: Draw Anything with Circles","description":"Draw any shape and watch spinning circles redraw it. Build a square wave from sine waves, see the Gibbs overshoot and hear the harmonics.","url":"https://ruhrbin.site/Science/Math/fourier-series/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/fourier-series.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Fourier Series","item":"https://ruhrbin.site/Science/Math/fourier-series/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
-<body>
+<body data-subject="math">
 <main>
   <div class="top">
     <div class="kicker"><a href="../" style="color:inherit;text-decoration:none">&larr; Math</a> · Fourier series</div>
@@ -128,6 +126,15 @@
 
   <footer><a href="../">&larr; Back to Math</a> · <a href="../../">All of Science</a> · MIT license</footer>
 </main>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+  Learn.quiz([
+    { q: "What does each spinning circle stand for?", a: ["One sine wave with its own size and speed", "One point of the drawing", "One second of time"], right: 0, why: "The height of a point on a steadily turning circle rises and falls as a sine wave." },
+    { q: "You use fewer circles for your drawing. What is lost first?", a: ["The overall shape", "Sharp corners and fine detail", "The colours"], right: 1, why: "Fast, small circles make the fine detail. The few slow, large ones give the overall shape." },
+    { q: "You add more and more terms to the square wave. What happens to the overshoot at the jump?", a: ["It disappears", "It gets thinner, but keeps about the same height", "It grows without limit"], right: 1, why: "This is the Gibbs phenomenon: about 9% of the jump remains, however many terms you add." },
+  ]);
+</script>
 
 <script>
 (() => {

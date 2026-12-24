@@ -1,6 +1,6 @@
 # Science
 
-> Science is a free, open-source collection of interactive 3D simulations for physics, chemistry and mathematics that runs in a web browser. Each module is a single web page with a 3D scene the reader can rotate and control, followed by a short article that explains the science, lists its sources and states its simplifications. Built with three.js (WebGL). No installation or account needed. MIT License. Created by Rakib Ul Hasan Rabin; content verified by Arbin.
+> Science is a free, open-source collection of interactive 3D simulations for physics, chemistry and mathematics that runs in a web browser. Each module is a single web page with a 3D scene the reader can rotate and control, usually with a guided story and a short quiz, followed by a short article that explains the science, lists its sources and states its simplifications. Built with three.js (WebGL). No installation or account needed. MIT License. Created by Rakib Ul Hasan Rabin; content verified by Arbin.
 
 Live site: https://ruhrbin.site/Science/
 Source code: https://github.com/RuHRabin/Science
@@ -8,25 +8,33 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 
 ## Physics
 
+- [Black Hole](https://ruhrbin.site/Science/Physics/black-hole/): A ray-traced black hole. Every pixel follows a light path through curved spacetime: shadow, photon ring, lensed disk, Doppler beaming and the real night sky behind.
+- [Aurora](https://ruhrbin.site/Science/Physics/aurora/): A proton in Earth's dipole field, solved with the relativistic Lorentz force: gyration, mirror points, drift and the loss cone. Raise the Kp index to move the auroral oval.
+- [Double Pendulum](https://ruhrbin.site/Science/Physics/double-pendulum/): 41 nearly identical double pendulums drift apart. Live graph of the gap, an estimate of the Lyapunov exponent and an energy check.
 - [Solar System: Kepler orbits in 3D](https://ruhrbin.site/Science/Physics/solar-system/): The eight planets on their real elliptical orbits, positioned by solving Kepler's equation from NASA JPL J2000 orbital elements. Time controls, date jump (1800 to 2200), true or compressed distance scale, and per-planet distance, orbital speed, period and eccentricity.
 - [Wave Interference: a 3D ripple tank](https://ruhrbin.site/Science/Physics/wave-interference/): Two point sources produce circular waves that superpose into an interference pattern. Controls for wavelength, source separation and phase difference, with nodal lines highlighted and counted. Explains path difference and d sin θ = mλ.
 - [The Scale of the Universe: 62 powers of ten](https://ruhrbin.site/Science/Physics/scale-of-universe/): A 3D logarithmic zoom from the Planck length (1.616255 × 10⁻³⁵ m, CODATA 2022) to the observable universe (about 8.8 × 10²⁶ m, comoving). Objects: proton (1.68 fm, twice the CODATA 2022 charge radius), gold-197 nucleus (10.9 fm), hydrogen atom (twice the Bohr radius), water molecule (about 0.28 nm), DNA (2 nm), SARS-CoV-2 (60–140 nm), E. coli (about 2 µm), red blood cell (7–8 µm), human hair (about 70 µm), ant, human, blue whale (about 25 m), Mount Everest (8848.86 m), the Moon (3 475 km), Earth, Sun, 1 AU (149 597 870 700 m), Neptune's orbit (30.07 AU), light-year, Proxima Centauri (4.2465 light-years, Gaia DR3), Omega Centauri (about 150 light-years), Milky Way (about 100 000 light-years), Local Group (about 10 million light-years), Laniakea (about 160 Mpc). States that nothing below about 10⁻¹⁸ m has been probed and that the Planck length is not a pixel of space.
 
 ## Chemistry
 
+- [Atomic Orbitals](https://ruhrbin.site/Science/Chemistry/atomic-orbitals/): The exact orbitals of hydrogen for n = 1 to 5 as a cloud, as the 90% surface or as single measurements, with nodes, energies and the radial distribution.
+- [DNA](https://ruhrbin.site/Science/Chemistry/dna/): A B-DNA double helix. Type a sequence, unzip it and read it codon by codon. Includes the start of the human insulin and beta-haemoglobin genes and the sickle-cell change.
+- [States of Matter](https://ruhrbin.site/Science/Chemistry/states-of-matter/): Molecular dynamics of 343 argon atoms: melting, evaporation and condensation, with live speeds against the Maxwell–Boltzmann curve.
 - [Elementum 3D: interactive 3D periodic table](https://ruhrbin.site/Science/Chemistry/periodic-table/): All 118 elements with atomic number, symbol, standard atomic mass (IUPAC), group, period, block, electron shells and a Bohr model. Table, sphere, helix and rings layouts; colour by category, block or stability; search; a quiz mode; deep links such as #Fe.
 - [Molecular Shapes: 3D VSEPR viewer](https://ruhrbin.site/Science/Chemistry/molecules/): Eleven molecules (H2O, NH3, CH4, CO2, BF3, PCl5, SF6, XeF4, C2H4, C2H2, C6H6) built from measured bond lengths and angles (NIST CCCBDB). Ball-and-stick or space-filling, lone pairs, molecular shape, bond angle and dipole moment.
 - [Crystal Lattices: unit cells in 3D](https://ruhrbin.site/Science/Chemistry/crystal-lattices/): Simple cubic, BCC, FCC, HCP, rock salt (NaCl), caesium chloride and diamond. Coordination number, atoms per unit cell, packing efficiency (34% to 74%) and lattice constants.
 
 ## Mathematics
 
+- [Fractals](https://ruhrbin.site/Science/Math/fractals/): The Mandelbrot set down to a zoom of 10¹⁵, the path of any point, Julia sets and the 3D Mandelbulb.
+- [The Fourth Dimension](https://ruhrbin.site/Science/Math/fourth-dimension/): The six regular convex 4D polytopes as rotating shadows (perspective or curved) and as slices, with counts checked by Euler's formula in 4D.
 - [The Five Platonic Solids](https://ruhrbin.site/Science/Math/platonic-solids/): Tetrahedron, cube, octahedron, dodecahedron and icosahedron, with vertex, edge and face counts computed from the model to verify Euler's formula V − E + F = 2, exploded faces, dual solids and the proof that there are exactly five.
 - [Surfaces: from the torus to the Klein bottle](https://ruhrbin.site/Science/Math/parametric-surfaces/): Sphere, torus, saddle, Möbius strip, Klein bottle and the helicoid–catenoid morph, coloured by Gaussian curvature or by side, with a normal vector walked around to show orientability.
 - [Fourier Series: draw anything with circles](https://ruhrbin.site/Science/Math/fourier-series/): Draw any shape and watch a chain of spinning circles (a discrete Fourier transform) redraw it, build a square wave from odd harmonics, see the Gibbs overshoot settle near 9%, and hear the harmonics as tones.
 
 ## Number Art
 
-- [Number Art gallery](https://ruhrbin.site/Science/Art/): Seven generative artworks drawn by mathematics: a golden-angle sunflower (137.508° = 360°/φ²), threads joining the digits of π, e, φ or √2, the Lorenz attractor (σ = 10, ρ = 28, β = 8/3), a walk through the digits of π, Collatz coral, a harmonograph and Ulam's prime spiral. Digits are computed exactly in the browser with BigInt arithmetic.
+- [Number Art gallery](https://ruhrbin.site/Science/Art/): Nine generative artworks drawn by mathematics: a golden-angle sunflower (137.508° = 360°/φ²), threads joining the digits of π, e, φ or √2, the Lorenz attractor (σ = 10, ρ = 28, β = 8/3), a walk through the digits of π, Collatz coral, a harmonograph, Ulam's prime spiral, an Apollonian gasket and a Penrose tiling. Digits are computed exactly in the browser with BigInt arithmetic.
 
 ## Optional
 

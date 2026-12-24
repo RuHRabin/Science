@@ -42,7 +42,7 @@
         if (sum > 1500 && n > 3) {
           if (sum / n > 40 && window.SceneKit.adaptive) {
             if (r.shaded && !r.simple) r.simple = true;
-            else if (r.getPixelRatio() > 0.75) r.setPixelRatio(Math.max(0.75, r.getPixelRatio() * 0.75));
+            else if (r.getPixelRatio() > (r.floor || 0.75)) r.setPixelRatio(Math.max(r.floor || 0.75, r.getPixelRatio() * 0.75));
             settling = 300;
           }
           n = sum = 0;
@@ -274,6 +274,79 @@
     return out;
   }
 
+  // Everything a module needs before its own objects: renderer, scene, camera, controls, lights and loop.
+  // opts: camera [x, y, z], target, fov, tall (fov on portrait screens), near, far, inner / outer (backdrop colours,
+  // leave out for a black sky), radius (size of the model), shadows, contact (radius of contact shading), drift (slow orbit, rad/s).
+  // Returns { renderer, scene, camera, controls, lights, calm, fly(position, target, seconds), run(step), drift }.
+  function view(stage, opts) {
+    var renderer = createRenderer(stage, opts), scene = new THREE.Scene();
+    if (opts.inner !== undefined) backdrop(scene, opts.inner, opts.outer);
+    var camera = new THREE.PerspectiveCamera(opts.fov || 45, 1, opts.near || 0.1, opts.far || 1000);
+    camera.position.fromArray(opts.camera || [0, 2, 6]);
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.enablePan = false;
+    if (opts.min) controls.minDistance = opts.min;
+    if (opts.max) controls.maxDistance = opts.max;
+    if (opts.target) controls.target.fromArray(opts.target);
+    var rig = opts.lights === false ? null : lights(scene, camera, controls.target, opts);
+    if (rig) { rig.setRadius(opts.radius || 2); studio(renderer, scene, opts); }
+    var shade = opts.contact ? contact(renderer, scene, camera, { radius: opts.contact }) : null;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var out = { renderer: renderer, scene: scene, camera: camera, controls: controls, lights: rig, shade: shade, calm: calm, drift: calm ? 0 : opts.drift || 0 };
+
+    var flight = null, idle = 0, offset = new THREE.Vector3(), ball = new THREE.Spherical();
+    controls.addEventListener("start", function () { flight = null; idle = 1e9; });
+    controls.addEventListener("end", function () { idle = 4; });
+    renderer.domElement.addEventListener("wheel", function () { flight = null; }, { passive: true });
+    // Glide along an arc: distance, height angle and heading each ease from their old value to the new one.
+    out.fly = function (position, target, seconds) {
+      var to = new THREE.Vector3().fromArray(target || controls.target.toArray()), a = new THREE.Spherical().setFromVector3(offset.copy(camera.position).sub(controls.target));
+      var b = new THREE.Spherical().setFromVector3(offset.fromArray(position).sub(to)), turn = b.theta - a.theta;
+      b.theta = a.theta + Math.atan2(Math.sin(turn), Math.cos(turn));
+      flight = { a: a, b: b, from: controls.target.clone(), to: to, t: 0, T: calm ? 0.001 : seconds || 3 };
+      idle = 0;
+    };
+    function resize() {
+      var w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.fov = w < h ? opts.tall || 60 : opts.fov || 45;
+      camera.updateProjectionMatrix();
+      if (out.onresize) out.onresize(w, h);
+    }
+    out.run = function (step, draw) {
+      new ResizeObserver(resize).observe(stage);
+      resize();
+      var clock = new THREE.Clock(), time = 0;
+      renderer.setAnimationLoop(function () {
+        var dt = Math.min(clock.getDelta(), 0.05);
+        time += dt;
+        if (flight) {
+          flight.t = Math.min(1, flight.t + dt / flight.T);
+          var s = flight.t * flight.t * flight.t * (flight.t * (flight.t * 6 - 15) + 10);
+          ball.radius = flight.a.radius * Math.pow(flight.b.radius / flight.a.radius, s);
+          ball.phi = flight.a.phi + (flight.b.phi - flight.a.phi) * s;
+          ball.theta = flight.a.theta + (flight.b.theta - flight.a.theta) * s;
+          controls.target.lerpVectors(flight.from, flight.to, s);
+          camera.position.setFromSpherical(ball).add(controls.target);
+          if (flight.t >= 1) flight = null;
+        } else if ((idle -= dt) <= 0 && out.drift) {
+          ball.setFromVector3(offset.copy(camera.position).sub(controls.target));
+          ball.theta += out.drift * dt;
+          camera.position.setFromSpherical(ball).add(controls.target);
+        }
+        controls.update();
+        camera.updateMatrixWorld();
+        if (rig) rig.update();
+        step(dt, time);
+        if (draw) draw(); else if (shade) shade.render(); else renderer.render(scene, camera);
+      });
+    };
+    return out;
+  }
+
   // A cylinder between two points (THREE.Vector3). The geometry is shared: do not dispose it.
   function rod(a, b, radius, material) {
     var m = new THREE.Mesh(rodGeo, material), d = b.clone().sub(a), len = d.length();
@@ -281,6 +354,101 @@
     m.scale.set(radius, len, radius);
     if (len > 0) m.quaternion.setFromUnitVectors(UP, d.divideScalar(len));
     return m;
+  }
+
+  // A glowing ribbon through a moving list of points, always facing the viewer.
+  // opts: points (how many are remembered), width (scene units), min (thinnest, in pixels), from / to (colours along the fourth
+  // coordinate, 0 to 1), step (points closer than this are merged), opacity, fade (true: older points are fainter). push(x, y, z, k) adds a point; call commit() once per frame.
+  function trail(opts) {
+    var N = opts.points, data = new Float32Array(N * 4), count = 0;
+    var buf = new THREE.InstancedInterleavedBuffer(data, 4, 1);
+    buf.setUsage(THREE.DynamicDrawUsage);
+    var g = new THREE.InstancedBufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0], 3));
+    g.setIndex([0, 1, 2, 0, 2, 3]);
+    g.setAttribute("a", new THREE.InterleavedBufferAttribute(buf, 4, 0));
+    g.setAttribute("b", new THREE.InterleavedBufferAttribute(buf, 4, 4));
+    var order = new Float32Array(N);
+    for (var i = 0; i < N; i++) order[i] = i;
+    g.setAttribute("order", new THREE.InstancedBufferAttribute(order, 1));
+    g.instanceCount = 0;
+    var m = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
+      blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, // the brighter one wins, so overlaps do not form beads
+      uniforms: {
+        view: { value: new THREE.Vector2(1, 1) }, width: { value: opts.width || 0.02 }, thin: { value: opts.min || 1.2 }, total: { value: 1 },
+        from: { value: new THREE.Color(opts.from) }, to: { value: new THREE.Color(opts.to === undefined ? opts.from : opts.to) }, opacity: { value: opts.opacity || 1 }, fade: { value: opts.fade === false ? 0 : 1 }
+      },
+      vertexShader: "attribute vec4 a, b; attribute float order; uniform vec2 view; uniform float width, thin, total; varying float k, age, across;" +
+        "void main() { vec4 A = projectionMatrix * modelViewMatrix * vec4(a.xyz, 1.0), B = projectionMatrix * modelViewMatrix * vec4(b.xyz, 1.0);" +
+        "k = mix(a.w, b.w, position.x); age = (order + position.x) / total; across = position.y;" +
+        "vec4 P = mix(A, B, position.x); if (A.w < 0.01 || B.w < 0.01) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }" +
+        "vec2 d = (B.xy / B.w - A.xy / A.w) * view; float l = length(d); d = l > 1e-4 ? d / l : vec2(1.0, 0.0);" +
+        "float px = max(width * projectionMatrix[1][1] * view.y * 0.5 / P.w, thin);" +
+        "P.xy += (vec2(-d.y, d.x) * position.y + d * (position.x * 2.0 - 1.0) * 0.3) * px / view * P.w * 2.0 * 0.5; gl_Position = P; }",
+      fragmentShader: "uniform vec3 from, to; uniform float opacity, fade; varying float k, age, across;" +
+        "void main() { float e = 1.0 - across * across; gl_FragColor = vec4(mix(from, to, clamp(k, 0.0, 1.0)) * opacity * e * mix(1.0, age * age, fade), 1.0); }"
+    });
+    var mesh = new THREE.Mesh(g, m), size = new THREE.Vector2();
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 5;
+    mesh.onBeforeRender = function (r) { r.getDrawingBufferSize(size); m.uniforms.view.value.copy(size); };
+    return {
+      mesh: mesh, material: m, data: data,
+      push: function (x, y, z, k) {
+        var i = 4 * (count - 2), s = opts.step || 0;
+        if (s && count > 1 && (x - data[i]) * (x - data[i]) + (y - data[i + 1]) * (y - data[i + 1]) + (z - data[i + 2]) * (z - data[i + 2]) < s * s) count--;
+        if (count === N) { data.copyWithin(0, 4); count--; }
+        i = 4 * count++;
+        data[i] = x; data[i + 1] = y; data[i + 2] = z; data[i + 3] = k || 0;
+      },
+      clear: function () { count = 0; g.instanceCount = 0; },
+      size: function () { return count; },
+      commit: function () { g.instanceCount = Math.max(0, count - 1); m.uniforms.total.value = Math.max(1, count); buf.needsUpdate = true; }
+    };
+  }
+
+  // The real night sky: 5,044 stars from a catalogue and the Milky Way (assets/solar), in ecliptic coordinates with north up.
+  function sky(scene, opts) {
+    opts = opts || {};
+    var group = new THREE.Group(), R = opts.radius || 400, bright = opts.bright === undefined ? 1 : opts.bright;
+    scene.add(group);
+    fetch(here + "solar/stars.bin").then(function (r) { return r.arrayBuffer(); }).then(function (raw) {
+      var d = new DataView(raw), n = raw.byteLength >> 3, pos = new Float32Array(n * 3), col = new Float32Array(n * 4), rad = Math.PI / 180, e = 23.4393 * rad;
+      for (var i = 0; i < n; i++) {
+        var ra = d.getInt16(i * 8, true) / 90 * rad, dec = d.getInt16(i * 8 + 2, true) / 180 * rad, mag = d.getInt16(i * 8 + 4, true) / 100, bv = d.getInt16(i * 8 + 6, true) / 1000;
+        var x = Math.cos(dec) * Math.cos(ra), y = Math.cos(dec) * Math.sin(ra), z = Math.sin(dec);
+        pos.set([x * R, (-y * Math.sin(e) + z * Math.cos(e)) * R, -(y * Math.cos(e) + z * Math.sin(e)) * R], i * 3);
+        var T = 4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62)), warm = Math.max(0, Math.min(1, (T - 3500) / 7500));
+        col.set([1 - 0.35 * warm, 0.72 + 0.1 * warm, 0.5 + 0.5 * warm, Math.pow(10, -0.13 * mag)], i * 4);
+      }
+      var g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      g.setAttribute("tint", new THREE.BufferAttribute(col, 4));
+      var stars = new THREE.Points(g, new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, uniforms: { high: { value: 800 }, bright: { value: bright } },
+        vertexShader: "attribute vec4 tint; varying vec4 c; uniform float high; void main() { c = tint; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = (1.3 + 3.4 * tint.w) * high / 900.0 + 0.6; }",
+        fragmentShader: "varying vec4 c; uniform float bright; void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(c.rgb, min(1.0, 0.25 + 1.1 * c.w) * smoothstep(1.0, 0.1, r) * bright); }"
+      }));
+      stars.frustumCulled = false;
+      stars.renderOrder = -10;
+      var size = new THREE.Vector2();
+      stars.onBeforeRender = function (r) { stars.material.uniforms.high.value = r.getDrawingBufferSize(size).y; };
+      group.add(stars);
+    }).catch(function () {});
+    new THREE.TextureLoader().load(here + "solar/milky-way.webp", function (map) {
+      map.wrapS = THREE.RepeatWrapping;
+      var glow = new THREE.Mesh(new THREE.SphereGeometry(R * 1.02, 48, 32), new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false, toneMapped: false, uniforms: { map: { value: map }, bright: { value: bright } },
+        vertexShader: "varying vec3 d; void main() { d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+        fragmentShader: "varying vec3 d; uniform sampler2D map; uniform float bright; void main() { vec3 n = normalize(d); float g = texture2D(map, vec2(0.5 + atan(n.z, n.x) / 6.2831853, 0.5 + asin(n.y) / 3.14159265)).r;" +
+          "float k = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5; gl_FragColor = vec4(vec3(0.011, 0.014, 0.022) + vec3(0.17, 0.185, 0.23) * g * bright + k / 255.0, 1.0); }"
+      }));
+      glow.renderOrder = -20;
+      glow.frustumCulled = false;
+      group.add(glow);
+    });
+    return group;
   }
 
   // Text on a transparent sprite. `height` is in scene units (or a screen fraction with fixed: true).
@@ -309,8 +477,8 @@
   }
 
   window.SceneKit = {
-    adaptive: true,
+    adaptive: true, root: here,
     color: color, createRenderer: createRenderer, studio: studio, backdrop: backdrop,
-    lights: lights, contact: contact, photo: photo, PHOTO: PHOTO, rod: rod, rodGeo: rodGeo, label: label
+    view: view, lights: lights, contact: contact, photo: photo, PHOTO: PHOTO, rod: rod, rodGeo: rodGeo, label: label, trail: trail, sky: sky
   };
 })();

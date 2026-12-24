@@ -25,6 +25,7 @@
 <script src="../assets/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../assets/ui.css">
 <link rel="stylesheet" href="../style.css"><title>Number Art: Generative Art from π, φ and Primes | Science</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ruhrbin.site/Science/Art/#page","name":"Number Art: Generative Art from π, φ and Primes","description":"Generative art drawn by mathematics: a golden-angle sunflower, the digits of π as threads, Ulam's prime spiral, Collatz coral and the Lorenz butterfly.","url":"https://ruhrbin.site/Science/Art/","inLanguage":"en","author":{"@id":"https://ruhrbin.site/#person"},"isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"image":"https://ruhrbin.site/Science/assets/og/number-art.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Art","item":"https://ruhrbin.site/Science/Art/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
 <body style="--c:var(--artc)">
@@ -130,6 +131,30 @@
 </div>
 </figure>
 
+<figure class="art-card" id="gasket">
+<canvas data-piece="gasket" role="img" aria-label="Circles of every size packed inside a large circle, each touching its neighbours, with whole numbers written inside"></canvas>
+<h3>Apollonian Gasket</h3>
+<p class="num">(a + b + c + d)² = 2(a² + b² + c² + d²)</p>
+<p>Take three circles that touch, and fit a fourth into the gap between them. Then fill every new gap, forever. Now give each circle a number: one divided by its radius. You would expect a mess of fractions. Instead, every single circle in this endless picture carries a whole number. Nobody told them to.</p>
+<p class="maths">The formula is Descartes' theorem (1643) for four circles that all touch each other, with <em>a</em> to <em>d</em> their curvatures. The outer circle counts as negative, because the others touch it from inside.</p>
+<div class="controls">
+<label>Start <select data-key="start"><option value="-1,2,2,3">−1, 2, 2, 3</option><option value="-2,3,6,7">−2, 3, 6, 7</option><option value="-3,5,8,8">−3, 5, 8, 8</option><option value="-6,11,14,15">−6, 11, 14, 15</option></select></label>
+<button class="btn" type="button" data-action="save">Save</button>
+</div>
+</figure>
+
+<figure class="art-card" id="penrose">
+<canvas data-piece="penrose" role="img" aria-label="A star-like pattern of thick and thin diamond tiles with five-fold symmetry that never repeats"></canvas>
+<h3>Penrose Tiling</h3>
+<p class="num">thick tiles : thin tiles → φ = 1.618…</p>
+<p>Two diamonds, one thick and one thin. They cover the plane without a gap, and yet the pattern never repeats itself, however far you walk. Count the tiles and the golden ratio appears again. For years this was a beautiful game. Then in 1982 Dan Shechtman saw the same forbidden symmetry in a piece of metal, and later won a Nobel Prize for it.</p>
+<p class="maths">Roger Penrose found these tiles in the 1970s. The picture starts from ten triangles, and every step cuts each one in the golden ratio.</p>
+<div class="controls">
+<label>Cuts <input type="range" data-key="cuts" min="2" max="8" step="1" value="6"> <output></output></label>
+<button class="btn" type="button" data-action="save">Save</button>
+</div>
+</figure>
+
 </section>
 
 <section class="sources">
@@ -141,6 +166,9 @@
 <li>J. C. Lagarias, <em>The Ultimate Challenge: The 3x + 1 Problem</em>, American Mathematical Society (2010).</li>
 <li>D. H. Bailey, J. M. Borwein and others on the normality of π: &ldquo;The Quest for Pi&rdquo;, <em>Mathematical Intelligencer</em> 19 (1997).</li>
 <li>The digits of π, e, φ and √2 are computed on this page with exact integer arithmetic (Machin's formula for π, the factorial series for e, Newton's method for square roots).</li>
+<li>R. L. Graham, J. C. Lagarias, C. L. Mallows, A. R. Wilks and C. H. Yan, &ldquo;Apollonian circle packings: number theory&rdquo;, <em>Journal of Number Theory</em> 100 (2003).</li>
+<li>R. Penrose, &ldquo;The role of aesthetics in pure and applied mathematical research&rdquo;, <em>Bulletin of the Institute of Mathematics and its Applications</em> 10 (1974).</li>
+<li>D. Shechtman, I. Blech, D. Gratias and J. W. Cahn, &ldquo;Metallic Phase with Long-Range Orientational Order and No Translational Symmetry&rdquo;, <em>Physical Review Letters</em> 53 (1984).</li>
 </ul>
 </section>
 

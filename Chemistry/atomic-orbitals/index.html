@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atomic Orbitals in 3D: s, p, d and f Shapes of the Hydrogen Atom | Science</title>
+<meta name="description" content="See the exact quantum orbitals of hydrogen as glowing clouds, solid shapes or dots of measured electrons. Explore n, l and m, nodes and energy levels.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/atomic-orbitals/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Atomic Orbitals in 3D: s, p, d and f Shapes of the Hydrogen Atom | Science">
+<meta property="og:description" content="See the exact quantum orbitals of hydrogen as glowing clouds, solid shapes or dots of measured electrons. Explore n, l and m, nodes and energy levels.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/atomic-orbitals/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/atomic-orbitals.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing 3dz² orbital: two orange lobes above and below a blue ring.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Atomic Orbitals in 3D: s, p, d and f Shapes of the Hydrogen Atom | Science">
+<meta name="twitter:description" content="See the exact quantum orbitals of hydrogen as glowing clouds, solid shapes or dots of measured electrons. Explore n, l and m, nodes and energy levels.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/atomic-orbitals.jpg">
+<meta name="twitter:image:alt" content="A glowing 3dz² orbital: two orange lobes above and below a blue ring.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/atomic-orbitals/#module","name":"Atomic Orbitals in 3D: s, p, d and f Shapes of the Hydrogen Atom","description":"See the exact quantum orbitals of hydrogen as glowing clouds, solid shapes or dots of measured electrons. Explore n, l and m, nodes and energy levels.","url":"https://ruhrbin.site/Science/Chemistry/atomic-orbitals/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/atomic-orbitals.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Atomic Orbitals","item":"https://ruhrbin.site/Science/Chemistry/atomic-orbitals/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of the electron cloud of a hydrogen atom">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Atomic Orbitals</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Way of drawing" id="style">
+      <button type="button" aria-pressed="true">Cloud</button><button type="button" aria-pressed="false">Surface</button><button type="button" aria-pressed="false">Dots</button>
+    </div>
+    <label for="n">Shell <em>n</em></label>
+    <select id="n"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+    <label for="l">Shape <em>l</em></label>
+    <select id="l"></select>
+    <label for="m">Direction</label>
+    <select id="m"></select>
+    <label class="check"><input type="checkbox" id="cut"> Cut away a quarter</label>
+    <label class="check"><input type="checkbox" id="phase" checked> Colour by sign of the wave</label>
+    <label class="check"><input type="checkbox" id="same"> Same scale for all orbitals</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-name" aria-live="polite"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="plot" height="120" role="img" aria-label="Graph of the chance of finding the electron at each distance from the nucleus"></canvas>
+    <p class="cap" id="c-plot"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>The little planets circling a nucleus in so many drawings do not exist. An electron in an atom has no path. What quantum mechanics gives us instead is a <strong>wave</strong>, and the square of that wave tells us how likely we are to find the electron at each point. A wave with one definite energy and shape is called an <strong>orbital</strong>. This page draws the orbitals of the hydrogen atom, the one atom whose equation can be solved exactly.</p>
+  <div class="takeaway"><h2>Three ways to see the same thing</h2><ul>
+    <li><strong>Cloud:</strong> brighter where the electron is more likely to be.</li>
+    <li><strong>Surface:</strong> the shape in most textbooks. It encloses the densest region that holds the electron 90% of the time.</li>
+    <li><strong>Dots:</strong> each dot is one imagined measurement of where the electron is. One tells you nothing. Thousands draw the orbital.</li>
+  </ul></div>
+
+  <h2>Three numbers name an orbital</h2>
+  <ul>
+    <li><strong><em>n</em>, the shell</strong> (1, 2, 3 and so on) sets the energy and, roughly, the size.</li>
+    <li><strong><em>l</em>, the shape</strong> (0 up to <em>n</em> &minus; 1) has letters from old spectroscopy: 0 is <strong>s</strong>, 1 is <strong>p</strong>, 2 is <strong>d</strong>, 3 is <strong>f</strong>.</li>
+    <li><strong><em>m</em>, the direction</strong> has 2<em>l</em> + 1 values. So there is one s orbital in a shell, three p, five d and seven f.</li>
+  </ul>
+  <p>Each orbital can hold two electrons. That gives 2, 6, 10 and 14 places, which are exactly the widths of the s, p, d and f blocks of the <a href="../periodic-table/">periodic table</a>. The table has its shape because orbitals have theirs.</p>
+
+  <h2>Nodes: where the electron is never found</h2>
+  <p>Like a guitar string, the electron's wave has places that stay still, called <strong>nodes</strong>. The wave changes sign there, shown as a change from orange to blue. An orbital has <em>n</em> &minus; 1 of them: <em>l</em> are flat planes or cones through the nucleus, and the other <em>n</em> &minus; <em>l</em> &minus; 1 are spheres. Choose 3s and tick <em>Cut away a quarter</em> to see its two hidden spheres.</p>
+  <p>The sign has nothing to do with electric charge. It matters when atoms meet: where two waves have the same sign they add up and form a <strong>bond</strong>, just as in <a href="../../Physics/wave-interference/">wave interference</a>.</p>
+
+  <h2>Energy</h2>
+  <p>The energy of the electron in hydrogen depends only on the shell:</p>
+  <p class="formula"><em>E</em> = &minus;13.6 eV / <em>n</em>&sup2;</p>
+  <p>It is negative because the electron is bound: you would have to add that much energy to pull it away. When the electron drops from a higher shell to a lower one, the difference leaves as light. A drop from shell 3 to shell 2 gives the red glow of hydrogen at 656 nanometres, the colour of many nebulae.</p>
+
+  <h2>The likeliest distance</h2>
+  <p>The graph in the panel answers a slightly different question: how likely is the electron at each <em>distance</em>, in any direction? For 1s the peak lies at exactly one <strong>Bohr radius</strong>, 0.0529 nanometres. The old idea of an orbit got that number right, for the wrong reason.</p>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>These are orbitals of <strong>hydrogen</strong>, with one electron. In other atoms the electrons repel each other. The shapes stay similar, but the sizes and energies change, and within a shell s lies lower than p, and p lower than d.</li>
+    <li>The nucleus is treated as fixed and as a point, and small corrections from relativity and electron spin are left out.</li>
+    <li>These are the <strong>real</strong> orbitals used in chemistry. Physicists often use a complex version in which the electron has a definite <em>m</em>. For those, the clouds are rings around the axis.</li>
+    <li>In the Cloud view, faint regions are brightened so that the outer parts can be seen. The Dots view and the 90% surface are not adjusted.</li>
+    <li>The nucleus is drawn far too large. At this scale a proton would be tens of thousands of times smaller than the 1s cloud.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>D. J. Griffiths and D. F. Schroeter, <em>Introduction to Quantum Mechanics</em>, 3rd ed. (2018), ch. 4, for the exact wave functions.</li>
+    <li>P. Atkins, J. de Paula and J. Keeler, <em>Atkins' Physical Chemistry</em>, 12th ed. (2022), for real orbitals, nodes and radial distributions.</li>
+    <li>NIST, <a href="https://physics.nist.gov/cuu/Constants/">CODATA 2022</a>, for the Bohr radius (0.529 177 &times; 10<sup>&minus;10</sup> m) and the Rydberg energy (13.605 693 eV).</li>
+    <li>A. S. Stodolna et al., &ldquo;Hydrogen Atoms under Magnification: Direct Observation of the Nodal Structure of Stark States&rdquo;, <em>Physical Review Letters</em> 110 (2013), for a measurement that shows such nodes.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, burst = () => {};
+  Learn.story([
+    { title: "Forget the little planets", text: "An electron does not circle the nucleus. It has no path at all. What we can know is how likely it is to be found at each place.", tab: ["style", 2], set: { n: 1, l: 0, cut: 0, phase: 0, same: 0 }, run: () => { fly([1.2, 0.9, 3.6], 0.1); burst(); } },
+    { title: "One measurement, then thousands", text: "Every dot is one measurement of one atom. Each lands somewhere different, and nobody can say where the next one will fall. But together they always draw the same cloud.", run: () => burst() },
+    { title: "The simplest orbital", text: "This is 1s, a hydrogen atom at rest. The cloud is densest at the nucleus and fades outward without a sharp edge.", tab: ["style", 0], run: () => fly([1, 0.7, 3.2], 4) },
+    { title: "Add energy, change the shape", text: "Lift the electron to the second shell and it can take new shapes. This is a p orbital. It has two lobes, and a plane between them where the electron is never found.", set: { n: 2, l: 1, m: 0, phase: 1 }, run: () => fly([3, 1, 1.8], 5) },
+    { title: "Orange and blue", text: "The colours show the sign of the wave, like crest and trough. When two atoms meet, matching signs add up, and that is what holds molecules together.", tab: ["style", 1], run: () => fly([2.2, 1.2, 2.6], 4) },
+    { title: "Hidden spheres", text: "Cut open a 3s orbital. Inside are two spherical shells where the electron never is, like the still points on a vibrating string.", tab: ["style", 0], set: { n: 3, l: 0, cut: 1 }, run: () => fly([2.4, 1.6, 2.4], 5) },
+    { title: "d and f", text: "Higher shells allow more complicated shapes. The five d orbitals give the transition metals their colours. The seven f orbitals fill the two rows at the bottom of the periodic table.", set: { cut: 0, n: 4, l: 3, m: 2 }, run: () => fly([2.4, 1.5, 2.6], 5) },
+    { title: "Your turn", text: "Choose n, l and the direction yourself. Before you look: how many nodes will it have?", set: { n: 3, l: 2, m: 0 }, run: () => fly([2.6, 1.0, 2.4], 4) },
+  ]);
+  Learn.intro({ title: "Where is the electron?", line: "Nowhere in particular. Explore the exact quantum clouds of the hydrogen atom, and find out why the periodic table has its shape." });
+  Learn.quiz([
+    { q: "What does a bright region of the cloud mean?", a: ["The electron moves faster there", "The electron is more likely to be found there", "There are more electrons there"], right: 1, why: "There is just one electron. The brightness shows how probable it is to find it at that place." },
+    { q: "How many different d orbitals does a shell have?", a: ["3", "5", "10"], right: 1, why: "For d, l = 2, and there are 2l + 1 = 5 directions. With two electrons each, that makes the 10 columns of the d block." },
+    { q: "A 3p orbital has how many nodes in total?", a: ["1", "2", "3"], right: 1, why: "Always n − 1. Here one is a plane (l = 1) and one is a sphere (n − l − 1 = 1)." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL and an internet connection to load three.js.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const v = SceneKit.view(stage, { camera: [2.6, 1.0, 2.4], fov: 40, tall: 58, min: 1.2, max: 9, near: 0.02, inner: 0x12222b, outer: 0x04080d, radius: 1.4, key: 1.4, rim: 0.9, drift: 0.08, power: 1.2 });
+  const { renderer, scene, camera } = v;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+
+  // ---- The exact solutions. Distances are in Bohr radii; z is up, which is the y axis of the scene.
+  const fact = n => n < 2 ? 1 : n * fact(n - 1);
+  function laguerre(k, a, x) { let p = 1, q = 1 + a - x; if (!k) return p; for (let i = 1; i < k; i++) [p, q] = [q, ((2 * i + 1 + a - x) * q - (i + a) * p) / (i + 1)]; return q; }
+  function legendre(l, m, x) { // without the (-1)^m sign
+    let p = 1; const s = Math.sqrt(Math.max(0, 1 - x * x));
+    for (let i = 1; i <= m; i++) p *= (2 * i - 1) * s;
+    if (l === m) return p;
+    let q = x * (2 * m + 1) * p;
+    for (let i = m + 2; i <= l; i++) [p, q] = [q, ((2 * i - 1) * x * q - (i + m - 1) * p) / (i - m)];
+    return q;
+  }
+  const radial = (n, l) => { const c = Math.sqrt((2 / n) ** 3 * fact(n - l - 1) / (2 * n * fact(n + l))); return r => { const x = 2 * r / n; return c * Math.exp(-x / 2) * x ** l * laguerre(n - l - 1, 2 * l + 1, x); }; };
+  const polar = (l, m) => { const c = Math.sqrt((2 * l + 1) / (4 * Math.PI) * fact(l - m) / fact(l + m)) * (m ? Math.SQRT2 : 1); return x => c * legendre(l, m, x); };
+  // Real orbitals: m > 0 goes with cos(mφ), m < 0 with sin(|m|φ).
+  const NAMES = {
+    0: [["", 0]], 1: [["z", 0], ["x", 1], ["y", -1]], 2: [["z²", 0], ["xz", 1], ["yz", -1], ["x²−y²", 2], ["xy", -2]],
+    3: [["z³", 0], ["xz²", 1], ["yz²", -1], ["z(x²−y²)", 2], ["xyz", -2], ["x(x²−3y²)", 3], ["y(3x²−y²)", -3]],
+    4: [["z⁴", 0], ["xz³", 1], ["yz³", -1], ["z²(x²−y²)", 2], ["xyz²", -2], ["xz(x²−3y²)", 3], ["yz(3x²−y²)", -3], ["x⁴−6x²y²+y⁴", 4], ["xy(x²−y²)", -4]],
+  };
+  const LETTER = "spdfg", EDGE = 512;
+  const orb = { n: 3, l: 2, m: 0 };
+
+  function solve() {
+    const { n, l, m } = orb, a = Math.abs(m), R = radial(n, l), T = polar(l, a), far = 4 * n * n + 24 * n, K = 6000;
+    // Chance of being closer than r, by adding up thin shells.
+    const cdf = new Float64Array(K + 1); let peak = 0, at = 0;
+    for (let i = 1; i <= K; i++) { const r = (i - 0.5) / K * far, p = (r * R(r)) ** 2; cdf[i] = cdf[i - 1] + p * far / K; if (p > peak) { peak = p; at = r; } }
+    const inv = u => { let lo = 0, hi = K; while (hi - lo > 1) { const c = (lo + hi) >> 1; cdf[c] < u ? lo = c : hi = c; } return (lo + (u - cdf[lo]) / (cdf[hi] - cdf[lo] || 1)) / K * far; };
+    const tdf = new Float64Array(K + 1);
+    for (let i = 1; i <= K; i++) tdf[i] = tdf[i - 1] + T(-1 + 2 * (i - 0.5) / K) ** 2;
+    const invT = u => { u *= tdf[K]; let lo = 0, hi = K; while (hi - lo > 1) { const c = (lo + hi) >> 1; tdf[c] < u ? lo = c : hi = c; } return -1 + 2 * (lo + (u - tdf[lo]) / (tdf[hi] - tdf[lo] || 1)) / K; };
+    const fi = p => m > 0 ? Math.cos(m * p) : m < 0 ? Math.sin(-m * p) : 1;
+    const total = cdf[K];
+    // Draw positions exactly as often as the electron would be found there.
+    const pick = () => {
+      const r = inv(Math.random() * total), c = invT(Math.random()); let p;
+      do p = Math.random() * 2 * Math.PI; while (Math.random() > fi(p) ** 2);
+      const s = Math.sqrt(1 - c * c);
+      return { x: r * s * Math.cos(p), y: r * s * Math.sin(p), z: r * c, psi: R(r) * T(c) * fi(p) };
+    };
+    // The densest region that holds the electron 90% of the time: its edge is the 10th percentile of the density at the picked positions.
+    const d = [...Array(20000)].map(() => pick().psi ** 2).sort((x, y) => x - y);
+    const size = inv(0.995 * total);
+    return { R, T, pick, size, level: Math.sqrt(d[2000]), dense: d[17000], total, peak: at, cdf, far, prob: r => (r * R(r)) ** 2 };
+  }
+
+  // Radial and polar parts as tables for the shader.
+  const table = new Float32Array(EDGE * 4), tex = new THREE.DataTexture(table, EDGE, 1, THREE.RGBAFormat, THREE.FloatType);
+  tex.minFilter = tex.magFilter = THREE.NearestFilter;
+  const U = {
+    tab: { value: tex }, size: { value: 1 }, level: { value: 1 }, dense: { value: 1 }, m: { value: 0 }, eye: { value: new THREE.Vector3() },
+    cut: { value: 0 }, phase: { value: 1 }, solid: { value: 0 }, env: { value: null }, lamp: { value: new THREE.Vector3() }, rim: { value: new THREE.Vector3() },
+  };
+  const box = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({
+    uniforms: U, transparent: true, depthWrite: false, side: THREE.BackSide,
+    vertexShader: "varying vec3 w; void main() { w = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: `
+      varying vec3 w;
+      uniform sampler2D tab; uniform float size, level, dense, m, cut, phase, solid; uniform vec3 eye, lamp, rim;
+      vec2 look(float x) { x = clamp(x, 0.0, 1.0) * ${(EDGE - 1).toFixed(1)}; float i = floor(x); vec4 a = texture2D(tab, vec2((i + 0.5) / ${EDGE}.0, 0.5)), b = texture2D(tab, vec2((i + 1.5) / ${EDGE}.0, 0.5)); return mix(a.xy, b.xy, x - i); }
+      float psi(vec3 p) { // p in units of the drawing radius
+        float r = length(p); if (r > 1.0) return 0.0;
+        float az = atan(-p.z, p.x), f = m > 0.5 ? cos(m * az) : m < -0.5 ? sin(-m * az) : 1.0;
+        return look(r).x * look(0.5 + 0.5 * p.y / max(r, 1e-5)).y * f;
+      }
+      bool gone(vec3 p) { return cut > 0.5 && p.x > 0.0 && p.z > 0.0; }
+      vec3 tone(float s) { return phase < 0.5 ? vec3(0.16, 0.72, 0.62) : s > 0.0 ? vec3(1.0, 0.42, 0.09) : vec3(0.10, 0.38, 1.0); }
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      vec3 slope(vec3 p) { vec2 e = vec2(0.006, 0.0); return vec3(psi(p + e.xyy) - psi(p - e.xyy), psi(p + e.yxy) - psi(p - e.yxy), psi(p + e.yyx) - psi(p - e.yyx)); }
+      void main() {
+        vec3 d = normalize(w - eye);
+        float b = dot(eye, d), c = dot(eye, eye) - 1.0, q = b * b - c; if (q <= 0.0) discard;
+        float t0 = max(-b - sqrt(q), 0.0), t1 = -b + sqrt(q);
+        const int N = 150; float h = (t1 - t0) / float(N), t = t0 + h * hash(gl_FragCoord.xy);
+        vec3 col = vec3(0.0); float left = 1.0, last = 0.0; bool was = true;
+        for (int i = 0; i < N; i++) {
+          vec3 p = eye + d * t;
+          bool out_ = gone(p); float s = out_ ? 0.0 : psi(p);
+          if (solid > 0.5) {
+            float a = abs(s) - level;
+            if (a > 0.0) {
+              float lo = t - h, hi = t; // refine the hit
+              for (int k = 0; k < 8; k++) { float mid = 0.5 * (lo + hi); vec3 x = eye + d * mid; if (!gone(x) && abs(psi(x)) > level) hi = mid; else lo = mid; }
+              p = eye + d * hi; s = psi(p);
+              vec3 n = -normalize(slope(p) * sign(s));
+              if (cut > 0.5 && abs(abs(s) - level) > 0.08 * level) n = abs(p.x) < abs(p.z) ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0); // the cut face
+              vec3 v = -d, base = tone(s) * (cut > 0.5 && abs(abs(s) - level) > 0.08 * level ? 0.75 : 1.0);
+              float k = max(dot(n, lamp), 0.0), r = max(dot(n, rim), 0.0), f = 0.04 + 0.96 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
+              float sky = 0.5 + 0.5 * n.y;
+              col = base * (0.16 + 0.20 * sky + 1.05 * k + 0.35 * r) + vec3(0.9, 0.95, 1.0) * (0.9 * pow(max(dot(n, normalize(lamp + v)), 0.0), 90.0) + f * (0.25 + 0.6 * sky) + 0.12 * smoothstep(0.80, 0.86, dot(reflect(d, n), normalize(vec3(-0.5, 0.8, 0.3)))));
+              left = 0.0; break;
+            }
+          } else if (!out_) {
+            float v = s * s / dense * smoothstep(1.0, 0.82, length(p)), e = pow(v, 0.80); // faint parts are lifted so that the outer lobes show
+            float a = 1.0 - exp(-e * h * 3.2);
+            col += left * a * (tone(s) * 1.15 + vec3(1.0, 0.85, 0.7) * 0.16 * min(v, 2.0));
+            left *= 1.0 - 0.72 * a;
+          }
+          t += h;
+        }
+        if (solid > 0.5 && left > 0.5) discard;
+        gl_FragColor = vec4(col, 1.0 - left);
+        #include <tonemapping_fragment>
+        #include <encodings_fragment>
+      }`,
+  }));
+  box.material.blending = THREE.CustomBlending; box.material.blendSrc = THREE.OneFactor; box.material.blendDst = THREE.OneMinusSrcAlphaFactor;
+  scene.add(box);
+  const nucleus = new THREE.Mesh(new THREE.SphereGeometry(0.012, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
+  scene.add(nucleus);
+
+  // ---- Dots
+  const MOST = 24000, spots = new Float32Array(MOST * 3), signs = new Float32Array(MOST), cloud = new THREE.BufferGeometry();
+  cloud.setAttribute("position", new THREE.BufferAttribute(spots, 3)); cloud.setAttribute("s", new THREE.BufferAttribute(signs, 1));
+  const dots = new THREE.Points(cloud, new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending, uniforms: { phase: U.phase, cut: U.cut, high: { value: 800 } },
+    vertexShader: "attribute float s; varying float c, off; uniform float high, cut; void main() { c = s; off = cut > 0.5 && position.x > 0.0 && position.z > 0.0 ? 1.0 : 0.0; vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p; gl_PointSize = max(1.6, high * 0.0085 / -p.z); }",
+    fragmentShader: "varying float c, off; uniform float phase; void main() { if (off > 0.5) discard; float r = length(gl_PointCoord - 0.5) * 2.0; vec3 k = phase < 0.5 ? vec3(0.45, 0.95, 0.85) : c > 0.0 ? vec3(1.0, 0.62, 0.28) : vec3(0.36, 0.62, 1.0); gl_FragColor = vec4(k, 0.62 * smoothstep(1.0, 0.3, r)); }",
+  }));
+  dots.frustumCulled = false;
+  scene.add(dots);
+  let count = 0, sum = 0, mode = 0, sol = null, scale = 1;
+  const slow = { t: 0 };
+  function addDots(k) {
+    for (; k > 0 && count < MOST; k--, count++) {
+      const p = sol.pick();
+      spots.set([p.x / scale, p.z / scale, -p.y / scale], count * 3); signs[count] = p.psi;
+      sum += Math.hypot(p.x, p.y, p.z);
+    }
+    cloud.setDrawRange(0, count);
+    cloud.attributes.position.needsUpdate = cloud.attributes.s.needsUpdate = true;
+  }
+  burst = () => { count = 0; sum = 0; slow.t = 0; addDots(v.calm ? MOST : 1); };
+
+  // ---- Panel
+  const tabs = [...$("style").children], nSel = $("n"), lSel = $("l"), mSel = $("m");
+  const title = () => { const [name] = NAMES[orb.l].find(x => x[1] === orb.m); return `${orb.n}${LETTER[orb.l]}${name ? `<sub>${name}</sub>` : ""}`; };
+  function lists(changed) {
+    orb.n = +nSel.value;
+    if (changed === "n" || !lSel.options.length) {
+      const keep = Math.min(orb.l, orb.n - 1);
+      lSel.innerHTML = [...Array(orb.n)].map((_, l) => `<option value="${l}">${LETTER[l]} (l = ${l})</option>`).join("");
+      lSel.value = keep;
+    }
+    orb.l = +lSel.value;
+    if (changed !== "m") {
+      mSel.innerHTML = NAMES[orb.l].map(([name], i) => `<option value="${i}">${orb.l ? LETTER[orb.l] + " " + name : "none, it is round"}</option>`).join("");
+      mSel.value = 0;
+    }
+    orb.m = NAMES[orb.l][+mSel.value][1];
+    refresh();
+  }
+  function refresh() {
+    sol = solve();
+    scale = $("same").checked ? 85 : sol.size; // 85 Bohr radii holds the largest orbital here
+    for (let i = 0; i < EDGE; i++) { table[i * 4] = sol.R(i / (EDGE - 1) * scale); table[i * 4 + 1] = sol.T(-1 + 2 * i / (EDGE - 1)); }
+    tex.needsUpdate = true;
+    U.level.value = sol.level; U.dense.value = sol.dense; U.m.value = orb.m;
+    burst(); if (!v.calm) addDots(2500);
+    const { n, l } = orb, A0 = 0.0529177;
+    $("c-name").innerHTML = title();
+    $("c-data").innerHTML = [
+      ["Energy", `−${(13.605693 / (n * n)).toFixed(2)} eV`], ["Average distance", `${((3 * n * n - l * (l + 1)) / 2 * A0).toFixed(3)} nm`],
+      ["Planes and cones", l], ["Hidden spheres", n - l - 1], ["Measurements", '<span id="c-count">–</span>'],
+    ].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+    $("c-plot").textContent = `Chance of finding the electron at each distance. Most likely: ${(sol.peak * A0).toFixed(3)} nm.`;
+    plot();
+  }
+  function plot() {
+    const c = $("plot"), w = c.clientWidth, h = 120, k = Math.min(devicePixelRatio || 1, 2), g = c.getContext("2d");
+    if (!w) return;
+    c.width = w * k; c.height = h * k; g.setTransform(k, 0, 0, k, 0, 0);
+    const top = sol.prob(sol.peak), X = r => 8 + r / sol.size * (w - 16), Y = p => h - 18 - p / top * (h - 30);
+    g.beginPath(); g.moveTo(X(0), Y(0));
+    for (let i = 0; i <= 240; i++) { const r = i / 240 * sol.size; g.lineTo(X(r), Y(sol.prob(r))); }
+    g.lineTo(X(sol.size), Y(0)); g.closePath(); g.fillStyle = "rgba(111,208,189,.25)"; g.fill();
+    g.strokeStyle = "#6fd0bd"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "#a3b0c0"; g.font = "11px system-ui, sans-serif"; g.fillText("nucleus", 8, h - 4); g.textAlign = "right"; g.fillText(`${(sol.size * 0.0529177).toFixed(1)} nm`, w - 8, h - 4); g.textAlign = "left";
+  }
+  function flags() {
+    U.cut.value = +$("cut").checked; U.phase.value = +$("phase").checked; U.solid.value = +(mode === 1);
+    box.visible = mode < 2; dots.visible = mode === 2;
+    tabs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === mode)));
+  }
+  tabs.forEach((b, i) => b.addEventListener("click", () => { mode = i; flags(); if (i === 2) { burst(); if (!v.calm) addDots(200); } }));
+  nSel.addEventListener("input", () => lists("n")); lSel.addEventListener("input", () => lists("l")); mSel.addEventListener("input", () => lists("m"));
+  ["cut", "phase"].forEach(id => $(id).addEventListener("input", flags));
+  $("same").addEventListener("input", refresh);
+  nSel.value = 3; orb.l = 2; lists("n"); flags();
+  new ResizeObserver(() => sol && plot()).observe($("plot"));
+
+  const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), size = new THREE.Vector2();
+  let ticks = 0;
+  v.run(dt => {
+    U.eye.value.copy(camera.position);
+    camera.matrixWorld.extractBasis(x, y, z);
+    U.lamp.value.copy(x).multiplyScalar(-0.55).addScaledVector(y, 0.75).addScaledVector(z, 0.6).normalize();
+    U.rim.value.copy(x).multiplyScalar(0.8).addScaledVector(y, 0.2).addScaledVector(z, -0.5).normalize();
+    dots.material.uniforms.high.value = renderer.getDrawingBufferSize(size).y;
+    nucleus.visible = mode === 2 || U.cut.value > 0.5;
+    if (mode === 2 && count < MOST) { slow.t += dt; addDots(Math.ceil(dt * Math.min(5000, 6 + 160 * slow.t * slow.t))); }
+    if (ticks++ % 6 === 0 && $("c-count")) $("c-count").textContent = mode === 2 ? count.toLocaleString("en") : "–";
+  });
+})();
+</script>
+</body>
+</html>
