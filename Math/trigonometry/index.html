@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sine &amp; Cosine in 3D: From a Circle to a Wave to a Corkscrew | Science</title>
+<meta name="description" content="Sine and cosine are just the height and the width of a point on a circle. Unroll the turn into a corkscrew and see both waves as its two shadows.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/trigonometry/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Sine &amp; Cosine in 3D: From a Circle to a Wave to a Corkscrew | Science">
+<meta property="og:description" content="Sine and cosine are just the height and the width of a point on a circle. Unroll the turn into a corkscrew and see both waves as its two shadows.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/trigonometry/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/trigonometry.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing corkscrew with one wave on the wall behind it and one on the floor.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Sine &amp; Cosine in 3D: From a Circle to a Wave to a Corkscrew | Science">
+<meta name="twitter:description" content="Sine and cosine are just the height and the width of a point on a circle. Unroll the turn into a corkscrew and see both waves as its two shadows.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/trigonometry.jpg">
+<meta name="twitter:image:alt" content="A glowing corkscrew with one wave on the wall behind it and one on the floor.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/trigonometry/#module","name":"Sine & Cosine in 3D: From a Circle to a Wave to a Corkscrew","description":"Sine and cosine are just the height and the width of a point on a circle. Unroll the turn into a corkscrew and see both waves as its two shadows.","url":"https://ruhrbin.site/Science/Math/trigonometry/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/trigonometry.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Sine and Cosine","item":"https://ruhrbin.site/Science/Math/trigonometry/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a circle, a corkscrew and two waves">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Sine and Cosine</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="angle">Angle: <output id="angle-out"></output></label>
+    <input id="angle" type="range" min="0" max="1080" step="1" value="400">
+    <label for="amp">Radius: <output id="amp-out"></output></label>
+    <input id="amp" type="range" min="0.3" max="1.4" step="0.05" value="1">
+    <label class="check"><input type="checkbox" id="sin" checked> Sine: the height</label>
+    <label class="check"><input type="checkbox" id="cos" checked> Cosine: the width</label>
+    <label class="check"><input type="checkbox" id="tan"> Tangent: the slope</label>
+    <label class="check"><input type="checkbox" id="screw" checked> The corkscrew</label>
+    <label class="check"><input type="checkbox" id="square"> Squares: sin² + cos² = 1</label>
+    <div class="row"><button type="button" id="play">Pause</button><button type="button" id="front">Circle from the front</button><button type="button" id="wall">See the sine</button><button type="button" id="floor">See the cosine</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A point runs around a circle. How high is it? How far to the side? These two numbers are all there is to <strong>sine</strong> and <strong>cosine</strong>. The height is the sine of the angle, the width is the cosine.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>From the side</strong> the corkscrew looks like the sine wave. <strong>From above</strong> it looks like the cosine wave.</li>
+    <li><strong>The two waves are the same,</strong> only shifted by a quarter turn.</li>
+    <li><strong>After 360&deg;</strong> everything repeats.</li>
+  </ul></div>
+  <h2>Out of the triangle, into the circle</h2>
+  <p>At school, sine often begins with a right-angled triangle: the side opposite the angle divided by the longest side. Put this triangle into a circle with radius 1, and the longest side is 1. Then the opposite side simply <em>is</em> the sine. The circle has a big advantage. It also works for angles larger than 90&deg;, for a hundred turns, and for turning backwards.</p>
+  <p class="formula">height = sin <em>&theta;</em> &emsp; width = cos <em>&theta;</em> &emsp; sin&sup2; <em>&theta;</em> + cos&sup2; <em>&theta;</em> = 1</p>
+  <p>The last formula is just <a href="../pythagoras/">Pythagoras</a>, for the triangle made of height, width and radius.</p>
+  <h2>Why waves?</h2>
+  <p>Pull the turning point along through time, and it draws a corkscrew. Shine a light on it from the side, and its shadow on the wall is a wave. So whenever something turns evenly, a wave is near. The voltage in a wall socket is a sine wave because it comes from turning machines. A pure tone, a swinging pendulum and the length of the day over the year are sine waves too, or very close to it.</p>
+  <p>Any other wave can be built by adding sine waves of different sizes. See <a href="../fourier-series/">Fourier Series</a>.</p>
+  <h2>And the tangent?</h2>
+  <p>The tangent is the sine divided by the cosine. It tells how steep the line from the centre to the point is. At 90&deg; the line is vertical, and no number can describe its slope. That is why the tangent shoots off to infinity there.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Angles are given in degrees. Mathematicians prefer <strong>radians</strong>, the length of the arc on a circle with radius 1. One full turn is then 2&pi;.</li>
+    <li>The curve of the tangent is cut off where it leaves the picture.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>I. M. Gelfand and M. Saul, <em>Trigonometry</em> (2001).</li>
+    <li>E. Maor, <em>Trigonometric Delights</em> (1998), for the history.</li>
+    <li>J. Abramson et al., <a href="https://openstax.org/details/books/algebra-and-trigonometry-2e"><em>Algebra and Trigonometry</em></a>, OpenStax, free to read.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {}, run = () => {};
+  Learn.story([
+    { title: "A point on a circle", text: "It starts on the right and runs around. At every moment it has a height and a width. That is all we need.", set: { angle: 0, amp: 1, sin: 0, cos: 0, tan: 0, screw: 0, square: 0 }, run: () => { run(false); fly([-9.2, 0.3, 0.2], 3, [-3.2, 0, 0]); glide("angle", 0, 60, 5); } },
+    { title: "The height is the sine", text: "The pink line shows how high the point is. At 0 degrees it is zero. At 90 degrees it is as large as it can be.", set: { sin: 1 }, run: () => glide("angle", 60, 180, 6) },
+    { title: "The width is the cosine", text: "The blue line shows how far it is to the side. It starts at its largest value and becomes zero just when the sine is at its top.", set: { cos: 1 }, run: () => glide("angle", 180, 360, 7) },
+    { title: "Pull it through time", text: "Now let the circle move along while the point keeps turning. The path is a corkscrew.", set: { screw: 1 }, run: () => { fly([-4.6, 3.4, 8.2], 4); glide("angle", 0, 1080, 14); } },
+    { title: "Two shadows", text: "Look at it straight from the side, and you see the sine wave. The corkscrew casts it like a shadow on the wall. From above, you would see the cosine.", set: { angle: 1080 }, run: () => { glide(); fly([0, 0.05, 10], 5); } },
+    { title: "Your turn", text: "Turn on the squares. The two areas change all the time, but together they are always 1. Do you know why?", set: { square: 1, angle: 35 }, run: () => { run(true); fly([-7.6, 1.6, 4.4], 3, [-2.4, 0, 0]); } },
+  ]);
+  Learn.intro({ title: "Every wave is a circle in disguise", line: "Follow a point around a circle, pull it through time, and look from the side." });
+  Learn.quiz([
+    { q: "What is the sine of 90 degrees?", a: ["0", "1", "90"], right: 1, why: "At a quarter turn the point is at the very top of the circle with radius 1." },
+    { q: "The cosine wave looks like the sine wave, but it is shifted by…", a: ["a quarter turn", "a half turn", "a full turn"], right: 0, why: "The cosine is where the sine will be 90 degrees later." },
+    { q: "Why is sin² + cos² always 1?", a: ["It is a lucky accident", "Height, width and radius form a right-angled triangle", "Because a circle has 360 degrees"], right: 1, why: "It is Pythagoras: height² + width² = radius², and the radius is 1." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, metal, lamp, solid, bag, words } = Workshop;
+  const v = SceneKit.view(stage, { camera: [-4.6, 3.4, 8.2], target: [0, 0, 0], fov: 42, tall: 74, min: 3, max: 20, lift: true, inner: 0x2b1a30, outer: 0x07050b, radius: 4.6, shadows: true, key: 1.2, rim: 0.9 });
+  const { scene } = v, LEN = 7.4, X0 = -3.6, TURNS = 1080, RAD = Math.PI / 180, BACK = -2.0, LOW = -2.0;
+  fly = (p, s, t) => v.fly(p, t || [0, 0, 0], s);
+  const steel = metal(0xb9c3d1, 0.3), pink = gloss(0xf07fc0, { emissive: SceneKit.color(0xe0559f), emissiveIntensity: 0.35 }), blue = gloss(0x6fc3ff, { emissive: SceneKit.color(0x3f9fe8), emissiveIntensity: 0.35 }), gold = gloss(0xffb547, { emissive: SceneKit.color(0xff9a1f), emissiveIntensity: 0.3 }), green = gloss(0x8fe08a, { emissive: SceneKit.color(0x4fc04a), emissiveIntensity: 0.3 }), faint = new THREE.MeshBasicMaterial({ color: 0x6d6480 });
+  const wall = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x2c2438), roughness: 0.9 }), back = solid(new THREE.BoxGeometry(LEN + 0.8, 4.1, 0.05), wall, [X0 + LEN / 2, 0, BACK - 0.03]), low = solid(new THREE.BoxGeometry(LEN + 0.8, 0.05, 4.1), wall, [X0 + LEN / 2, LOW - 0.03, 0]); scene.add(back, low);
+  scene.add(SceneKit.rod(V(X0 - 0.5, 0, 0), V(X0 + LEN + 0.4, 0, 0), 0.012, steel), SceneKit.rod(V(X0, 0, BACK + 0.01), V(X0 + LEN, 0, BACK + 0.01), 0.008, faint), SceneKit.rod(V(X0, LOW + 0.01, 0), V(X0 + LEN, LOW + 0.01, 0), 0.008, faint));
+  for (let d = 0; d <= TURNS; d += 180) { const x = X0 + LEN * d / TURNS, l = words(`${d}°`, 0.2, "#a99fbd"); l.position.set(x, LOW + 0.14, 1.85); scene.add(l, SceneKit.rod(V(x, -1.9, BACK + 0.01), V(x, 1.9, BACK + 0.01), 0.004, faint), SceneKit.rod(V(x, LOW + 0.01, -1.9), V(x, LOW + 0.01, 1.9), 0.004, faint)); }
+  // height is y; width is -z, so that it points to the right when you look along the axis
+  const at = (deg, r) => V(X0 + LEN * deg / TURNS, r * Math.sin(deg * RAD), -r * Math.cos(deg * RAD));
+  const now = bag(scene), long = bag(scene); let curves = null, drawnR = 0;
+  function build(r) { // full-length curves; only the part up to the angle is shown
+    long.empty(); drawnR = r; const n = 540, path = f => { const p = []; for (let i = 0; i <= n; i++) p.push(f(TURNS * i / n)); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), n, 0.028, 10); };
+    curves = [[path(d => at(d, r)), gold], [path(d => at(d, r).setZ(BACK + 0.04)), pink], [path(d => at(d, r).setY(LOW + 0.04)), blue]].map(([g, m]) => { const o = solid(g, m); long.add(o); o.full = g.index.count; return o; });
+  }
+  let going = true;
+  function show() {
+    const d = +$("angle").value, r = +$("amp").value, p = at(d, r), o = V(p.x, 0, 0), s = Math.sin(d * RAD), c = Math.cos(d * RAD), t = s / c, S = $("sin").checked, C = $("cos").checked; if (r !== drawnR) build(r);
+    curves.forEach((m, i) => { m.visible = [$("screw").checked, S && $("screw").checked, C && $("screw").checked][i]; const k = Math.floor(m.full * d / TURNS / 60) * 60; m.geometry.setDrawRange(0, Math.max(0, k)); });
+    now.empty(); const add = m => { now.add(m); return m; };
+    add(solid(new THREE.TorusGeometry(r, 0.018, 14, 120).rotateY(Math.PI / 2), steel, [p.x, 0, 0])); add(SceneKit.rod(o, p, 0.022, steel)); add(solid(new THREE.SphereGeometry(0.1, 32, 24), gold, p.toArray()));
+    if (S && Math.abs(s * r) > 0.01) add(SceneKit.rod(V(p.x, 0, p.z), p, 0.034, pink)); if (C && Math.abs(c * r) > 0.01) add(SceneKit.rod(o, V(p.x, 0, p.z), 0.034, blue));
+    const a = d % 360; if (a > 2) add(new THREE.Mesh(arc(a), arcM)).position.copy(o);
+    if ($("screw").checked) { if (S) { add(solid(new THREE.SphereGeometry(0.07, 24, 18), pink, [p.x, p.y, BACK + 0.04])); add(SceneKit.rod(p, V(p.x, p.y, BACK + 0.04), 0.005, faint)); } if (C) { add(solid(new THREE.SphereGeometry(0.07, 24, 18), blue, [p.x, LOW + 0.04, p.z])); add(SceneKit.rod(p, V(p.x, LOW + 0.04, p.z), 0.005, faint)); } }
+    if ($("tan").checked && Math.abs(c) > 0.02) { const h = r * t, H = Math.max(-1.95, Math.min(1.95, h)), z = -r, e = V(p.x, H, z); add(SceneKit.rod(V(p.x, 0, z), e, 0.034, green)); if (Math.abs(h) < 1.95) add(SceneKit.rod(c > 0 ? p : o, e, 0.01, faint)); }
+    if ($("square").checked) { const sq = (w, m, pos) => { if (w > 0.02) add(solid(new THREE.BoxGeometry(0.05, w, w), m, pos)); }; const a1 = Math.abs(s * r), b1 = Math.abs(c * r); sq(a1, pink, [p.x - 0.03, s * r / 2, p.z - Math.sign(c || 1) * a1 / 2]); sq(b1, blue, [p.x - 0.03, -Math.sign(s || 1) * b1 / 2, p.z / 2]); }
+    $("angle-out").textContent = `${num(d, 0)}° (${num(d / 360, 2)} turns)`; $("amp-out").textContent = num(r, 2);
+    say("c-title", `${num(d, 0)}°`); rows($("c-data"), [["sin", num(s, 3)], ["cos", num(c, 3)], ["tan", Math.abs(c) < 1e-9 ? "no value" : Math.abs(t) > 1000 ? "huge" : num(t, 3)], ["In radians", num(d * RAD, 3)], ["sin² + cos²", num(s * s + c * c, 3)]]);
+    say("c-note", r !== 1 ? `With radius ${num(r, 2)}, the point is ${num(Math.abs(s * r), 2)} ${s < 0 ? "below" : "above"} the axis: radius times sine.` : a % 90 === 0 ? ["Flat: no height, the full width.", "A quarter turn: full height, no width.", "Half a turn: no height, and the width points left.", "Three quarters: the point is at the very bottom."][a / 90] : a < 90 ? "First quarter: height and width are both positive." : a < 180 ? "Second quarter: the width is negative now." : a < 270 ? "Third quarter: height and width are both negative." : "Fourth quarter: the height is still negative.");
+  }
+  // the small arc that marks the angle, from the starting direction (-z) upwards
+  const arcM = new THREE.MeshBasicMaterial({ color: 0xffd98a, side: THREE.DoubleSide, toneMapped: false });
+  function arc(a) { const g = new THREE.RingGeometry(0.24, 0.3, 60, 1, 0, a * RAD), q = g.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i); q.setXYZ(i, 0, y, -x); } return g; }
+  run = yes => { going = yes && !v.calm; $("play").textContent = going ? "Pause" : "Play"; };
+  on("angle", e => { if (e.isTrusted) run(false); show(); }); on("amp sin cos tan screw square", show); on("play", () => run(!going));
+  on("front", () => fly([-9.2, 0.3, 0.2], 1.6, [-3.2, 0, 0])); on("wall", () => fly([0, 0.05, 10], 1.6)); on("floor", () => fly([0, 10, 0.05], 1.6));
+  glide = Workshop.glide(v); run(true); show();
+  v.run(dt => { glide.step(dt); if (going) { acc += dt * 60; const k = Math.floor(acc); if (k) { acc -= k; $("angle").value = (+$("angle").value + k) % 1081; show(); } } });
+  let acc = 0;
+})();
+</script>
+</body>
+</html>

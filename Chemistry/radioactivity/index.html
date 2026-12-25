@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radioactivity in 3D: Half-Life, Carbon Dating &amp; Chain Reactions | Science</title>
+<meta name="description" content="Watch a thousand atoms decay one by one, by pure chance and yet by a strict law. Date an old bone, then set off a chain reaction and learn to control it.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/radioactivity/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Radioactivity in 3D: Half-Life, Carbon Dating &amp; Chain Reactions | Science">
+<meta property="og:description" content="Watch a thousand atoms decay one by one, by pure chance and yet by a strict law. Date an old bone, then set off a chain reaction and learn to control it.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/radioactivity/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/radioactivity.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cube of glowing atoms, some of which have already decayed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Radioactivity in 3D: Half-Life, Carbon Dating &amp; Chain Reactions | Science">
+<meta name="twitter:description" content="Watch a thousand atoms decay one by one, by pure chance and yet by a strict law. Date an old bone, then set off a chain reaction and learn to control it.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/radioactivity.jpg">
+<meta name="twitter:image:alt" content="A cube of glowing atoms, some of which have already decayed.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/radioactivity/#module","name":"Radioactivity in 3D: Half-Life, Carbon Dating & Chain Reactions","description":"Watch a thousand atoms decay one by one, by pure chance and yet by a strict law. Date an old bone, then set off a chain reaction and learn to control it.","url":"https://ruhrbin.site/Science/Chemistry/radioactivity/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/radioactivity.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Radioactivity","item":"https://ruhrbin.site/Science/Chemistry/radioactivity/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of decaying atoms or of a chain reaction">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Radioactivity</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Half-life</button><button type="button" aria-pressed="false">Chain reaction</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="iso">Atoms</label>
+      <select id="iso"><option value="0">Carbon-14</option><option value="1">Iodine-131</option><option value="2">Technetium-99m</option><option value="3">Uranium-238</option><option value="4">Polonium-214</option></select>
+      <label for="time">Time passed: <output id="time-out"></output></label>
+      <input id="time" type="range" min="0" max="8" step="0.01" value="0">
+      <div class="row"><button type="button" id="play">Pause</button><button type="button" id="again">New atoms</button></div>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="size">Size of the lump: <output id="size-out"></output></label>
+      <input id="size" type="range" min="20" max="100" step="1" value="70">
+      <label for="rods">Control rods pushed in: <output id="rods-out"></output></label>
+      <input id="rods" type="range" min="0" max="100" step="1" value="0">
+      <div class="row"><button type="button" id="fire">Send in a neutron</button><button type="button" id="fill">New lump</button></div>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="230" role="img" aria-label="Curve over time"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Most atoms last forever. Some do not. Their nucleus holds too much, or the wrong mix, and one day it throws a piece out and turns into something else. When will it happen? Nobody can say, and not because we know too little. As far as we can tell, it is <strong>pure chance</strong>. An atom does not age. One that has waited for a million years is no more likely to decay tomorrow than a fresh one.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Half, half, half:</strong> after each half-life, half of the atoms that were left are gone.</li>
+    <li><strong>Chance makes a smooth curve:</strong> each flash is unpredictable, but the crowd follows the line closely.</li>
+    <li><strong>Chain reaction:</strong> a small lump dies out, a large one runs away. There is a critical size in between.</li>
+  </ul></div>
+  <h2>The half-life</h2>
+  <p>The time after which half of the atoms have decayed is called the <strong>half-life</strong>. It is different for every kind of nucleus, from millionths of a second to billions of years, and hardly anything can change it: not heat, not pressure, not chemistry.</p>
+  <p class="formula"><em>N</em> = <em>N</em><sub>0</sub> &middot; (&frac12;)<sup><em>t</em> / half-life</sup></p>
+  <h2>Three kinds of radiation</h2>
+  <p>In <strong>alpha decay</strong>, a nucleus throws out two protons and two neutrons. A sheet of paper stops them. In <strong>beta decay</strong>, a neutron turns into a proton and an electron flies out. Thin metal stops it. <strong>Gamma rays</strong> are light of very high energy, and only thick lead or concrete holds them back.</p>
+  <h2>A clock in every bone</h2>
+  <p>Rays from space make a little carbon-14 in the air all the time. Plants take it in, animals eat plants, and so everything alive contains some. When it dies, the supply stops, and the carbon-14 runs out with a half-life of 5,700 years. By counting what is left, you can tell the age of a bone, a boat or a mummy, up to about 50,000 years. Willard Libby received a Nobel Prize for this idea.</p>
+  <h2>Chain reactions</h2>
+  <p>When a neutron hits uranium-235, the nucleus can split in two and set free two or three new neutrons. If on average more than one of them splits another nucleus, the reaction grows like an avalanche. In a small lump, most neutrons escape through the surface. In a reactor, control rods swallow just enough neutrons to keep the number steady: every split leads to exactly one more.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>All atoms are shown in one block. The rays are drawn as short streaks and are not to scale.</li>
+    <li>Some nuclei decay in several steps. Here only the first one is shown.</li>
+    <li>In the chain reaction, a neutron flies a random distance and then splits a nucleus or leaves the lump. Real reactors slow the neutrons down with water, and use many more materials. The size of the lump is given in percent and not in kilograms, on purpose.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>K. S. Krane, <em>Introductory Nuclear Physics</em> (1988).</li>
+    <li>IAEA, <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html">Live Chart of Nuclides</a>, for half-lives.</li>
+    <li>W. F. Libby, <em>Radiocarbon Dating</em> (1952).</li>
+    <li>E. Rutherford and F. Soddy, &ldquo;The Cause and Nature of Radioactivity&rdquo;, <em>Philosophical Magazine</em> 4 (1902).</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {}, begin = () => {}, shoot = () => {}, refill = () => {};
+  Learn.story([
+    { title: "A thousand atoms", text: "Each glowing ball is an atom of carbon-14. Every one of them will decay some day. Which one is next? Nobody can know.", tab: ["mode", 0], set: { iso: 0, time: 0 }, run: () => { begin(true); fly([3.4, 2.4, 6.6], 3); } },
+    { title: "Half of them", text: "After 5,700 years, half are gone. Now look closely: after another 5,700 years, not all of them have decayed, but half of the rest.", set: { time: 0.9 }, run: () => begin(true) },
+    { title: "Chance draws a curve", text: "Every single flash is pure luck. But a thousand of them follow the line almost perfectly. The more atoms, the smoother the curve.", set: { time: 2 }, run: () => begin(true) },
+    { title: "How old is the bone?", text: "A bone has only one eighth of its carbon-14 left. That is half of a half of a half: three half-lives, or 17,000 years. Mammoths were still alive then.", set: { time: 3 }, run: () => begin(false) },
+    { title: "One hits two", text: "Now uranium-235. A single neutron splits a nucleus. Out come new neutrons, and they split more nuclei. In a large lump it runs away like an avalanche.", tab: ["mode", 1], set: { size: 100, rods: 0 }, run: () => { refill(); fly([2.4, 1.8, 7.0], 3); setTimeout(() => { if (stage.classList.contains("telling")) shoot(); }, 1800); } },
+    { title: "Too small", text: "In a small lump, most neutrons escape through the surface before they hit anything. The reaction dies out.", set: { size: 34 }, run: () => { refill(); setTimeout(() => { if (stage.classList.contains("telling")) shoot(); }, 1200); } },
+    { title: "Your turn", text: "Control rods swallow neutrons. Take a large lump and push them in until each split leads to about one more. That is what a power station does.", set: { size: 100, rods: 45 }, run: () => refill() },
+  ]);
+  Learn.intro({ title: "Pure chance, strict law", line: "Nobody can say when an atom will decay. Yet you can set your clock by a million of them." });
+  Learn.quiz([
+    { q: "After three half-lives, how much is left?", a: ["A third", "A sixth", "An eighth"], right: 2, why: "Half of a half of a half: ½ × ½ × ½." },
+    { q: "An atom of carbon-14 is already 10,000 years old. Its chance to decay in the next year is…", a: ["larger than that of a fresh one", "the same as that of a fresh one", "smaller than that of a fresh one"], right: 1, why: "Atoms do not age. Each year the chance is the same." },
+    { q: "Why does a chain reaction die out in a small lump?", a: ["Too many neutrons escape", "It is too cold", "The nuclei are smaller"], right: 0, why: "A small lump has a lot of surface for its size, so most neutrons leave before they hit a nucleus." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, solid, crowd, table, clear } = Workshop;
+  const v = SceneKit.view(stage, { camera: [3.4, 2.4, 6.6], target: [0, 0, 0], fov: 42, tall: 62, min: 2.6, max: 16, lift: true, inner: 0x1d3228, outer: 0x04080a, radius: 3.2, shadows: true, contact: 0.2, key: 1.1, rim: 0.9 });
+  const { scene } = v, pen = $("graph").getContext("2d");
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  const decay = new THREE.Group(), chain = new THREE.Group(); scene.add(decay, chain); chain.visible = false;
+  // name, half-life in years, what flies out, what it becomes, number of digits
+  const Y = 1, D = 1 / 365.25, ISO = [["Carbon-14", 5700 * Y, "an electron (beta)", "nitrogen-14", 0x6fe08a], ["Iodine-131", 8.0252 * D, "an electron (beta)", "xenon-131", 0xb27bff], ["Technetium-99m", 6.0067 / 24 * D, "gamma rays", "technetium-99", 0x5ad0ff], ["Uranium-238", 4.468e9 * Y, "an alpha particle", "thorium-234", 0xffd34f], ["Polonium-214", 163.6e-6 / 31557600, "an alpha particle", "lead-210", 0xff8a5a]];
+  const span = y => { const s = y * 31557600; const u = [[1e-6, "millionths of a second"], [1e-3, "thousandths of a second"], [1, "seconds"], [60, "minutes"], [3600, "hours"], [86400, "days"], [31557600, "years"], [31557600e6, "million years"], [31557600e9, "billion years"]]; let k = 0; while (k < u.length - 1 && s >= u[k + 1][0]) k++; const x = s / u[k][0]; return s === 0 ? "0" : `${num(x, x < 10 ? 2 : x < 100 ? 1 : 0)} ${u[k][1]}`; };
+  // ---- A block of 1,000 atoms. Each gets its moment of decay at random, in half-lives
+  const NA = 1000, GAP = 0.34, atoms = crowd(new THREE.SphereGeometry(0.115, 24, 18), gloss(0xffffff, { roughness: 0.4 }), NA), rayM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), rays = crowd(new THREE.CylinderGeometry(0.02, 0.006, 1, 8).translate(0, 0.5, 0), rayM, 60); decay.add(atoms, rays);
+  let when = [], order = [], way = [], going = true, t = 0, R = Workshop.random(41), seed = 41;
+  const seedAtoms = () => { when = Array.from({ length: NA }, () => -Math.log2(1 - R())); order = when.slice().sort((a, b) => a - b); way = when.map(() => { const u = R() * 2 - 1, a = R() * 6.283, s = Math.sqrt(1 - u * u); return V(Math.cos(a) * s, u, Math.sin(a) * s); }); };
+  const live = new THREE.Color(), dead = SceneKit.color(0x39424e), hot = new THREE.Color(1.6, 1.5, 1.2), col = new THREE.Color(), q = new THREE.Quaternion(), UP = V(0, 1, 0), S = V();
+  function showDecay() {
+    const [name, half, out, into, c] = ISO[+$("iso").value]; t = +$("time").value; live.copy(SceneKit.color(c)); let left = 0, k = 0;
+    for (let i = 0; i < NA; i++) { const x = (i % 10 - 4.5) * GAP, y = (Math.floor(i / 10) % 10 - 4.5) * GAP, z = (Math.floor(i / 100) - 4.5) * GAP, ago = t - when[i], gone = ago >= 0; if (!gone) left++; const fresh = gone && ago < 0.09; atoms.put(i, x, y, z, gone ? fresh ? 1.5 - 7 * ago : 0.72 : 1); atoms.tint(i, gone ? fresh ? col.copy(hot).lerp(dead, ago / 0.09) : dead : live); if (fresh && k < 60) { const d = way[i], l = 0.25 + ago * 9; q.setFromUnitVectors(UP, d); S.set(1, 0.7, 1); rays.put(k++, x + d.x * l, y + d.y * l, z + d.z * l, S, q); } }
+    atoms.done(NA); rays.done(k); rayM.color.copy(live);
+    $("time-out").textContent = `${num(t, 2)} half-lives`;
+    say("c-title", name); rows($("c-data"), [["Half-life", span(half)], ["Time passed", span(half * t)], ["Still there", `${left} of 1,000`], ["The law says", num(1000 * 0.5 ** t, 0)], ["Throws out", out], ["Turns into", into]]);
+    say("c-note", +$("iso").value === 0 && t > 0.05 ? `Something with ${num(100 * 0.5 ** t, 0)}% of its carbon-14 left is about ${num(Math.round(half * t / 100) * 100, 0)} years old.` : ["It is made by rays from space, high in the air.", "Used in medicine: it collects in the thyroid.", "The most used tracer in hospitals. After a day, most of it is gone.", "About half of the uranium that Earth was born with is still here.", "Gone in the blink of an eye. It is a step on the way from radium to lead."][+$("iso").value]);
+    const W = 560, H = 230, X = a => 10 + a / 8 * (W - 20), Yq = n => H - 24 - n / 1000 * (H - 40); pen.clearRect(0, 0, W, H); pen.strokeStyle = "#2f3c4d"; pen.lineWidth = 2; for (let i = 0; i <= 8; i++) { pen.beginPath(); pen.moveTo(X(i), 12); pen.lineTo(X(i), H - 24); pen.stroke(); } pen.strokeStyle = "#8b9bb0"; pen.setLineDash([8, 7]); pen.lineWidth = 3; pen.beginPath(); for (let i = 0; i <= 160; i++) { const a = i / 20; if (i) pen.lineTo(X(a), Yq(1000 * 0.5 ** a)); else pen.moveTo(X(a), Yq(1000)); } pen.stroke(); pen.setLineDash([]);
+    pen.strokeStyle = `#${new THREE.Color(c).getHexString()}`; pen.lineWidth = 5; pen.beginPath(); pen.moveTo(X(0), Yq(1000)); for (let i = 0; i < NA && order[i] <= Math.min(t, 8); i += 4) pen.lineTo(X(order[i]), Yq(NA - i)); pen.lineTo(X(Math.min(8, t)), Yq(left)); pen.stroke(); pen.fillStyle = "#93a1b3"; pen.font = "19px system-ui, sans-serif"; pen.fillText("atoms left", 14, 30); pen.fillText("half-lives: 1  2  3 …", W - 190, H - 4);
+  }
+  begin = play => { going = play && !v.calm; $("play").textContent = going ? "Pause" : "Go on"; showDecay(); };
+  // ---- Chain reaction: nuclei in a round lump; a neutron flies a random distance and then splits the closest nucleus
+  const NU = 420, RAD = 2.1, FREE = 1.15, nuc = crowd(new THREE.SphereGeometry(0.125, 26, 20), gloss(0xffffff, { roughness: 0.4 }), NU * 2), neu = crowd(new THREE.SphereGeometry(0.05, 18, 14), new THREE.MeshBasicMaterial({ color: 0xe9f6ff, toneMapped: false }), 1500), blast = crowd(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), 160); chain.add(nuc, neu, blast, table(3.4, -2.5));
+  const shell = solid(new THREE.SphereGeometry(1, 64, 48), clear(0x9fe0c0, 0.07)); shell.renderOrder = 6; chain.add(shell);
+  const rodsG = new THREE.Group(); [[0.75, 0.3], [-0.6, 0.75], [-0.35, -0.8], [0.65, -0.75]].forEach(([x, z]) => rodsG.add(solid(new THREE.CylinderGeometry(0.1, 0.1, 4.6, 28), metal(0x38404c, 0.35), [x, 0, z]))); chain.add(rodsG);
+  let N = [], fly1 = [], flashes = [], hist = [], born = 0, clock = 0, splits = 0, made = 0, lost = 0, eaten = 0, bin = 0; const amber = SceneKit.color(0xf2b632), ash = [SceneKit.color(0x5a86c8), SceneKit.color(0xc85a7a)];
+  const radius = () => RAD * $("size").value / 100, any = () => { const u = R() * 2 - 1, a = R() * 6.283, s = Math.sqrt(1 - u * u); return V(Math.cos(a) * s, u, Math.sin(a) * s); };
+  refill = () => { const r = radius(), n = Math.round(NU * (r / RAD) ** 3); N = []; for (let i = 0; i < n; i++) { const a = any().multiplyScalar(r * Math.cbrt((i + 0.5) / n)); N.push({ p: a, dead: 0, d: any() }); } for (let k = 0; k < 6; k++) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const d = S.subVectors(N[j].p, N[i].p), l = d.length() || 1e-3; if (l < 0.42) { d.multiplyScalar((0.42 - l) / l * 0.25); N[i].p.sub(d); N[j].p.add(d); } } fly1 = []; flashes = []; hist = [0]; born = clock = splits = made = lost = eaten = bin = 0; showChain(); };
+  const send = (p, d) => { fly1.push({ p: p.clone(), d, left: -Math.log(1 - R()) * FREE, stop: R() < $("rods").value / 100 * 0.85 ? R() * FREE * 1.1 : 1e9 }); };
+  shoot = () => { const d = V(-1, -0.12, -0.2).normalize(), p = d.clone().multiplyScalar(-radius() - 1.6); fly1.push({ p, d, left: 1.6 + radius() * 0.75, stop: 1e9 }); if (v.calm) for (let i = 0; i < 500 && fly1.length; i++) step(0.02); showChain(); };
+  function split(n) { n.dead = 1e-3; splits++; bin++; flashes.push([n.p.clone(), 0]); const k = R() < 0.6 ? 2 : 3; made += k; for (let i = 0; i < k; i++) send(n.p, any()); } // 2.4 on average
+  function step(dt) {
+    clock += dt; const V0 = 2.6 * dt, r = radius(), old = fly1, next = []; fly1 = [];
+    old.forEach(f => { f.p.addScaledVector(f.d, V0); f.left -= V0; f.stop -= V0; if (f.stop < 0) { eaten++; return; } if (f.left < 0) { let best = null, m = 0.55; N.forEach(n => { if (!n.dead) { const l = n.p.distanceTo(f.p); if (l < m) { m = l; best = n; } } }); if (best) { split(best); return; } f.left = f.p.length() < r ? 0.12 : 1e9; } if (f.p.length() > r + 2.4) { lost++; return; } next.push(f); }); // splits put new neutrons into fly1
+    fly1 = next.concat(fly1); N.forEach(n => { if (n.dead) n.dead = Math.min(1, n.dead + dt * 1.6); }); flashes.forEach(f => { f[1] += dt * 2.6; }); flashes = flashes.filter(f => f[1] < 1).slice(-160);
+    born += dt; if (born > 0.35) { hist.push(bin); bin = 0; born = 0; if (hist.length > 60) hist.shift(); }
+  }
+  function showChain() {
+    let k = 0; N.forEach(n => { if (n.dead) { [-1, 1].forEach((s, i) => { const o = 0.06 + 0.15 * n.dead; nuc.put(k, n.p.x + n.d.x * o * s, n.p.y + n.d.y * o * s, n.p.z + n.d.z * o * s, i ? 0.72 : 0.8); nuc.tint(k++, ash[i]); }); } else { nuc.put(k, n.p.x, n.p.y, n.p.z, 1); nuc.tint(k++, amber); } }); nuc.done(k);
+    fly1.slice(0, 1500).forEach((f, i) => neu.put(i, f.p.x, f.p.y, f.p.z, 1)); neu.done(Math.min(1500, fly1.length)); flashes.forEach((f, i) => blast.put(i, f[0].x, f[0].y, f[0].z, 0.12 + 0.45 * f[1])); blast.done(flashes.length); shell.scale.setScalar(radius() + 0.15); const rd = $("rods").value / 100; rodsG.visible = rd > 0.01; rodsG.position.y = (1 - rd) * 3.4 + 0.3;
+    // chance to hit before leaving a ball, averaged over the ball (exact formula), times what the rods leave over
+    const y = Math.max(0.02, radius() / FREE), esc = 3 / (8 * y ** 3) * (2 * y * y - 1 + (1 + 2 * y) * Math.exp(-2 * y)), a = rd * 0.85, pass = 1 - a * 0.62, kf = 2.4 * (1 - esc) * pass, stay = N.filter(n => !n.dead).length;
+    $("size-out").textContent = `${$("size").value}%`; $("rods-out").textContent = `${$("rods").value}%`;
+    say("c-title", splits && stay < N.length * 0.12 ? "Used up" : fly1.length > 40 ? "It runs away" : fly1.length ? "A chain of splits" : splits ? "It has died out" : "Waiting for a neutron");
+    rows($("c-data"), [["New splits per split", `about ${num(kf, 2)}`], ["Nuclei split", `${splits} of ${N.length}`], ["Neutrons flying", fly1.length], ["Escaped", lost], ["Swallowed by rods", eaten]]);
+    say("c-note", kf > 1.12 ? "More than one on average: the reaction can grow like an avalanche." : kf > 0.9 ? "Close to one: this is how a power station runs." : "Less than one: it always dies out.");
+    const W = 560, H = 230, top = Math.max(6, ...hist); pen.clearRect(0, 0, W, H); pen.fillStyle = "rgba(255,179,71,.85)"; hist.forEach((h, i) => { const y = h / top * (H - 50); pen.fillRect(8 + i * (W - 16) / 60, H - 24 - y, (W - 16) / 60 - 2, y); }); pen.fillStyle = "#93a1b3"; pen.font = "19px system-ui, sans-serif"; pen.fillText("splits in each moment", 14, 26); pen.fillText("time", W - 50, H - 4);
+  }
+  let mode = 0; tabs("mode", i => { mode = i; decay.visible = !i; chain.visible = !!i; if (i) { if (!N.length) refill(); showChain(); } else showDecay(); if (!stage.classList.contains("telling")) fly(i ? [2.4, 1.8, 7.0] : [3.4, 2.4, 6.6], 1.2); });
+  on("iso time", e => { if (e.isTrusted && e.target.id === "time") begin(false); showDecay(); }); on("play", () => begin(!going)); on("again", () => { R = Workshop.random(++seed); seedAtoms(); $("time").value = 0; begin(true); });
+  on("size", () => refill()); on("rods", showChain); on("fire", () => shoot()); on("fill", () => refill());
+  seedAtoms(); glide = Workshop.glide(v); if (v.calm) $("time").value = 1; begin(true);
+  v.run(dt => { glide.step(dt); if (v.calm) return; if (mode) { step(Math.min(dt, 0.04)); showChain(); } else if (going) { carry += dt * 0.28; if (carry >= 0.01) { $("time").value = Math.min(8, t + carry); carry = 0; } if (t >= 7.99) begin(false); showDecay(); } });
+  let carry = 0;
+})();
+</script>
+</body>
+</html>

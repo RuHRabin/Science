@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pendulum Waves in 3D: Order, Chaos and Back in 60 Seconds | Science</title>
+<meta name="description" content="Fifteen pendulums start together, drift into waves and snakes, seem to lose all order, and line up again. One simple rule makes the whole dance.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/pendulum-waves/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Pendulum Waves in 3D: Order, Chaos and Back in 60 Seconds | Science">
+<meta property="og:description" content="Fifteen pendulums start together, drift into waves and snakes, seem to lose all order, and line up again. One simple rule makes the whole dance.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/pendulum-waves/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/pendulum-waves.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A row of glowing balls on strings that swing in the shape of a wave.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Pendulum Waves in 3D: Order, Chaos and Back in 60 Seconds | Science">
+<meta name="twitter:description" content="Fifteen pendulums start together, drift into waves and snakes, seem to lose all order, and line up again. One simple rule makes the whole dance.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/pendulum-waves.jpg">
+<meta name="twitter:image:alt" content="A row of glowing balls on strings that swing in the shape of a wave.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/pendulum-waves/#module","name":"Pendulum Waves in 3D: Order, Chaos and Back in 60 Seconds","description":"Fifteen pendulums start together, drift into waves and snakes, seem to lose all order, and line up again. One simple rule makes the whole dance.","url":"https://ruhrbin.site/Science/Physics/pendulum-waves/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/pendulum-waves.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Pendulum Waves","item":"https://ruhrbin.site/Science/Physics/pendulum-waves/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a row of pendulums that swing in changing patterns">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Pendulum Waves</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="time">Moment in the dance: <output id="time-out"></output></label>
+    <input id="time" type="range" min="0" max="60" step="0.05" value="0">
+    <label for="count">Pendulums: <output id="count-out"></output></label>
+    <input id="count" type="range" min="3" max="31" step="1" value="15">
+    <label for="slow">Swings of the longest in 60 s: <output id="slow-out"></output></label>
+    <input id="slow" type="range" min="20" max="60" step="1" value="40">
+    <label for="amp">Width of the swing: <output id="amp-out"></output></label>
+    <input id="amp" type="range" min="5" max="30" step="1" value="20">
+    <label for="world">World</label>
+    <select id="world"><option value="9.81">Earth</option><option value="3.71">Mars</option><option value="1.62">Moon</option></select>
+    <label class="check"><input type="checkbox" id="same"> Make all strings equally long</label>
+    <div class="row"><button type="button" id="pause">Pause</button><button type="button" id="again">Start again</button><button type="button" id="top">From above</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A row of pendulums, each on a slightly shorter string than the one before. You let them go together. At first they swing as one. Then a wave appears, then a snake, then what looks like chaos. And exactly 60 seconds later they are all together again, as if nothing had happened.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Halfway, at 30 seconds:</strong> every second ball is on the left and the others are on the right.</li>
+    <li><strong>At 20 and 40 seconds:</strong> three groups. At 15 and 45 seconds: four groups.</li>
+    <li><strong>No ball knows about the others.</strong> The pattern exists only in your eye.</li>
+  </ul></div>
+  <h2>The secret is in the strings</h2>
+  <p>How long a pendulum takes for one swing there and back depends on the length <em>L</em> of its string and on gravity <em>g</em>, but not on its weight:</p>
+  <p class="formula"><em>T</em> = 2&pi; &radic;(<em>L</em> / <em>g</em>)</p>
+  <p>Here the strings are cut so that in 60 seconds the longest pendulum makes exactly 40 swings, the next one 41, the next 42, and so on. After 60 seconds each one has finished a whole number of swings, so all are back at the start. To swing faster, the string has to be shorter: four times shorter for double the speed.</p>
+  <h2>Why groups appear</h2>
+  <p>After 30 seconds, neighbours differ by exactly half a swing, so one is on the left while the next is on the right. After 20 seconds they differ by a third of a swing, which makes three groups. In between, the difference is not a simple fraction, and the eye finds no pattern. Physicists call the difference in timing the <strong>phase</strong>.</p>
+  <h2>On another world</h2>
+  <p>Take the same pendulums to the Moon. Gravity is about six times weaker, so all of them swing about two and a half times more slowly. But all of them slow down by the same factor, so the dance is the same. It only takes longer: 148 seconds.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The formula is exact only for small swings. A swing of 20&deg; takes about 0.8% longer. This is the same factor for every pendulum, so the pattern does not change.</li>
+    <li>There is no friction. Real pendulums slowly lose height, but keep their rhythm.</li>
+    <li>The strings have no weight and the balls do not touch.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>J. A. Flaten and K. A. Parendo, &ldquo;Pendulum waves: A lesson in aliasing&rdquo;, <em>American Journal of Physics</em> 69 (2001).</li>
+    <li>R. E. Berg, &ldquo;Pendulum waves: A demonstration of wave motion using pendula&rdquo;, <em>American Journal of Physics</em> 59 (1991).</li>
+    <li>Harvard Natural Sciences Lecture Demonstrations, <a href="https://sciencedemonstrations.fas.harvard.edu/presentations/pendulum-waves">Pendulum Waves</a>.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {}, play = () => {};
+  Learn.story([
+    { title: "Let them go together", text: "Fifteen balls, fifteen strings, each a little shorter than the last. They start at the same moment. For a few seconds they move as one.", set: { count: 15, slow: 40, amp: 20, world: "9.81", same: 0, time: 0 }, run: () => { play(); fly([3.6, 1.6, 6.6], 3); } },
+    { title: "A wave runs through", text: "The short ones are a little faster. The small lead grows with every swing, and the row bends into a wave.", set: { time: 3 }, run: () => { play(); fly([0.2, 5.2, 4.6], 4); } },
+    { title: "Halfway", text: "After 30 seconds, neighbours are exactly half a swing apart. The row has split in two, and the halves pass through each other.", set: { time: 27.5 }, run: () => { play(); fly([5.6, 1.4, 3.4], 5); } },
+    { title: "The strings do it", text: "Now make all strings equally long. Everyone keeps the same rhythm, forever. No waves, no snakes. The whole show comes from the lengths.", set: { same: 1, time: 0 }, run: () => { play(); fly([3.6, 1.6, 6.6], 3); } },
+    { title: "Together again", text: "Back to the cut strings, a few seconds before the end. Out of the muddle, order returns. At 60 seconds, all of them are home.", set: { same: 0, time: 51 }, run: () => { play(); fly([0.6, 3.2, 6.8], 4); } },
+    { title: "Your turn", text: "Use 31 pendulums and look from above. Then pause and move the slider to 20 and to 15 seconds. How many groups can you count?", set: { count: 31, time: 14 }, run: () => { play(); fly([0.1, 6.6, 1.2], 4); } },
+  ]);
+  Learn.intro({ title: "Order hidden in a swing", line: "Fifteen balls start together, fall out of step, and find each other again. Nothing connects them but time." });
+  Learn.quiz([
+    { q: "You hang a heavier ball on the same string. One swing now takes…", a: ["longer", "the same time", "less time"], right: 1, why: "Weight pulls harder on a heavy ball, but it is also harder to move. The two effects cancel." },
+    { q: "To make a pendulum swing twice as fast, you need a string that is…", a: ["half as long", "a quarter as long", "twice as long"], right: 1, why: "Time grows with the square root of the length, so a quarter of the length gives half the time." },
+    { q: "Why do the pendulums meet again after 60 seconds?", a: ["They pull on each other", "Each one has made a whole number of swings", "Friction brings them back"], right: 1, why: "The lengths are chosen so that 60 seconds is exactly 40, 41, 42 … swings." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, metal, solid, crowd, hue, table } = Workshop;
+  const v = SceneKit.view(stage, { camera: [3.6, 1.6, 6.6], target: [0, 0.2, 0], fov: 42, tall: 62, min: 2.5, max: 16, inner: 0x1a2136, outer: 0x05060b, radius: 3.4, lift: true, shadows: true, contact: 0.3, key: 1.2, rim: 0.9 });
+  const { scene } = v, wood = gloss(0x5b3a24, { roughness: 0.5, clearcoat: 0.4 }), LEN = 4.6, Z0 = 1.9; // the row runs along x
+  fly = (p, s) => v.fly(p, [0, 0.2, 0], s);
+  scene.add(solid(new THREE.BoxGeometry(LEN + 0.7, 0.14, 0.3), wood, [0, Z0 + 0.07, 0]), table(3.6, -1.75));
+  [-1, 1].forEach(s => [-1, 1].forEach(k => { const a = V(s * (LEN / 2 + 0.25), Z0, 0), b = V(s * (LEN / 2 + 0.4), -1.75, k * 0.75), r = SceneKit.rod(a, b, 0.05, wood); r.castShadow = true; scene.add(r); }));
+  const MAX = 31, balls = crowd(new THREE.SphereGeometry(1, 36, 26), gloss(0xffffff), MAX), strings = crowd(new THREE.CylinderGeometry(0.006, 0.006, 1, 6).translate(0, -0.5, 0), new THREE.MeshBasicMaterial({ color: 0x9fb0c6 }), MAX * 2);
+  scene.add(balls, strings);
+  let t = 0, going = true;
+  const q = new THREE.Quaternion(), down = V(0, -1, 0), d = V(), s3 = V();
+  function draw() {
+    const n = +$("count").value, k = +$("slow").value, A = $("amp").value * Math.PI / 180, g = +$("world").value, same = $("same").checked, slower = Math.sqrt(9.81 / g);
+    const longest = 9.81 * (60 / k / (2 * Math.PI)) ** 2, shown = 3.0 / Math.max(longest, 0.0001); // the longest string always fills the frame
+    for (let i = 0; i < n; i++) {
+      const f = (same ? k : k + i) / 60, L = same ? longest : 9.81 / (2 * Math.PI * f) ** 2, l = L * shown, a = A * Math.cos(2 * Math.PI * f * t), x = n > 1 ? -LEN / 2 + LEN * i / (n - 1) : 0, r = Math.min(0.13, LEN / n * 0.44), y = Z0 - l * Math.cos(a), z = l * Math.sin(a);
+      balls.put(i, x, y, z, r); balls.tint(i, hue(0.02 + 0.8 * i / n, 0.75, 0.56));
+      [-1, 1].forEach((side, j) => { const e = V(x, Z0, side * 0.12); d.set(x, y, z).sub(e); const m = d.length(); q.setFromUnitVectors(down, d.divideScalar(m)); s3.set(1, m, 1); strings.put(i * 2 + j, e.x, e.y, e.z, s3, q); });
+    }
+    balls.done(n); strings.done(n * 2);
+    const part = t / 60, near = [[0, 1], [1, 1], [1 / 2, 2], [1 / 3, 3], [2 / 3, 3], [1 / 4, 4], [3 / 4, 4], [1 / 5, 5], [2 / 5, 5], [3 / 5, 5], [4 / 5, 5]].find(([p]) => Math.abs(p - part) < 0.006);
+    $("time-out").textContent = `${num(t * slower, 1)} s`; $("count-out").textContent = n; $("slow-out").textContent = k; $("amp-out").textContent = `${$("amp").value}° to each side`;
+    say("c-title", same ? "All strings equal" : near ? near[1] === 1 ? "All together" : `${["", "", "Two", "Three", "Four", "Five"][near[1]]} groups` : "Out of step");
+    rows($("c-data"), [["Whole dance", `${num(60 * slower, 0)} s`], ["Longest string", `${num(longest * 100, 1)} cm`], ["Shortest string", `${num((same ? longest : 9.81 / (2 * Math.PI * (k + n - 1) / 60) ** 2) * 100, 1)} cm`], ["One swing takes", same ? `${num(60 / k * slower, 2)} s` : `${num(60 / (k + n - 1) * slower, 2)} to ${num(60 / k * slower, 2)} s`]]);
+    say("c-note", same ? "Equal strings keep the same rhythm. Nothing ever changes." : `Neighbours differ by ${num((part * 1) % 1 * 100, 0)}% of a swing right now.`);
+  }
+  const go = yes => { going = yes; $("pause").textContent = yes ? "Pause" : "Go on"; };
+  play = () => go(!v.calm);
+  on("time", e => { t = +$("time").value; if (e.isTrusted) go(false); draw(); });
+  on("count slow amp world same", draw);
+  on("pause", () => go(!going)); on("again", () => { t = 0; $("time").value = 0; go(true); draw(); }); on("top", () => fly([0.1, 6.6, 1.2], 1.6));
+  if (v.calm) { t = 3; go(false); }
+  draw();
+  v.run(dt => { if (!going) return; t = (t + dt / Math.sqrt(9.81 / $("world").value)) % 60; $("time").value = t; draw(); });
+})();
+</script>
+</body>
+</html>

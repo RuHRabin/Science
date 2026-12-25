@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gyroscope in 3D: Why a Spinning Wheel Does Not Fall | Science</title>
+<meta name="description" content="Hold a wheel at one end of its axle and it falls. Spin it, and it floats around in a circle instead. Change the spin and feel out the strangest toy in physics.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/gyroscope/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Gyroscope in 3D: Why a Spinning Wheel Does Not Fall | Science">
+<meta property="og:description" content="Hold a wheel at one end of its axle and it falls. Spin it, and it floats around in a circle instead. Change the spin and feel out the strangest toy in physics.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/gyroscope/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/gyroscope.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A spinning brass gyroscope that leans sideways on a stand without falling.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Gyroscope in 3D: Why a Spinning Wheel Does Not Fall | Science">
+<meta name="twitter:description" content="Hold a wheel at one end of its axle and it falls. Spin it, and it floats around in a circle instead. Change the spin and feel out the strangest toy in physics.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/gyroscope.jpg">
+<meta name="twitter:image:alt" content="A spinning brass gyroscope that leans sideways on a stand without falling.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/gyroscope/#module","name":"Gyroscope in 3D: Why a Spinning Wheel Does Not Fall","description":"Hold a wheel at one end of its axle and it falls. Spin it, and it floats around in a circle instead. Change the spin and feel out the strangest toy in physics.","url":"https://ruhrbin.site/Science/Physics/gyroscope/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/gyroscope.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Gyroscope","item":"https://ruhrbin.site/Science/Physics/gyroscope/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a gyroscope that spins on a stand">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Gyroscope</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="spin">Spin: <output id="spin-out"></output></label>
+    <input id="spin" type="range" min="0" max="60" step="1" value="25">
+    <label for="tilt">Tilt of the axle: <output id="tilt-out"></output></label>
+    <input id="tilt" type="range" min="10" max="110" step="1" value="75">
+    <label for="mass">Mass of the wheel: <output id="mass-out"></output></label>
+    <input id="mass" type="range" min="0.1" max="1" step="0.05" value="0.5">
+    <label for="start">How you let go</label>
+    <select id="start"><option value="1">Gently, with the right push</option><option value="0">Just let go</option><option value="-1">Push it the wrong way</option></select>
+    <label for="slow">Slow motion: <output id="slow-out"></output></label>
+    <input id="slow" type="range" min="1" max="10" step="1" value="1">
+    <label class="check"><input type="checkbox" id="rub"> Friction</label>
+    <label class="check"><input type="checkbox" id="arrows" checked> Show the arrows</label>
+    <div class="row"><button type="button" id="again">Let go again</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A heavy wheel on an axle rests with one end on a stand. Without spin it does what you expect: it falls. But when the wheel spins fast, it does something that looks impossible. The axle stays up in the air and slowly turns around the stand. This turning is called <strong>precession</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Less spin, faster circle:</strong> as the wheel slows down, it goes around faster, and finally falls.</li>
+    <li><strong>Just let go:</strong> the tip first drops a little, then swings along in small loops. This nodding is called <em>nutation</em>.</li>
+    <li><strong>The mass does not matter:</strong> a heavier wheel of the same size circles just as fast.</li>
+  </ul></div>
+  <h2>Why it does not fall</h2>
+  <p>A spinning wheel has <strong>angular momentum</strong>: an arrow along the axle whose length shows how hard it is to stop or turn. Gravity pulls the wheel down and tries to tip it over. In physics such a twist is called a <strong>torque</strong>, and it also has an arrow. This arrow does not point down. It points sideways, at right angles to the axle.</p>
+  <p>A torque changes the angular momentum by adding a small piece in its own direction. Without spin there is nothing to add to, and the wheel tips over. With spin, a small sideways piece is added to a long arrow, so the arrow turns sideways. The axle follows it. A moment later the torque points in a new sideways direction, and so it goes around and around.</p>
+  <p class="formula">turning speed &Omega; = <em>m g d</em> / (<em>I</em> &omega;)</p>
+  <p>Here <em>d</em> is the distance from the stand to the wheel, <em>I</em> tells how hard the wheel is to spin, and &omega; is the spin. The faster it spins, the slower it circles.</p>
+  <h2>What it is good for</h2>
+  <p>A fast wheel keeps its direction, so gyroscopes have guided ships, planes and rockets. The Hubble Space Telescope turns by speeding up heavy wheels inside. The chip in your phone that senses turning is called a gyroscope too, but works with a tiny vibrating part. Even Earth is a gyroscope: the Sun and Moon tug at its bulge, and its axis goes around once in about 26,000 years.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The motion is calculated from the full equations of a heavy symmetric top, not from the short formula above. The formula is very good when the spin is fast.</li>
+    <li>The wheel is a solid disc of 10 cm radius, 10 cm away from the stand. The frame and the axle have no mass.</li>
+    <li>Friction is a simple slow loss of spin. A real toy also rubs at the stand.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>H. Goldstein, C. Poole and J. Safko, <em>Classical Mechanics</em>, 3rd ed. (2002), section 5.7, the heavy symmetrical top.</li>
+    <li>R. P. Feynman, R. B. Leighton and M. Sands, <a href="https://www.feynmanlectures.caltech.edu/I_20.html"><em>The Feynman Lectures on Physics</em>, Vol. I, ch. 20</a>.</li>
+    <li>NASA, <a href="https://science.nasa.gov/mission/hubble/observatory/design/pointing-control/">Hubble's pointing and control</a>.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, again = () => {};
+  Learn.story([
+    { title: "No spin, no magic", text: "One end of the axle rests on the stand. The wheel does not turn. Let go, and it falls, like everything else.", set: { spin: 0, tilt: 75, mass: 0.5, start: 0, slow: 3, rub: 0, arrows: 0 }, run: () => { fly([2.6, 1.6, 4.6], 3); again(); } },
+    { title: "Now spin it", text: "The same wheel, but turning 25 times a second. Let go. It does not fall. It floats around the stand in a slow circle.", set: { spin: 25, start: 1, slow: 1 }, run: again },
+    { title: "The arrows explain it", text: "Yellow is the spin, an arrow along the axle. Pink is the twist from gravity. It points sideways, so it does not pull the yellow arrow down. It pushes it around.", set: { arrows: 1, slow: 2 }, run: () => { fly([0.6, 4.2, 3.6], 4); again(); } },
+    { title: "Slower spin, faster circle", text: "At 12 turns a second the arrow is short, so the same push turns it further. The wheel hurries around.", set: { spin: 12, slow: 1 }, run: () => { fly([2.6, 1.6, 4.6], 3); again(); } },
+    { title: "Just let go", text: "Without a helping push, the tip first drops. That very drop gives it the sideways speed it needs. It rises, drops, rises: a chain of little loops.", set: { spin: 16, start: 0, slow: 3 }, run: () => { fly([1.6, 3.4, 3.8], 4); again(); } },
+    { title: "Your turn", text: "Turn on friction and wait. Or push it the wrong way and look at the loops. How little spin is enough to keep it up?", set: { spin: 20, start: -1, slow: 2 }, run: () => { fly([2.2, 2.6, 4.2], 3); again(); } },
+  ]);
+  Learn.intro({ title: "The wheel that will not fall", line: "Gravity pulls it down. It answers by going sideways. Spin it up and see why." });
+  Learn.quiz([
+    { q: "The wheel spins faster. Its slow circle around the stand becomes…", a: ["faster", "slower", "no different"], right: 1, why: "A longer arrow is turned less by the same push. The turning speed is mgd divided by the spin." },
+    { q: "In which direction does the twist of gravity point?", a: ["Straight down", "Along the axle", "Sideways, at right angles to the axle"], right: 2, why: "A torque arrow points along the axis it tries to turn things around, and that axis is horizontal." },
+    { q: "Earth's axis also circles slowly. One round takes about…", a: ["one year", "26,000 years", "4 billion years"], right: 1, why: "The Sun and the Moon pull at the bulge of the spinning Earth. The polar star changes with it." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, metal, lamp, solid, table, arrow } = Workshop;
+  const v = SceneKit.view(stage, { camera: [2.6, 1.6, 4.6], target: [0, 0.35, 0], fov: 42, tall: 60, min: 2, max: 12, inner: 0x2a2233, outer: 0x07060b, radius: 2.4, lift: true, shadows: true, contact: 0.25, key: 1.4, rim: 1 });
+  const { scene } = v, brass = metal(0xd9a441, 0.22), steel = metal(0xcfd6df, 0.12), K = 13; // K: scene units per metre
+  fly = (p, s) => v.fly(p, [0, 0.35, 0], s);
+  // A solid disc, radius 0.1 m, centre 0.1 m from the stand
+  const r = 0.1, d = 0.1, g = 9.81, I3 = r * r / 2, I1 = r * r / 4 + d * d; // per kilogram: the mass cancels
+  scene.add(table(2.3, -1.45));
+  scene.add(solid(new THREE.LatheGeometry([[0, -1.45], [0.62, -1.45], [0.6, -1.36], [0.3, -1.3], [0.1, -1.1], [0.07, -0.3], [0.05, -0.12], [0.1, -0.06], [0.1, -0.02], [0, -0.05]].map(p => new THREE.Vector2(...p)), 72), metal(0x8a93a0, 0.3)));
+  const top = new THREE.Group(), wheel = new THREE.Group(); scene.add(top); // local y is the axle, seen from the stand
+  const R = r * K, D = d * K;
+  top.add(solid(new THREE.CylinderGeometry(0.035, 0.035, D + 0.62, 24), steel, [0, (D + 0.62) / 2 - 0.02, 0]), solid(new THREE.SphereGeometry(0.07, 32, 24), steel), solid(new THREE.SphereGeometry(0.075, 32, 24), steel, [0, D + 0.62, 0]));
+  const ring = new THREE.TorusGeometry(R + 0.13, 0.035, 20, 128); // the frame around the wheel
+  [0, Math.PI / 2].forEach(a => { const m = solid(ring, steel, [0, D, 0]); m.scale.y = 1; m.rotation.y = a; const h = new THREE.Group(); h.add(m); m.scale.set(1, (0.52) / (R + 0.13), 1); m.position.y = D; top.add(h); });
+  const rim = solid(ring, steel, [0, D, 0]); rim.rotation.x = Math.PI / 2; top.add(rim);
+  wheel.position.y = D; top.add(wheel);
+  wheel.add(solid(new THREE.LatheGeometry([[0.06, -0.1], [0.2, -0.1], [0.24, -0.04], [R - 0.34, -0.04], [R - 0.3, -0.14], [R, -0.14], [R + 0.02, 0], [R, 0.14], [R - 0.3, 0.14], [R - 0.34, 0.04], [0.24, 0.04], [0.2, 0.1], [0.06, 0.1]].map(p => new THREE.Vector2(...p)), 128), brass));
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, m = solid(new THREE.CylinderGeometry(0.1, 0.1, 0.085, 32), i ? gloss(0x2a2f3a) : gloss(0xe0483a), [Math.cos(a) * 0.62, 0, Math.sin(a) * 0.62]); wheel.add(m); } // marks that show the spin
+  const spinArrow = arrow(lamp(0xffd34f), 0.032), pull = arrow(lamp(0x7fd6ff), 0.028), twist = arrow(lamp(0xf07fc0), 0.03); scene.add(spinArrow, pull, twist);
+  const trail = SceneKit.trail({ points: 900, width: 0.03, min: 1.4, from: 0xff9a4f, to: 0xffe3a0, step: 0.012, fade: true }); scene.add(trail.mesh);
+
+  let th, dth, ph, psi, L3, Lz, fell = false, turned = 0, time = 0;
+  // th: angle from straight up. L3 (spin) and Lz (around the vertical) stay constant without friction.
+  const dphi = t => (Lz - L3 * Math.cos(t)) / (I1 * Math.max(1e-4, Math.sin(t) ** 2));
+  const accel = t => { const p = dphi(t), s = Math.sin(t), c = Math.cos(t); return (I1 * p * p * s * c - L3 * p * s + g * d * s) / I1; };
+  function steady() { const c = Math.cos(th); // turning speed at which the tilt stays constant (the slow one)
+    const A = I1 * c, B = -L3, C = g * d; if (Math.abs(A) < 1e-9) return L3 ? C / L3 : 0; const q = B * B - 4 * A * C; return q < 0 ? null : (-B - Math.sqrt(q)) / (2 * A); }
+  again = () => {
+    th = $("tilt").value * Math.PI / 180; dth = 0; ph = -0.5; psi = 0; L3 = I3 * 2 * Math.PI * $("spin").value; fell = false; turned = 0; time = 0;
+    const w = L3 ? steady() : 0, how = +$("start").value, p0 = (w === null ? 0 : w || 0) * how;
+    Lz = I1 * Math.sin(th) ** 2 * p0 + L3 * Math.cos(th); trail.clear(); show();
+  };
+  function step(h) { // Runge-Kutta for tilt and its speed
+    const a1 = accel(th), b1 = dth, a2 = accel(th + h / 2 * b1), b2 = dth + h / 2 * a1, a3 = accel(th + h / 2 * b2), b3 = dth + h / 2 * a2, a4 = accel(th + h * b3), b4 = dth + h * a3, p = dphi(th);
+    th += h / 6 * (b1 + 2 * b2 + 2 * b3 + b4); dth += h / 6 * (a1 + 2 * a2 + 2 * a3 + a4);
+    ph += h * p; turned += h * p; psi += h * (L3 / I3 - p * Math.cos(th));
+    if ($("rub").checked) { const c = Math.exp(-h * 0.09), was = L3; L3 *= c; Lz += (L3 - was) * Math.cos(th); }
+    if (th > 2.62) { th = 2.62; dth = 0; fell = true; } // it hits the stand
+    if (th < 0.02) th = 0.02;
+  }
+  const axis = V(), tipP = V(), centre = V();
+  function show() {
+    axis.set(Math.sin(th) * Math.cos(ph), Math.cos(th), -Math.sin(th) * Math.sin(ph));
+    top.quaternion.setFromUnitVectors(V(0, 1, 0), axis); wheel.rotation.y = psi;
+    centre.copy(axis).multiplyScalar(D); tipP.copy(axis).multiplyScalar(D + 0.62);
+    const on1 = $("arrows").checked; [spinArrow, pull, twist].forEach(a => { a.visible = on1; });
+    if (on1) {
+      const l = L3 / (I3 * 2 * Math.PI * 25) * 0.9; spinArrow.set(tipP, tipP.clone().addScaledVector(axis, l)); if (l < 0.02) spinArrow.visible = false;
+      pull.set(centre, centre.clone().add(V(0, -0.75, 0)));
+      twist.set(tipP, tipP.clone().add(V(-Math.sin(ph), 0, -Math.cos(ph)).multiplyScalar(0.75 * Math.sin(th))));
+    }
+    const spin = L3 / (I3 * 2 * Math.PI), rule = L3 ? g * d / L3 : 0, rate = time > 0.4 ? Math.abs(turned) / time : Math.abs(dphi(th));
+    $("spin-out").textContent = `${$("spin").value} turns per second`; $("tilt-out").textContent = `${$("tilt").value}°`; $("mass-out").textContent = `${num(+$("mass").value * 1000, 0)} g`; $("slow-out").textContent = $("slow").value === "1" ? "off" : `${$("slow").value} times slower`;
+    say("c-title", fell ? "It has fallen" : L3 ? "It circles" : "It falls");
+    rows($("c-data"), [["Spin now", `${num(spin, 1)} per second`], ["Tilt now", `${num(th * 180 / Math.PI, 0)}°`], ["One circle takes", L3 && rate > 1e-3 && !fell ? `${num(2 * Math.PI / rate, 1)} s` : "–"], ["Rule for fast spin", L3 ? `${num(2 * Math.PI / rule, 1)} s` : "–"], ["Weight", `${num($("mass").value * g, 1)} N`]]);
+    say("c-note", fell ? "There was not enough spin. The axle has dropped onto the stand." : !L3 ? "Without spin, gravity simply tips it over." : "Yellow: spin. Blue: gravity. Pink: the twist, which points the way the yellow arrow will go.");
+  }
+  on("spin tilt mass start again", () => again()); on("slow rub arrows", show);
+  again();
+  if (v.calm) { for (let i = 0; i < 3000; i++) step(1 / 2000); show(); }
+  v.run(dt => {
+    if (!v.calm && !fell) { const T = dt / $("slow").value, n = Math.max(1, Math.ceil(T / 0.0005)); for (let i = 0; i < n && !fell; i++) step(T / n); time += T; trail.push(tipP.x, tipP.y, tipP.z, 1); }
+    show(); trail.commit();
+  });
+})();
+</script>
+</body>
+</html>

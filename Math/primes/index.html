@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prime Numbers in 3D: Sieve of Eratosthenes &amp; the Ulam Spiral | Science</title>
+<meta name="description" content="Let all the multiples fall and only the primes remain. Then wind the numbers into a spiral and discover diagonal lines that nobody can fully explain.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/primes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Prime Numbers in 3D: Sieve of Eratosthenes &amp; the Ulam Spiral | Science">
+<meta property="og:description" content="Let all the multiples fall and only the primes remain. Then wind the numbers into a spiral and discover diagonal lines that nobody can fully explain.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/primes/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/primes.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A square spiral of numbers in which the prime numbers stand out as glowing towers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Prime Numbers in 3D: Sieve of Eratosthenes &amp; the Ulam Spiral | Science">
+<meta name="twitter:description" content="Let all the multiples fall and only the primes remain. Then wind the numbers into a spiral and discover diagonal lines that nobody can fully explain.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/primes.jpg">
+<meta name="twitter:image:alt" content="A square spiral of numbers in which the prime numbers stand out as glowing towers.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/primes/#module","name":"Prime Numbers in 3D: Sieve of Eratosthenes & the Ulam Spiral","description":"Let all the multiples fall and only the primes remain. Then wind the numbers into a spiral and discover diagonal lines that nobody can fully explain.","url":"https://ruhrbin.site/Science/Math/primes/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/primes.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Prime Numbers","item":"https://ruhrbin.site/Science/Math/primes/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of numbers as blocks, with the prime numbers standing out">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Prime Numbers</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Sieve</button><button type="button" aria-pressed="false">Spiral</button><button type="button" aria-pressed="false">How many?</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="step">Remove multiples of: <output id="step-out"></output></label>
+      <input id="step" type="range" min="0" max="5" step="0.01" value="0">
+      <div class="row"><button type="button" id="sieve">Run the sieve</button></div>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="size">Numbers up to: <output id="size-out"></output></label>
+      <input id="size" type="range" min="3" max="101" step="2" value="61">
+      <label for="from">The number in the middle: <output id="from-out"></output></label>
+      <input id="from" type="range" min="1" max="50" step="1" value="1">
+      <label class="check"><input type="checkbox" id="poly"> Mark Euler's line: n² + n + 41</label>
+    </div>
+    <div data-for="2" data-tabs="mode" hidden>
+      <label for="upto">Up to: <output id="upto-out"></output></label>
+      <input id="upto" type="range" min="1" max="6" step="0.05" value="3">
+    </div>
+    <label for="test">Is this number prime?</label>
+    <input id="test" type="text" inputmode="numeric" value="97" maxlength="15">
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Twelve is 2 &times; 2 &times; 3. Every whole number can be split into such pieces, and in only one way. The pieces that cannot be split any further are the <strong>prime numbers</strong>: 2, 3, 5, 7, 11, 13 and so on. They are the atoms of arithmetic. And although they have been studied for more than 2,000 years, they are still full of riddles.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The sieve:</strong> after 2, 3, 5 and 7, everything that is left below 121 is prime.</li>
+    <li><strong>The spiral:</strong> the primes prefer certain diagonals. Look from above.</li>
+    <li><strong>How many:</strong> primes get rarer, but they never run out.</li>
+  </ul></div>
+  <h2>The sieve</h2>
+  <p>Eratosthenes of Cyrene, who also measured the size of Earth, had a simple idea. Write down all numbers. Cross out the multiples of 2, then those of 3, then those of the next number that is still there. What remains is prime. You can stop at the square root: if a number below 121 can be split, one of its parts must be smaller than 11.</p>
+  <h2>There is no last one</h2>
+  <p>Euclid's proof is 2,300 years old and fits into three sentences. Suppose you had a list of all primes. Multiply them all together and add 1. The result leaves a remainder of 1 when you divide it by any prime on your list, so it must have a prime factor that is missing from it.</p>
+  <h2>A spiral from a boring talk</h2>
+  <p>In 1963 Stanislaw Ulam was sitting in a dull lecture. He wrote the numbers in a spiral and circled the primes. To his surprise, they gathered on diagonal lines. Part of the reason is known: some formulas such as <em>n</em>&sup2; + <em>n</em> + 41 give unusually many primes. This one was found by Euler, and for <em>n</em> from 0 to 39 every single result is prime. But why exactly some lines are so rich has never been fully proved.</p>
+  <h2>How often?</h2>
+  <p>Near a large number <em>x</em>, about one number in ln <em>x</em> is prime. The young Gauss guessed this from tables. It took a hundred years to prove it, and it is called the <strong>prime number theorem</strong>. How far the true number strays from the guess is the subject of the Riemann hypothesis, one of the most famous unsolved problems. There is a prize of a million dollars on it.</p>
+  <h2>What are they good for?</h2>
+  <p>Multiplying two primes with 300 digits each takes a computer a blink. Finding the two from the product would take longer than the age of the universe with any method known today. Secure connections on the internet are built on this.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The sieve shows the numbers from 1 to 120. The number 1 is not a prime, because then the splitting would no longer be unique.</li>
+    <li>The curve in the third scene uses the simple estimate <em>x</em> / ln <em>x</em>. Better estimates exist, such as the logarithmic integral.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>Euclid, <em>Elements</em>, book IX, proposition 20 (about 300 BCE).</li>
+    <li>M. L. Stein, S. M. Ulam and M. B. Wells, &ldquo;A Visual Display of Some Properties of the Distribution of Primes&rdquo;, <em>American Mathematical Monthly</em> 71 (1964).</li>
+    <li>G. H. Hardy and E. M. Wright, <em>An Introduction to the Theory of Numbers</em>, 6th ed. (2008).</li>
+    <li>Clay Mathematics Institute, <a href="https://www.claymath.org/millennium/riemann-hypothesis/">Riemann hypothesis</a>.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "All numbers up to 120", text: "Every block is a number. Some can be split: 6 is 2 times 3. Others cannot. We are looking for those.", tab: ["mode", 0], set: { step: 0 }, run: () => { glide(); fly([0, 5.6, 6.6], 3); } },
+    { title: "Let the multiples fall", text: "First all multiples of 2, except 2 itself. Then those of 3, of 5 and of 7. Each colour is one round. What is left cannot be split: the prime numbers.", run: () => glide("step", 0, 5, 14) },
+    { title: "Wind it up", text: "Now a different picture. Start in the middle with 1 and write the numbers in a spiral. Only the primes stand up.", tab: ["mode", 1], set: { size: 21, from: 1, poly: 0 }, run: () => { glide(); fly([2.8, 4.8, 5.2], 3); } },
+    { title: "Mysterious lines", text: "Make it bigger and look from above. The primes are not scattered evenly. They gather on diagonals. Nobody can fully explain why.", run: () => { glide("size", 21, 101, 8); fly([0.02, 8.6, 0.4], 5); } },
+    { title: "Euler's lucky line", text: "Put 41 in the middle. The yellow line follows the formula n times n plus n plus 41. Forty results in a row are all prime. Then it breaks.", set: { size: 45, from: 41, poly: 1 }, run: () => { glide(); fly([1.8, 6.4, 4.2], 3); } },
+    { title: "They never end", text: "Primes become rarer the further you go. Among the first ten numbers there are four. Up to a million, only about one in thirteen. But there is no last one. Euclid proved it.", tab: ["mode", 2], set: { upto: 1 }, run: () => { fly([0.4, 1.6, 8.2], 3); glide("upto", 1, 6, 11); } },
+  ]);
+  Learn.intro({ title: "The atoms of arithmetic", line: "They cannot be split. They never end. And after 2,000 years, they still keep their secrets." });
+  Learn.quiz([
+    { q: "Which of these numbers is prime?", a: ["51", "57", "59"], right: 2, why: "51 is 3 × 17, and 57 is 3 × 19. 59 cannot be split." },
+    { q: "To test whether a number below 121 is prime, it is enough to try…", a: ["2, 3, 5 and 7", "all numbers up to 60", "only 2 and 3"], right: 0, why: "If it can be split, one part is smaller than 11, the square root of 121." },
+    { q: "Why is there no largest prime?", a: ["Computers keep finding larger ones", "Multiply all known primes and add 1: some new prime must divide the result", "Numbers are infinite, so primes must be too"], right: 1, why: "This is Euclid's proof. The other two answers do not prove anything: even numbers are infinite, but only one of them is prime." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, lamp, solid, crowd, table, words, bag, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 5.6, 6.6], target: [0, -0.2, 0], fov: 42, tall: 70, min: 2.4, max: 16, lift: true, inner: 0x271d38, outer: 0x07050b, radius: 4.2, shadows: true, contact: 0.2, key: 1.25, rim: 0.8 });
+  const { scene } = v, TOP = 1e6, sieve = new Uint8Array(TOP + 1).fill(1); sieve[0] = sieve[1] = 0; for (let i = 2; i * i <= TOP; i++) if (sieve[i]) for (let j = i * i; j <= TOP; j += i) sieve[j] = 0;
+  const count = new Uint32Array(TOP + 1); for (let i = 1; i <= TOP; i++) count[i] = count[i - 1] + sieve[i];
+  fly = (p, s) => v.fly(p, [0, mode === 2 ? 0.2 : -0.2, 0], s);
+  // Smallest factor of any whole number up to 10^15
+  const factor = n => { if (n % 2 === 0) return 2; for (let i = 3; i * i <= n; i += 2) if (n % i === 0) return i; return n; };
+  const sets = [0, 1, 2].map(() => { const g = new THREE.Group(); scene.add(g); return g; }); let mode = 0;
+  // ---- Sieve: 1 to 120 in rows of 12, with numbers on the blocks (one texture sheet)
+  const COLS = 12, ROWS = 10, G = 0.62, STEP = [2, 3, 5, 7], COL = [0xff7a5c, 0x5ab4ff, 0x5ad08a, 0xc98aff], block = new THREE.BoxGeometry(0.54, 0.3, 0.54), blocks = crowd(block, gloss(0xffffff), 120); sets[0].add(blocks, table(4.6, -1.0));
+  const sheet = document.createElement("canvas"); sheet.width = 1536; sheet.height = 1280; { const x = sheet.getContext("2d"); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; for (let i = 0; i < 120; i++) { x.font = `700 ${i > 98 ? 56 : 66}px system-ui, sans-serif`; x.fillText(i + 1, (i % 12 + 0.5) * 128, (Math.floor(i / 12) + 0.5) * 128 + 4); } }
+  const sheetT = new THREE.CanvasTexture(sheet); sheetT.anisotropy = 4; const tiles = []; for (let i = 0; i < 120; i++) { const g = new THREE.PlaneGeometry(0.5, 0.5).rotateX(-Math.PI / 2), u = g.attributes.uv; for (let k = 0; k < 4; k++) u.setXY(k, (i % 12 + u.getX(k)) / 12, 1 - (Math.floor(i / 12) + 1 - u.getY(k)) / 10); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: sheetT, transparent: true, depthWrite: false, color: 0x120d1c })); sets[0].add(m); tiles.push(m); }
+  const tone = new THREE.Color(), GREY = SceneKit.color(0x8d86a0), GOLDC = SceneKit.color(0xffc14a), DARK = SceneKit.color(0x3a3350), qz = new THREE.Quaternion(), ax = V();
+  function showSieve() {
+    const s = +$("step").value, round = Math.min(4, Math.floor(s)), p = s - round; let left = 0;
+    for (let i = 0; i < 120; i++) {
+      const n = i + 1, x = (i % COLS - 5.5) * G, z = (Math.floor(i / COLS) - 4.5) * G; let hit = -1; for (let k = 0; k < 4; k++) if (n !== STEP[k] && n % STEP[k] === 0) { hit = k; break; }
+      const late = i / 120 * 0.55, t = hit < 0 ? 0 : hit < round ? 1 : hit === round ? ease((p - late) / 0.4) : 0, one = n === 1 && s > 4, end = s > 4 ? ease((s - 4) * 1.6) : 0, y = hit >= 0 ? 0.35 * Math.sin(Math.PI * Math.min(1, t * 2)) - 0.98 * t * t * t : 0; if (hit < 0 || t < 0.5) left++;
+      qz.setFromAxisAngle(ax.set(Math.sin(n * 7.1), 0, Math.cos(n * 3.3)).normalize(), t * (1 - t) * 3); const lift = hit < 0 && !one ? 0.3 * end : 0; blocks.put(i, x, y + lift, z, 1, qz);
+      tone.copy(hit >= 0 && (t > 0 || hit === round) ? SceneKit.color(COL[hit]) : one ? DARK : GREY); if (hit < 0 && !one) tone.lerp(GOLDC, end); if (hit >= 0) tone.lerp(DARK, t * 0.75); blocks.tint(i, tone); tiles[i].position.set(x, y + lift + 0.155, z); tiles[i].quaternion.copy(qz); tiles[i].material.opacity = 1 - 0.6 * (hit >= 0 ? t : 0);
+    }
+    blocks.done(120); $("step-out").textContent = s < 0.02 ? "nothing yet" : s >= 4 ? "all done" : String(STEP[round]);
+    say("c-title", s >= 4.5 ? "30 prime numbers" : s < 0.02 ? "The numbers 1 to 120" : `Multiples of ${STEP[Math.min(3, round)]}`); say("c-note", s >= 4.5 ? "Golden: the primes. They have exactly two divisors, 1 and themselves." : "2, 3, 5 and 7 are enough, because the next prime, 11, times itself is already 121."); test([["Still standing", s >= 4 ? 30 : left]]);
+  }
+  // ---- Ulam spiral
+  const SM = 101 * 101, low = crowd(new THREE.BoxGeometry(0.9, 1, 0.9).translate(0, 0.5, 0), gloss(0xffffff, { roughness: 0.5 }), SM); low.castShadow = false; sets[1].add(low); const spot = (() => { const l = []; let x = 0, z = 0, dx = 1, dz = 0, run = 1; while (l.length < SM) { for (let r = 0; r < 2; r++) { for (let i = 0; i < run; i++) { l.push([x, z]); x += dx; z += dz; } [dx, dz] = [dz, -dx]; } run++; } return l; })();
+  function showSpiral() {
+    const side = +$("size").value, n = side * side, from = +$("from").value, g = 6.4 / side, on1 = $("poly").checked, line = new Map(); if (on1) for (let k = 0; k * k + k + 41 < from + n; k++) line.set(k * k + k + 41, k); let c = 0; const s = V();
+    for (let i = 0; i < n; i++) { const m = i + from, p = sieve[m], [x, z] = spot[i], e = line.has(m); s.set(g, p ? Math.min(0.42, 0.16 + g * 1.1) : Math.min(0.07, g * 0.4), g); if (e) s.y *= 1.7; low.put(i, x * g, -0.75, z * g, s); low.tint(i, e ? p ? YEL : RED : p ? tone.setHSL(0.86 - 0.28 * Math.sqrt(i / n), 0.7, 0.6).convertSRGBToLinear() : BASE); c += p; } low.done(n);
+    $("size-out").textContent = num(from + n - 1, 0); $("from-out").textContent = from; say("c-title", "The spiral of Ulam"); say("c-note", on1 ? "Yellow: n² + n + 41 is prime. Red: it is not. Put 41 in the middle to see the line at its best." : side < 25 ? "Towers are primes. Make the spiral larger to see the diagonals." : "Look from above. Some diagonals are much richer in primes than others."); test([["Numbers shown", num(n, 0)], ["Primes among them", num(c, 0)]]);
+  }
+  const YEL = SceneKit.color(0xffd34f), RED = SceneKit.color(0xff4a3a), BASE = SceneKit.color(0x2f2942);
+  // ---- How many? The staircase of primes and the estimate x / ln x
+  const plot = bag(sets[2]); sets[2].add(solid(new THREE.BoxGeometry(7.4, 0.08, 1.4), gloss(0x2a2338), [0, -1.64, 0]));
+  function showCount() {
+    const x = Math.round(10 ** +$("upto").value), W = 6.8, H = 3.4, c = count[x], est = t => t < 3 ? count[Math.floor(t)] : t / Math.log(t), top = Math.max(c, est(x)) * 1.05; plot.empty(); const n = 64, bars = crowd(new THREE.BoxGeometry(W / n * 0.86, 1, 0.8).translate(0, 0.5, 0), gloss(0xd99acb), n), s = V();
+    for (let i = 0; i < n; i++) { const t = Math.max(1, Math.round(x * (i + 1) / n)); s.set(1, Math.max(0.004, count[t] / top * H), 1); bars.put(i, -W / 2 + W * (i + 0.5) / n, -1.6, 0, s); bars.tint(i, tone.setHSL(0.9 - 0.22 * i / n, 0.6, 0.62).convertSRGBToLinear()); } bars.done(n); plot.add(bars);
+    const p = []; for (let i = 1; i <= 120; i++) { const t = x * i / 120; if (t < 2.9) continue; p.push(V(-W / 2 + W * i / 120, -1.6 + est(t) / top * H, 0.46)); } if (p.length > 2) plot.add(solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 200, 0.03, 10), lamp(0xffd34f)));
+    [[num(x, 0), W / 2, -1.98], ["1", -W / 2, -1.98], [`${num(c, 0)} primes`, W / 2 - 0.2, -1.6 + c / top * H + 0.3]].forEach(([t, X, Y]) => { const l = words(t, 0.3); l.position.set(X, Y, 0.3); plot.add(l); });
+    $("upto-out").textContent = num(x, 0); say("c-title", `Primes up to ${num(x, 0)}`); say("c-note", "Yellow: the simple guess x / ln x. From 17 on it is always a little too small, but the larger x is, the better it gets, in percent."); test([["Primes", num(c, 0)], ["x / ln x", x > 2 ? num(x / Math.log(x), 0) : "–"], ["One number in", c ? num(x / c, 1) : "–"]]);
+  }
+  function test(list) { const t = $("test").value.replace(/[^\d]/g, ""), n = +t; let a = "–"; if (t && n <= 1e15) { if (n < 2) a = "no"; else { const f = factor(n); a = f === n ? "yes, it is prime" : `no, ${num(f, 0)} × ${num(n / f, 0)}`; } } rows($("c-data"), list.concat([[t ? num(n, 0) : "Your number", a]])); }
+  const show = () => [showSieve, showSpiral, showCount][mode]();
+  tabs("mode", i => { mode = i; sets.forEach((s, k) => { s.visible = k === i; }); show(); if (!stage.classList.contains("telling")) fly([[0, 5.6, 6.6], [2.8, 4.8, 5.2], [0.4, 1.6, 8.2]][i], 1.2); });
+  sets[1].visible = sets[2].visible = false; on("step size from poly upto test", show); glide = Workshop.glide(v); on("sieve", () => glide("step", 0, 5, 12)); $("step").value = 5; show();
+  v.run(dt => glide.step(dt));
+})();
+</script>
+</body>
+</html>

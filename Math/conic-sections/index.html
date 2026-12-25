@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Conic Sections in 3D: Circle, Ellipse, Parabola &amp; Hyperbola | Science</title>
+<meta name="description" content="Cut a cone with a flat blade and tilt it slowly. Circle, ellipse, parabola and hyperbola are one family, and you find them in orbits, dishes and lamps.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/conic-sections/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Conic Sections in 3D: Circle, Ellipse, Parabola &amp; Hyperbola | Science">
+<meta property="og:description" content="Cut a cone with a flat blade and tilt it slowly. Circle, ellipse, parabola and hyperbola are one family, and you find them in orbits, dishes and lamps.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/conic-sections/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/conic-sections.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glass cone cut by a tilted plane, with a glowing ellipse along the cut.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Conic Sections in 3D: Circle, Ellipse, Parabola &amp; Hyperbola | Science">
+<meta name="twitter:description" content="Cut a cone with a flat blade and tilt it slowly. Circle, ellipse, parabola and hyperbola are one family, and you find them in orbits, dishes and lamps.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/conic-sections.jpg">
+<meta name="twitter:image:alt" content="A glass cone cut by a tilted plane, with a glowing ellipse along the cut.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/conic-sections/#module","name":"Conic Sections in 3D: Circle, Ellipse, Parabola & Hyperbola","description":"Cut a cone with a flat blade and tilt it slowly. Circle, ellipse, parabola and hyperbola are one family, and you find them in orbits, dishes and lamps.","url":"https://ruhrbin.site/Science/Math/conic-sections/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/conic-sections.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Conic Sections","item":"https://ruhrbin.site/Science/Math/conic-sections/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a double cone that is cut by a plane">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Conic Sections</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="tilt">Tilt of the blade: <output id="tilt-out"></output></label>
+    <input id="tilt" type="range" min="0" max="90" step="0.5" value="28">
+    <label for="height">Where it cuts: <output id="height-out"></output></label>
+    <input id="height" type="range" min="-1.6" max="1.6" step="0.02" value="0.8">
+    <label for="open">Opening of the cone: <output id="open-out"></output></label>
+    <input id="open" type="range" min="20" max="60" step="1" value="35">
+    <label class="check"><input type="checkbox" id="away"> Take the upper part away</label>
+    <label class="check"><input type="checkbox" id="focus"> Show the focal points</label>
+    <div class="row"><button type="button" data-t="0">Circle</button><button type="button" data-t="28">Ellipse</button><button type="button" data-t="p">Parabola</button><button type="button" data-t="78">Hyperbola</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Two cones, tip to tip, and a flat blade. Hold the blade level, and the cut is a <strong>circle</strong>. Tilt it a little, and it becomes an <strong>ellipse</strong>. Tilt it until it is exactly as steep as the side of the cone: a <strong>parabola</strong>. Steeper still, and the blade cuts both cones: a <strong>hyperbola</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The change is smooth.</strong> The ellipse gets longer and longer, until one end escapes to infinity. That moment is the parabola.</li>
+    <li><strong>One number tells them apart:</strong> the eccentricity in the panel. Below 1, exactly 1, above 1.</li>
+    <li><strong>Cut through the tip:</strong> now you get only a point or two straight lines.</li>
+  </ul></div>
+  <h2>One family, one number</h2>
+  <p>Greek mathematicians studied these curves 2,300 years ago simply because they were beautiful. Apollonius of Perga wrote eight books about them and gave them their names. How far a curve is from being a circle is measured by its <strong>eccentricity</strong> <em>e</em>. If the blade is tilted by <em>&beta;</em> and the side of the cone leans <em>&alpha;</em> away from its axis:</p>
+  <p class="formula"><em>e</em> = sin <em>&beta;</em> / cos <em>&alpha;</em></p>
+  <h2>Then they turned up everywhere</h2>
+  <p>In 1609 Johannes Kepler found that the planets move on ellipses, with the Sun in one <strong>focal point</strong>. Newton showed why: under gravity, <em>every</em> free path is one of these four curves. Planets go on ellipses. A comet that never comes back flies on a hyperbola. A thrown ball follows a piece of a very long ellipse that looks just like a parabola.</p>
+  <p>A mirror in the shape of a parabola sends all light that comes straight in to its focal point. Satellite dishes, telescopes and headlights use this. In an elliptical room, a whisper at one focal point can be heard clearly at the other. And the shadow of a lampshade on the wall is a hyperbola. Look for it tonight.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Cones have no end. Here they are cut off, so parabolas and hyperbolas stop at the rim.</li>
+    <li>A parabola needs exactly the right tilt. The panel calls it a parabola when the tilt is within a quarter of a degree.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>Apollonius of Perga, <em>Conics</em> (about 200 BCE), translated by T. L. Heath (1896).</li>
+    <li>D. Hilbert and S. Cohn-Vossen, <em>Geometry and the Imagination</em> (1952), chapter 1.</li>
+    <li>J. Kepler, <em>Astronomia nova</em> (1609).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A level cut", text: "Two cones and a blade of light. Held level, it cuts out a perfect circle.", set: { tilt: 0, height: 0.9, open: 35, away: 0, focus: 0 }, run: () => { glide(); fly([4.2, 2.6, 8], 3); } },
+    { title: "Tilt it a little", text: "The circle stretches. This is an ellipse, the path of every planet around the Sun.", run: () => glide("tilt", 0, 40, 7) },
+    { title: "The escape", text: "Tilt further. The far end runs away, faster and faster. When the blade is as steep as the side of the cone, it never comes back: a parabola.", run: () => glide("tilt", 40, 55, 7) },
+    { title: "Two at once", text: "Steeper still. Now the blade hits the lower cone too. The curve has two branches. It is called a hyperbola.", run: () => { glide("tilt", 55, 80, 7); fly([5.2, 1.6, 7.0], 5); } },
+    { title: "Focal points", text: "Every one of these curves has focal points. In an ellipse, all rays from one of them meet in the other. In a parabola, all rays from far away meet in its only one. That is how a dish antenna works.", set: { tilt: 30, focus: 1, away: 1 }, run: () => { glide(); fly([1.8, 6, 5.2], 4); } },
+    { title: "Your turn", text: "Move the cut through the tip of the cone. What is left of the four curves there?", set: { tilt: 70, height: 0, focus: 0, away: 0 }, run: () => fly([4.2, 2.6, 8], 3) },
+  ]);
+  Learn.intro({ title: "Four curves in one cone", line: "Planets, headlights and thrown balls all follow curves that are hiding in an ice cream cone." });
+  Learn.quiz([
+    { q: "You tilt the blade exactly like the side of the cone. The cut is…", a: ["an ellipse", "a parabola", "a hyperbola"], right: 1, why: "It just misses closing up again. A little less tilt gives an ellipse, a little more a hyperbola." },
+    { q: "On which curve does Earth move around the Sun?", a: ["Circle", "Ellipse", "Parabola"], right: 1, why: "It is very close to a circle, with an eccentricity of only 0.017." },
+    { q: "Why are satellite dishes shaped like a parabola?", a: ["It is the strongest shape", "All incoming rays meet in one point", "It is easy to build"], right: 1, why: "The receiver sits in this focal point and collects the signal from the whole dish." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, metal, lamp, solid, bag } = Workshop;
+  const v = SceneKit.view(stage, { camera: [4.0, 2.4, 7.6], target: [0, 0, 0], fov: 42, tall: 62, min: 3, max: 16, lift: true, inner: 0x2a1b33, outer: 0x07050b, radius: 3.6, shadows: true, key: 1.2, rim: 0.9 });
+  const { scene } = v, H = 2.3, RAD = Math.PI / 180; v.renderer.localClippingEnabled = true;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  const blade = new THREE.Plane(V(0, -1, 0), 0), blade2 = new THREE.Plane(V(0, 1, 0), 0), skin = (o, clip) => new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xd99acb), roughness: 0.22, clearcoat: 1, side: THREE.DoubleSide, transparent: o < 1, opacity: o, depthWrite: o === 1, clippingPlanes: clip ? [clip] : null });
+  const lowM = skin(0.62, blade), highM = skin(0.2, blade2), cones = bag(scene), cut = bag(scene), rim = metal(0xe6d3e6, 0.25), glowM = lamp(0xffc14a), sheetM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x7fd0ff), transparent: true, opacity: 0.2, roughness: 0.1, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), pin = lamp(0xffffff);
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), sheetM); sheet.renderOrder = 8; scene.add(sheet); let drawnOpen = 0;
+  function build(a) { cones.empty(); drawnOpen = a; const r = H * Math.tan(a), g = new THREE.LatheGeometry([new THREE.Vector2(r, -H), new THREE.Vector2(1e-4, 0), new THREE.Vector2(r, H)], 128); const m = solid(g, lowM); m.renderOrder = 3; const n = solid(g.clone(), highM); n.castShadow = false; n.renderOrder = 4; cones.add(m, n, solid(new THREE.TorusGeometry(r, 0.022, 12, 128).rotateX(Math.PI / 2), rim, [0, H, 0]), solid(new THREE.TorusGeometry(r, 0.022, 12, 128).rotateX(Math.PI / 2), rim, [0, -H, 0]), SceneKit.rod(V(0, -H - 0.4, 0), V(0, H + 0.4, 0), 0.008, rim)); cones.upper = n; }
+  function draw() {
+    const a = $("open").value * RAD, b = Math.min(89.99, +$("tilt").value) * RAD, h = +$("height").value, T = Math.tan(b), e = Math.sin(b) / Math.cos(a), limit = 90 - $("open").value; if (a !== drawnOpen) build(a);
+    // The blade is the plane y = h + x·tan(tilt); when it is upright, it stands at a distance that corresponds to h
+    const steep = b > 60 * RAD, n = V(-Math.sin(b), Math.cos(b), 0), off = steep ? h * Math.cos(60 * RAD) : h * Math.cos(b), P0 = n.clone().multiplyScalar(off); // point of the plane closest to the tip
+    blade.setFromNormalAndCoplanarPoint(n.clone().negate(), P0); blade2.setFromNormalAndCoplanarPoint(n, P0); cones.upper.visible = !$("away").checked;
+    cut.empty(); const ux = V(Math.cos(b), Math.sin(b), 0), parts = [[], []], N = 1440;
+    // points on the cone: s·(sin α cos φ, cos α, sin α sin φ); the plane gives s
+    let run = [[], []]; for (let i = 0; i <= N; i++) { const f = i / N * 2 * Math.PI, d = V(Math.sin(a) * Math.cos(f), Math.cos(a), Math.sin(a) * Math.sin(f)), k = d.dot(n), s = Math.abs(k) < 1e-9 ? 1e9 : off / k, y = s * Math.cos(a), w = s >= 0 ? 0 : 1; [0, 1].forEach(q => { if (q === w && Math.abs(y) <= H && Math.abs(off) > 1e-6) run[q].push(d.clone().multiplyScalar(s)); else if (run[q].length) { parts[q].push(run[q]); run[q] = []; } }); }
+    [0, 1].forEach(q => { if (run[q].length) { if (parts[q].length && run[q].length < N) parts[q][0] = run[q].concat(parts[q][0]); else parts[q].push(run[q]); } });
+    parts.flat().forEach(l => { if (l.length < 4) return; const closed = l.length > N, p = l.filter((_, i) => i % Math.max(1, Math.floor(l.length / 240)) === 0 || i === l.length - 1); if (closed) p.pop(); const m = solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p, closed), 400, 0.034, 12, closed), glowM); m.castShadow = false; cut.add(m); });
+    if (Math.abs(off) < 0.004) { cut.add(solid(new THREE.SphereGeometry(0.09, 28, 20), glowM)); if (e > 1) { const c = Math.sqrt(1 - (Math.cos(a) / Math.sin(b)) ** 2); [-1, 1].forEach(s => { const k = Math.cos(a) / Math.sin(b), d = ux.clone().multiplyScalar(k).add(V(0, 0, s * c)).multiplyScalar(H / Math.cos(a)); cut.add(SceneKit.rod(d.clone().negate(), d, 0.03, glowM)); }); } }
+    // focal points: where the two balls that touch the cone and the plane meet the plane (Dandelin)
+    if ($("focus").checked && Math.abs(off) > 0.02) [1, -1].forEach(s => { [1, -1].forEach(w => { const den = Math.cos(b) * w - s * Math.sin(a), c = off / den; if (!isFinite(c) || c <= 0.01 || c > 6) return; const C = V(0, c * w, 0), dist = C.dot(n) - off, F = C.clone().addScaledVector(n, -dist); if (Math.abs(F.y) > H + 0.4) return; if (!cut.children.some(o => o.userData.f && o.position.distanceTo(F) < 0.03)) { const m = solid(new THREE.SphereGeometry(0.065, 24, 18), pin, F.toArray()); m.userData.f = 1; cut.add(m); } }); });
+    const size = 2 * Math.min(4.2, H / Math.cos(a) * 1.05 + 0.4); sheet.position.copy(P0); sheet.scale.set(size, Math.min(size, 2 * H * Math.tan(a) + 1.1), 1); sheet.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ux, V(0, 0, 1), V().crossVectors(ux, V(0, 0, 1))));
+    const deg = +$("tilt").value, para = Math.abs(deg - limit) < 0.26, tip = Math.abs(off) < 0.004, name = tip ? e < 0.999 && !para ? "Only a point" : para ? "A single line" : "Two straight lines" : deg < 0.1 ? "Circle" : para ? "Parabola" : e < 1 ? "Ellipse" : "Hyperbola";
+    $("tilt-out").textContent = `${num(deg, 1)}°`; $("height-out").textContent = Math.abs(h) < 0.005 ? "through the tip" : `${num(Math.abs(h), 2)} ${h > 0 ? "above" : "below"} the tip`; $("open-out").textContent = `${$("open").value}° to each side`;
+    say("c-title", name); rows($("c-data"), [["Eccentricity e", para ? "1" : num(e, 3)], ["Tilt of the blade", `${num(deg, 1)}°`], ["Side of the cone", `${limit}° steep`], ["Found in", tip ? "–" : { Circle: "wheels, ripples, bubbles", Ellipse: "orbits of planets and moons", Parabola: "dishes, headlights, fountains", Hyperbola: "lamp shadows, cooling towers" }[name]]]);
+    say("c-note", tip ? "The blade goes through the tip. These are the borderline cases of the family." : { Circle: "The blade is level: every point of the cut is equally far from the axis.", Ellipse: "Less steep than the cone: the curve closes.", Parabola: "Exactly as steep as the cone: one side never closes.", Hyperbola: "Steeper than the cone: the blade cuts both halves." }[name]);
+  }
+  on("tilt height open away focus", draw); document.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { glide(); const t = b.dataset.t; $("tilt").value = t === "p" ? 90 - $("open").value : t; if (Math.abs($("height").value) < 0.1) $("height").value = 0.8; draw(); }));
+  glide = Workshop.glide(v); draw();
+  v.run(dt => glide.step(dt));
+})();
+</script>
+</body>
+</html>

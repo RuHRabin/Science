@@ -127,6 +127,17 @@
 }
 .mcard .badge.done { left: auto; right: .6rem; color: #eafff6; background: rgba(12, 74, 58, .92); }
 
+/* Phones: picture on the left, text on the right, so that a long list stays short */
+@media (max-width: 34rem) {
+  .cards { gap: .7rem; }
+  .mcard { flex-direction: row; align-items: stretch; }
+  .mcard-pic { flex: 0 0 7.6rem; aspect-ratio: auto; min-height: 6.2rem; }
+  .mcard-text { padding: .65rem .8rem .7rem; gap: .15rem; min-width: 0; }
+  .mcard strong { font-size: 1.12rem; }
+  .mcard-line { font-size: .92rem; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mcard-meta { padding-top: .2rem; }
+  .mcard .badge.done { top: auto; right: auto; bottom: .6rem; left: .6rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   .mcard, .mcard-pic img { transition: none; }

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pi in 3D: Roll It, Slice It, Trap It and Let It Rain | Science</title>
+<meta name="description" content="Four ways to find the most famous number: roll a wheel, cut a circle into slices, trap it between polygons, and throw thousands of random darts.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/pi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Pi in 3D: Roll It, Slice It, Trap It and Let It Rain | Science">
+<meta property="og:description" content="Four ways to find the most famous number: roll a wheel, cut a circle into slices, trap it between polygons, and throw thousands of random darts.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/pi/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/pi.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A circle cut into coloured slices that are laid out almost as a rectangle.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Pi in 3D: Roll It, Slice It, Trap It and Let It Rain | Science">
+<meta name="twitter:description" content="Four ways to find the most famous number: roll a wheel, cut a circle into slices, trap it between polygons, and throw thousands of random darts.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/pi.jpg">
+<meta name="twitter:image:alt" content="A circle cut into coloured slices that are laid out almost as a rectangle.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/pi/#module","name":"Pi in 3D: Roll It, Slice It, Trap It and Let It Rain","description":"Four ways to find the most famous number: roll a wheel, cut a circle into slices, trap it between polygons, and throw thousands of random darts.","url":"https://ruhrbin.site/Science/Math/pi/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/pi.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Pi","item":"https://ruhrbin.site/Science/Math/pi/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of an experiment that leads to the number pi">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Pi</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Roll</button><button type="button" aria-pressed="false">Slice</button><button type="button" aria-pressed="false">Trap</button><button type="button" aria-pressed="false">Rain</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="roll">Turns of the wheel: <output id="roll-out"></output></label>
+      <input id="roll" type="range" min="0" max="1" step="0.002" value="0.6">
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="cuts">Slices: <output id="cuts-out"></output></label>
+      <input id="cuts" type="range" min="4" max="96" step="2" value="16">
+      <label for="lay">Lay them out: <output id="lay-out"></output></label>
+      <input id="lay" type="range" min="0" max="100" step="1" value="100">
+    </div>
+    <div data-for="2" data-tabs="mode" hidden>
+      <label for="sides">Corners: <output id="sides-out"></output></label>
+      <input id="sides" type="range" min="3" max="96" step="1" value="6">
+    </div>
+    <div data-for="3" data-tabs="mode" hidden>
+      <label for="rain">Drops per second: <output id="rain-out"></output></label>
+      <input id="rain" type="range" min="1" max="600" step="1" value="60">
+      <div class="row"><button type="button" id="again">Start again</button></div>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Take any circle: a coin, a wheel, the equator. Divide the way around it by the way across. You always get the same number, a little more than three. It is called <strong>pi</strong>, after the Greek letter &pi;.</p>
+  <p class="formula">&pi; = 3.14159 26535 89793 23846 &hellip;</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Roll:</strong> in one turn a wheel moves on by a little more than three times its width.</li>
+    <li><strong>Slice:</strong> with many thin slices, the circle becomes a rectangle. Its sides are half the way around, and the radius.</li>
+    <li><strong>Rain:</strong> pure chance finds pi too, but very slowly.</li>
+  </ul></div>
+  <h2>From the edge to the area</h2>
+  <p>Cut a pizza into many slices and lay them side by side, points up and down in turn. The more slices, the more it looks like a rectangle. Its height is the radius <em>r</em>. Its width is half of the crust, which is &pi;<em>r</em>. So the area is</p>
+  <p class="formula"><em>A</em> = &pi;<em>r</em> &times; <em>r</em> = &pi;<em>r</em>&sup2;</p>
+  <h2>How Archimedes trapped it</h2>
+  <p>Draw a polygon inside the circle and one around it. The circle must be longer than the first and shorter than the second. Around 250 BCE Archimedes did this with 96 corners, without a calculator and without decimal numbers. He found that pi lies between 3 + 10/71 and 3 + 1/7. For the next thousand years, people used the same idea with more and more corners. Zu Chongzhi in China reached seven correct digits around the year 480, a record that stood for 900 years.</p>
+  <h2>Chance knows it too</h2>
+  <p>Let drops fall at random on a square with a circle in it. The part that lands in the circle is &pi;/4. This kind of calculation is called the <strong>Monte Carlo method</strong>. It is slow: for one more correct digit you need a hundred times as many drops. But it works for problems that are much too difficult for formulas, from nuclear physics to finance.</p>
+  <h2>It never ends</h2>
+  <p>The digits of pi never stop and never fall into a repeating pattern. That was proved in 1761. Computers have worked out more than a hundred trillion of them. For the size of the visible universe, to within the width of an atom, about 40 are enough.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The slices are drawn with their round edge. The rectangle is therefore never perfect, only better and better.</li>
+    <li>The &ldquo;random&rdquo; drops are made by a formula in the computer. For this purpose, that is good enough.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>Archimedes, <em>Measurement of a Circle</em> (about 250 BCE), translated by T. L. Heath (1897).</li>
+    <li>P. Beckmann, <em>A History of Pi</em> (1971).</li>
+    <li>L. Berggren, J. Borwein and P. Borwein, <em>Pi: A Source Book</em>, 3rd ed. (2004), with Lambert's proof.</li>
+    <li>N. Metropolis and S. Ulam, &ldquo;The Monte Carlo Method&rdquo;, <em>Journal of the American Statistical Association</em> 44 (1949).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {}, wet = () => {};
+  Learn.story([
+    { title: "One turn of a wheel", text: "This wheel is exactly 1 wide. How far does it roll in one turn? Watch the red line unwind.", tab: ["mode", 0], set: { roll: 0 }, run: () => { fly([0.4, 1.8, 7.8], 3); glide("roll", 0, 1, 8); } },
+    { title: "A little more than three", text: "Three wheels fit side by side, and a small piece is left over. The whole way is 3.14159 and so on: pi. It is the same for every circle in the world.", set: { roll: 1 }, run: () => glide() },
+    { title: "Cut the pizza", text: "How large is a circle? Cut it into slices and lay them side by side, up and down in turn.", tab: ["mode", 1], set: { cuts: 12, lay: 0 }, run: () => { fly([0.2, 3.4, 6.8], 3); glide("lay", 0, 100, 7); } },
+    { title: "Almost a rectangle", text: "With thinner slices, the bumps disappear. The height is the radius, the width is half the crust. So the area is pi times the radius squared.", set: { lay: 100 }, run: () => glide("cuts", 12, 96, 8) },
+    { title: "Trap it", text: "Archimedes put the circle between two polygons. The more corners they have, the tighter the trap. With 96 corners he knew pi to two decimal places.", tab: ["mode", 2], set: { sides: 3 }, run: () => { fly([0.6, 1.4, 7.4], 3); glide("sides", 3, 48, 10); } },
+    { title: "Let it rain", text: "Now something mad. Drops fall at random. Count how many land in the circle and multiply their share by four. Slowly, chance finds the number.", tab: ["mode", 3], set: { rain: 200 }, run: () => { glide(); wet(); fly([1.6, 4.6, 5.6], 3); } },
+  ]);
+  Learn.intro({ title: "The number in every circle", line: "Coins, planets, ripples, eyes. Divide around by across, and you always get the same endless number." });
+  Learn.quiz([
+    { q: "A round table is 2 metres wide. How long is its edge, roughly?", a: ["4.3 metres", "6.3 metres", "12.6 metres"], right: 1, why: "Pi times the width: 3.14 × 2 = 6.28 metres." },
+    { q: "You double the radius of a circle. Its area becomes…", a: ["twice as large", "3.14 times as large", "four times as large"], right: 2, why: "The area is πr², so doubling r multiplies it by 2 × 2." },
+    { q: "In the rain, what tells you pi?", a: ["The number of drops", "The share of drops inside the circle", "The size of the drops"], right: 1, why: "The circle covers π/4 of the square, so this is the share of the drops that hit it." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, lamp, solid, bag, words, crowd, hue, table, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.4, 1.8, 7.8], target: [0, 0, 0], fov: 42, tall: 72, min: 2.4, max: 16, lift: true, inner: 0x2b1a30, outer: 0x07050b, radius: 4, shadows: true, contact: 0.2, key: 1.3, rim: 0.9 });
+  const { scene } = v; let mode = 0;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  const made = bag(scene), red = gloss(0xff5a4a, { emissive: SceneKit.color(0xff3a2a), emissiveIntensity: 0.25 }), steel = metal(0xcdd5e0, 0.25), wood = gloss(0x3b2a48, { roughness: 0.55, clearcoat: 0.3 }), blue = gloss(0x5a9cff), gold = gloss(0xffc14a), add = o => { made.add(o); return o; }, note = (t, x, y, z, s, c) => { const l = words(t, s || 0.3, c); l.position.set(x, y, z); add(l); };
+  // ---- Roll: diameter 1 is drawn as D
+  const D = 1.9, FL = -1.2;
+  function roll() {
+    const t = +$("roll").value, X0 = -Math.PI * D / 2, x = X0 + Math.PI * D * t, r = D / 2, y = FL + r + 0.04; add(solid(new THREE.BoxGeometry(8.2, 0.12, 1.9), wood, [0, FL - 0.06, 0]));
+    const w = add(new THREE.Group()); w.position.set(x, y, 0); w.rotation.z = -t * 2 * Math.PI; w.add(solid(new THREE.CylinderGeometry(r, r, 0.42, 96).rotateX(Math.PI / 2), gloss(0x8f7bff)), solid(new THREE.CylinderGeometry(0.12, 0.12, 0.5, 32).rotateX(Math.PI / 2), steel)); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; w.add(solid(new THREE.CylinderGeometry(0.17, 0.17, 0.44, 32).rotateX(Math.PI / 2), wood, [Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, 0])); }
+    // the rest of the red band is still wound around the wheel; the band starts at the lowest point
+    if (t < 0.995) { const g = new THREE.TorusGeometry(r + 0.02, 0.035, 10, 120, 2 * Math.PI * (1 - t)); const m = solid(g, red); m.position.set(x, y, 0.23); m.rotation.z = -Math.PI / 2; add(m); }
+    if (t > 0.002) add(solid(new THREE.BoxGeometry(Math.PI * D * t, 0.05, 0.12), red, [X0 + Math.PI * D * t / 2, FL + 0.03, 0.62]));
+    for (let i = 0; i < 4; i++) { const cx = X0 + D * i; if (i < 3) add(solid(new THREE.TorusGeometry(r, 0.012, 8, 96), new THREE.MeshBasicMaterial({ color: 0x8d7fa6 }), [cx + r, y, -0.75])); add(solid(new THREE.BoxGeometry(0.025, 0.16, 0.5), steel, [cx, FL + 0.05, 0.72])); note(String(i), cx, FL - 0.32, 0.95, 0.32); } add(solid(new THREE.BoxGeometry(0.025, 0.2, 0.5), gold, [-X0, FL + 0.06, 0.72])); note("π", -X0, FL - 0.32, 0.95, 0.42, "#ffd98a");
+    $("roll-out").textContent = num(t, 2); say("c-title", t >= 0.999 ? "One full turn" : "Rolling"); rows($("c-data"), [["Width of the wheel", "1"], ["Turned", `${num(t * 360, 0)}°`], ["Way so far", num(Math.PI * t, 4)], ["In one full turn", "3.1416"]]); say("c-note", t >= 0.999 ? "Three widths of the wheel, and a bit more: 0.14159…" : "The red line is the edge of the wheel, unrolled.");
+  }
+  // ---- Slice
+  const RS = 1.35;
+  function slice() {
+    const n = +$("cuts").value, t = $("lay").value / 100, a = 2 * Math.PI / n, shape = new THREE.Shape(); shape.moveTo(0, 0); shape.lineTo(RS * Math.sin(a / 2), RS * Math.cos(a / 2)); shape.absarc(0, 0, RS, Math.PI / 2 - a / 2, Math.PI / 2 + a / 2, false); shape.lineTo(0, 0); const g = new THREE.ExtrudeGeometry(shape, { depth: 0.22, bevelEnabled: false, curveSegments: Math.max(3, Math.round(80 / n)) }).translate(0, 0, -0.11), m = crowd(g, gloss(0xffffff), n), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), q = new THREE.Quaternion(), Z = V(0, 0, 1), step = RS * Math.sin(a / 2); add(m);
+    for (let i = 0; i < n; i++) { const th = -(i + 0.5) * a, up = i % 2, k = ease(t * 1.7 - 0.7 * i / n), x1 = (i - (n - 1) / 2) * step, y1 = up ? -RS * Math.cos(a / 2) / 2 : RS * Math.cos(a / 2) / 2; q0.setFromAxisAngle(Z, th); q1.setFromAxisAngle(Z, up ? 0 : -Math.PI); q.slerpQuaternions(q0, q1, k); m.put(i, x1 * k, y1 * k, 0.9 * Math.sin(Math.PI * k), 1, q); m.tint(i, up ? hue(0.93, 0.6, 0.6) : hue(0.62, 0.6, 0.6)); } m.done(n);
+    const w = n / 2 * 2 * RS * Math.sin(a / 2), h = RS * Math.cos(a / 2); if (t > 0.98) { const o = 0.16; [[-w / 2, -h / 2, w / 2, -h / 2], [w / 2, -h / 2, w / 2, h / 2], [w / 2, h / 2, -w / 2, h / 2], [-w / 2, h / 2, -w / 2, -h / 2]].forEach(([a1, b1, c1, d1]) => add(SceneKit.rod(V(a1, b1, o), V(c1, d1, o), 0.014, gold))); note(`half the edge: ${num(n * Math.sin(a / 2), 4)} r`, 0, -h / 2 - 0.42, 0.2, 0.3, "#ffd98a"); note("r", w / 2 + 0.3, 0, 0.2, 0.36, "#ffd98a"); } else if (t < 0.02) note("r", 0.16, RS * 0.5, 0.3, 0.34, "#ffffff");
+    $("cuts-out").textContent = n; $("lay-out").textContent = `${$("lay").value}%`; say("c-title", t < 0.02 ? "A circle in slices" : t > 0.98 ? n > 60 ? "A rectangle, nearly" : "A bumpy rectangle" : "Laying them out"); rows($("c-data"), [["Slices", n], ["Height", "about r"], ["Width", `${num(n * Math.sin(a / 2), 4)} × r`], ["Exact half edge", "3.1416 × r"]]); say("c-note", "Blue slices point one way, pink ones the other. The area never changes.");
+  }
+  // ---- Trap: polygons inside and around a circle of diameter 1 (radius RT in the picture)
+  const RT = 1.4, UPT = 0.62;
+  function trap() {
+    const n = +$("sides").value, inner = n * Math.sin(Math.PI / n), outer = n * Math.tan(Math.PI / n), P = (r, i) => V(r * Math.cos(2 * Math.PI * i / n + Math.PI / 2), r * Math.sin(2 * Math.PI * i / n + Math.PI / 2) + UPT, 0); add(solid(new THREE.TorusGeometry(RT, 0.035, 14, 200), lamp(0xffd98a), [0, UPT, 0])); add(solid(new THREE.CylinderGeometry(RT, RT, 0.02, 128).rotateX(Math.PI / 2), wood, [0, UPT, -0.14]));
+    for (let i = 0; i < n; i++) { [[RT, blue, 0.05], [RT / Math.cos(Math.PI / n), red, -0.05]].forEach(([r, m, z]) => { const a = P(r, i).setZ(z), b = P(r, i + 1).setZ(z), o = SceneKit.rod(a, b, n > 40 ? 0.02 : 0.03, m); o.castShadow = true; add(o); if (n < 40) add(solid(new THREE.SphereGeometry(0.055, 18, 14), m, a.toArray())); }); }
+    // the three lengths as bars: how much longer than 3
+    const base = 2.6, S = 4.4; [["inside", inner, blue], ["circle", Math.PI, gold], ["outside", outer, red]].forEach(([t, x, m], i) => { const y = -1.32 - i * 0.26, l = Math.max(0.02, Math.min(1.7, x - base) * S / 1.7); add(solid(new THREE.BoxGeometry(l, 0.16, 0.16), m, [-2.2 + l / 2, y, 0.3])); note(t, -2.75, y, 0.3, 0.2); });
+    $("sides-out").textContent = n; const good = [...inner.toFixed(6)].findIndex((c, i) => c !== outer.toFixed(6)[i]); say("c-title", `${n} corners`); rows($("c-data"), [["Polygon inside", num(inner, 5)], ["Pi", "3.14159…"], ["Polygon outside", num(outer, 5)], ["Width of the trap", num(outer - inner, 5)]]); say("c-note", n === 96 ? "Here Archimedes stopped: between 3 + 10/71 and 3 + 1/7." : good > 1 ? good === 2 ? "Both numbers begin with 3. So the first digit of pi is certain." : `The trap is so tight that ${good - 1} digits of pi are certain.` : "The circle is longer than the blue polygon and shorter than the red one. The bars begin at 2.6.");
+  }
+  // ---- Rain
+  const MAXD = 9000, tray = new THREE.Group(), dots = crowd(new THREE.SphereGeometry(0.032, 10, 8), gloss(0xffffff, { roughness: 0.4 }), MAXD), falls = crowd(new THREE.SphereGeometry(0.05, 14, 10), lamp(0xd8ecff), 60); scene.add(tray); tray.visible = false; tray.add(solid(new THREE.BoxGeometry(4.3, 0.14, 4.3), wood, [0, -1.12, 0]), solid(new THREE.TorusGeometry(2, 0.022, 12, 160).rotateX(Math.PI / 2), gold, [0, -1.03, 0]), dots, falls, table(3.9, -1.2)); [[0, 2.03], [0, -2.03], [2.03, 0], [-2.03, 0]].forEach(([x, z]) => tray.add(solid(new THREE.BoxGeometry(x ? 0.05 : 4.11, 0.09, z ? 0.05 : 4.11), steel, [x, -1.02, z])));
+  let R = Workshop.random(77), total = 0, inside = 0, due = 0, air = [], seed = 77; const IN = SceneKit.color(0x5ab4ff), OUT = SceneKit.color(0xff7a9a);
+  function land(x, z) { const c = x * x + z * z < 4; inside += c; const k = total % MAXD; dots.put(k, x, -1.03, z, 1); dots.tint(k, c ? IN : OUT); total++; }
+  wet = () => { R = Workshop.random(++seed); total = inside = due = 0; air = []; if (v.calm) for (let i = 0; i < 3000; i++) land(R() * 4 - 2, R() * 4 - 2); if (mode === 3) showRain(); };
+  function showRain() { dots.done(Math.min(total, MAXD)); air.forEach((d, i) => falls.put(i, d[0], d[1], d[2], 1)); falls.done(air.length); const est = total ? 4 * inside / total : 0; $("rain-out").textContent = $("rain").value; say("c-title", "Pi out of chance"); rows($("c-data"), [["Drops", num(total, 0)], ["In the circle", num(inside, 0)], ["4 × share", total ? num(est, 4) : "–"], ["Error", total ? `${num(Math.abs(est - Math.PI), 4)}` : "–"], ["Typical error", total ? `about ${num(1.642 / Math.sqrt(total), 4)}` : "–"]]); say("c-note", total < 200 ? "With few drops, the result jumps around." : "For one more correct digit you need a hundred times as many drops."); }
+  function draw() { made.empty(); tray.visible = mode === 3; if (mode === 3) showRain(); else [roll, slice, trap][mode](); }
+  tabs("mode", i => { mode = i; draw(); if (!stage.classList.contains("telling")) fly([[0.4, 1.8, 7.8], [0.2, 3.4, 6.8], [0.6, 1.4, 7.4], [1.6, 4.6, 5.6]][i], 1.2); });
+  on("roll cuts lay sides rain", draw); on("again", () => wet()); glide = Workshop.glide(v); draw(); if (v.calm) wet();
+  v.run(dt => { glide.step(dt); if (mode !== 3 || v.calm) return; due += dt * $("rain").value; const n = Math.floor(due); due -= n; for (let i = 0; i < n; i++) { const x = R() * 4 - 2, z = R() * 4 - 2; if (air.length < 60) air.push([x, 2.4 + R(), z]); else land(x, z); } air = air.filter(d => { d[1] -= dt * 6; if (d[1] < -1) { land(d[0], d[2]); return false; } return true; }); showRain(); });
+})();
+</script>
+</body>
+</html>

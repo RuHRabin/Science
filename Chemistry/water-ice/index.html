@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Water &amp; Ice in 3D: Hydrogen Bonds and Why Ice Floats | Science</title>
+<meta name="description" content="Freeze and melt water molecule by molecule. See the open honeycomb of ice, find out why it floats and why every snowflake has six arms.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/water-ice/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Water &amp; Ice in 3D: Hydrogen Bonds and Why Ice Floats | Science">
+<meta property="og:description" content="Freeze and melt water molecule by molecule. See the open honeycomb of ice, find out why it floats and why every snowflake has six arms.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/water-ice/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/water-ice.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Water molecules in the open six-sided honeycomb pattern of ice.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Water &amp; Ice in 3D: Hydrogen Bonds and Why Ice Floats | Science">
+<meta name="twitter:description" content="Freeze and melt water molecule by molecule. See the open honeycomb of ice, find out why it floats and why every snowflake has six arms.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/water-ice.jpg">
+<meta name="twitter:image:alt" content="Water molecules in the open six-sided honeycomb pattern of ice.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/water-ice/#module","name":"Water & Ice in 3D: Hydrogen Bonds and Why Ice Floats","description":"Freeze and melt water molecule by molecule. See the open honeycomb of ice, find out why it floats and why every snowflake has six arms.","url":"https://ruhrbin.site/Science/Chemistry/water-ice/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/water-ice.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Water and Ice","item":"https://ruhrbin.site/Science/Chemistry/water-ice/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of water molecules as ice or as liquid water">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Water and Ice</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="temp">Temperature: <output id="temp-out"></output></label>
+    <input id="temp" type="range" min="-30" max="99" step="1" value="-10">
+    <label class="check"><input type="checkbox" id="bonds" checked> Show hydrogen bonds</label>
+    <label class="check"><input type="checkbox" id="rings"> Mark the six-sided channels</label>
+    <label class="check"><input type="checkbox" id="slow"> Slow motion</label>
+    <div class="row"><button type="button" id="top">Look down the channels</button><button type="button" id="side">From the side</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="230" role="img" aria-label="Density of water at each temperature"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Almost every substance shrinks when it freezes. Water does the opposite. It grows by 9%, bursts pipes and bottles, and floats on itself. If it did not, lakes would freeze from the bottom up, and fish would have a hard life. The reason lies in the shape of one small molecule.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>In ice</strong> every molecule holds exactly four neighbours, in the shape of a pyramid. Look down the channels: they are six-sided.</li>
+    <li><strong>In liquid water</strong> the pattern collapses. Some molecules slip into the holes, so more fit into the same space.</li>
+    <li><strong>The curve in the panel</strong> has its peak at 4&nbsp;&deg;C. There, water is heaviest.</li>
+  </ul></div>
+  <h2>The hydrogen bond</h2>
+  <p>In a water molecule, the oxygen pulls the electrons towards itself. It becomes slightly negative, and the two hydrogens slightly positive. So the hydrogen of one molecule is attracted to the oxygen of the next. This attraction is called a <strong>hydrogen bond</strong>. It is about twenty times weaker than the bond inside the molecule, but there are very many of them.</p>
+  <p>Without hydrogen bonds, water would boil at about &minus;80&nbsp;&deg;C. There would be no rivers, no blood, no you.</p>
+  <h2>A honeycomb with rules</h2>
+  <p>In ice, each oxygen sits in the middle of four others. Two of its bonds use its own hydrogens, and two use hydrogens of neighbours. This arrangement leaves a lot of empty space. The holes line up into six-sided channels. When a snowflake grows, it grows along this pattern, and that is why it has six arms.</p>
+  <h2>Why 4 degrees?</h2>
+  <p>When ice melts, the honeycomb breaks down, and the water becomes denser. But small pieces of the pattern still form for a moment. Warming breaks more of them, which makes water denser still. At the same time, warmer molecules need more room. At 4&nbsp;&deg;C the two effects balance. In winter, the water of a lake at 4&nbsp;&deg;C sinks to the bottom and stays there. The ice stays on top and keeps the cold out.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The ice pattern (ice I<sub>h</sub>) and the directions of its hydrogens follow the measured rules. In the liquid, molecules move by simple rules and not by a full calculation of forces.</li>
+    <li>A hydrogen bond is drawn where two molecules are close and face each other the right way. In real water, such a bond lasts only about a trillionth of a second.</li>
+    <li>Only a few hundred molecules are shown. A drop has more than a thousand billion billion.</li>
+    <li>Molecules are drawn smaller than they are, so that you can see through the pattern.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>J. D. Bernal and R. H. Fowler, &ldquo;A Theory of Water and Ionic Solution&rdquo;, <em>Journal of Chemical Physics</em> 1 (1933), for the ice rules.</li>
+    <li>V. F. Petrenko and R. W. Whitworth, <em>Physics of Ice</em> (1999).</li>
+    <li>G. S. Kell, &ldquo;Density, Thermal Expansivity, and Compressibility of Liquid Water&rdquo;, <em>Journal of Chemical and Engineering Data</em> 20 (1975).</li>
+    <li>M. Chaplin, <a href="https://water.lsbu.ac.uk/water/">Water Structure and Science</a>.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {}, freeze = () => {};
+  Learn.story([
+    { title: "A piece of ice", text: "Red is oxygen, white is hydrogen. Every molecule holds on to four neighbours. The blue dashes are hydrogen bonds: a white side of one molecule is drawn to the red side of the next.", set: { temp: -10, bonds: 1, rings: 0, slow: 0 }, run: () => { glide(); freeze(); fly([5.4, 1.8, 5.6], 3); } },
+    { title: "Six sides", text: "Look down from above. The molecules form a honeycomb with six-sided holes. This is why every snowflake has six arms.", set: { rings: 1 }, run: () => fly([0.02, 8.4, 0.01], 4) },
+    { title: "Empty space", text: "The holes run through the whole crystal. Ice is full of nothing. That makes it light.", run: () => fly([4.4, 3.4, 5.4], 4) },
+    { title: "Melting", text: "Warm it up. At zero degrees the jolts are strong enough to break the pattern. It falls in on itself, and molecules slip into the holes. The water takes up less space than the ice.", set: { rings: 0 }, run: () => { fly([5.4, 1.8, 5.6], 3); glide("temp", -10, 12, 8); } },
+    { title: "Never at rest", text: "In the liquid, the bonds still form, but only for a moment. Each molecule changes its partners about a trillion times a second. That is why water flows.", set: { temp: 40 }, run: () => { glide(); fly([3.4, 1.4, 4.2], 4); } },
+    { title: "Your turn", text: "Find the temperature at which water is heaviest. Then freeze it again and look down the channels.", set: { temp: 10 }, run: () => { glide(); fly([5.4, 1.8, 5.6], 3); } },
+  ]);
+  Learn.intro({ title: "The strangest liquid you know", line: "It grows when it freezes and floats on itself. Life on Earth depends on this oddity." });
+  Learn.quiz([
+    { q: "Why does ice float on water?", a: ["It contains air bubbles", "Its open pattern makes it less dense", "Cold things always float"], right: 1, why: "The honeycomb of molecules leaves holes, so the same mass takes up more space." },
+    { q: "How many neighbours does a molecule hold in ice?", a: ["Two", "Four", "Six"], right: 1, why: "Two through its own hydrogens and two through hydrogens of its neighbours." },
+    { q: "At the bottom of a frozen lake the water is usually at about…", a: ["−4 °C", "0 °C", "4 °C"], right: 2, why: "Water is densest at 4 °C, so this water sinks and stays below." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, crowd, bag } = Workshop;
+  const v = SceneKit.view(stage, { camera: [5.4, 1.8, 5.6], target: [0, 0, 0], fov: 42, tall: 62, min: 2.4, max: 16, lift: true, inner: 0x14303e, outer: 0x03080c, radius: 3.4, shadows: true, contact: 0.25, key: 1.25, rim: 0.9 });
+  const { scene } = v, U = 0.36; // scene units per ångström
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  // ---- Ice Ih: oxygens in puckered six-rings, stacked ABAB along y. Neighbours are 2.76 Å apart
+  const B = 2.76, A = B * Math.sqrt(8 / 3), H1 = B / 3, H2 = B, O = [], bondsI = [], RAD = 7.4, HIGH = 6.6;
+  for (let l = -2; l <= 2; l++) for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) for (let s = 0; s < 2; s++) {
+    const flip = ((l % 2) + 2) % 2, x = (i + j / 2) * A + (s ? A / 2 : 0), z = j * A * Math.sqrt(3) / 2 + (s ? A / (2 * Math.sqrt(3)) : 0), y = l * (H1 + H2) + ((s ? 1 : 0) ^ flip ? H1 / 2 : -H1 / 2);
+    if (Math.hypot(x, z - A / Math.sqrt(3)) < RAD && Math.abs(y) < HIGH) O.push(V(x, y, z - A / Math.sqrt(3)));
+  }
+  const n = O.length, near = O.map(() => []);
+  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (O[a].distanceTo(O[b]) < 2.95) { near[a].push([b, bondsI.length]); near[b].push([a, bondsI.length]); bondsI.push([a, b, 0]); }
+  // Every bond gets one hydrogen, and every molecule keeps two (the ice rules): walk along unused bonds, so that each visit enters once and leaves once
+  const used = new Uint8Array(bondsI.length), give = O.map(() => []), R = Workshop.random(17);
+  const walk = a => { for (;;) { const f = near[a].filter(([, k]) => !used[k]); if (!f.length) return; const [b, k] = f[Math.floor(R() * f.length)]; used[k] = 1; give[a].push(b); a = b; } };
+  O.forEach((_, a) => { if (near[a].length % 2) walk(a); }); O.forEach((_, a) => walk(a));
+  // Molecules at the edge point their spare hydrogens into free directions
+  const dirs = O.map((p, a) => { const d = give[a].slice(0, 2).map(b => O[b].clone().sub(p).normalize()), all = near[a].map(([b]) => O[b].clone().sub(p).normalize()); let tries = 0; while (d.length < 2 && tries++ < 4000) { const q = V(R() * 2 - 1, R() * 2 - 1, R() * 2 - 1).normalize(); if (all.concat(d).every(e => q.dot(e) < -0.15 && q.dot(e) > -0.55) || tries > 3500) d.push(q); } return d; });
+  // A molecule is described by its place and its turning; in its own frame the hydrogens lie at ±52.26° around +y
+  const HALF = 52.26 * Math.PI / 180, own = [V(Math.sin(HALF), Math.cos(HALF), 0), V(-Math.sin(HALF), Math.cos(HALF), 0)], turnOf = ([a, b]) => { const y = a.clone().add(b).normalize(), x = a.clone().sub(b); x.addScaledVector(y, -x.dot(y)).normalize(); const z = V().crossVectors(x, y); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); };
+  const home = O.map((p, a) => ({ p, q: turnOf(dirs[a]) })), mol = home.map(h => ({ p: h.p.clone(), q: h.q.clone(), v: V(), w: V() }));
+  const ox = crowd(new THREE.SphereGeometry(0.24, 32, 24), gloss(0xff4a3a), n), hy = crowd(new THREE.SphereGeometry(0.145, 24, 18), gloss(0xf5f7fa), 2 * n), rod = crowd(new THREE.CylinderGeometry(0.075, 0.075, 1, 14), gloss(0xe9d9d6), 2 * n), dash = crowd(new THREE.CylinderGeometry(0.022, 0.022, 1, 8), new THREE.MeshBasicMaterial({ color: 0x6fc7ff, transparent: true, opacity: 0.85, toneMapped: false }), 2400); scene.add(ox, hy, rod, dash);
+  const ringsG = bag(scene); { const m = new THREE.MeshBasicMaterial({ color: 0xffc85a, transparent: true, opacity: 0.55, toneMapped: false, depthWrite: false }); const seen = new Set(); for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const x = (i + j / 2) * A, z = j * A * Math.sqrt(3) / 2; if (Math.hypot(x, z) > RAD - A * 0.62) continue; const k = `${x.toFixed(1)},${z.toFixed(1)}`; if (seen.has(k)) continue; seen.add(k); const g = new THREE.CylinderGeometry(A / Math.sqrt(3) * U * 0.72, A / Math.sqrt(3) * U * 0.72, 2 * HIGH * U * 0.8, 6, 1, true); const t = new THREE.Mesh(g, m); t.position.set(x * U, 0, z * U); t.rotation.y = Math.PI / 6; ringsG.add(t); } }
+  // Densities: liquid by Kell (1975), ice from tables, in kg/m³
+  const liquid = T => (999.83952 + 16.945176 * T - 7.9870401e-3 * T ** 2 - 46.170461e-6 * T ** 3 + 105.56302e-9 * T ** 4 - 280.54253e-12 * T ** 5) / (1 + 16.87985e-3 * T), ice = T => 916.7 - 0.18 * T;
+  let T = -10, time = 0, solid = 1; const d = V(), e = V(), q = new THREE.Quaternion(), S = V(), UP = V(0, 1, 0), gauss = () => (R() + R() + R() + R() - 2) * 1.7, tmp = V(), tmp2 = V(), GRID = 3.6;
+  const isIce = () => T < 0;
+  function step(dt) {
+    const frozen = isIce(), hot = (T + 273) / 300; solid += ((frozen ? 1 : 0) - solid) * Math.min(1, dt * (frozen ? 0.9 : 1.2));
+    const shrink = Math.cbrt(916.7 / liquid(Math.max(0, T))), Rm = RAD * shrink, Hm = HIGH * shrink * 0.93;
+    mol.forEach((m, i) => {
+      const h = home[i], pull = 60 * solid * solid * (frozen ? 1 : 0), jolt = 3.1 * Math.sqrt(hot) * (frozen ? 0.42 : 1);
+      if (pull) m.v.addScaledVector(d.subVectors(h.p, m.p), pull * dt);
+      m.v.add(d.set(gauss(), gauss(), gauss()).multiplyScalar(jolt * Math.sqrt(dt) * 1.6)).multiplyScalar(Math.exp(-(frozen ? 7 : 2.4) * dt));
+      m.w.add(d.set(gauss(), gauss(), gauss()).multiplyScalar(jolt * Math.sqrt(dt) * (frozen ? 0.6 : 1.5))).multiplyScalar(Math.exp(-4 * dt));
+      if (frozen) m.q.slerp(h.q, Math.min(1, dt * 6 * solid));
+      const w = m.w.length(); if (w > 1e-4) { q.setFromAxisAngle(d.copy(m.w).divideScalar(w), w * dt); m.q.premultiply(q); }
+      m.p.addScaledVector(m.v, dt);
+      if (!frozen) { const r = Math.hypot(m.p.x, m.p.z); if (r > Rm) { m.p.x *= Rm / r; m.p.z *= Rm / r; } if (Math.abs(m.p.y) > Hm) m.p.y = Math.sign(m.p.y) * Hm; }
+    });
+    if (!frozen) { // hydrogens look for a close oxygen; molecules keep their distance
+      const cells = new Map(), key = (x, y, z) => x * 10000 + y * 100 + z, C = p => [Math.floor(p.x / GRID) + 20, Math.floor(p.y / GRID) + 20, Math.floor(p.z / GRID) + 20];
+      mol.forEach((m, i) => { const k = key(...C(m.p)); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(i); });
+      mol.forEach((m, i) => { const [cx, cy, cz] = C(m.p), best = [0.55, 0.55], aim = [null, null]; const h0 = tmp.copy(own[0]).applyQuaternion(m.q).clone(), h1 = tmp2.copy(own[1]).applyQuaternion(m.q).clone();
+        for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) { const c = cells.get(key(cx + x, cy + y, cz + z)); if (c) c.forEach(j => { if (j === i) return; d.subVectors(mol[j].p, m.p); const l = d.length() || 1e-3; if (j > i && l < 2.85) { const push = (2.85 - l) / l * 0.22; m.p.addScaledVector(d, -push); mol[j].p.addScaledVector(d, push); } else if (l < 3.6) { const f = 1.1 * (l - 2.9) * dt / l; m.v.addScaledVector(d, f * 2); } if (l < 3.5) { d.divideScalar(l); [h0, h1].forEach((h, k) => { const c1 = h.dot(d); if (c1 > best[k]) { best[k] = c1; aim[k] = d.clone(); } }); } }); }
+        [h0, h1].forEach((h, k) => { if (aim[k]) m.w.addScaledVector(e.crossVectors(h, aim[k]), 26 * dt); });
+      });
+    }
+  }
+  let count = 0;
+  function show() {
+    let b = 0; const line = $("bonds").checked, h = [V(), V()];
+    mol.forEach((m, i) => {
+      ox.put(i, m.p.x * U, m.p.y * U, m.p.z * U, 1);
+      own.forEach((o, k) => { h[k].copy(o).applyQuaternion(m.q); const x = m.p.x + h[k].x * 0.96, y = m.p.y + h[k].y * 0.96, z = m.p.z + h[k].z * 0.96; hy.put(2 * i + k, x * U, y * U, z * U, 1); q.setFromUnitVectors(UP, h[k]); S.set(1, 0.96 * U, 1); rod.put(2 * i + k, (m.p.x + h[k].x * 0.48) * U, (m.p.y + h[k].y * 0.48) * U, (m.p.z + h[k].z * 0.48) * U, S, q);
+        // the bond this hydrogen makes: the closest oxygen straight ahead
+        let best = null, far = 2.55; for (let j = 0; j < n; j++) { if (j === i) continue; const p = mol[j].p, dx = p.x - x, dy = p.y - y, dz = p.z - z; if (Math.abs(dx) > 2.5 || Math.abs(dy) > 2.5 || Math.abs(dz) > 2.5) continue; const l = Math.hypot(dx, dy, dz); if (l < far && (dx * h[k].x + dy * h[k].y + dz * h[k].z) / l > 0.84) { far = l; best = p; } }
+        if (best) { if (line && b < 2396) { d.set(best.x - x, best.y - y, best.z - z); const l = d.length(); d.divideScalar(l); q.setFromUnitVectors(UP, d); S.set(1, l * 0.13 * U, 1); for (let s = 0; s < 3; s++) { const f = 0.3 + 0.24 * s; dash.put(b++, (x + d.x * l * f) * U, (y + d.y * l * f) * U, (z + d.z * l * f) * U, S, q); } } else b += 3; }
+      });
+    });
+    ox.done(n); hy.done(2 * n); rod.done(2 * n); dash.visible = line; dash.done(line ? b : 0); count = b / 3; ringsG.visible = $("rings").checked && isIce();
+    const rho = isIce() ? ice(T) : liquid(T); $("temp-out").textContent = `${num(T, 0)} °C`;
+    say("c-title", isIce() ? "Ice" : T < 1 ? "Melting" : "Liquid water");
+    rows($("c-data"), [["Density", `${num(rho, 1)} kg/m³`], ["One litre weighs", `${num(rho / 1000, 4)} kg`], ["Hydrogen bonds per molecule", num(2 * count / n, 1)]]);
+    say("c-note", isIce() ? "Molecules at the edge of the piece have fewer than four bonds." : Math.abs(T - 4) < 0.6 ? "At 4 °C water is denser than at any other temperature." : T < 4 ? "Small pieces of the ice pattern still form and make the water a little lighter." : "Warmer molecules need more room, so the density slowly falls.");
+  }
+  function plot() { const c = $("graph").getContext("2d"), W = 560, H = 230, X = t => 54 + (t + 30) / 130 * (W - 66), Y = r => H - 28 - (r - 910) / 95 * (H - 46); c.clearRect(0, 0, W, H); c.strokeStyle = "#3a4757"; c.lineWidth = 2; c.strokeRect(54, 14, W - 66, H - 42); c.lineWidth = 4; c.strokeStyle = "#9fdcff"; c.beginPath(); for (let t = -30; t < 0; t++) { if (t > -30) c.lineTo(X(t), Y(ice(t))); else c.moveTo(X(t), Y(ice(t))); } c.stroke(); c.strokeStyle = "#3f9fe0"; c.beginPath(); for (let t = 0; t <= 100; t++) { if (t) c.lineTo(X(t), Y(liquid(t))); else c.moveTo(X(t), Y(liquid(t))); } c.stroke(); c.fillStyle = "#fff"; c.beginPath(); c.arc(X(T), Y(isIce() ? ice(T) : liquid(T)), 8, 0, 7); c.fill(); c.fillStyle = "#93a1b3"; c.font = "20px system-ui, sans-serif"; c.fillText("1000", 2, Y(1000) + 7); c.fillText("920", 12, Y(920) + 7); c.fillText("ice", X(-24), Y(920) - 14); c.fillText("water", X(40), Y(992) + 34); c.fillText("0 °C", X(0) - 18, H - 5); c.fillText("100", W - 42, H - 5); }
+  const set = () => { const was = isIce(); T = +$("temp").value; if (v.calm) { if (isIce()) { mol.forEach((m, i) => { m.p.copy(home[i].p); m.q.copy(home[i].q); }); solid = 1; } else if (was) for (let i = 0; i < 220; i++) step(0.02); } show(); plot(); };
+  freeze = () => { mol.forEach((m, i) => { m.p.copy(home[i].p); m.q.copy(home[i].q); m.v.set(0, 0, 0); m.w.set(0, 0, 0); }); solid = 1; };
+  on("temp bonds rings", set); on("top", () => { fly([0.02, 8.4, 0.01], 1.6); }); on("side", () => fly([5.4, 1.8, 5.6], 1.6));
+  glide = Workshop.glide(v); set();
+  v.run(dt => { glide.step(dt); if (v.calm) return; time += dt; const h = Math.min(dt, 0.033) * ($("slow").checked ? 0.2 : 1); step(h); show(); });
+})();
+</script>
+</body>
+</html>

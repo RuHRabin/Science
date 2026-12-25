@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pythagorean Theorem in 3D: Water Proof, Puzzle Proof &amp; Space | Science</title>
+<meta name="description" content="Pour the water of the big square into the two small ones, or solve it as a puzzle. Two proofs you can see, and the same rule inside a box.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/pythagoras/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Pythagorean Theorem in 3D: Water Proof, Puzzle Proof &amp; Space | Science">
+<meta property="og:description" content="Pour the water of the big square into the two small ones, or solve it as a puzzle. Two proofs you can see, and the same rule inside a box.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/pythagoras/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/pythagoras.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A triangle with three glass squares, one of them filled with blue water.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Pythagorean Theorem in 3D: Water Proof, Puzzle Proof &amp; Space | Science">
+<meta name="twitter:description" content="Pour the water of the big square into the two small ones, or solve it as a puzzle. Two proofs you can see, and the same rule inside a box.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/pythagoras.jpg">
+<meta name="twitter:image:alt" content="A triangle with three glass squares, one of them filled with blue water.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/pythagoras/#module","name":"Pythagorean Theorem in 3D: Water Proof, Puzzle Proof & Space","description":"Pour the water of the big square into the two small ones, or solve it as a puzzle. Two proofs you can see, and the same rule inside a box.","url":"https://ruhrbin.site/Science/Math/pythagoras/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/pythagoras.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Pythagoras","item":"https://ruhrbin.site/Science/Math/pythagoras/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a right-angled triangle with squares on its sides">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Pythagoras</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Water</button><button type="button" aria-pressed="false">Puzzle</button><button type="button" aria-pressed="false">In a box</button></div>
+    <label for="a">Side a: <output id="a-out"></output></label>
+    <input id="a" type="range" min="1" max="8" step="0.1" value="3">
+    <label for="b">Side b: <output id="b-out"></output></label>
+    <input id="b" type="range" min="1" max="8" step="0.1" value="4">
+    <div data-for="0" data-tabs="mode">
+      <label for="pour">Pour: <output id="pour-out"></output></label>
+      <input id="pour" type="range" min="0" max="100" step="1" value="0">
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="move">Move the triangles: <output id="move-out"></output></label>
+      <input id="move" type="range" min="0" max="100" step="1" value="0">
+    </div>
+    <div data-for="2" data-tabs="mode" hidden>
+      <label for="h">Height: <output id="h-out"></output></label>
+      <input id="h" type="range" min="0" max="8" step="0.1" value="3">
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A triangle with one right angle, and a square on each of its sides. The large square is exactly as big as the two small ones together. Always, for every such triangle. This is probably the most famous sentence in mathematics:</p>
+  <p class="formula"><em>a</em>&sup2; + <em>b</em>&sup2; = <em>c</em>&sup2;</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Water:</strong> the glass boxes are equally deep. The water of the large one fills the two small ones to the brim.</li>
+    <li><strong>Puzzle:</strong> four equal triangles in a frame. Move them, and the hole changes its shape but not its size.</li>
+    <li><strong>In a box:</strong> use the rule twice, and you know the longest line that fits inside.</li>
+  </ul></div>
+  <h2>The puzzle proof</h2>
+  <p>Take a square frame with side <em>a</em> + <em>b</em> and put four copies of the triangle into it. In one arrangement, a tilted square stays empty. Its side is the long side of the triangle, so its area is <em>c</em>&sup2;. Now push the triangles into two pairs. The empty space is now two squares, <em>a</em>&sup2; and <em>b</em>&sup2;. The frame and the triangles are the same as before, so the empty space must be equally large. That is all. You do not need a single number.</p>
+  <p>Seeing the water flow is a nice experiment, but it only shows one triangle at a time. The puzzle works for <em>every</em> triangle with a right angle. That is the difference between an example and a proof.</p>
+  <h2>Older than Pythagoras</h2>
+  <p>Clay tablets show that people in Babylon knew the rule more than a thousand years before Pythagoras was born. Builders used it to make right angles. Tie 12 knots into a rope at equal distances and stretch it into a triangle with sides 3, 4 and 5: the corner between 3 and 4 is exactly square. Try it here. Other whole numbers that work are 5, 12, 13 and 6, 8, 10.</p>
+  <h2>Into space</h2>
+  <p>The longest line inside a box goes from one corner to the opposite one. The diagonal of the floor follows from the rule. With the height it forms a second right-angled triangle, standing upright:</p>
+  <p class="formula"><em>d</em>&sup2; = <em>a</em>&sup2; + <em>b</em>&sup2; + <em>h</em>&sup2;</p>
+  <p>Every distance in a computer game is calculated like this, and so is the way your phone finds its position from the distances to satellites.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The rule holds on a flat surface. On a ball such as Earth, large triangles do not obey it.</li>
+    <li>If the angle is not a right one, a correction is needed: the law of cosines.</li>
+    <li>Lengths are rounded to two digits in the panel.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>Euclid, <em>Elements</em>, book I, proposition 47 (about 300 BCE).</li>
+    <li>E. S. Loomis, <em>The Pythagorean Proposition</em> (1940), a collection of more than 350 proofs.</li>
+    <li>E. Robson, &ldquo;Words and Pictures: New Light on Plimpton 322&rdquo;, <em>American Mathematical Monthly</em> 109 (2002).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A corner like this one", text: "A triangle with a right angle, and a square on each side. The big one is full of water. Will it all fit into the two small ones?", tab: ["mode", 0], set: { a: 3, b: 4, pour: 0 }, run: () => { glide(); fly([0.4, 1.4, 9.6], 3); } },
+    { title: "Pour it", text: "The boxes are equally deep. The water runs over, and it fits to the last drop. 9 and 16 make 25.", run: () => glide("pour", 0, 100, 8) },
+    { title: "But is it always so?", text: "One example proves nothing. So here is a puzzle: a frame, four equal triangles, and a tilted hole in the middle. The side of the hole is the long side, c.", tab: ["mode", 1], set: { a: 3, b: 4.5, move: 0 }, run: () => { glide(); fly([0.2, 2.6, 8.8], 3); } },
+    { title: "Move the pieces", text: "Push the triangles together in pairs. Now there are two holes, a squared and b squared. The frame and the pieces are the same as before. So the empty space is too.", run: () => glide("move", 0, 100, 9) },
+    { title: "Inside a box", text: "What is the longest stick that fits in a box? Use the rule once on the floor and once more standing up.", tab: ["mode", 2], set: { a: 4, b: 3, h: 5 }, run: () => { glide(); fly([5, 3.2, 7], 3); } },
+    { title: "Your turn", text: "Find a triangle with three whole numbers. Then find a box in which all three sides and the long diagonal are whole numbers.", tab: ["mode", 0], set: { a: 6, b: 8, pour: 50 }, run: () => fly([0.4, 1.4, 9.6], 3) },
+  ]);
+  Learn.intro({ title: "Three squares, one truth", line: "It is older than Pythagoras, and it is hidden in every corner of your room." });
+  Learn.quiz([
+    { q: "The two short sides are 6 and 8. How long is the longest side?", a: ["10", "14", "100"], right: 0, why: "36 + 64 = 100, and the square root of 100 is 10." },
+    { q: "Why is the puzzle a proof and the water only an example?", a: ["Water is never exact", "The puzzle works for every right-angled triangle", "The puzzle is older"], right: 1, why: "It does not use any special numbers. Whatever a and b are, the pieces move in the same way." },
+    { q: "A box is 2 by 3 by 6. The longest stick that fits inside is…", a: ["6", "7", "11"], right: 1, why: "4 + 9 + 36 = 49, and 7 × 7 = 49." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, lamp, solid, bag, words, clear, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.4, 1.4, 9.6], target: [0, 0, 0], fov: 42, tall: 66, min: 3, max: 20, lift: true, inner: 0x2a1c33, outer: 0x07050b, radius: 4.4, shadows: true, contact: 0.3, key: 1.25, rim: 0.9 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  const made = bag(scene), A = 0xff8a5c, B = 0x5ad0a0, C = 0x5a9cff, steel = metal(0xcdd5e0, 0.25), glassM = [A, B, C].map(c => clear(c, 0.16)), waterM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x2f8fff), roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.82 }), tri = gloss(0xf2c14a), wood = gloss(0x3b2a48, { roughness: 0.55, clearcoat: 0.3 }), edgeM = [A, B, C].map(c => gloss(c));
+  const add = o => { made.add(o); return o; }, prism = (pts, deep, m, z) => { const s = new THREE.Shape(pts.map(p => new THREE.Vector2(p.x, p.y))), o = solid(new THREE.ExtrudeGeometry(s, { depth: deep, bevelEnabled: false }), m); o.position.z = z === undefined ? -deep / 2 : z; return add(o); };
+  const note = (t, p, c, s) => { const l = words(t, s || 0.36, c); l.position.copy(p); add(l); };
+  let mode = 0;
+  // Part of a polygon below height y (clips one edge line), for water that stays level
+  const below = (pts, y) => { const o = []; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; if (p.y <= y) o.push(p); if ((p.y < y) !== (q.y < y) && p.y !== q.y) o.push(p.clone().lerp(q, (y - p.y) / (q.y - p.y))); }); return o; }, area = p => Math.abs(p.reduce((s, q, i) => { const r = p[(i + 1) % p.length]; return s + q.x * r.y - r.x * q.y; }, 0)) / 2;
+  const levelFor = (pts, part) => { if (part <= 0) return null; let lo = Math.min(...pts.map(p => p.y)), hi = Math.max(...pts.map(p => p.y)); if (part >= 1) return hi + 1; const all = area(pts); for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (area(below(pts, m)) < part * all) lo = m; else hi = m; } return (lo + hi) / 2; };
+  function water(a, b) {
+    const part = $("pour").value / 100, c = Math.hypot(a, b), s = 5.6 / (c + a * b / c + Math.max(a, b) * 0.95), P = V(-c / 2, 0, 0), Q = V(c / 2, 0, 0), x = (a * a - b * b) / (2 * c), R = V(-x, a * b / c, 0); // right angle on top; a on the left, b on the right
+    { const ca = P.distanceTo(R); if (Math.abs(ca - a) > 1e-6) R.x = x; }
+    const sq = (p, q, out) => { const d = q.clone().sub(p), n = V(-d.y, d.x, 0); if (n.dot(out) < 0) n.negate(); return [p, q, q.clone().add(n), p.clone().add(n)]; }, big = sq(P, Q, V(0, -1, 0)), left = sq(P, R, V(-1, 1, 0)), right = sq(R, Q, V(1, 1, 0));
+    const mid = (c - a * b / c - Math.max(a, b) * 0.4) / 2 * -1, fit = l => l.map(p => V(p.x * s, (p.y - mid) * s, 0)), deep = 0.7; const all = [left, right, big].map(fit), T = fit([P, Q, R]);
+    const low = Math.min(...all.flat().map(p => p.y)), high = Math.max(...all.flat().map(p => p.y)), shift = -(low + high) / 2; [...all.flat(), ...T].forEach(p => { if (!p.done) { p.y += shift; p.done = 1; } });
+    prism(T, deep, tri); const k = 0.13 * Math.min(a, b) * s + 0.1, u = T[0].clone().sub(T[2]).normalize().multiplyScalar(k), w = T[1].clone().sub(T[2]).normalize().multiplyScalar(k); [[T[2].clone().add(u), T[2].clone().add(u).add(w)], [T[2].clone().add(w), T[2].clone().add(u).add(w)]].forEach(([p, q]) => add(SceneKit.rod(p.setZ(deep / 2 + 0.02), q.setZ(deep / 2 + 0.02), 0.018, wood)));
+    all.forEach((l, i) => { const g = prism(l, deep, glassM[i]); g.renderOrder = 5; l.forEach((p, j) => { const q = l[(j + 1) % 4]; [-1, 1].forEach(z => add(SceneKit.rod(p.clone().setZ(z * deep / 2), q.clone().setZ(z * deep / 2), 0.022, edgeM[i]))); add(SceneKit.rod(p.clone().setZ(-deep / 2), p.clone().setZ(deep / 2), 0.022, edgeM[i])); });
+      const f = i === 2 ? 1 - part : part, y = levelFor(l, f), body = y === null ? [] : below(l, y); if (body.length > 2) { const o = prism(body, deep * 0.96, waterM); o.renderOrder = 3; }
+      const m = l.reduce((t, p) => t.add(p), V()).multiplyScalar(0.25).setZ(deep / 2 + 0.12); note([`a² = ${num(a * a, 2)}`, `b² = ${num(b * b, 2)}`, `c² = ${num(c * c, 2)}`][i], m, "#ffffff", 0.34); });
+    if (part > 0.01 && part < 0.99) [0, 1].forEach(i => add(solid(new THREE.SphereGeometry(0.07, 20, 14), waterM, [T[i].x, T[i].y, 0]))); // where it runs through
+    say("c-title", part >= 1 ? "It fits exactly" : part > 0 ? "Pouring" : "Three squares"); rows($("c-data"), [["a", num(a, 2)], ["b", num(b, 2)], ["c", num(c, 3)], ["a² + b²", num(a * a + b * b, 2)], ["c²", num(c * c, 2)]]);
+    say("c-note", whole(a) && whole(b) && whole(c) ? `${Math.round(a)}, ${Math.round(b)}, ${Math.round(c)}: three whole numbers. Such a set is called a Pythagorean triple.` : "The boxes are equally deep, so equal areas hold equal amounts of water.");
+  }
+  const whole = x => Math.abs(x - Math.round(x)) < 1e-6;
+  function puzzle(a, b) {
+    const n = a + b, s = 5 / n, t = $("move").value / 100, deep = 0.32, O = n / 2, pt = (x, y) => V((x - O) * s, (y - O) * s, 0), c = Math.hypot(a, b);
+    // start: tilted hole. Each piece is given by its right-angled corner and the two directions of its legs
+    const S = [[[0, 0], [b, 0], [0, a]], [[n, 0], [n, b], [n - a, 0]], [[n, n], [n - b, n], [n, n - a]], [[0, n], [0, n - b], [a, n]]];
+    // the pieces only slide, one after the other
+    const slide = [[0, 0], [ease(t * 3 - 2), 0], [ease(t * 3), 0], [ease(t * 3 - 1), 0]];
+    const go = [() => [0, 0], () => [0, a * slide[1][0]], () => [-a * slide[2][0], -b * slide[2][0]], () => [b * slide[3][0], 0]];
+    add(solid(new THREE.BoxGeometry(n * s + 0.3, n * s + 0.3, 0.1), wood, [0, 0, -deep / 2 - 0.05])); [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(([x, y]) => add(solid(new THREE.BoxGeometry(x ? 0.15 : n * s + 0.3, y ? 0.15 : n * s + 0.3, deep + 0.1), steel, [x * (n * s / 2 + 0.075), y * (n * s / 2 + 0.075), 0])));
+    S.forEach((l, i) => { const [dx, dy] = go[i](); prism(l.map(([x, y]) => pt(x + dx, y + dy)), deep, tri); const e = l.map(([x, y]) => pt(x + dx, y + dy).setZ(deep / 2)); e.forEach((p, j) => add(SceneKit.rod(p, e[(j + 1) % 3], 0.014, wood))); });
+    const hole = (l, m) => { const o = prism(l.map(p => pt(...p)), 0.02, m, -deep / 2 + 0.005); o.castShadow = false; };
+    if (t < 0.01) { hole([[b, 0], [n, b], [a, n], [0, a]], edgeM[2]); note(`c² = ${num(c * c, 2)}`, V(0, 0, 0.2), "#fff", 0.42); }
+    if (t > 0.99) { hole([[b, 0], [n, 0], [n, a], [b, a]], edgeM[0]); hole([[0, a], [b, a], [b, n], [0, n]], edgeM[1]); note(`a² = ${num(a * a, 2)}`, pt(b + a / 2, a / 2).setZ(0.2), "#fff", 0.36); note(`b² = ${num(b * b, 2)}`, pt(b / 2, a + b / 2).setZ(0.2), "#fff", 0.36); }
+    say("c-title", t < 0.01 ? "One hole: c²" : t > 0.99 ? "Two holes: a² and b²" : "Only sliding"); rows($("c-data"), [["Frame", `${num(n, 2)} × ${num(n, 2)} = ${num(n * n, 2)}`], ["Four triangles", num(2 * a * b, 2)], ["Empty space", num(n * n - 2 * a * b, 2)], ["c²", num(c * c, 2)]]);
+    say("c-note", "The frame and the four pieces never change their size. So the empty space cannot change either.");
+  }
+  function inBox(a, b) {
+    const h = +$("h").value, s = 4.2 / Math.max(a, b, h, 3), X = a * s, Y = h * s, Z = b * s, o = V(-X / 2, -Y / 2, -Z / 2), P = (x, y, z) => V(o.x + x * X, o.y + y * Y, o.z + z * Z), f = Math.hypot(a, b), d = Math.hypot(a, b, h);
+    const g = solid(new THREE.BoxGeometry(X, Math.max(Y, 0.01), Z), clear(0xc9b6ff, 0.1)); g.renderOrder = 5; add(g);
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { add(SceneKit.rod(P(0, i, j), P(1, i, j), 0.022, i || !j ? steel : edgeM[0])); add(SceneKit.rod(P(i, j, 0), P(i, j, 1), 0.022, j || !i ? steel : edgeM[1])); add(SceneKit.rod(P(i, 0, j), P(i, 1, j), 0.022, i && !j ? gloss(0xf2c14a) : steel)); }
+    const floor = new THREE.BufferGeometry().setFromPoints([P(0, 0, 1), P(1, 0, 1), P(1, 0, 0)]); floor.computeVertexNormals(); add(new THREE.Mesh(floor, new THREE.MeshBasicMaterial({ color: 0x5a9cff, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false })));
+    const up = new THREE.BufferGeometry().setFromPoints([P(0, 0, 1), P(1, 0, 0), P(1, 1, 0)]); up.computeVertexNormals(); add(new THREE.Mesh(up, new THREE.MeshBasicMaterial({ color: 0xf07fc0, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false })));
+    add(SceneKit.rod(P(0, 0, 1), P(1, 0, 0), 0.035, edgeM[2])); add(SceneKit.rod(P(0, 0, 1), P(1, 1, 0), 0.05, lamp(0xff8fd0))); [P(0, 0, 1), P(1, 1, 0)].forEach(p => add(solid(new THREE.SphereGeometry(0.09, 28, 20), lamp(0xff8fd0), p.toArray())));
+    note(`a = ${num(a, 1)}`, P(0.5, 0, 1).add(V(0, -0.28, 0.1)), "#ffc2a6", 0.32); note(`b = ${num(b, 1)}`, P(1, 0, 0.5).add(V(0.4, -0.2, 0)), "#a8ecd0", 0.32); if (h) note(`h = ${num(h, 1)}`, P(1, 0.5, 0).add(V(0.42, 0, 0)), "#f7dc8a", 0.32); note(num(d, 2), P(0.5, 0.5, 0.5).add(V(-0.2, 0.36, 0)), "#ffc6e6", 0.42);
+    say("c-title", "The longest line in the box"); rows($("c-data"), [["Diagonal of the floor", `√(${num(a * a, 2)} + ${num(b * b, 2)}) = ${num(f, 3)}`], ["Longest line", `√(${num(f * f, 2)} + ${num(h * h, 2)}) = ${num(d, 3)}`]]);
+    say("c-note", whole(a) && whole(b) && whole(h) && whole(d) ? `${Math.round(a)}, ${Math.round(b)}, ${Math.round(h)} and ${Math.round(d)}: four whole numbers. Well found!` : "Blue: the triangle on the floor. Pink: the triangle that stands on it.");
+  }
+  function draw() { made.empty(); const a = +$("a").value, b = +$("b").value; ["a", "b", "h"].forEach(k => { $(`${k}-out`).textContent = num(+$(k).value, 1); }); $("pour-out").textContent = `${$("pour").value}%`; $("move-out").textContent = `${$("move").value}%`; [water, puzzle, inBox][mode](a, b); }
+  tabs("mode", i => { mode = i; draw(); if (!stage.classList.contains("telling")) fly([[0.4, 1.4, 9.6], [0.2, 2.6, 8.8], [5, 3.2, 7]][i], 1.2); });
+  on("a b h pour move", draw); glide = Workshop.glide(v); draw();
+  v.run(dt => glide.step(dt));
+})();
+</script>
+</body>
+</html>

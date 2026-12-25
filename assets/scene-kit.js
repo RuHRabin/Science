@@ -288,7 +288,7 @@
 
   // Everything a module needs before its own objects: renderer, scene, camera, controls, lights and loop.
   // opts: camera [x, y, z], target, fov, tall (fov on portrait screens), near, far, inner / outer (backdrop colours,
-  // leave out for a black sky), radius (size of the model), shadows, contact (radius of contact shading), drift (slow orbit, rad/s).
+  // leave out for a black sky), radius (size of the model), shadows, contact (radius of contact shading), lift (true: re-centre the picture while a story is told), drift (slow orbit, rad/s).
   // Returns { renderer, scene, camera, controls, lights, calm, fly(position, target, seconds), run(step), pause(stop), drift }.
   function view(stage, opts) {
     var renderer = createRenderer(stage, opts), scene = new THREE.Scene();
@@ -326,11 +326,16 @@
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.fov = w < h ? opts.tall || 60 : opts.fov || 45;
+      if (opts.lift && stage.classList.contains("telling")) { // a story covers the lower part: show the whole picture in what is left
+        var bar = 52, box = Math.min(w < 761 ? 272 : 208, h * (w < 761 ? 0.44 : 0.38)), s = 1 + (Math.min(1.8, h / (h - bar - box)) - 1) * 0.5;
+        camera.setViewOffset(w, h, -w * (s - 1) / 2, -h * (s - 1) / 2 + (box - bar) / 2 * s, w * s, h * s);
+      } else if (camera.view) camera.clearViewOffset();
       camera.updateProjectionMatrix();
       if (out.onresize) out.onresize(w, h);
     }
     out.run = function (step, draw) {
       new ResizeObserver(resize).observe(stage);
+      if (opts.lift) new MutationObserver(resize).observe(stage, { attributes: true, attributeFilter: ["class"] });
       resize();
       var clock = new THREE.Clock(), time = 0;
       var loop = function () {

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forms of Carbon in 3D: Diamond, Graphite, Graphene, Nanotubes &amp; C60 | Science</title>
+<meta name="description" content="One element, five worlds. Turn diamond, graphite, graphene, nanotubes and the football molecule C60, and see how the same atom makes the hardest and the softest.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/carbon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Forms of Carbon in 3D: Diamond, Graphite, Graphene, Nanotubes &amp; C60 | Science">
+<meta property="og:description" content="One element, five worlds. Turn diamond, graphite, graphene, nanotubes and the football molecule C60, and see how the same atom makes the hardest and the softest.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/carbon/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/carbon.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A football-shaped molecule made of 60 carbon atoms.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Forms of Carbon in 3D: Diamond, Graphite, Graphene, Nanotubes &amp; C60 | Science">
+<meta name="twitter:description" content="One element, five worlds. Turn diamond, graphite, graphene, nanotubes and the football molecule C60, and see how the same atom makes the hardest and the softest.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/carbon.jpg">
+<meta name="twitter:image:alt" content="A football-shaped molecule made of 60 carbon atoms.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/carbon/#module","name":"Forms of Carbon in 3D: Diamond, Graphite, Graphene, Nanotubes & C60","description":"One element, five worlds. Turn diamond, graphite, graphene, nanotubes and the football molecule C60, and see how the same atom makes the hardest and the softest.","url":"https://ruhrbin.site/Science/Chemistry/carbon/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/carbon.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"The Faces of Carbon","item":"https://ruhrbin.site/Science/Chemistry/carbon/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of a form of carbon">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>The Faces of Carbon</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="form">Form</label>
+    <select id="form"><option value="0">Diamond</option><option value="1">Graphite</option><option value="2">Graphene (a single layer)</option><option value="3">Nanotube</option><option value="4">Buckyball, C₆₀</option></select>
+    <div id="for-slide" hidden><label for="slide">Push the layers: <output id="slide-out"></output></label>
+    <input id="slide" type="range" min="0" max="100" step="1" value="0"></div>
+    <div id="for-tube" hidden><label for="n">First number, n: <output id="n-out"></output></label>
+    <input id="n" type="range" min="4" max="12" step="1" value="8">
+    <label for="m">Second number, m: <output id="m-out"></output></label>
+    <input id="m" type="range" min="0" max="12" step="1" value="8"></div>
+    <label class="check"><input type="checkbox" id="one"> Highlight one atom and its neighbours</label>
+    <label class="check"><input type="checkbox" id="spin" checked> Turn slowly</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>The tip of your pencil and the stone in a ring are made of exactly the same atoms. No other element shows its many faces so clearly. All the difference lies in <strong>how the atoms are connected</strong>. Different forms of the same element are called <strong>allotropes</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Count the neighbours:</strong> four in diamond, three in all the others.</li>
+    <li><strong>Graphite:</strong> push the layers. They slide, because nothing solid connects them.</li>
+    <li><strong>C<sub>60</sub>:</strong> flat sheets have only six-sided rings. Twelve five-sided rings bend the sheet into a ball, just as on a football.</li>
+  </ul></div>
+  <h2>Diamond: held from all sides</h2>
+  <p>Every atom is tied to four others, equally far apart in all directions. A diamond is really one giant molecule. To scratch it, you have to break these bonds, and nothing found in nature does it better than another diamond. All its outer electrons are locked in bonds, so it does not conduct electricity and lets light through.</p>
+  <h2>Graphite: a pack of cards</h2>
+  <p>Here each atom has three neighbours in a flat honeycomb. The fourth electron is left over and wanders through the sheet, so graphite conducts electricity and looks dark and shiny. The sheets themselves are only weakly attracted to each other. When you write, thin stacks of them rub off and stay on the paper.</p>
+  <h2>Graphene, tubes and balls</h2>
+  <p>In 2004, Andre Geim and Konstantin Novoselov peeled a single sheet off graphite with sticky tape. For its weight, <strong>graphene</strong> is the strongest material ever measured. Roll it up, and you get a <strong>nanotube</strong>. Two numbers tell how it is rolled. If their difference can be divided by three, the tube conducts like a metal. Otherwise it is a semiconductor, like the silicon in chips.</p>
+  <p>And in 1985, chemists found a closed ball of 60 atoms in the soot of a laser experiment. They named it after the architect Buckminster Fuller, who built domes of the same shape.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Only small pieces are shown. Atoms are drawn small, so that you can look inside.</li>
+    <li>All bonds in graphene and C<sub>60</sub> are drawn alike. In C<sub>60</sub>, the bonds between two six-sided rings are really a little shorter (139 pm) than the others (145 pm).</li>
+    <li>The rule for nanotubes that conduct is the simple one. In very thin tubes, the bending changes it slightly.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>H. W. Kroto et al., &ldquo;C<sub>60</sub>: Buckminsterfullerene&rdquo;, <em>Nature</em> 318 (1985).</li>
+    <li>K. S. Novoselov et al., &ldquo;Electric Field Effect in Atomically Thin Carbon Films&rdquo;, <em>Science</em> 306 (2004).</li>
+    <li>S. Iijima, &ldquo;Helical microtubules of graphitic carbon&rdquo;, <em>Nature</em> 354 (1991).</li>
+    <li>R. Saito, G. Dresselhaus and M. S. Dresselhaus, <em>Physical Properties of Carbon Nanotubes</em> (1998).</li>
+    <li><em>CRC Handbook of Chemistry and Physics</em>, for densities and bond lengths.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "The hard one", text: "Diamond. Every atom holds four neighbours, in a perfect pyramid. The pattern goes on in all directions. The whole stone is a single molecule.", set: { form: 0, one: 1, spin: 1 }, run: () => { glide(); fly([3.2, 1.8, 6.2], 3); } },
+    { title: "The soft one", text: "Graphite, from your pencil. The same atoms, but only three neighbours each, in flat sheets. Within a sheet the bonds are even stronger than in diamond.", set: { form: 1, one: 0, slide: 0 }, run: () => fly([5.2, 1.6, 6.0], 3) },
+    { title: "Sheets that slide", text: "Between the sheets there is almost nothing to hold them. Push, and they slip. That is what happens each time you draw a line.", run: () => glide("slide", 0, 100, 6) },
+    { title: "Just one sheet", text: "Take a single layer: graphene. One atom thick, almost transparent, and for its weight stronger than anything else.", set: { form: 2 }, run: () => { glide(); fly([2.4, 4.4, 4.4], 3); } },
+    { title: "Rolled up", text: "Roll the sheet into a tube, fifty thousand times thinner than a hair. How you roll it decides whether it conducts like a metal or not.", set: { form: 3, n: 8, m: 8 }, run: () => fly([4.8, 2.0, 6.4], 3) },
+    { title: "And closed", text: "Sixty atoms, twenty six-sided rings and twelve five-sided ones. It is a football, 300 million times smaller than the one you kick.", set: { form: 4 }, run: () => fly([0.5, 0.9, 4.6], 3) },
+    { title: "Your turn", text: "Try nanotubes with different numbers. Which ones conduct? Look for a rule before you read the article.", set: { form: 3, n: 9, m: 4 }, run: () => fly([4.8, 2.0, 6.4], 3) },
+  ]);
+  Learn.intro({ title: "One atom, many faces", line: "Pencil or diamond? It is only a question of who holds whose hand." });
+  Learn.quiz([
+    { q: "How many neighbours does each atom have in diamond?", a: ["Two", "Three", "Four"], right: 2, why: "They sit at the corners of a pyramid around it. That is what makes diamond so hard." },
+    { q: "Why can you write with graphite?", a: ["Its atoms are very small", "Its layers slide off each other", "It melts from the warmth of your hand"], right: 1, why: "The bonds inside a layer are strong, but the layers hold together only weakly." },
+    { q: "What turns a flat honeycomb into a ball?", a: ["Five-sided rings", "Heavier atoms", "Pressure"], right: 0, why: "Exactly twelve of them are needed to close any such ball." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, crowd } = Workshop;
+  const v = SceneKit.view(stage, { camera: [3.2, 1.8, 6.2], target: [0, 0, 0], fov: 42, tall: 62, min: 2, max: 16, lift: true, inner: 0x252a33, outer: 0x05070a, radius: 3, shadows: true, contact: 0.25, key: 1.3, rim: 1 });
+  const { scene } = v, U = 0.36, CC = 1.42; // ångström
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  const MAX = 900, all = new THREE.Group(); scene.add(all);
+  const atoms = crowd(new THREE.SphereGeometry(1, 32, 24), gloss(0xffffff, { roughness: 0.28 }), MAX), rods = crowd(new THREE.CylinderGeometry(1, 1, 1, 14), gloss(0xffffff, { roughness: 0.35 }), MAX * 2); all.add(atoms, rods);
+  let P = [], E = [], layer = [], pick = -1, form = 0;
+  const link = far => { E = []; const cell = far, m = new Map(), k = (x, y, z) => x * 1e6 + y * 1e3 + z, c = p => [Math.floor(p.x / cell) + 300, Math.floor(p.y / cell) + 300, Math.floor(p.z / cell) + 300]; P.forEach((p, i) => { const q = k(...c(p)); if (!m.has(q)) m.set(q, []); m.get(q).push(i); }); P.forEach((p, i) => { const [x, y, z] = c(p); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let d = -1; d <= 1; d++) (m.get(k(x + a, y + b, z + d)) || []).forEach(j => { if (j > i && p.distanceTo(P[j]) < far) E.push([i, j]); }); }); };
+  const trim = () => { for (let r = 0; r < 4; r++) { const deg = P.map(() => 0); E.forEach(([a, b]) => { deg[a]++; deg[b]++; }); if (deg.every(d => d > 1)) return; const keep = P.map((_, i) => deg[i] > 1), map = []; let n = 0; keep.forEach((q, i) => { map[i] = q ? n++ : -1; }); P = P.filter((_, i) => keep[i]); layer = layer.filter((_, i) => keep[i]); E = E.filter(([a, b]) => keep[a] && keep[b]).map(([a, b]) => [map[a], map[b]]); } };
+  const sheet = (size, y, dx) => { const a = CC * Math.sqrt(3), out = []; for (let i = -9; i <= 9; i++) for (let j = -9; j <= 9; j++) for (let s = 0; s < 2; s++) { const x = (i + j / 2) * a, z = j * a * Math.sqrt(3) / 2 + s * CC; if (Math.hypot(x, z - CC / 2) < size) out.push(V(x, y, z - CC / 2 + dx)); } return out; };
+  const GOLD = (1 + Math.sqrt(5)) / 2;
+  function build() {
+    form = +$("form").value; P = []; layer = []; let far = 1.65;
+    if (form === 0) { const a = 3.567, base = [[0, 0, 0], [0.5, 0.5, 0], [0.5, 0, 0.5], [0, 0.5, 0.5]]; for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) base.forEach(b => [0, 0.25].forEach(o => { const p = V(x + b[0] + o, y + b[1] + o, z + b[2] + o).multiplyScalar(a).sub(V(a * 0.125, a * 0.125, a * 0.125)); if (Math.abs(p.x) + Math.abs(p.y) + Math.abs(p.z) < 8.6) P.push(p); })); far = 1.7; }
+    if (form === 1) [-1.5, -0.5, 0.5, 1.5].forEach((l, i) => sheet(6.6, l * 3.35, i % 2 ? CC : 0).forEach(p => { P.push(p); layer.push(i); }));
+    if (form === 2) { P = sheet(9.6, 0, 0); P.forEach(p => { p.y = 0.32 * Math.sin(p.x * 0.42) * Math.cos(p.z * 0.36); }); }
+    if (form === 3) { // roll up a sheet along the vector n·a1 + m·a2
+      const n = +$("n").value, m = Math.min(+$("m").value, n), a = CC * Math.sqrt(3), C = V(a * (n + m / 2), 0, a * m * Math.sqrt(3) / 2), L = C.length(), u = C.clone().divideScalar(L), w = V(-u.z, 0, u.x), r = L / (2 * Math.PI), LONG = 7.6, seen = new Set();
+      for (let i = -30; i <= 40; i++) for (let j = -30; j <= 40; j++) for (let s = 0; s < 2; s++) { const p = V((i + j / 2) * a + s * a / 2, 0, j * a * Math.sqrt(3) / 2 + s * CC / 2), x = p.dot(u) / L, y = p.dot(w); if (Math.abs(y) > LONG || x < -1e-6 || x > 1 - 1e-6) continue; const t = x * 2 * Math.PI, q = V(y, r * Math.cos(t), r * Math.sin(t)), k = q.toArray().map(c => c.toFixed(2)).join(); if (!seen.has(k)) { seen.add(k); P.push(q); } }
+      far = 1.62;
+    }
+    if (form === 4) { // corners of a truncated icosahedron: even permutations with all signs
+      const S = [1, -1], add = (x, y, z) => { const q = V(x, y, z); if (!P.some(p => p.distanceTo(q) < 0.01)) P.push(q); }, base = [[0, 1, 3 * GOLD], [1, 2 + GOLD, 2 * GOLD], [GOLD, 2, 2 * GOLD + 1]];
+      base.forEach(b => S.forEach(i => S.forEach(j => S.forEach(k => { const [x, y, z] = [b[0] * i, b[1] * j, b[2] * k]; add(x, y, z); add(y, z, x); add(z, x, y); })))); P.forEach(p => p.multiplyScalar(3.55 / 4.956)); far = 1.6;
+    }
+    if (form !== 1) layer = P.map(() => 0);
+    link(far); if (form < 4) trim();
+    let best = 1e9; P.forEach((p, i) => { const c = p.length() - (form === 3 || form === 4 ? p.z * 3 : 0) + (form === 1 ? Math.abs(p.y - 1.675) * 5 : 0); if (c < best) { best = c; pick = i; } });
+    $("for-slide").hidden = form !== 1; $("for-tube").hidden = form !== 3; $("m").max = $("n").value; draw();
+  }
+  const COL = [0x9fd4e8, 0x59616e, 0x6f7a8a, 0x77839a, 0x8a7f6a].map(c => SceneKit.color(c)), GLOW = SceneKit.color(0xffb23c), NEXT = SceneKit.color(0xffe0a0), DIM = SceneKit.color(0x3f4754), q = new THREE.Quaternion(), UP = V(0, 1, 0), d = V(), s = V(), A = V(), B = V();
+  function draw() {
+    const push = form === 1 ? $("slide").value / 100 : 0, one = $("one").checked, near = new Set(); if (one) E.forEach(([a, b]) => { if (a === pick) near.add(b); if (b === pick) near.add(a); });
+    const at = (i, o) => o.copy(P[i]).add(V(push * (layer[i] - 1.5) * 2.6 * (form === 1 ? 1 : 0), 0, 0)).multiplyScalar(U), r = form === 0 ? 0.12 : form === 4 ? 0.15 : 0.115;
+    P.forEach((_, i) => { at(i, A); atoms.put(i, A.x, A.y, A.z, i === pick && one ? r * 1.5 : near.has(i) ? r * 1.25 : r); atoms.tint(i, one ? i === pick ? GLOW : near.has(i) ? NEXT : DIM : COL[form]); }); atoms.done(P.length);
+    E.forEach(([a, b], i) => { at(a, A); at(b, B); d.subVectors(B, A); const l = d.length(); q.setFromUnitVectors(UP, d.divideScalar(l)); const hot = one && (a === pick || b === pick); s.set(hot ? 0.055 : 0.036, l, hot ? 0.055 : 0.036); A.add(B).multiplyScalar(0.5); rods.put(i, A.x, A.y, A.z, s, q); rods.tint(i, hot ? GLOW : one ? DIM : COL[form]); }); rods.done(E.length);
+    const n = +$("n").value, m = Math.min(+$("m").value, n), dia = CC * Math.sqrt(3) * Math.sqrt(n * n + n * m + m * m) / Math.PI / 10, metalT = (n - m) % 3 === 0;
+    $("slide-out").textContent = `${$("slide").value}%`; $("n-out").textContent = n; $("m-out").textContent = m;
+    const INFO = [
+      ["Diamond", [["Neighbours", "4"], ["Bond length", "154 pm"], ["Density", "3.51 g/cm³"], ["Conducts electricity", "no"], ["Feels", "hardest natural material"]], "Strong bonds in every direction. The whole crystal is one molecule."],
+      ["Graphite", [["Neighbours", "3"], ["Bond length", "142 pm"], ["Between the layers", "335 pm"], ["Density", "2.26 g/cm³"], ["Conducts electricity", "yes, along the layers"], ["Feels", "soft and slippery"]], "Strong within the sheets, weak between them."],
+      ["Graphene", [["Neighbours", "3"], ["Bond length", "142 pm"], ["Thickness", "one atom"], ["Conducts electricity", "yes, very well"], ["Weight", "0.77 mg per m²"]], "A real sheet is never quite flat. It has gentle waves like these."],
+      [`Nanotube (${n}, ${m})`, [["Kind", n === m ? "armchair" : m === 0 ? "zigzag" : "twisted"], ["Width", `${num(dia, 2)} nm`], ["n − m", `${n - m}`], ["Behaves like a", metalT ? "metal" : "semiconductor"]], metalT ? "The difference of the two numbers can be divided by three, so it conducts like a metal." : "The difference of the two numbers cannot be divided by three, so it is a semiconductor."],
+      ["Buckminsterfullerene", [["Atoms", "60"], ["Rings", "12 with five sides, 20 with six"], ["Width", "0.71 nm"], ["Bonds", "90"]], "Every atom is in the same position: at the corner of one five-sided and two six-sided rings."],
+    ][form];
+    say("c-title", INFO[0]); rows($("c-data"), INFO[1]); say("c-note", INFO[2]);
+  }
+  on("form n m", build); on("slide one", draw); on("spin", () => {});
+  glide = Workshop.glide(v); build();
+  v.run(dt => { glide.step(dt); if ($("spin").checked && !v.calm) all.rotation.y += dt * 0.16; });
+})();
+</script>
+</body>
+</html>

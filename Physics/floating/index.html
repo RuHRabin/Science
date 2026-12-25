@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Floating &amp; Sinking in 3D: Buoyancy, Density and Icebergs | Science</title>
+<meta name="description" content="Drop ice, wood, iron or gold into water, oil or mercury. Hollow out a lump of iron until it floats like a ship, and see the two forces decide.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/floating/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Floating &amp; Sinking in 3D: Buoyancy, Density and Icebergs | Science">
+<meta property="og:description" content="Drop ice, wood, iron or gold into water, oil or mercury. Hollow out a lump of iron until it floats like a ship, and see the two forces decide.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/floating/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/floating.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A block of ice floating in a glass tank with most of it below the water.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Floating &amp; Sinking in 3D: Buoyancy, Density and Icebergs | Science">
+<meta name="twitter:description" content="Drop ice, wood, iron or gold into water, oil or mercury. Hollow out a lump of iron until it floats like a ship, and see the two forces decide.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/floating.jpg">
+<meta name="twitter:image:alt" content="A block of ice floating in a glass tank with most of it below the water.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/floating/#module","name":"Floating & Sinking in 3D: Buoyancy, Density and Icebergs","description":"Drop ice, wood, iron or gold into water, oil or mercury. Hollow out a lump of iron until it floats like a ship, and see the two forces decide.","url":"https://ruhrbin.site/Science/Physics/floating/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/floating.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Floating and Sinking","item":"https://ruhrbin.site/Science/Physics/floating/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of an object in a glass tank of liquid">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Floating and Sinking</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="stuff">Material</label>
+    <select id="stuff"><option value="0">Cork</option><option value="1">Pine wood</option><option value="2" selected>Ice</option><option value="3">Rubber duck plastic</option><option value="4">Person (with lungs full)</option><option value="5">Aluminium</option><option value="6">Iron</option><option value="7">Gold</option></select>
+    <label for="liquid">Liquid</label>
+    <select id="liquid"><option value="0">Fresh water</option><option value="1">Sea water</option><option value="2">Dead Sea water</option><option value="3">Olive oil</option><option value="4">Mercury</option></select>
+    <label for="shape">Shape</label>
+    <select id="shape"><option value="0">Block</option><option value="1">Ball</option></select>
+    <label for="hollow">Hollow inside: <output id="hollow-out"></output></label>
+    <input id="hollow" type="range" min="0" max="98" step="1" value="0">
+    <label class="check"><input type="checkbox" id="forces" checked> Show the forces</label>
+    <div class="row"><button type="button" id="drop">Drop it again</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A glass tank, a liquid and an object. Two forces fight over it. Its <strong>weight</strong> pulls it down. The liquid pushes it up, because the pressure below it is higher than above it. This upward push is called <strong>buoyancy</strong>. The object moves until the two are equal, or until it reaches the bottom.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The blue arrow grows</strong> as more of the object goes under. Once it is fully under, the arrow stays the same.</li>
+    <li><strong>Hollow out the iron:</strong> at about 87% hollow it floats. That is how a ship works.</li>
+    <li><strong>Mercury:</strong> even iron floats in it. Gold does not.</li>
+  </ul></div>
+  <h2>Archimedes' rule</h2>
+  <p>More than 2,200 years ago, Archimedes of Syracuse found the simple law behind it: <strong>the push upwards equals the weight of the liquid that was pushed aside</strong>.</p>
+  <p class="formula">buoyancy = density of the liquid &times; volume under the surface &times; <em>g</em></p>
+  <p>If the object is lighter than an equal volume of liquid, it floats. It sinks in just far enough to push aside its own weight. So the part below the surface is</p>
+  <p class="formula">part under water = density of the object / density of the liquid</p>
+  <p>Ice has 917 kg in every cubic metre, sea water 1,025 kg. So 89% of an iceberg is under water, and you see only the tip.</p>
+  <h2>How can a steel ship float?</h2>
+  <p>Iron is almost eight times as heavy as water. But a ship is not a lump of iron. It is a thin shell full of air. What counts is the <strong>average density</strong>: all the mass divided by all the space. Make the lump hollow, and its average density falls below that of water. A leak lets water in, the average rises, and the ship goes down.</p>
+  <p>Submarines and fish do it on purpose. A submarine fills or empties tanks. Many fish have a small bag of gas inside, the swim bladder, and change its size.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The object can only move up and down. Real blocks also tip over to find a stable position.</li>
+    <li>Friction in the liquid is chosen so that the movement looks natural. It does not change where the object ends up.</li>
+    <li>The hollow part is empty and does not fill with liquid.</li>
+    <li>Densities are typical values. Wood, people and sea water vary.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>Archimedes, <em>On Floating Bodies</em> (about 250 BCE), translated by T. L. Heath (1897).</li>
+    <li>D. Halliday, R. Resnick and J. Walker, <em>Fundamentals of Physics</em>, chapter 14.</li>
+    <li><em>CRC Handbook of Chemistry and Physics</em>, for densities.</li>
+    <li>National Snow and Ice Data Center, <a href="https://nsidc.org/learn">Quick facts on icebergs</a>.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, drop = () => {}, glide = () => {};
+  Learn.story([
+    { title: "The tip of the iceberg", text: "Drop a block of ice into the sea. It bobs up and down and comes to rest. About nine tenths of it stay hidden under water.", set: { stuff: 2, liquid: 1, shape: 0, hollow: 0, forces: 0 }, run: () => { glide(); fly([2.4, 1.1, 6.4], 3); drop(); } },
+    { title: "Two arrows", text: "The orange arrow is the weight. The blue arrow is the push of the water. The deeper the block goes, the more water it pushes aside, and the stronger the push. They meet at the right depth.", set: { forces: 1 }, run: drop },
+    { title: "Iron goes down", text: "Iron is almost eight times as heavy as the same amount of water. Even fully under water, the push cannot win.", set: { stuff: 6, liquid: 0 }, run: drop },
+    { title: "Unless it is hollow", text: "Now hollow out the iron. It still takes up the same space, so it gets the same push, but it weighs less and less. At 87 percent it rises. You have built a ship.", run: () => glide("hollow", 0, 93, 9) },
+    { title: "A heavy sea", text: "Mercury is a liquid metal, almost 14 times as heavy as water. Solid iron floats on it like cork.", set: { hollow: 0, liquid: 4 }, run: () => { glide(); drop(); } },
+    { title: "Your turn", text: "Does a person float in fresh water? In the Dead Sea? And can you make gold float?", set: { stuff: 4, liquid: 2 }, run: drop },
+  ]);
+  Learn.intro({ title: "Why does a ship not sink?", line: "A coin goes down. A ship of 200,000 tonnes stays up. The difference is not the weight." });
+  Learn.quiz([
+    { q: "A block floats with half of it under water. Its density is…", a: ["half that of water", "the same as water", "twice that of water"], right: 0, why: "It pushes aside water worth its own weight. If half its volume is enough, it is half as dense." },
+    { q: "Ice floats in a full glass of fresh water. When it melts, the water…", a: ["runs over", "stays at the same level", "sinks"], right: 1, why: "The ice pushed aside exactly its own weight of water, and it melts into exactly that much." },
+    { q: "Why does a solid iron ball sink while an iron ship floats?", a: ["The ship is lighter", "The ship is full of air, so its average density is low", "Ships are made of special iron"], right: 1, why: "It is mass divided by the whole volume that counts, and the hull is mostly air." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, metal, lamp, solid, table, arrow, clear } = Workshop;
+  const v = SceneKit.view(stage, { camera: [2.4, 1.1, 6.4], target: [0, -0.1, 0], fov: 42, tall: 60, min: 3, max: 14, inner: 0x1b3044, outer: 0x05080d, radius: 3, lift: true, shadows: true, contact: 0.3, key: 1.25, rim: 0.8 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, -0.1, 0], s);
+  const ice = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xdff3ff), roughness: 0.12, clearcoat: 1, transparent: true, opacity: 0.72 });
+  // density in kg/m³
+  const STUFF = [["cork", 240, gloss(0xc79a62, { roughness: 0.8, clearcoat: 0 })], ["pine wood", 500, gloss(0xd9ac6a, { roughness: 0.6, clearcoat: 0.2 })], ["ice", 917, ice], ["plastic", 950, gloss(0xffcf2e)], ["a person", 985, gloss(0xd79a74, { roughness: 0.6 })], ["aluminium", 2700, metal(0xd8dce1, 0.28)], ["iron", 7870, metal(0x8b8f96, 0.38)], ["gold", 19300, metal(0xffc34a, 0.18)]];
+  const LIQUID = [["fresh water", 998, 0x3f9fd8, 0.34], ["sea water", 1025, 0x2a86a8, 0.42], ["Dead Sea water", 1240, 0x5ab0a8, 0.4], ["olive oil", 915, 0xc9b02a, 0.42], ["mercury", 13534, 0xc9ced6, 1]];
+  const W = 3.4, DEEP = 2.6, FLOOR = -1.7, SIDE = 1.2; // tank in units of 10 cm
+  scene.add(table(3.6, FLOOR - 0.1));
+  const tank = solid(new THREE.BoxGeometry(W + 0.12, 3.5, W + 0.12), clear(0xbfe0f0, 0.09), [0, FLOOR + 1.7, 0]); tank.renderOrder = 6; scene.add(tank);
+  const edge = metal(0x9aa6b5, 0.3); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b], i, l) => { const c = l[(i + 1) % 4], h = (W + 0.12) / 2; [FLOOR - 0.05, FLOOR + 3.45].forEach(y => scene.add(SceneKit.rod(V(a * h, y, b * h), V(c[0] * h, y, c[1] * h), 0.025, edge))); scene.add(SceneKit.rod(V(a * h, FLOOR - 0.05, b * h), V(a * h, FLOOR + 3.45, b * h), 0.025, edge)); });
+  const wet = new THREE.MeshPhysicalMaterial({ transparent: true, roughness: 0.04, clearcoat: 1, depthWrite: false }), body = solid(new THREE.BoxGeometry(W, 1, W), wet); body.renderOrder = 4; body.castShadow = false; scene.add(body);
+  const face = new THREE.PlaneGeometry(W, W, 48, 48).rotateX(-Math.PI / 2), skin = new THREE.Mesh(face, new THREE.MeshPhysicalMaterial({ transparent: true, roughness: 0.05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false })); skin.renderOrder = 5; scene.add(skin);
+  const SHAPES = [new THREE.BoxGeometry(SIDE, SIDE, SIDE), new THREE.SphereGeometry(SIDE * Math.cbrt(3 / (4 * Math.PI)), 64, 44)]; // both have the same volume
+  const thing = solid(SHAPES[0], ice); thing.renderOrder = 3; scene.add(thing);
+  const down = arrow(lamp(0xff9a4a), 0.04), up = arrow(lamp(0x6fc3ff), 0.04); scene.add(down, up);
+  const VOL = SIDE ** 3, half = () => $("shape").value === "1" ? SHAPES[1].parameters.radius : SIDE / 2;
+  // Volume below a level that is `deep` above the lowest point
+  const under = deep => { const h = half(), t = Math.max(0, Math.min(2 * h, deep)); return $("shape").value === "1" ? Math.PI * t * t * (3 * h - t) / 3 : SIDE * SIDE * t; };
+  let y = 2, vy = 0, ripple = 0, t = 0, stuff, liquid;
+  // The level rises by the volume pushed aside
+  const level = () => { let l = FLOOR + DEEP * 0.75; for (let i = 0; i < 12; i++) l = FLOOR + DEEP * 0.75 + under(l - (y - half())) / (W * W); return l; };
+  function setup() { stuff = STUFF[+$("stuff").value]; liquid = LIQUID[+$("liquid").value]; thing.geometry = SHAPES[+$("shape").value]; thing.material = stuff[2]; const c = SceneKit.color(liquid[2]); wet.color.copy(c); wet.opacity = liquid[3]; wet.metalness = skin.material.metalness = liquid[3] === 1 ? 1 : 0; skin.material.color.copy(c); skin.material.opacity = Math.min(1, liquid[3] + 0.12); $("hollow-out").textContent = `${$("hollow").value}%`; }
+  const rho = () => stuff[1] * (1 - $("hollow").value / 100);
+  function move(dt) {
+    const h = dt / 8;
+    for (let i = 0; i < 8; i++) {
+      const V0 = under(level() - (y - half())) / VOL, m = rho(), L = liquid[1], a = 30 * (L * V0 / m - 1), added = 1 + 0.5 * L * V0 / m; // the liquid around it has to move too
+      vy += h * a / added; vy *= Math.exp(-h * (0.1 + 3.4 * Math.sqrt(L / m) * V0 + 0.6 * V0)); y += h * vy;
+      if (y - half() < FLOOR) { y = FLOOR + half(); vy = vy < -0.4 ? -0.18 * vy : 0; }
+    }
+  }
+  const rest = () => { const r = rho() / liquid[1]; if (r >= 1) { y = FLOOR + half(); return; } let a = FLOOR, b = 3; for (let i = 0; i < 50; i++) { y = (a + b) / 2; if (under(level() - (y - half())) / VOL > r) a = y; else b = y; } };
+  drop = () => { setup(); y = 1.9; vy = 0; ripple = 1; if (v.calm) rest(); show(); };
+  function show() {
+    const l = level(), part = under(l - (y - half())) / VOL, m = rho(), L = liquid[1], final = Math.min(1, m / L), kg = m * VOL / 1000, push = L * part * VOL / 1000;
+    thing.position.y = y; body.scale.y = l - FLOOR; body.position.y = (l + FLOOR) / 2; skin.position.y = l + 0.001;
+    const p = face.attributes.position, amp = Math.min(0.06, Math.abs(vy) * 0.05 * (part > 0 && part < 1 ? 1 : 0.2)) ; ripple += (amp - ripple) * 0.06; if (ripple > 1) ripple = 0;
+    for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); p.setY(i, Math.min(0.06, ripple) * Math.cos(r * 7 - t * 9) * Math.exp(-r * 0.5)); } p.needsUpdate = true; face.computeVertexNormals();
+    const f = $("forces").checked, s = 1.25 / Math.max(m, L * 0.9) * 1; down.visible = up.visible = f;
+    if (f) { const z = half() + 0.12, c = Math.max(0.12, m * s); down.set(V(-0.0, y, z), V(0, y - c, z)); up.set(V(0.22, y, z), V(0.22, y + Math.max(0.001, L * part * s), z)); }
+    say("c-title", `${stuff[0][0].toUpperCase()}${stuff[0].slice(1)} in ${liquid[0]}`);
+    rows($("c-data"), [["Weight", `${num(kg * 9.81, 1)} N`], ["Push upwards", `${num(push * 9.81, 1)} N`], ["Average density", `${num(m, 0)} kg/m³`], ["Density of the liquid", `${num(L, 0)} kg/m³`], ["Under the surface", `${num(part * 100, 0)}%`]]);
+    say("c-note", m > L ? `It sinks. Even fully under, it pushes aside only ${num(100 * L / m, 0)}% of its own weight.` : `It floats with ${num(final * 100, 0)}% of it below the surface.`);
+  }
+  glide = Workshop.glide(v);
+  on("stuff liquid shape drop", () => drop()); on("hollow forces", () => { setup(); if (v.calm) rest(); show(); });
+  drop();
+  v.run(dt => { glide.step(dt); t += dt; if (!v.calm) move(dt); show(); });
+})();
+</script>
+</body>
+</html>

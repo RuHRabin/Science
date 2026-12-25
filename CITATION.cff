@@ -12,7 +12,8 @@ abstract: >-
   atomic orbitals, Elementum 3D (an interactive periodic table), a VSEPR
   molecular shapes viewer, chemical reactions, DNA, a molecular dynamics model of melting argon,
   crystal lattices, fractals, probability, calculus, regular 4D polytopes, the Platonic solids,
-  parametric surfaces, Fourier series and a gallery of generative number art.
+  parametric surfaces, Fourier series and a gallery of generative number art, together with
+  thirty further modules from projectiles, relativity and batteries to matrices and prime numbers.
 authors:
   - family-names: "Rabin"
     given-names: "Rakib Ul Hasan"

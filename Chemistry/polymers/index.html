@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Polymers in 3D: How Plastic, Rubber and Long Chains Work | Science</title>
+<meta name="description" content="Build a plastic link by link, then pull on a tangle of chains. See why a plastic bag stays stretched while a rubber band snaps back.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/polymers/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Polymers in 3D: How Plastic, Rubber and Long Chains Work | Science">
+<meta property="og:description" content="Build a plastic link by link, then pull on a tangle of chains. See why a plastic bag stays stretched while a rubber band snaps back.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/polymers/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/polymers.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A tangle of colourful chain molecules that is pulled apart by two clamps.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Polymers in 3D: How Plastic, Rubber and Long Chains Work | Science">
+<meta name="twitter:description" content="Build a plastic link by link, then pull on a tangle of chains. See why a plastic bag stays stretched while a rubber band snaps back.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/polymers.jpg">
+<meta name="twitter:image:alt" content="A tangle of colourful chain molecules that is pulled apart by two clamps.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/polymers/#module","name":"Polymers in 3D: How Plastic, Rubber and Long Chains Work","description":"Build a plastic link by link, then pull on a tangle of chains. See why a plastic bag stays stretched while a rubber band snaps back.","url":"https://ruhrbin.site/Science/Chemistry/polymers/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/polymers.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Plastics and Rubber","item":"https://ruhrbin.site/Science/Chemistry/polymers/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of chain molecules">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Plastics and Rubber</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Build a chain</button><button type="button" aria-pressed="false">Pull on it</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="kind">Plastic</label>
+      <select id="kind"><option value="0">Polyethylene (bags, bottles)</option><option value="1">Polypropylene (food boxes, ropes)</option><option value="2">PVC (pipes, window frames)</option><option value="3">Polystyrene (cups, packaging)</option></select>
+      <label for="links">Links in the chain: <output id="links-out"></output></label>
+      <input id="links" type="range" min="1" max="14" step="0.02" value="8">
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="cross">Bridges between the chains</label>
+      <select id="cross"><option value="0">None (plastic bag)</option><option value="1" selected>A few (rubber band)</option><option value="2">Very many (hard resin)</option></select>
+      <label for="pull">Pull: <output id="pull-out"></output></label>
+      <input id="pull" type="range" min="0" max="100" step="1" value="0">
+      <label for="warm">Temperature: <output id="warm-out"></output></label>
+      <input id="warm" type="range" min="-100" max="150" step="5" value="20">
+      <div class="row"><button type="button" id="let">Let go</button><button type="button" id="again">New piece</button></div>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A bag, a tyre, a toothbrush, a fleece jacket: all of them are made of very long molecules. A <strong>polymer</strong> is a chain of small pieces, the <strong>monomers</strong>, hooked together thousands of times. If a chain of polyethylene were as thick as spaghetti, it would be as long as a football field.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Building a chain:</strong> the double bond in each small molecule opens up, and its two free hands grab the neighbours.</li>
+    <li><strong>Pull without bridges:</strong> the chains slide past each other. Let go, and the piece stays long.</li>
+    <li><strong>Pull with a few bridges:</strong> the chains straighten, but the bridges remember. Let go, and it snaps back.</li>
+  </ul></div>
+  <h2>One link after the other</h2>
+  <p>Ethylene is a gas with a double bond between its two carbon atoms. A helper molecule opens this bond at one end. The free end attacks the next ethylene, opens it, and so on, thousands of times within a second. Swap one hydrogen for something else, and you get another plastic: with a methyl group polypropylene, with chlorine PVC, with a ring of carbon polystyrene. Small changes in the side groups make it stiff or soft, clear or cloudy.</p>
+  <h2>A plate of spaghetti</h2>
+  <p>In a solid piece, the chains are tangled up. When it is warm enough, they wriggle all the time. Pull gently, and they glide along each other. This is why plastics without bridges can be melted and pressed into any shape, again and again. They are the ones that can be recycled easily.</p>
+  <h2>The secret of rubber</h2>
+  <p>In 1839 Charles Goodyear heated sticky natural rubber with sulfur. The sulfur made bridges between the chains. Now they could stretch, but not run away. What pulls them back is remarkable. It is not a spring but <strong>chance</strong>: there are countless ways for a chain to be crumpled and only one to be straight. So the wriggling of heat always leads back to the tangle. That is why a stretched rubber band pulls harder when you warm it.</p>
+  <p>With very many bridges, nothing can move any more. This gives hard resins and glues that no longer melt.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>In the pulling test every bead stands for a piece of chain, not for one atom. The chains are much shorter than real ones.</li>
+    <li>The beads follow simple rules (length, distance, random jolts). Real plastics also form small crystals, which make them stronger.</li>
+    <li>The temperatures at which the beads stop wriggling are only typical. Rubber turns hard at about &minus;70&nbsp;&deg;C, polystyrene already below 100&nbsp;&deg;C.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>P. J. Flory, <em>Principles of Polymer Chemistry</em> (1953).</li>
+    <li>M. Rubinstein and R. H. Colby, <em>Polymer Physics</em> (2003), for the elasticity of rubber.</li>
+    <li>H. Staudinger, &ldquo;&Uuml;ber Polymerisation&rdquo;, <em>Berichte der deutschen chemischen Gesellschaft</em> 53 (1920), who first said that such chains exist.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {}, fresh = () => {}, release = () => {};
+  Learn.story([
+    { title: "A small molecule", text: "Ethylene: two carbon atoms, four hydrogens, and a double bond in the middle. On its own it is a gas.", tab: ["mode", 0], set: { kind: 0, links: 1 }, run: () => { glide(); fly([0.5, 1.1, 6.6], 3); } },
+    { title: "Hand in hand", text: "The double bond opens, and each molecule grabs the next one. Link after link, the chain grows. In a real plastic bag it has many thousands of links.", run: () => glide("links", 1, 14, 9) },
+    { title: "Change one atom", text: "Swap one hydrogen in each link for chlorine, and you have PVC, the plastic of pipes and window frames. With another side group it becomes a food box or a cup.", set: { kind: 2, links: 14 }, run: () => glide() },
+    { title: "A tangle of chains", text: "Now many chains at once, like a plate of spaghetti. Each colour is one chain. There are no bridges between them. This is a plastic bag.", tab: ["mode", 1], set: { cross: 0, pull: 0, warm: 20 }, run: () => { fresh(); fly([0.8, 1.6, 7.6], 3); } },
+    { title: "Pull it", text: "The chains slide past each other. When you let go, nothing pulls them back. A stretched plastic bag stays stretched.", run: () => glide("pull", 0, 85, 6) },
+    { title: "Now with bridges", text: "Rubber has a few bridges of sulfur between its chains, the white ones. Pull, and the chains straighten out. But they cannot run away.", set: { cross: 1, pull: 0 }, run: () => { fresh(); glide("pull", 0, 85, 6); } },
+    { title: "Let go", text: "It snaps back. No spring does this. The chains wriggle at random, and there are far more ways to be crumpled than to be straight.", run: () => { glide(); release(); } },
+  ]);
+  Learn.intro({ title: "Molecules like spaghetti", line: "Your shoes, your phone case and your fleece are made of chains, thousands of links long." });
+  Learn.quiz([
+    { q: "What has to open so that ethylene molecules can form a chain?", a: ["The double bond", "The carbon nucleus", "The hydrogen atoms"], right: 0, why: "Its second bond opens, and each end can then hold a neighbour." },
+    { q: "Why does a rubber band go back to its old shape?", a: ["Its chains are connected by bridges", "Its chains are magnetic", "It is made of metal"], right: 0, why: "The bridges stop the chains from sliding away, and their random wriggling crumples them up again." },
+    { q: "Which plastic can be melted and shaped again?", a: ["One with very many bridges", "One without bridges", "None"], right: 1, why: "Without bridges the chains can slide past each other when they are warm." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, solid, crowd, hue } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.6, 1.4, 7.6], target: [0, 0, 0], fov: 42, tall: 72, min: 2.6, max: 18, lift: true, inner: 0x2a2734, outer: 0x07060b, radius: 3.8, shadows: true, contact: 0.25, key: 1.25, rim: 0.9 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  const chain = new THREE.Group(), test = new THREE.Group(); scene.add(chain, test); test.visible = false;
+  // ---- One chain, atom by atom. Carbons in a zigzag (bond 1.54 Å, angle about 112°)
+  const U = 0.42, MAXA = 700, ball = crowd(new THREE.SphereGeometry(1, 30, 22), gloss(0xffffff), MAXA), stick = crowd(new THREE.CylinderGeometry(1, 1, 1, 16), gloss(0xffffff, { roughness: 0.4 }), MAXA); chain.add(ball, stick);
+  const CA = SceneKit.color(0x4a525f), HY = SceneKit.color(0xf2f4f7), CL = SceneKit.color(0x55d66a), BO = SceneKit.color(0x8d97a6), NEW = SceneKit.color(0xffb547), q = new THREE.Quaternion(), UP = V(0, 1, 0), d = V(), S3 = V();
+  let na = 0, nb = 0;
+  const atom = (p, r, c) => { ball.put(na, p.x * U, p.y * U, p.z * U, r); ball.tint(na++, c); };
+  const bond = (a, b, r, c, off) => { d.subVectors(b, a); const l = d.length(); q.setFromUnitVectors(UP, d.divideScalar(l)); S3.set(r, l * U, r); const m = a.clone().add(b).multiplyScalar(0.5 * U); if (off) m.add(off); stick.put(nb, m.x, m.y, m.z, S3, q); stick.tint(nb++, c); };
+  const NAMES = [["Polyethylene", "ethylene", "–CH₂–CH₂–", 28.05, "bags, bottles, film"], ["Polypropylene", "propylene", "–CH₂–CH(CH₃)–", 42.08, "food boxes, ropes, car parts"], ["PVC", "vinyl chloride", "–CH₂–CHCl–", 62.5, "pipes, floors, window frames"], ["Polystyrene", "styrene", "–CH₂–CH(C₆H₅)–", 104.15, "cups, packaging foam"]];
+  function side(kind, c, out, i) { // what hangs on every second carbon
+    if (kind === 0) { const h = c.clone().addScaledVector(out, 1.09); atom(h, 0.1, HY); bond(c, h, 0.03, BO); return; }
+    if (kind === 2) { const h = c.clone().addScaledVector(out, 1.78); atom(h, 0.21, CL); bond(c, h, 0.04, BO); return; }
+    const a = c.clone().addScaledVector(out, 1.52); bond(c, a, 0.042, BO);
+    if (kind === 1) { atom(a, 0.16, CA); const x = V(1, 0, 0), y = V().crossVectors(out, x).normalize(); for (let k = 0; k < 3; k++) { const t = k * 2.0944 + 0.5, h = a.clone().addScaledVector(out, 0.36).addScaledVector(x, 1.03 * Math.cos(t)).addScaledVector(y, 1.03 * Math.sin(t)); atom(h, 0.1, HY); bond(a, h, 0.03, BO); } return; }
+    const x = V(Math.cos(0.9 + i * 0.35), 0, Math.sin(0.9 + i * 0.35)); x.addScaledVector(out, -x.dot(out)).normalize(); const mid = c.clone().addScaledVector(out, 1.52 + 1.39), ring = []; for (let k = 0; k < 6; k++) { const t = Math.PI + k * Math.PI / 3; ring.push(mid.clone().addScaledVector(out, 1.39 * Math.cos(t)).addScaledVector(x, 1.39 * Math.sin(t))); }
+    ring.forEach((p, k) => { atom(p, 0.14, CA); bond(p, ring[(k + 1) % 6], 0.042, BO); if (k) { const h = p.clone().add(p.clone().sub(mid).multiplyScalar(1.08 / 1.39)); atom(h, 0.09, HY); bond(p, h, 0.028, BO); } });
+  }
+  function showChain() {
+    const kind = +$("kind").value, L = +$("links").value, full = Math.floor(L + 1e-6), part = L - full; na = nb = 0;
+    const dx = 1.54 * Math.sin(56 * Math.PI / 180), dy = 1.54 * Math.cos(56 * Math.PI / 180) / 2, shift = -(2 * full - 1 + (part > 0 ? 2 * part : 0)) * dx / 2;
+    const place = (i, far) => V(i * dx + shift + (far ? far * 3 : 0), (i % 2 ? dy : -dy) + (far ? far * 1.6 : 0), 0);
+    const last = 2 * (full + (part > 0 ? 1 : 0));
+    for (let i = 0; i < last; i++) {
+      const far = i >= 2 * full ? 1 - part : 0, c = place(i, far), up = i % 2 ? 1 : -1, fresh1 = far > 0.02, two = [1, -1].map(z => V(0, up * 0.58 * (fresh1 ? 0.35 : 1), z * 0.815).normalize());
+      atom(c, 0.17, fresh1 ? NEW : CA);
+      if (i % 2 === 1) bond(place(i - 1, far), c, 0.045, fresh1 ? NEW : BO);
+      if (i % 2 === 0 && i && !fresh1) bond(place(i - 1, 0), c, 0.045, BO);
+      if (i % 2 === 1 && (fresh1 || last === 2)) bond(place(i - 1, far), c, 0.03, NEW, V(0, 0.09, 0.02)); // the double bond that is about to open
+      two.forEach((o, k) => { if (i % 2 === 1 && k === 0) side(kind, c, o, i); else { const h = c.clone().addScaledVector(o, 1.09); atom(h, 0.1, HY); bond(c, h, 0.03, BO); } });
+    }
+    ball.done(na); stick.done(nb); chain.scale.setScalar(Math.min(1.6, 17 / (2 * L + 3)));
+    const [name, mono, unit, mass, use] = NAMES[kind]; $("links-out").textContent = full;
+    say("c-title", full < 2 ? mono[0].toUpperCase() + mono.slice(1) : name);
+    rows($("c-data"), [["Small molecule", mono], ["Repeats", unit], ["Mass so far", `${num(full * mass, 0)} u`], ["A real chain", `${num(100000 / mass, 0)} links and more`], ["Used for", use]]);
+    say("c-note", full < 2 ? "Orange: the double bond that can open." : part > 0.02 ? "The next small molecule arrives and joins the end." : "Grey: carbon. White: hydrogen. The pattern repeats over and over.");
+  }
+  // ---- The pulling test: beads on chains
+  const CH = 16, LEN = 26, N = CH * LEN, R = Workshop.random(21), P = [], Q = [], beads = crowd(new THREE.SphereGeometry(0.105, 24, 18), gloss(0xffffff), N), links = crowd(new THREE.CylinderGeometry(0.06, 0.06, 1, 12), gloss(0xffffff), N), cross = crowd(new THREE.CylinderGeometry(0.045, 0.045, 1, 10), gloss(0xffffff, { emissive: new THREE.Color(0.5, 0.5, 0.5) }), 500); test.add(beads, links, cross);
+  const clamps = [-1, 1].map(s => { const g = new THREE.Group(), m = metal(0x9aa6b5, 0.3); g.add(solid(new THREE.BoxGeometry(0.22, 2.9, 2.4), m), solid(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 32).rotateZ(Math.PI / 2), m, [s * 0.75, 0, 0])); test.add(g); return g; });
+  const SEG = 0.21, W0 = 1.55; let bridges = [], half = W0, held = true;
+  const gauss = () => (R() + R() + R() - 1.5) * 1.6;
+  fresh = () => {
+    P.length = Q.length = 0; bridges = []; half = W0; held = true;
+    for (let c = 0; c < CH; c++) { let p = V((R() * 2 - 1) * W0 * 0.9, (R() * 2 - 1) * 1.0, (R() * 2 - 1) * 0.8), dir = V(gauss(), gauss(), gauss()).normalize(); for (let i = 0; i < LEN; i++) { P.push(p.clone()); Q.push(p.clone()); dir.add(V(gauss(), gauss(), gauss()).multiplyScalar(0.55)).normalize(); let t = p.clone().addScaledVector(dir, SEG); if (Math.abs(t.x) > W0 * 0.95 || Math.abs(t.y) > 1.15 || Math.abs(t.z) > 0.95) { dir.copy(p).negate().add(V(gauss(), gauss(), gauss()).multiplyScalar(0.6)).normalize(); t = p.clone().addScaledVector(dir, SEG); } p = t; } }
+    for (let i = 0; i < 160; i++) step(0.016, true);
+    // the outermost beads are glued to the clamps, bridges are set between close neighbours of different chains
+    stuck = P.map(p => p.x < -W0 * 0.8 ? -1 : p.x > W0 * 0.8 ? 1 : 0); offs = P.map((p, i) => stuck[i] ? p.x - stuck[i] * W0 : 0);
+    const want = [0, 46, 330][+$("cross").value], pairs = []; for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) if (Math.floor(a / LEN) !== Math.floor(b / LEN)) { const l = P[a].distanceTo(P[b]); if (l < 0.34) pairs.push([l + R() * 0.12, a, b]); } pairs.sort((x, y) => x[0] - y[0]); const got = new Uint8Array(N); pairs.forEach(([, a, b]) => { if (bridges.length < want && (want > 100 || (!got[a] && !got[b]))) { bridges.push([a, b, P[a].distanceTo(P[b])]); got[a] = got[b] = 1; } });
+    $("pull").value = 0; showTest();
+  };
+  let stuck = [], offs = [];
+  function step(dt, free) {
+    const T = +$("warm").value, soft = [-20, -65, 160][+$("cross").value], live = free ? 1 : Math.max(0.03, Math.min(1.5, (T - soft) / 85)), k = 0.055 * Math.sqrt(dt / 0.016) * live, few = +$("cross").value;
+    const goal = W0 * (1 + 1.25 * $("pull").value / 100 * [1, 1, 0.16][few]);
+    if (!free) { if (held) half += (goal - half) * Math.min(1, dt * 3); else { let mean = 0, c = 0; P.forEach((p, i) => { if (stuck[i]) { mean += Math.abs(p.x - offs[i]); c++; } }); half += (Math.max(W0, mean / c) - half) * Math.min(1, dt * 8); if (few) half += (W0 - half) * Math.min(1, dt * 2.2 * Math.min(1, live + 0.02)); } }
+    const slide = half / W0, thin = 1 / Math.sqrt(slide);
+    for (let i = 0; i < N; i++) { const p = P[i], o = Q[i], x = p.x, y = p.y, z = p.z, f = 0.86; if (!free && stuck[i]) { p.x = stuck[i] * half + offs[i]; } else { p.x += (x - o.x) * f + gauss() * k * 0.22; } p.y += (y - o.y) * f + gauss() * k * 0.22; p.z += (z - o.z) * f + gauss() * k * 0.22; o.set(x, y, z); }
+    for (let it = 0; it < 5; it++) {
+      for (let c = 0; c < CH; c++) for (let i = 0; i < LEN - 1; i++) fix(c * LEN + i, c * LEN + i + 1, SEG, 1, free);
+      bridges.forEach(b => fix(b[0], b[1], b[2], 1, free));
+      const lx = free ? W0 * 0.98 : half, ly = 1.22 * thin, lz = 1.0 * thin; for (let i = 0; i < N; i++) { const p = P[i]; if (Math.abs(p.y) > ly) p.y = Math.sign(p.y) * ly; if (Math.abs(p.z) > lz) p.z = Math.sign(p.z) * lz; if (Math.abs(p.x) > lx) p.x = Math.sign(p.x) * lx; }
+    }
+    // beads keep apart
+    const cells = new Map(), G = 0.24; for (let i = 0; i < N; i++) { const p = P[i], kx = Math.floor(p.x / G) * 73856093 ^ Math.floor(p.y / G) * 19349663 ^ Math.floor(p.z / G) * 83492791; let c = cells.get(kx); if (!c) cells.set(kx, c = []); c.push(i); }
+    for (let i = 0; i < N; i++) { const p = P[i], X = Math.floor(p.x / G), Y = Math.floor(p.y / G), Z = Math.floor(p.z / G); for (let a = 0; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let e = -1; e <= 1; e++) { const c = cells.get((X + a) * 73856093 ^ (Y + b) * 19349663 ^ (Z + e) * 83492791); if (c) for (const j of c) if (j > i && j !== i + 1) { d.subVectors(P[j], p); const l = d.lengthSq(); if (l < 0.036 && l > 1e-8) { const m = Math.sqrt(l), w = (0.19 - m) / m * 0.3; if (free || !stuck[i]) p.addScaledVector(d, -w); if (free || !stuck[j]) P[j].addScaledVector(d, w); } } } }
+  }
+  function fix(a, b, L, stiff, free) { const p = P[a], r = P[b]; d.subVectors(r, p); const l = d.length() || 1e-4, w = (l - L) / l * 0.5 * stiff, sa = !free && stuck[a], sb = !free && stuck[b]; if (sa && sb) return; p.addScaledVector(d, sa ? 0 : sb ? 2 * w : w); r.addScaledVector(d, sb ? 0 : sa ? -2 * w : -w); }
+  const paint = Array.from({ length: CH }, (_, i) => hue(i / CH * 0.93, 0.62, 0.56));
+  function showTest() {
+    for (let i = 0; i < N; i++) { const c = paint[Math.floor(i / LEN)]; beads.put(i, P[i].x, P[i].y, P[i].z, 1); beads.tint(i, c); } beads.done(N);
+    let n = 0, line = 0; for (let c = 0; c < CH; c++) for (let i = 0; i < LEN - 1; i++) { const a = P[c * LEN + i], b = P[c * LEN + i + 1]; d.subVectors(b, a); const l = d.length() || 1e-4; d.divideScalar(l); line += 1.5 * d.x * d.x - 0.5; q.setFromUnitVectors(UP, d); S3.set(1, l, 1); links.put(n, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, S3, q); links.tint(n++, paint[c]); } links.done(n);
+    bridges.forEach(([a, b], i) => { d.subVectors(P[b], P[a]); const l = d.length() || 1e-4; q.setFromUnitVectors(UP, d.divideScalar(l)); S3.set(1, l, 1); cross.put(i, (P[a].x + P[b].x) / 2, (P[a].y + P[b].y) / 2, (P[a].z + P[b].z) / 2, S3, q); }); cross.done(bridges.length);
+    clamps.forEach((g, i) => { g.position.x = (i ? 1 : -1) * (half + 0.18); g.scale.set(1, 1 / Math.sqrt(half / W0), 1 / Math.sqrt(half / W0)); });
+    const few = +$("cross").value, long = half / W0 * 100, T = +$("warm").value, cold = T < [-20, -65, 160][few] + 10; $("pull-out").textContent = `${$("pull").value}%`; $("warm-out").textContent = `${num(T, 0)} °C`;
+    say("c-title", ["Without bridges: soft plastic", "A few bridges: rubber", "Many bridges: hard resin"][few]);
+    rows($("c-data"), [["Length now", `${num(long, 0)}% of the start`], ["Bridges", bridges.length], ["Chains lined up", `${num(Math.max(0, line / n) * 100, 0)}%`]]);
+    say("c-note", few === 2 ? "Everything is tied to everything. It hardly gives way, and it cannot be melted." : cold ? "Too cold: the chains no longer wriggle. The piece is stiff and brittle." : held ? long > 130 ? "The chains line up in the direction of the pull. Now let go." : "Each colour is one chain. Pull with the slider." : few ? long < 108 ? "Back to the old shape." : "The bridges hold, and heat crumples the chains up again." : "Nothing pulls the chains back. The piece stays long.");
+  }
+  release = () => { held = false; $("pull").value = 0; showTest(); };
+  let mode = 0; const show = () => mode ? showTest() : showChain();
+  tabs("mode", i => { mode = i; chain.visible = !i; test.visible = !!i; if (i && !P.length) fresh(); show(); if (!stage.classList.contains("telling")) fly(i ? [0.8, 1.6, 8.4] : [0.6, 1.4, 7.6], 1.2); });
+  on("kind links", showChain); on("cross again", () => fresh()); on("pull", () => { held = true; if (v.calm) for (let i = 0; i < 90; i++) step(0.016); showTest(); }); on("warm", showTest); on("let", () => { release(); if (v.calm) { for (let i = 0; i < 160; i++) step(0.016); showTest(); } });
+  glide = Workshop.glide(v); show();
+  v.run(dt => { glide.step(dt); if (!mode || v.calm) return; step(Math.min(dt, 0.033)); showTest(); });
+})();
+</script>
+</body>
+</html>

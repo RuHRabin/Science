@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Special Relativity in 3D: Light Clocks, Slow Time &amp; the Twins | Science</title>
+<meta name="description" content="Fly at 90 percent of the speed of light. Watch a clock made of light slow down, a rocket shrink and one twin come home younger than the other.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/relativity/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Special Relativity in 3D: Light Clocks, Slow Time &amp; the Twins | Science">
+<meta property="og:description" content="Fly at 90 percent of the speed of light. Watch a clock made of light slow down, a rocket shrink and one twin come home younger than the other.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/relativity/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/relativity.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two clocks made of mirrors, with a light flash that moves on a zigzag path in one.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Special Relativity in 3D: Light Clocks, Slow Time &amp; the Twins | Science">
+<meta name="twitter:description" content="Fly at 90 percent of the speed of light. Watch a clock made of light slow down, a rocket shrink and one twin come home younger than the other.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/relativity.jpg">
+<meta name="twitter:image:alt" content="Two clocks made of mirrors, with a light flash that moves on a zigzag path in one.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/relativity/#module","name":"Special Relativity in 3D: Light Clocks, Slow Time & the Twins","description":"Fly at 90 percent of the speed of light. Watch a clock made of light slow down, a rocket shrink and one twin come home younger than the other.","url":"https://ruhrbin.site/Science/Physics/relativity/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/relativity.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Special Relativity","item":"https://ruhrbin.site/Science/Physics/relativity/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of light clocks or of a rocket that flies to a star">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Special Relativity</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Light clock</button><button type="button" aria-pressed="false">The twins</button></div>
+    <label for="speed">Speed of the rocket: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="0" max="0.995" step="0.005" value="0.8">
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="star">Fly to</label>
+      <select id="star"><option value="0">Proxima Centauri</option><option value="1">Sirius</option><option value="2" selected>Vega</option><option value="3">TRAPPIST-1</option></select>
+    </div>
+    <div data-for="0" data-tabs="mode">
+      <label class="check"><input type="checkbox" id="path" checked> Draw the path of the light</label>
+      <label class="check"><input type="checkbox" id="shrink" checked> Show the rocket's true length</label>
+    </div>
+    <div class="row"><button type="button" id="again">Start again</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A clock can be made from two mirrors and a flash of light. Each time the flash hits a mirror, the clock ticks. One such clock stands still beside you. The other one flies past in a rocket. Both are built in exactly the same way, and yet you see the moving one tick more slowly.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The zigzag:</strong> in the moving clock the light has to travel a longer way for one tick.</li>
+    <li><strong>Up to about 10% of the speed of light</strong> hardly anything changes. That is why nobody notices it in daily life.</li>
+    <li><strong>Close to the speed of light</strong> time almost stands still, and the rocket gets very short.</li>
+  </ul></div>
+  <h2>One strange fact is enough</h2>
+  <p>Everything follows from one fact that experiments have confirmed again and again: <strong>light always moves at the same speed</strong>, 299,792 kilometres per second, no matter how fast you or the lamp are moving. A ball thrown forwards from a train is faster than the train. Light is not.</p>
+  <p>Now look at the zigzag. The light in the moving clock goes a longer way. It cannot go faster to make up for it. So it needs more time. The clock ticks slowly, and with it everything else on board: watches, hearts and thoughts. From the triangle of the light path, with Pythagoras, you get the factor</p>
+  <p class="formula">&gamma; = 1 / &radic;(1 &minus; <em>v</em>&sup2; / <em>c</em>&sup2;)</p>
+  <p>At 80% of the speed of light, &gamma; is 1.67. At 99% it is 7.1. Lengths in the direction of flight shrink by the same factor.</p>
+  <h2>The twins</h2>
+  <p>One twin flies to a star and back, the other stays at home. The traveller's clocks have been slow all the way, so the traveller comes back younger. This is no trick of the light. The two are really different in age. But could the traveller not say that Earth was moving? No: only the traveller had to turn around, and could feel it.</p>
+  <h2>Is this real?</h2>
+  <p>Yes. In 1971 atomic clocks were flown around the world in airliners and came back differing by billionths of a second, as predicted. Fast particles from space live many times longer than resting ones. And the clocks of GPS satellites are corrected for it every day.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Light in the picture moves at walking speed so that you can follow it. All speeds are shown as fractions of it.</li>
+    <li>You see where things are at one moment, not what a camera would photograph. A camera would also show rotations, because light from different parts takes different times.</li>
+    <li>The twins' rocket starts, turns and lands in no time. A real one would need a year at Earth's gravity to get close to the speed of light.</li>
+    <li>Gravity also changes the speed of clocks. That is general relativity and is not shown here.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>A. Einstein, &ldquo;Zur Elektrodynamik bewegter K&ouml;rper&rdquo;, <em>Annalen der Physik</em> 17 (1905).</li>
+    <li>E. F. Taylor and J. A. Wheeler, <a href="https://www.eftaylor.com/spacetimephysics/"><em>Spacetime Physics</em></a>, 2nd ed. (1992), free to read.</li>
+    <li>J. C. Hafele and R. E. Keating, &ldquo;Around-the-World Atomic Clocks&rdquo;, <em>Science</em> 177 (1972).</li>
+    <li>Gaia Collaboration, Data Release 3 (2022), for the distances of the stars.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, again = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A clock made of light", text: "Two mirrors and a flash of light between them. Each time it hits a mirror, the clock ticks. Nothing could be simpler. Here are two of them, side by side.", tab: ["mode", 0], set: { speed: 0, path: 1, shrink: 1 }, run: () => { glide(); fly([0, 1.6, 9.6], 3); again(); } },
+    { title: "One of them flies", text: "Now the upper clock moves at half the speed of light. Its flash has to go diagonally to hit the mirrors. That is a longer way.", set: { speed: 0.5 }, run: again },
+    { title: "Slow time", text: "Light cannot hurry. A longer way takes more time. So the moving clock ticks more slowly, and with it everything on board. Compare the two counters.", set: { speed: 0.8 }, run: again },
+    { title: "Shorter, too", text: "At 95 percent of the speed of light the rocket is only a third as long as at rest. On board, nobody notices anything. For them, it is you who is slow and flat.", run: () => { again(); glide("speed", 0.8, 0.95, 5); } },
+    { title: "Two twins", text: "One twin flies to the star Vega, 25 light years away, and back. The other one waits. Follow the two clocks.", tab: ["mode", 1], set: { star: 2, speed: 0.95 }, run: () => { glide(); fly([0.5, 2.6, 9.2], 2); again(); } },
+    { title: "Your turn", text: "How fast must you fly to reach Vega and be home within ten years of your own life? And how much time has passed on Earth?", set: { speed: 0.99 }, run: again },
+  ]);
+  Learn.intro({ title: "Time is not the same for everyone", line: "Move fast enough and your clock runs slow, your rocket shrinks, and your twin grows old without you." });
+  Learn.quiz([
+    { q: "You fly at half the speed of light and switch on a headlight. The light moves away from you at…", a: ["half the speed of light", "the speed of light", "one and a half times the speed of light"], right: 1, why: "Everyone measures the same speed for light. This single fact leads to all the rest." },
+    { q: "On board the fast rocket, your own heart seems to beat…", a: ["slower", "faster", "as always"], right: 2, why: "Everything on board slows down together, so you notice nothing. Only the comparison with others shows it." },
+    { q: "Why do we not notice slow time in a car?", a: ["Cars are too small", "The effect is far too tiny at such speeds", "It only happens in space"], right: 1, why: "At 100 km/h, clocks differ by less than one part in a hundred trillion." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, lamp, solid, table, bag, words } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 1.6, 9.6], target: [0, 0.2, 0], fov: 42, tall: 70, min: 3, max: 20, lift: true, radius: 5, shadows: true, contact: 0.3, key: 1.2, rim: 0.9 });
+  const { scene } = v; SceneKit.sky(scene, { radius: 80, bright: 0.8 });
+  fly = (p, s) => v.fly(p, [0, 0.2, 0], s);
+  const mirror = metal(0xe6eef8, 0.05), frame = metal(0x8f9bab, 0.35), white = gloss(0xeef1f6), red = gloss(0xe0483a), flashM = lamp(0xfff0a8);
+  let mode = 0, beta = 0.8;
+  const gamma = () => 1 / Math.sqrt(1 - beta * beta);
+  // ---- Light clocks: H between the mirrors, light moves at C units per second
+  const H = 1.5, C = 2.2, SPAN = 11, clocks = new THREE.Group(); scene.add(clocks);
+  const makeClock = () => { const g = new THREE.Group(); g.add(solid(new THREE.BoxGeometry(1.3, 0.08, 0.7), mirror, [0, 0, 0]), solid(new THREE.BoxGeometry(1.3, 0.08, 0.7), mirror, [0, H, 0])); [-0.6, 0.6].forEach(x => g.add(solid(new THREE.BoxGeometry(0.06, H, 0.06), frame, [x, H / 2, -0.3]))); return g; };
+  const still = makeClock(), moving = makeClock(), ship = new THREE.Group(); still.position.set(0, -1.75, 0); clocks.add(still, table(3.4, -1.83)); clocks.add(ship); ship.add(moving); moving.position.y = 0.62;
+  // The rocket around the moving clock is open towards the viewer
+  const hull = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 2.4, 64, 1, true, Math.PI * 0.78, Math.PI * 1.25).rotateZ(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xdfe5ee), roughness: 0.35, clearcoat: 0.6, side: THREE.DoubleSide })); hull.receiveShadow = true; hull.position.y = 1.4; ship.add(hull);
+  const nose = solid(new THREE.LatheGeometry([[1.1, 0], [0.95, 0.5], [0.6, 1.05], [0.2, 1.4], [0, 1.45]].map(p => new THREE.Vector2(...p)), 64).rotateZ(-Math.PI / 2), red, [1.2, 1.4, 0]), tail = solid(new THREE.CylinderGeometry(1.1, 0.7, 0.6, 64).rotateZ(-Math.PI / 2), white, [-1.5, 1.4, 0]); ship.add(nose, tail);
+  const jetGlow = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.6, 40, 1, true).rotateZ(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x6fb8ff, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); jetGlow.position.set(-2.55, 1.4, 0); ship.add(jetGlow);
+  const flash = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.085, 32, 24), flashM); clocks.add(m); return m; });
+  const lines = bag(clocks), marks = bag(clocks); let count = ["", ""], t = 0, x0 = -SPAN / 2;
+  const bounce = p => { const q = ((p % 2) + 2) % 2; return q < 1 ? q : 2 - q; }; // 0 at the lower mirror, 1 at the upper
+  function showClock() {
+    const g = gamma(), x = x0 + beta * C * t, ticks = [C * t / H, C * t / H / g], y0 = still.position.y + 0.04, y1 = 0.66;
+    ship.position.x = x; ship.scale.x = $("shrink").checked ? 1 / g : 1; ship.visible = Math.abs(x) < SPAN / 2 + 1.2; jetGlow.material.opacity = 0.05 + 0.5 * beta;
+    const gap = H - 0.08; flash[0].position.set(0, y0 + gap * bounce(ticks[0]), 0.1); flash[1].position.set(x, y1 + gap * bounce(ticks[1]), 0.1); flash[1].visible = ship.visible;
+    lines.empty();
+    if ($("path").checked) { // the last few ticks of both flashes
+      const p = []; for (let k = Math.max(0, Math.ceil(ticks[1]) - 7); k < ticks[1]; k++) p.push([k * H * g / C, k]); p.push([t, ticks[1]]);
+      for (let i = 1; i < p.length; i++) { const a = V(x0 + beta * C * p[i - 1][0], y1 + gap * bounce(p[i - 1][1]), 0.1), b = V(x0 + beta * C * p[i][0], y1 + gap * bounce(p[i][1]), 0.1); if (a.distanceTo(b) > 1e-3) lines.add(SceneKit.rod(a, b, 0.016, flashM)); }
+      lines.add(SceneKit.rod(V(0, y0, 0.1), V(0, y0 + Math.min(gap, ticks[0] * gap), 0.1), 0.01, flashM));
+    }
+    const text = ticks.map(k => String(Math.floor(k))); if (text.join() !== count.join()) { count = text; marks.empty(); [0, 1].forEach(i => { const l = words(text[i], 0.62, i ? "#ffd27a" : "#9fd2ff"); marks.add(l); l.userData.i = i; }); }
+    marks.children.forEach(l => { if (l.userData.i) { l.position.set(x, 3.05, 0); l.visible = ship.visible; } else l.position.set(1.35, -0.95, 0.2); });
+    say("c-title", "Two equal clocks");
+    rows($("c-data"), [["Clock at rest", `${text[0]} ticks`], ["Clock in the rocket", `${text[1]} ticks`], ["Factor γ", num(g, 3)], ["1 hour on board", `${g * 60 < 120 ? `${num(g * 60, 1)} minutes` : `${num(g, 1)} hours`} for you`], ["Length of the rocket", `${num(100 / g, 1)}%`]]);
+    say("c-note", beta < 0.1 ? "At this speed the two clocks still agree almost perfectly." : `For one tick the light goes ${num(g, 2)} times as far as in the clock at rest.`);
+    if (x > SPAN / 2 + 1.6) { t = 0; }
+  }
+  // ---- The twins: distances in light years
+  const STARS = [["Proxima Centauri", 4.25, 0xff8a5a], ["Sirius", 8.6, 0xcfe0ff], ["Vega", 25.0, 0xd6e4ff], ["TRAPPIST-1", 40.7, 0xff6a3c]];
+  const trip = new THREE.Group(); trip.visible = false; scene.add(trip);
+  const home = new THREE.Mesh(new THREE.SphereGeometry(0.62, 72, 54), new THREE.MeshStandardMaterial({ color: 0x3f7fc0, roughness: 0.7 })); home.position.set(-4, -0.4, 0); trip.add(home);
+  new THREE.TextureLoader().load("../../assets/scale/earth-day.jpg", m => { m.encoding = THREE.sRGBEncoding; home.material.map = m; home.material.color.set(0xffffff); home.material.needsUpdate = true; });
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(0.5, 48, 36), new THREE.MeshBasicMaterial({ toneMapped: false })); sun.position.set(4, -0.4, 0); trip.add(sun);
+  const small = new THREE.Group(); trip.add(small); small.add(solid(new THREE.LatheGeometry([[0, 0.55], [0.08, 0.4], [0.13, 0.15], [0.13, -0.3], [0.09, -0.42], [0, -0.42]].map(p => new THREE.Vector2(...p)), 40).rotateZ(-Math.PI / 2), white)); [0, 1, 2].forEach(i => { const f = solid(new THREE.BoxGeometry(0.24, 0.22, 0.02), red); const h = new THREE.Group(); f.position.set(-0.3, 0.18, 0); h.add(f); h.rotation.x = i * Math.PI * 2 / 3; small.add(h); });
+  const glow = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.6, 24, 1, true).rotateZ(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x6fb8ff, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); glow.position.x = -0.72; small.add(glow);
+  trip.add(SceneKit.rod(V(-3.3, -0.4, 0), V(3.4, -0.4, 0), 0.006, new THREE.MeshBasicMaterial({ color: 0x6b7c92 })));
+  const dials = bag(trip); let dialText = "", far = 0;
+  const face = [0, 1].map(i => { const g = new THREE.Group(); g.add(solid(new THREE.CylinderGeometry(0.62, 0.62, 0.08, 72).rotateX(Math.PI / 2), white), solid(new THREE.TorusGeometry(0.62, 0.05, 20, 80), metal(0xd9b25a, 0.25))); for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; g.add(solid(new THREE.BoxGeometry(0.025, 0.1, 0.02), gloss(0x1b2028), [Math.sin(a) * 0.5, Math.cos(a) * 0.5, 0.05])); g.children[g.children.length - 1].rotation.z = -a; } const hand = new THREE.Group(); hand.add(solid(new THREE.BoxGeometry(0.035, 0.46, 0.02), i ? red : gloss(0x2f66d8), [0, 0.2, 0.06])); g.add(hand); g.hand = hand; trip.add(g); return g; });
+  face[0].position.set(-4, 1.25, 0);
+  function showTrip() {
+    const [name, d, c] = STARS[+$("star").value], b = Math.max(0.01, beta), g = 1 / Math.sqrt(1 - b * b), T = 2 * d / b; sun.material.color.set(c);
+    const p = Math.min(1, far), out = p < 0.5 ? p * 2 : 2 - p * 2, x = -3.1 + 6.2 * out, years = T * p, own = years / g;
+    small.position.set(x, -0.4, 0); small.rotation.y = p < 0.5 ? 0 : Math.PI; small.scale.set(1 / Math.max(1, Math.min(g, 6)), 1, 1);
+    face[1].position.set(x, 1.0, 0); face[0].hand.rotation.z = -years * Math.PI / 5; face[1].hand.rotation.z = -own * Math.PI / 5;
+    const text = `${num(years, 1)}|${num(own, 1)}|${name}`; if (text !== dialText) { dialText = text; dials.empty(); [[`home: ${num(years, 1)} years`, -4, 2.15, "#9fd2ff"], [`rocket: ${num(own, 1)} years`, 0, 1.88, "#ffb3a6"], [name, 4, 0.42, "#ffffff"]].forEach(([s, X, y, col], i) => { const l = words(s, 0.3, col); l.position.set(i === 1 ? x : X, y, 0); dials.add(l); }); }
+    say("c-title", `To ${name} and back`);
+    rows($("c-data"), [["Distance", `${num(d, d < 10 ? 2 : 1)} light years`], ["Years at home", num(T, 1)], ["Years on board", num(T / g, 1)], ["Difference", `${num(T - T / g, 1)} years`]]);
+    say("c-note", far >= 1 ? `Back again. The twin who travelled is ${num(T - T / g, 1)} years younger.` : `One year on board is ${num(g, 2)} years at home.`);
+  }
+  const show = () => { beta = +$("speed").value; $("speed-out").textContent = `${num(beta * 100, 1)}% of light`; clocks.visible = !mode; trip.visible = !!mode; if (mode) showTrip(); else showClock(); };
+  again = () => { t = 0; far = 0; x0 = -SPAN / 2; count = ["", ""]; if (v.calm) { t = 2.4; x0 = -beta * C * 2.4; far = 1; } show(); };
+  tabs("mode", i => { mode = i; again(); if (!stage.classList.contains("telling")) fly(i ? [0.5, 2.6, 9.2] : [0, 1.6, 9.6], 1.2); });
+  on("star again", () => again()); on("speed path shrink", () => { if (!mode && +$("speed").value !== beta) { const b = +$("speed").value; x0 += (beta - b) * C * t; } show(); });
+  glide = Workshop.glide(v); again();
+  v.run(dt => { glide.step(dt); if (!v.calm) { t += dt; home.rotation.y += dt * 0.15; if (mode) far += dt / 9; if (beta === 0 && t > 60) t = 0; } show(); });
+})();
+</script>
+</body>
+</html>

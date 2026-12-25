@@ -11,5 +11,15 @@ Interactive 3D mathematics. Each module is a single `index.html` with the scene 
 | [Platonic Solids](platonic-solids/) | The five regular polyhedra. Vertex, edge and face counts are computed from the model to check Euler's formula V − E + F = 2. Explode the faces, overlay the dual, and read why there are only five. | [Open](https://ruhrbin.site/Science/Math/platonic-solids/) |
 | [Surfaces](parametric-surfaces/) | Sphere, torus, saddle, Möbius strip, Klein bottle and the helicoid–catenoid morph. Colour by Gaussian curvature (computed numerically) or by side, and walk a normal vector around to see non-orientability. | [Open](https://ruhrbin.site/Science/Math/parametric-surfaces/) |
 | [Fourier Series](fourier-series/) | Draw any shape and watch chained spinning circles (a discrete Fourier transform) redraw it. Build a square wave from odd harmonics, watch the Gibbs overshoot settle near 9%, and hear the terms as tones. | [Open](https://ruhrbin.site/Science/Math/fourier-series/) |
+| [Pythagoras](pythagoras/) | The theorem as pouring water, as a puzzle proof for any right triangle, and as the diagonal of a box. | [Open](https://ruhrbin.site/Science/Math/pythagoras/) |
+| [Sine and Cosine](trigonometry/) | The unit circle unrolled into a helix. Its two shadows are the sine and the cosine wave. | [Open](https://ruhrbin.site/Science/Math/trigonometry/) |
+| [Vectors](vectors/) | Two arrows to drag in space, with their sum, their dot product as a shadow and their cross product as an area. | [Open](https://ruhrbin.site/Science/Math/vectors/) |
+| [Matrices](matrices/) | Turn, stretch, shear, mirror or flatten a cube with any 3 × 3 matrix, with its determinant and eigenvectors. | [Open](https://ruhrbin.site/Science/Math/matrices/) |
+| [Conic Sections](conic-sections/) | A blade cuts a double cone at any tilt and height. The curve, its eccentricity and its focal points are shown. | [Open](https://ruhrbin.site/Science/Math/conic-sections/) |
+| [The Golden Angle](golden-spiral/) | Seeds, scales or leaves placed at any angle to a thousandth of a degree, with the Fibonacci spirals coloured. | [Open](https://ruhrbin.site/Science/Math/golden-spiral/) |
+| [Prime Numbers](primes/) | The sieve up to 120, the Ulam spiral up to 10,201 numbers, the count of primes up to a million, and a prime tester. | [Open](https://ruhrbin.site/Science/Math/primes/) |
+| [Strange Attractors](strange-attractors/) | Lorenz, Rössler, Thomas, Aizawa and Halvorsen, with two close starts drifting apart or a cloud of 300 points. | [Open](https://ruhrbin.site/Science/Math/strange-attractors/) |
+| [Game of Life](game-of-life/) | Conway's game and three related rules, with the past stacked into a tower, seven starting patterns and free drawing. | [Open](https://ruhrbin.site/Science/Math/game-of-life/) |
+| [Pi](pi/) | A rolling wheel, a circle cut into slices, the polygons of Archimedes and a rain of random drops, all leading to π. | [Open](https://ruhrbin.site/Science/Math/pi/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).

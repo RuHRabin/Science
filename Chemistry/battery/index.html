@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How a Battery Works in 3D: Zinc, Copper and Moving Electrons | Science</title>
+<meta name="description" content="Two metals, two salt solutions and a wire: watch zinc dissolve, copper grow and electrons light a lamp. Swap the metals and predict the voltage.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/battery/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="How a Battery Works in 3D: Zinc, Copper and Moving Electrons | Science">
+<meta property="og:description" content="Two metals, two salt solutions and a wire: watch zinc dissolve, copper grow and electrons light a lamp. Swap the metals and predict the voltage.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/battery/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/battery.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two glass beakers with metal plates, joined by a wire with a glowing lamp.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="How a Battery Works in 3D: Zinc, Copper and Moving Electrons | Science">
+<meta name="twitter:description" content="Two metals, two salt solutions and a wire: watch zinc dissolve, copper grow and electrons light a lamp. Swap the metals and predict the voltage.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/battery.jpg">
+<meta name="twitter:image:alt" content="Two glass beakers with metal plates, joined by a wire with a glowing lamp.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/battery/#module","name":"How a Battery Works in 3D: Zinc, Copper and Moving Electrons","description":"Two metals, two salt solutions and a wire: watch zinc dissolve, copper grow and electrons light a lamp. Swap the metals and predict the voltage.","url":"https://ruhrbin.site/Science/Chemistry/battery/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/battery.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Battery","item":"https://ruhrbin.site/Science/Chemistry/battery/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of a galvanic cell with two metals">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Battery</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="left">Metal on the left</label>
+    <select id="left"><option value="0">Magnesium</option><option value="1" selected>Zinc</option><option value="2">Iron</option><option value="3">Lead</option><option value="4">Copper</option><option value="5">Silver</option></select>
+    <label for="right">Metal on the right</label>
+    <select id="right"><option value="0">Magnesium</option><option value="1">Zinc</option><option value="2">Iron</option><option value="3">Lead</option><option value="4" selected>Copper</option><option value="5">Silver</option></select>
+    <label for="used">Used up: <output id="used-out"></output></label>
+    <input id="used" type="range" min="0" max="100" step="0.5" value="0">
+    <label class="check"><input type="checkbox" id="wire" checked> Wire connected</label>
+    <label class="check"><input type="checkbox" id="bridge" checked> Salt bridge in place</label>
+    <label class="check"><input type="checkbox" id="run" checked> Let it run</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Two metal plates stand in two glasses. Each glass contains water with a dissolved salt of its own metal. A wire joins the plates, a tube filled with salt solution joins the glasses, and the lamp lights up. This is a <strong>galvanic cell</strong>, the great-grandmother of every battery. With zinc and copper it is called the Daniell cell, after its inventor in 1836.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The left plate gets thinner:</strong> zinc atoms leave it, go into the water as ions and leave their electrons behind.</li>
+    <li><strong>The right plate gets thicker:</strong> copper ions from the water collect electrons and settle on it.</li>
+    <li><strong>Remove the salt bridge:</strong> the lamp goes out at once.</li>
+  </ul></div>
+  <h2>A tug of war for electrons</h2>
+  <p>Some metals hold on to their electrons more tightly than others. Zinc lets go easily, copper hardly at all. As soon as there is a way, electrons move from the zinc to the copper. We make them go through a wire and do some work on the way.</p>
+  <p class="formula">Zn &rarr; Zn&sup2;&#8314; + 2 e&#8315; &emsp; Cu&sup2;&#8314; + 2 e&#8315; &rarr; Cu</p>
+  <p>Giving electrons away is called <strong>oxidation</strong>, taking them up is called <strong>reduction</strong>. One never happens without the other.</p>
+  <h2>How many volts?</h2>
+  <p>Chemists have measured how eagerly each metal takes up electrons and listed it as the <strong>standard potential</strong>. The voltage of a cell is the difference between its two metals: 0.34 &minus; (&minus;0.76) = 1.10 volts for zinc and copper. The further apart they are in the list, the higher the voltage. Two equal metals give nothing.</p>
+  <h2>What is the salt bridge for?</h2>
+  <p>Without it, the left glass would fill up with positive charge and the right one would run short of it. That would stop the flow within a tiny fraction of a second. Through the bridge, ions move and keep both glasses neutral. In a modern battery, a thin wet sheet between the two sides does the same job.</p>
+  <h2>Batteries today</h2>
+  <p>A phone battery uses lithium, which gives up electrons more willingly than any metal shown here. One cell gives about 3.7 volts. The great trick is that the reaction can be pushed backwards: when you plug in the charger, the ions go home again.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Atoms and electrons are drawn enormously large, and only a few of them.</li>
+    <li>The voltage is calculated with the Nernst equation at 25&nbsp;&deg;C, starting with 1 mol of each salt per litre. In a real cell the current also costs some voltage.</li>
+    <li>Magnesium and iron also react with the water a little. Magnesium therefore gives clearly less voltage in practice than shown here.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li><em>CRC Handbook of Chemistry and Physics</em>, for the standard potentials.</li>
+    <li>P. Atkins and L. Jones, <em>Chemical Principles</em>, chapter on electrochemistry.</li>
+    <li>J. F. Daniell, &ldquo;On Voltaic Combinations&rdquo;, <em>Philosophical Transactions</em> 126 (1836).</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "Two metals", text: "Zinc on the left, copper on the right, each in water with some of its own salt. A wire runs between them. The tube in the middle is still missing, and the lamp stays dark.", set: { left: 1, right: 4, used: 0, wire: 1, bridge: 0, run: 1 }, run: () => { glide(); fly([0, 1.6, 9.8], 3); } },
+    { title: "Close the circle", text: "Put in the salt bridge. The lamp lights up. The yellow dots are electrons. They run through the wire from zinc to copper.", set: { bridge: 1 } },
+    { title: "Zinc goes into the water", text: "Come closer to the left plate. Zinc atoms let go of two electrons each and swim away as ions. The plate slowly gets thinner.", run: () => fly([-2.6, 0.2, 4.4], 3, [-1.9, -0.5, 0]) },
+    { title: "Copper comes out of the water", text: "On the right, the electrons arrive. Copper ions from the blue solution pick them up and become metal. The plate grows, and the blue colour fades.", run: () => fly([2.6, 0.2, 4.4], 3, [1.9, -0.5, 0]) },
+    { title: "An empty battery", text: "Run it to the end. The voltage hardly changes for a long time. Then it drops: one of the substances is used up. That is what an empty battery means.", run: () => { fly([0, 1.6, 9.8], 3); glide("used", 0, 100, 10); } },
+    { title: "Your turn", text: "Which two metals give the most volts? And what happens if you swap left and right?", set: { left: 0, right: 5, used: 0 }, run: () => glide() },
+  ]);
+  Learn.intro({ title: "Lightning in a glass", line: "Zinc wants to get rid of its electrons. Copper wants them. Put a lamp in between." });
+  Learn.quiz([
+    { q: "In the zinc and copper cell, electrons in the wire flow…", a: ["from copper to zinc", "from zinc to copper", "in both directions"], right: 1, why: "Zinc gives them up more easily. Copper ions on the other side take them." },
+    { q: "Both plates are made of copper. The voltage is…", a: ["1.1 volts", "0.34 volts", "zero"], right: 2, why: "Both sides pull equally hard on the electrons, so nothing moves." },
+    { q: "What does the salt bridge do?", a: ["It carries electrons", "It lets ions move and keeps both sides neutral", "It heats the water"], right: 1, why: "Without it, charge would build up at once and stop the flow." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, metal, lamp, solid, table, bag, words, crowd, clear, tube } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 1.6, 9.4], target: [0, 0.4, 0], fov: 42, tall: 72, min: 2.4, max: 16, lift: true, inner: 0x1e2c33, outer: 0x05080a, radius: 4.4, shadows: true, contact: 0.3, key: 1.2, rim: 0.8 });
+  const { scene } = v;
+  fly = (p, s, t) => v.fly(p, t || [0, 0.4, 0], s);
+  // name, ion, charge, standard potential in volts, metal colour, roughness, colour and strength of the solution, molar mass
+  const METALS = [["magnesium", "Mg²⁺", 2, -2.372, 0xd9dcdf, 0.35, 0xdfeaf2, 0.2], ["zinc", "Zn²⁺", 2, -0.762, 0xaab4c0, 0.4, 0xdfeaf2, 0.2], ["iron", "Fe²⁺", 2, -0.447, 0x7d8188, 0.45, 0xbfe0b8, 0.32], ["lead", "Pb²⁺", 2, -0.126, 0x656b78, 0.55, 0xe4e8ee, 0.22], ["copper", "Cu²⁺", 2, 0.342, 0xe07f4c, 0.25, 0x2f8fe0, 0.6], ["silver", "Ag⁺", 1, 0.800, 0xf0efe9, 0.12, 0xe4e8ee, 0.2]];
+  const X = 1.9, FLOOR = -1.6, H = 1.9, R = 1.12;
+  scene.add(table(4.5, FLOOR));
+  const glass = clear(0xd5e8f2, 0.15), wet = [0, 1].map(() => new THREE.MeshPhysicalMaterial({ transparent: true, roughness: 0.05, clearcoat: 1, depthWrite: false }));
+  [-X, X].forEach((x, i) => { const g = solid(new THREE.LatheGeometry([[0, 0.01], [R, 0.01], [R + 0.06, 0.08], [R + 0.06, 2.3], [R + 0.11, 2.36]].map(p => new THREE.Vector2(...p)), 80), glass, [x, FLOOR, 0]); g.renderOrder = 6; const w = solid(new THREE.CylinderGeometry(R, R, H, 72).translate(0, H / 2 + 0.05, 0), wet[i], [x, FLOOR, 0]); w.renderOrder = 4; w.castShadow = false; scene.add(g, w); });
+  const plateM = [0, 1].map(() => new THREE.MeshPhysicalMaterial({ metalness: 1 })), plates = [-X, X].map((x, i) => { const p = solid(new THREE.BoxGeometry(0.16, 2.6, 0.95), plateM[i], [x, 0.0, 0]); scene.add(p); return p; });
+  // Bridge: a bent tube
+  const bridge = new THREE.Group(), path = [V(-X + 0.72, -0.9, 0), V(-X + 0.72, 0.6, 0), V(-X + 1.0, 1.02, 0), V(X - 1.0, 1.02, 0), V(X - 0.72, 0.6, 0), V(X - 0.72, -0.9, 0)]; { const a = tube(path, 0.17, clear(0xe8f0f4, 0.2), false, 160), b = tube(path, 0.14, new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xf2ead2), transparent: true, opacity: 0.55, roughness: 0.2 }), false, 160); a.renderOrder = 7; b.renderOrder = 5; bridge.add(b, a); } scene.add(bridge);
+  // Wire with a lamp
+  const wireA = new THREE.CatmullRomCurve3([V(-X, 1.25, 0), V(-X, 1.9, 0), V(-1.0, 2.3, 0), V(-0.24, 2.2, 0)]), wireB = new THREE.CatmullRomCurve3([V(0.24, 2.2, 0), V(1.0, 2.3, 0), V(X, 1.9, 0), V(X, 1.25, 0)]), cord = [gloss(0x2b3340), gloss(0xc23a30)], wires = new THREE.Group();
+  [wireA, wireB].forEach((c, i) => wires.add(solid(new THREE.TubeGeometry(c, 80, 0.035, 12), cord[i]))); [-X, X].forEach(x => wires.add(solid(new THREE.BoxGeometry(0.26, 0.22, 0.2), metal(0xb9c2cd, 0.3), [x, 1.28, 0]))); scene.add(wires);
+  const bulb = solid(new THREE.SphereGeometry(0.3, 48, 36), clear(0xfff2d0, 0.18), [0, 2.56, 0]), wireM = new THREE.MeshBasicMaterial({ toneMapped: false }), glowS = new THREE.PointLight(0xffc978, 0, 7, 2); bulb.renderOrder = 8; glowS.position.set(0, 2.56, 0.2); scene.add(bulb, solid(new THREE.CylinderGeometry(0.16, 0.13, 0.26, 32), metal(0xc9a24a, 0.3), [0, 2.2, 0]), glowS);
+  { const p = []; for (let i = 0; i <= 40; i++) p.push(V(-0.12 + 0.24 * i / 40, 2.56 + 0.03 * Math.sin(i * 1.6), 0.03 * Math.cos(i * 1.6))); const f = tube(p, 0.009, wireM, false, 200); f.castShadow = false; scene.add(f); }
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.62, 40, 28), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, uniforms: { a: { value: 0 } }, vertexShader: "varying vec3 n, v; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalMatrix * normal; v = -p.xyz; gl_Position = projectionMatrix * p; }", fragmentShader: "varying vec3 n, v; uniform float a; void main() { gl_FragColor = vec4(1.0, 0.75, 0.35, a * pow(abs(dot(normalize(n), normalize(v))), 3.0)); }" })); halo.position.copy(bulb.position); scene.add(halo);
+  const eM = crowd(new THREE.SphereGeometry(0.06, 20, 14), lamp(0xffd34f), 24), ionL = crowd(new THREE.SphereGeometry(0.1, 28, 20), gloss(0xffffff), 60), ionR = crowd(new THREE.SphereGeometry(0.1, 28, 20), gloss(0xffffff), 60), salt = crowd(new THREE.SphereGeometry(0.06, 20, 14), gloss(0xffffff), 20); scene.add(eM, ionL, ionR, salt);
+  const signs = bag(scene); let time = 0, flow = 0, signText = "";
+  const RND = Workshop.random(9), P = Array.from({ length: 60 }, () => { let x, z; do { x = RND() * 2 - 1; z = RND() * 2 - 1; } while (x * x + z * z > 0.9 || Math.abs(x) < 0.24); return [x, RND(), z, RND() * 6.283]; });
+  const tint = new THREE.Color();
+  // Voltage by the Nernst equation; x is the used part. Side `a` gives electrons, side `b` takes them.
+  function cell() {
+    const l = METALS[+$("left").value], r = METALS[+$("right").value], turned = l[3] > r[3], a = turned ? r : l, b = turned ? l : r, x = Math.min(0.99999, $("used").value / 100), n = a[2] * b[2] / (a[2] === b[2] ? a[2] : 1);
+    const ca = 1 + x * b[2] / a[2], cb = 1 - x, E0 = b[3] - a[3]; // one litre each, 1 mol of ions; b is used up first
+    const E = E0 - 0.025693 / n * Math.log(ca ** (n / a[2]) / cb ** (n / b[2]));
+    return { l, r, turned, a, b, x, E0, E: E0 === 0 ? 0 : Math.max(0, E), on: $("wire").checked && $("bridge").checked && E0 > 0 && x < 0.999 };
+  }
+  function show() {
+    const c = cell(), bright = c.on ? Math.min(1, c.E / 1.6) : 0, dir = c.turned ? -1 : 1; flow += ((c.on ? 0.25 + 0.75 * Math.min(1, c.E / 1.5) : 0) - flow) * 0.2;
+    [c.l, c.r].forEach((m, i) => {
+      const gives = (i === 0) !== c.turned, strength = c.E0 === 0 ? 1 : gives ? 1 + c.x : 1 - c.x;
+      plateM[i].color.copy(SceneKit.color(m[4])); plateM[i].roughness = m[5]; wet[i].color.copy(SceneKit.color(m[6])); wet[i].opacity = 0.16 + (m[7] - 0.16) * Math.min(1.25, strength); plates[i].scale.x = c.E0 === 0 ? 1 : gives ? 1 - 0.72 * c.x : 1 + 0.9 * c.x;
+      // ions drifting: away from the plate that gives, towards the plate that takes
+      const crowdI = i ? ionR : ionL, count = Math.round(c.E0 === 0 ? 22 : gives ? 14 + 24 * c.x : 26 * (1 - c.x)); tint.copy(SceneKit.color(m[4])); crowdI.material.color.copy(tint).lerp(new THREE.Color(1, 1, 1), 0.15);
+      for (let k = 0; k < count; k++) { const p = P[(k + i * 7) % 60], move = k < 7 && c.on ? (time * 0.22 * (0.4 + flow) + k / 7) % 1 : -1; let x = p[0] * 0.95, y = FLOOR + 0.2 + p[1] * 1.6, z = p[2] * 0.95; if (move >= 0) { const s = Math.sign(p[0]) || 1, q = gives ? move : 1 - move, w = 0.14 * plates[i].scale.x; x = s * (w + q * (Math.abs(p[0]) * 0.95 - w * 0.4)); z *= 0.3 + 0.7 * q; } crowdI.put(k, (i ? X : -X) + x + 0.03 * Math.sin(time * 1.4 + p[3]), y + 0.04 * Math.sin(time * 1.1 + p[3] * 2), z, move >= 0 ? Math.min(1, (gives ? move : 1 - move) * 5, 1) * 0.9 + 0.1 : 1); } crowdI.done(count);
+    });
+    bridge.visible = $("bridge").checked; wires.visible = $("wire").checked;
+    let n = 0; if (c.on) for (let k = 0; k < 24; k++) { const q = (((time * 0.35 * flow * dir + k / 24) % 1) + 1) % 1, p = q < 0.5 ? wireA.getPoint(q * 2) : wireB.getPoint(q * 2 - 1); eM.put(n++, p.x, p.y, p.z + 0.05, 1); } eM.done(n);
+    n = 0; if ($("bridge").checked) for (let k = 0; k < 16; k++) { const plus = k % 2, q = (((time * 0.12 * flow * (plus ? dir : -dir) + k / 16) % 1) + 1) % 1, p = bridgeCurve.getPoint(q); salt.put(n, p.x, p.y + (plus ? 0.05 : -0.05), p.z + 0.03, 1); salt.tint(n++, plus ? RED : BLUE); } salt.done(n);
+    wireM.color.setRGB(0.12 + 2.2 * bright, 0.08 + 1.5 * bright, 0.05 + 0.75 * bright); halo.material.uniforms.a.value = 0.75 * bright; glowS.intensity = 1.6 * bright;
+    const s = c.E0 === 0 ? " | " : c.turned ? "+|−" : "−|+", t = `${s}|${c.l[0]}|${c.r[0]}`; if (t !== signText) { signText = t; signs.empty(); t.split("|").forEach((w, i) => { if (!w.trim()) return; const l = words(w, i < 2 ? 0.5 : 0.28, i < 2 ? (w === "+" ? "#ffb3a6" : "#9fd2ff") : "#e6ebf1"); l.position.set((i % 2 ? X : -X) + (i < 2 ? (i ? 0.5 : -0.5) : 0), i < 2 ? 1.5 : FLOOR - 0.1, i < 2 ? 0 : 1.5); signs.add(l); }); }
+    $("used-out").textContent = `${num(c.x * 100, 0)}%`;
+    say("c-title", c.E0 === 0 ? "Two equal metals" : `${c.a[0][0].toUpperCase()}${c.a[0].slice(1)} gives, ${c.b[0]} takes`);
+    rows($("c-data"), [["Voltage", `${num(c.E, 2)} V`], ["Fresh cell", `${num(c.E0, 2)} V`], [c.a[0], `${c.a[1].replace(/[²⁺]+$/, "")} → ${c.a[1]} + ${c.a[2] > 1 ? "2 " : ""}e⁻`], [c.b[0], `${c.b[1]} + ${c.b[2] > 1 ? "2 " : ""}e⁻ → ${c.b[1].replace(/[²⁺]+$/, "")}`]]);
+    say("c-note", c.E0 === 0 ? "Both pull equally hard on the electrons. There is no voltage." : !$("bridge").checked ? "Without the salt bridge the circle is open. Nothing flows." : !$("wire").checked ? "Without the wire the electrons cannot get across." : c.x > 0.999 ? `All the ${c.b[1]} is used up. The battery is empty.` : c.x > 0.9 ? "Almost empty: now the voltage begins to drop." : "Yellow: electrons in the wire. Red and blue: ions in the salt bridge.");
+  }
+  const bridgeCurve = new THREE.CatmullRomCurve3(path), RED = SceneKit.color(0xff6a55), BLUE = SceneKit.color(0x5aa0ff);
+  on("left right", () => { $("used").value = 0; show(); }); on("used wire bridge run", show);
+  glide = Workshop.glide(v); show();
+  v.run(dt => { glide.step(dt); if (!v.calm) { time += dt; if ($("run").checked && cell().on && !stage.classList.contains("telling")) $("used").value = Math.min(100, +$("used").value + (acc = acc + dt * 0.8, acc > 0.5 ? (acc -= 0.5, 0.5) : 0)); } show(); });
+  let acc = 0;
+})();
+</script>
+</body>
+</html>

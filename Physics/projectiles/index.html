@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Projectile Motion in 3D: Throw a Ball on Earth, Mars &amp; Titan | Science</title>
+<meta name="description" content="Aim, throw and compare. See why 45 degrees goes farthest, how air spoils the perfect curve, and what your best throw would do on the Moon.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/projectiles/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Projectile Motion in 3D: Throw a Ball on Earth, Mars &amp; Titan | Science">
+<meta property="og:description" content="Aim, throw and compare. See why 45 degrees goes farthest, how air spoils the perfect curve, and what your best throw would do on the Moon.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/projectiles/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/projectiles.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Curved flight paths of balls thrown at different angles over a green field.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Projectile Motion in 3D: Throw a Ball on Earth, Mars &amp; Titan | Science">
+<meta name="twitter:description" content="Aim, throw and compare. See why 45 degrees goes farthest, how air spoils the perfect curve, and what your best throw would do on the Moon.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/projectiles.jpg">
+<meta name="twitter:image:alt" content="Curved flight paths of balls thrown at different angles over a green field.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/projectiles/#module","name":"Projectile Motion in 3D: Throw a Ball on Earth, Mars & Titan","description":"Aim, throw and compare. See why 45 degrees goes farthest, how air spoils the perfect curve, and what your best throw would do on the Moon.","url":"https://ruhrbin.site/Science/Physics/projectiles/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/projectiles.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Projectiles","item":"https://ruhrbin.site/Science/Physics/projectiles/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a ball thrown over the ground with its flight path">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Projectiles</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="world">World</label>
+    <select id="world"><option value="0">Earth</option><option value="1">Moon (no air)</option><option value="2">Mars (thin air)</option><option value="3">Titan (thick, cold air)</option><option value="4">Venus (very thick air)</option></select>
+    <label for="ball">Ball</label>
+    <select id="ball"><option value="0">Steel ball, 10 cm</option><option value="1">Football</option><option value="2">Table tennis ball</option></select>
+    <label for="speed">Speed: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="3" max="50" step="1" value="20">
+    <label for="angle">Angle: <output id="angle-out"></output></label>
+    <input id="angle" type="range" min="0" max="90" step="1" value="45">
+    <label for="high">Start height: <output id="high-out"></output></label>
+    <input id="high" type="range" min="0" max="30" step="1" value="0">
+    <label class="check"><input type="checkbox" id="air"> Air slows the ball</label>
+    <label class="check"><input type="checkbox" id="fan"> Show every angle</label>
+    <label class="check"><input type="checkbox" id="parts"> Split into sideways and up-down</label>
+    <div class="row"><button type="button" id="throw">Throw</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Once a ball has left your hand, nothing pushes it forwards any more. It keeps the sideways speed it has, and gravity pulls it down. These two simple motions together draw a smooth curve, the <strong>parabola</strong>. Galileo Galilei worked this out about 400 years ago with balls rolling off a table.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Two motions in one:</strong> turn on <em>Split into sideways and up-down</em>. The sideways dots are evenly spaced. The up-down dots are not.</li>
+    <li><strong>The best angle:</strong> turn on <em>Show every angle</em>. Without air and from the ground, 45&deg; goes farthest, and 30&deg; and 60&deg; land in the same place.</li>
+    <li><strong>Air:</strong> switch it on and compare a steel ball with a table tennis ball.</li>
+  </ul></div>
+  <h2>The two motions</h2>
+  <p>Split the speed <em>v</em> into a sideways part and an upward part. The sideways part never changes. The upward part shrinks by the same amount every second, reaches zero at the top, and grows downwards again:</p>
+  <p class="formula"><em>x</em> = <em>v</em> cos <em>&theta;</em> &middot; <em>t</em> &emsp; <em>y</em> = <em>h</em> + <em>v</em> sin <em>&theta;</em> &middot; <em>t</em> &minus; &frac12; <em>g t</em>&sup2;</p>
+  <p>A surprising result: a ball dropped straight down and a ball thrown flat from the same height hit the ground at the same moment. Falling does not care about moving sideways.</p>
+  <h2>Why 45 degrees?</h2>
+  <p>A flat throw is fast but lands at once. A steep throw stays up long but hardly moves forwards. The best mix is in the middle. From the ground and without air, the distance is</p>
+  <p class="formula"><em>R</em> = <em>v</em>&sup2; sin(2<em>&theta;</em>) / <em>g</em></p>
+  <p>which is largest at 45&deg;. If you throw from a height, or through air, a lower angle wins. Shot putters release at less than 40&deg;, partly because of the height and partly because the body can push harder at a flatter angle.</p>
+  <h2>Other worlds</h2>
+  <p>On the Moon gravity is only one sixth as strong, so the same throw goes six times as far, and there is no air to stop it. Titan, the largest moon of Saturn, has gravity even weaker than our Moon, but its air is more than four times as dense as ours. On Venus the air is so dense that a table tennis ball almost floats.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The ground is flat and gravity is the same everywhere. That is fine for throws, but not for rockets.</li>
+    <li>Air resistance uses one drag coefficient for each ball at all speeds: 0.47 for the two smooth balls, 0.25 for a fast football. Real balls change it with speed and surface, and spin makes them curve. Spin is left out.</li>
+    <li>The push of the air upwards (buoyancy) is included. There is no wind.</li>
+    <li>The ball is drawn much larger than it is, so that you can see it.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>Galileo Galilei, <em>Discourses and Mathematical Demonstrations Relating to Two New Sciences</em> (1638), fourth day.</li>
+    <li>D. Halliday, R. Resnick and J. Walker, <em>Fundamentals of Physics</em>, chapters 4 and 6.</li>
+    <li>NASA, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">Planetary Fact Sheets</a>, for gravity and air density.</li>
+    <li>N. P. Linthorne, &ldquo;Optimum release angle in the shot put&rdquo;, <em>Journal of Sports Sciences</em> 19 (2001).</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, toss = () => {}, glide = () => {};
+  Learn.story([
+    { title: "Throw a ball", text: "The ball leaves with some speed at some angle. From then on only gravity acts. Watch the curve it draws: a parabola.", set: { world: 0, ball: 0, speed: 20, angle: 45, high: 0, air: 0, fan: 0, parts: 0 }, run: () => { glide(); fly([1.5, 3.2, 12], 3); toss(); } },
+    { title: "Two motions at once", text: "Look at the dots, one for each moment. Sideways they are evenly spaced: nothing slows the ball. Up and down they bunch together at the top: gravity is at work.", set: { parts: 1 }, run: toss },
+    { title: "Which angle goes farthest?", text: "Try them all. Low throws land too soon, steep ones go nowhere. The winner is 45 degrees, and 30 and 60 degrees share a landing spot.", set: { parts: 0, fan: 1 }, run: () => { glide("angle", 10, 80, 8); } },
+    { title: "Now with air", text: "Swap the steel ball for a table tennis ball and let the air push back. The curve is no longer even: it climbs, stalls and drops almost straight down.", set: { fan: 0, ball: 2, air: 1, speed: 30, angle: 45 }, run: () => { glide(); toss(); } },
+    { title: "The same throw on the Moon", text: "Back to the steel ball. Gravity is six times weaker, and there is no air. The same throw goes six times as far. Look at the scale on the ground.", set: { world: 1, ball: 0, speed: 20, angle: 45 }, run: toss },
+    { title: "Your turn", text: "Throw a football on Mars. Then find the best angle when you start 30 metres up.", set: { world: 2, ball: 1, high: 30, fan: 1 }, run: toss },
+  ]);
+  Learn.intro({ title: "The curve of a throw", line: "Every ball, spark and drop of water follows the same rule. Aim, throw, and then try it on another world." });
+  Learn.quiz([
+    { q: "You drop one ball and throw another one flat from the same height, at the same moment. Without air, which lands first?", a: ["The dropped one", "The thrown one", "Both together"], right: 2, why: "Moving sideways does not change how things fall." },
+    { q: "At the highest point of its flight, a ball thrown at 45 degrees…", a: ["stands still", "still moves sideways", "has no force on it"], right: 1, why: "Only the upward speed is zero there. The sideways speed is still the same, and gravity still pulls." },
+    { q: "Without air, a throw at 25 degrees lands as far away as one at…", a: ["50 degrees", "65 degrees", "75 degrees"], right: 1, why: "Two angles that add up to 90 degrees reach the same distance: sin(2θ) is equal for both." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, metal, lamp, solid, tube, bag, words, arrow } = Workshop;
+  const v = SceneKit.view(stage, { camera: [1.5, 3.2, 12], target: [0, 1.4, 0], fov: 42, tall: 66, min: 4, max: 26, inner: 0x1d2a3f, outer: 0x05070d, radius: 6, lift: true, shadows: true, contact: 0.4, key: 1.3, rim: 0.7 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 1.4, 0], s);
+  // gravity in m/s², air density in kg/m³
+  const WORLDS = [["Earth", 9.81, 1.225, 0x39502f], ["the Moon", 1.62, 0, 0x6e6e70], ["Mars", 3.71, 0.02, 0x8a4a2c], ["Titan", 1.352, 5.4, 0x8f6a2a], ["Venus", 8.87, 65, 0xa06a34]];
+  const BALLS = [["steel ball", 0.05, 4.11, metal(0xc4ccd6, 0.18), 0.47], ["football", 0.11, 0.43, gloss(0xf4f4f4), 0.25], ["table tennis ball", 0.02, 0.0027, gloss(0xffa03c), 0.47]]; // radius in m, mass in kg, colour, drag coefficient
+  const W = 10, x0 = -5; // the picture is always 10 units wide
+  const ground = solid(new THREE.CylinderGeometry(9, 9.2, 0.3, 128), new THREE.MeshStandardMaterial({ roughness: 0.95 }), [0, -0.15, 0]); ground.castShadow = false; scene.add(ground);
+  const base = solid(new THREE.CylinderGeometry(0.3, 0.38, 1, 40), metal(0x6d7784, 0.4)), barrel = solid(new THREE.CylinderGeometry(0.13, 0.16, 0.8, 32).translate(0, 0.25, 0), metal(0xb98a45, 0.3)); scene.add(base, barrel);
+  const ball = solid(new THREE.SphereGeometry(0.16, 40, 28), BALLS[0][3]); scene.add(ball);
+  const marks = bag(scene), paths = bag(scene), dots = new THREE.SphereGeometry(0.055, 20, 14); dots.shared = true;
+  const gold = lamp(0xffb547), pale = new THREE.MeshBasicMaterial({ color: 0x6f86b8, transparent: true, opacity: 0.55, toneMapped: false }), blue = lamp(0x7fd6ff), pink = lamp(0xf07fc0);
+  let world = WORLDS[0], kind = BALLS[0], run = null, scale = 1, clock = 0, going = false;
+
+  // The whole flight, in metres and seconds. Small steps with the midpoint rule; the landing is found exactly on the ground.
+  function flight(angle, air) {
+    const v0 = +$("speed").value, h = +$("high").value, [, g, rho] = world, [, r, m, , cd] = kind;
+    const area = Math.PI * r * r, k = air ? 0.5 * rho * cd * area / m : 0, lift = air ? g * rho * 4 / 3 * Math.PI * r ** 3 / m : 0, down = g - lift;
+    let x = 0, y = h, vx = v0 * Math.cos(angle), vy = v0 * Math.sin(angle), t = 0, top = h;
+    const pts = [[0, h, 0]], T = (vy + Math.sqrt(vy * vy + 2 * g * h)) / g, dt = Math.max(1e-4, Math.min(T / 900, 0.02 / Math.max(1e-6, k * v0)));
+    for (let i = 0; i < 60000; i++) {
+      const s = Math.hypot(vx, vy), mx = vx - 0.5 * dt * k * s * vx, my = vy - 0.5 * dt * (down + k * s * vy), q = Math.hypot(mx, my), nx = x + dt * mx, ny = y + dt * my;
+      if (ny < 0 && i) { const f = y / (y - ny); x += f * (nx - x); t += f * dt; y = 0; vy -= f * dt * (down + k * q * my); vx -= f * dt * k * q * mx; pts.push([x, 0, t]); break; }
+      x = nx; y = ny; vx -= dt * k * q * mx; vy -= dt * (down + k * q * my); t += dt; top = Math.max(top, y);
+      if (i % 6 === 0) pts.push([x, y, t]);
+    }
+    return { pts, range: x, top, time: t, speed: Math.hypot(vx, vy) };
+  }
+  const at = (f, t) => { const p = f.pts; let i = 1; while (i < p.length - 1 && p[i][2] < t) i++; const a = p[i - 1], b = p[i], q = b[2] > a[2] ? Math.min(1, Math.max(0, (t - a[2]) / (b[2] - a[2]))) : 1; return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; };
+  const place = ([x, y]) => V(x0 + x * scale, y * scale + 0.16, 0);
+  const line = (f, m, r) => { const s = Math.max(1, Math.floor(f.pts.length / 90)), p = f.pts.filter((_, i) => i % s === 0 || i === f.pts.length - 1).map(place); if (p.length > 1 && f.range + f.top > 0.01) paths.add(tube(p, r, m, false, 160)); };
+
+  function draw() {
+    world = WORLDS[+$("world").value]; kind = BALLS[+$("ball").value];
+    const a = $("angle").value * Math.PI / 180, air = $("air").checked && world[2] > 0, h = +$("high").value;
+    $("speed-out").textContent = `${$("speed").value} m/s (${Math.round($("speed").value * 3.6)} km/h)`; $("angle-out").textContent = `${$("angle").value}°`; $("high-out").textContent = `${h} m`; $("air").disabled = !world[2];
+    run = flight(a, air);
+    const best = [], fan = $("fan").checked;
+    for (let d = 5; d <= 85; d += 5) best.push([d, flight(d * Math.PI / 180, air)]);
+    const wide = Math.max(...best.map(b => b[1].range), 0.5), tall = Math.max(best[best.length - 1][1].top, run.top);
+    scale = Math.min(W / wide, 5.2 / tall);
+    ground.material.color.copy(SceneKit.color(world[3]));
+    base.scale.y = Math.max(0.12, h * scale); base.position.set(x0, base.scale.y / 2 - 0.02, 0); barrel.position.set(x0, h * scale + 0.12, 0); barrel.rotation.z = a - Math.PI / 2; ball.material = kind[3];
+    marks.empty(); paths.empty();
+    // a ruler on the ground
+    const step = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(s => s * scale > 1) || 1000;
+    for (let i = 0; i * step * scale <= W + 0.01; i++) { const x = x0 + i * step * scale, l = words(`${num(i * step, step < 1 ? 1 : 0)} m`, 0.26); l.position.set(x, 0.12, 0.95); marks.add(l, solid(new THREE.BoxGeometry(0.03, 0.02, 0.5), pale, [x, 0.012, 0.35])); }
+    if (fan) best.forEach(b => line(b[1], pale, 0.014));
+    line(run, gold, 0.035);
+    const n = 16;
+    for (let i = 0; i <= n; i++) {
+      const p = place(at(run, run.time * i / n)); paths.add(solid(dots, gold, p.toArray()));
+      if ($("parts").checked) paths.add(solid(dots, blue, [p.x, 0.06, 0.12]), solid(dots, pink, [x0 - 0.55, p.y, 0]));
+    }
+    if (!going) ball.position.copy(place([run.range, 0]));
+    const top = best.reduce((p, c) => c[1].range > p[1].range ? c : p), g = world[1], v0 = +$("speed").value;
+    say("c-title", `A throw on ${world[0]}`);
+    rows($("c-data"), [["Distance", `${num(run.range, run.range < 100 ? 1 : 0)} m`], ["Highest point", `${num(run.top, run.top < 100 ? 1 : 0)} m`], ["Time in flight", `${num(run.time, 2)} s`], ["Speed on landing", `${num(run.speed, 1)} m/s`], ["Best angle", `about ${top[0]}°`]]);
+    say("c-note", air ? (run.speed < 0.6 * v0 ? "The air has taken most of the speed. The way down is much steeper than the way up." : run.speed > 0.93 * v0 ? "The ball is so heavy for its size that it hardly notices the air." : "The air slows the ball. The curve is no longer the same on both sides: the way down is steeper.") : h ? "From a height, a flatter throw than 45° goes farthest." : `Without air, the ball lands as fast as it left. Distance = v² sin(2θ) / g = ${num(v0 * v0 * Math.sin(2 * a) / g, 1)} m.`);
+  }
+  toss = () => { if (v.calm) { ball.position.copy(place([run.range, 0])); return; } clock = 0; going = true; };
+  on("world ball speed angle high air fan parts", draw);
+  on("throw", () => toss());
+  glide = Workshop.glide(v);
+  draw(); toss();
+  v.run(dt => {
+    glide.step(dt);
+    if (!going) return;
+    clock += dt * run.time / Math.min(4, Math.max(1.6, run.time)); // long flights are shown faster
+    ball.position.copy(place(at(run, clock))); ball.rotation.z -= dt * 6;
+    if (clock >= run.time) going = false;
+  });
+})();
+</script>
+</body>
+</html>
