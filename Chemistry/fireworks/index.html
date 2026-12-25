@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fireworks in 3D: The Metals Behind Red, Green, Blue and Gold | Science</title>
+<meta name="description" content="Every colour in a firework is a metal. Launch your own over a lake at night, hold salts in a flame and see the lines that give each element away.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/fireworks/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Fireworks in 3D: The Metals Behind Red, Green, Blue and Gold | Science">
+<meta property="og:description" content="Every colour in a firework is a metal. Launch your own over a lake at night, hold salts in a flame and see the lines that give each element away.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/fireworks/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/fireworks.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Red, green and golden fireworks burst over a dark lake and are mirrored in it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Fireworks in 3D: The Metals Behind Red, Green, Blue and Gold | Science">
+<meta name="twitter:description" content="Every colour in a firework is a metal. Launch your own over a lake at night, hold salts in a flame and see the lines that give each element away.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/fireworks.jpg">
+<meta name="twitter:image:alt" content="Red, green and golden fireworks burst over a dark lake and are mirrored in it.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/fireworks/#module","name":"Fireworks in 3D: The Metals Behind Red, Green, Blue and Gold","description":"Every colour in a firework is a metal. Launch your own over a lake at night, hold salts in a flame and see the lines that give each element away.","url":"https://ruhrbin.site/Science/Chemistry/fireworks/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/fireworks.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Fireworks","item":"https://ruhrbin.site/Science/Chemistry/fireworks/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of fireworks over a lake or of a gas flame coloured by a metal salt">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Fireworks</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Night sky</button><button type="button" aria-pressed="false">Flame test</button></div>
+    <label for="metal">Metal</label>
+    <select id="metal"><option value="0">Strontium (red)</option><option value="1">Calcium (orange)</option><option value="2">Sodium (yellow)</option><option value="3">Barium (green)</option><option value="4">Copper (blue)</option><option value="5">Strontium + copper (purple)</option><option value="6">Magnesium and aluminium (white)</option><option value="7">Iron and charcoal (gold)</option></select>
+    <div data-for="0" data-tabs="mode">
+      <label for="shape">Shape</label>
+      <select id="shape"><option value="0">Ball (peony)</option><option value="1">Willow</option><option value="2">Ring</option><option value="3">Heart</option><option value="4">Two colours</option></select>
+      <label for="size">Size of the shell: <output id="size-out"></output></label>
+      <input id="size" type="range" min="75" max="300" step="25" value="150">
+      <div class="row"><button type="button" id="shoot">Launch</button><button type="button" id="finale">Finale</button></div>
+      <label class="check"><input type="checkbox" id="auto" checked> Keep going</label>
+    </div>
+    <label class="check"><input type="checkbox" id="loud"> Sound</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="120" role="img" aria-label="Spectrum: the colours of light that this metal gives off"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A firework shell is a paper ball full of small dark pellets, the <strong>stars</strong>. Each star is a mixture of fuel, something that supplies oxygen, and the salt of a metal. When the shell bursts, hundreds of them are lit at once and thrown in all directions. The metal decides the colour.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The bars under the picture</strong> show which colours the light is made of. Each metal has its own pattern, like a fingerprint.</li>
+    <li><strong>Purple is a trick:</strong> no metal burns in a strong purple. It is red strontium and blue copper together.</li>
+    <li><strong>Gold is different:</strong> iron and charcoal simply glow because they are hot, like a piece of iron at the blacksmith's.</li>
+  </ul></div>
+  <h2>Where the colour comes from</h2>
+  <p>Heat lifts the electrons of an atom or a small molecule to a higher level. They fall back at once and give the energy away as light. The steps between the levels are fixed, so only certain colours are possible:</p>
+  <p class="formula">energy of the step = <em>h c</em> / wavelength</p>
+  <p>Sodium has one step that wins over all others, at 589 nanometres. Its yellow is so strong that a trace of salt from your fingers spoils any other colour. Red, green and blue mostly come from small molecules that form in the flame for a moment, such as strontium chloride (SrCl), barium chloride (BaCl) and copper chloride (CuCl).</p>
+  <h2>Why a good blue is so hard</h2>
+  <p>Copper chloride glows blue, but it falls apart if the flame gets too hot. If the flame is too cool, the light is weak. The maker of fireworks has to hit the small space between. Look closely at the next big show: how many really deep blues do you see?</p>
+  <h2>From party to astronomy</h2>
+  <p>In 1859 Gustav Kirchhoff and Robert Bunsen found that every element has its own lines. They discovered two new elements this way, caesium and rubidium. The same trick tells us what the stars are made of, and it was how helium was found in the Sun before anybody found it on Earth. The burner in the second scene carries Bunsen's name.</p>
+  <h2>Stay safe</h2>
+  <p>Never make or open fireworks yourself. The mixtures can go off through a small shock or a spark of static electricity. Even a sparkler burns at more than 1,000&nbsp;&deg;C, hot enough to melt some metals. Watch from a distance, protect your ears, and leave duds alone.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Each colour on the screen is calculated from the main bands and lines of the element and made a little stronger. A screen cannot show pure spectral colours.</li>
+    <li>The bands are drawn with typical positions and strengths. In reality they depend on the mixture and the temperature.</li>
+    <li>The size and height of the bursts follow rules of thumb of the trade: about 1.2 metres of height for every millimetre of shell. Air slows the stars down, as it does in reality.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>J. A. Conkling and C. J. Mocella, <em>Chemistry of Pyrotechnics</em>, 3rd ed. (2019).</li>
+    <li>M. S. Russell, <em>The Chemistry of Fireworks</em>, 2nd ed. (2009).</li>
+    <li>G. Kirchhoff and R. Bunsen, &ldquo;Chemische Analyse durch Spectralbeobachtungen&rdquo;, <em>Annalen der Physik</em> 110 (1860).</li>
+    <li>NIST, <a href="https://physics.nist.gov/asd">Atomic Spectra Database</a>, for the lines of sodium and magnesium.</li>
+    <li>C. Wyman, P.-P. Sloan and P. Shirley, &ldquo;Simple Analytic Approximations to the CIE XYZ Color Matching Functions&rdquo;, <em>Journal of Computer Graphics Techniques</em> 2 (2013), to turn light into screen colours.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "A metal in the sky", text: "Every colour you see is a metal. This red is strontium. Hundreds of small pellets are thrown out at once, and each of them burns.", tab: ["mode", 0], set: { metal: 0, shape: 0, size: 200, auto: 1 }, run: () => { fly([0, 1.0, 13], 3); act("shoot"); } },
+    { title: "Green, orange, yellow", text: "Barium makes green, calcium orange, sodium yellow. Look at the bars: each metal has its own pattern of light.", set: { metal: 3 }, run: () => act("shoot") },
+    { title: "The secret of purple", text: "No metal burns in a strong purple. So red strontium and blue copper are mixed. Your eye does the rest.", set: { metal: 5 }, run: () => act("shoot") },
+    { title: "Gold is just heat", text: "Iron and charcoal have no special colour. They glow because they are hot. They burn slowly, and so the trails hang in the sky like a willow.", set: { metal: 7, shape: 1, size: 250 }, run: () => act("shoot") },
+    { title: "In the laboratory", text: "Hold a little salt in a clean flame, and it takes on the colour of its metal. This is how chemists have found out for 150 years what something is made of.", tab: ["mode", 1], set: { metal: 3 }, run: () => fly([0.6, 0.8, 4.4], 3) },
+    { title: "Finale", text: "Now you know what you see. Can you name the metals?", tab: ["mode", 0], set: { metal: 0, shape: 0 }, run: () => { fly([0, 1.0, 15], 3); act("finale"); } },
+  ]);
+  Learn.intro({ title: "Chemistry at 200 metres", line: "Red, green, blue, gold. Every colour in the night sky is the signature of an element. This page shows many bright lights." });
+  Learn.quiz([
+    { q: "A firework glows bright green. Which metal is in it?", a: ["Sodium", "Barium", "Strontium"], right: 1, why: "Barium chloride gives green light. Sodium is yellow and strontium is red." },
+    { q: "Why does each metal have its own colour?", a: ["It is painted", "Its electrons can only fall down certain steps", "It burns at its own speed"], right: 1, why: "Each step gives light of one wavelength. The pattern of steps is different for every element." },
+    { q: "How is purple made?", a: ["With a purple metal", "By mixing red strontium and blue copper", "With coloured glass"], right: 1, why: "Your eye sees red and blue light together as purple." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, solid, random } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 1.0, 13], target: [0, 3.1, 0], fov: 50, tall: 74, min: 1.6, max: 24, far: 600, lift: true, photo: "sky", power: 0.03, radius: 6, key: 0, rim: 0, exposure: 0.95 }); v.controls.maxPolarAngle = 1.72;
+  const { scene } = v, sky = Cinema.sky(scene, { sun: [-0.7, -0.36, -0.7], clouds: 0.5, cover: 0.3, stars: 0.9, ground: 0x04060a }), draw = Cinema.film(v, { glow: 1.0, from: 0.8, vignette: 0.4 }), noisy = Cinema.sound(); let mode = 0;
+  fly = (p, s) => v.fly(p, [0, mode ? 0.55 : 3.1, 0], s);
+  // ---- Light of each metal: [wavelength in nm, width, strength]. The colour on the screen is calculated from it.
+  const band = (l, w, s) => ({ l, w, s }), SR = [band(606, 5, 0.5), band(624, 3, 0.5), band(636, 4, 0.95), band(648, 4, 0.8), band(661, 4, 0.7), band(674, 4, 0.6), band(687, 4, 0.35)], CU = [band(420, 5, 0.5), band(428, 4, 0.6), band(435, 4, 0.9), band(443, 5, 1), band(452, 5, 0.6), band(476, 5, 0.45), band(488, 5, 0.4), band(526, 6, 0.12)];
+  const METALS = [["Strontium", "SrCl and SrOH", SR], ["Calcium", "CaCl and CaOH", [band(554, 5, 0.25), band(593, 5, 0.55), band(605, 5, 0.8), band(618, 5, 1), band(622, 4, 0.8), band(634, 4, 0.2)]], ["Sodium", "sodium atoms", [band(589.3, 1.4, 1)]], ["Barium", "BaCl", [band(506, 3, 0.35), band(514, 3, 0.95), band(524, 3, 1), band(532, 3, 0.55), band(493, 3, 0.12)]], ["Copper", "CuCl", CU], ["Strontium + copper", "SrCl and CuCl", SR.map(b => band(b.l, b.w, b.s * 0.42)).concat(CU.map(b => band(b.l, b.w, b.s * 0.95)))], ["Magnesium, aluminium", "white-hot oxide grains, 3,000 °C", null, 3300], ["Iron, charcoal", "glowing grains, about 1,500 °C", null, 1850]];
+  const planck = (l, T) => { const x = l * 1e-9; return 1 / (Math.pow(x, 5) * (Math.exp(0.014387769 / (x * T)) - 1)); }, light = (m, l) => m[2] ? m[2].reduce((a, b) => a + b.s * Math.exp(-(((l - b.l) / b.w) ** 2)), 0) : planck(l, m[3]) / planck(700, m[3]);
+  const g1 = (x, m, a, b) => Math.exp(-0.5 * (((x - m) * (x < m ? a : b)) ** 2)), xyz = l => [1.056 * g1(l, 599.8, 0.0264, 0.0323) + 0.362 * g1(l, 442, 0.0624, 0.0374) - 0.065 * g1(l, 501.1, 0.049, 0.0382), 0.821 * g1(l, 568.8, 0.0213, 0.0247) + 0.286 * g1(l, 530.9, 0.0613, 0.0322), 1.217 * g1(l, 437, 0.0845, 0.0278) + 0.681 * g1(l, 459, 0.0385, 0.0725)], rgb = ([x, y, z]) => [3.2406 * x - 1.5372 * y - 0.4986 * z, -0.9689 * x + 1.8758 * y + 0.0415 * z, 0.0557 * x - 0.204 * y + 1.057 * z];
+  const colour = m => { const s = [0, 0, 0]; for (let l = 390; l <= 730; l++) { const p = light(m, l), c = xyz(l); for (let i = 0; i < 3; i++) s[i] += p * c[i]; } const c = rgb(s).map(q => Math.max(0, q)), top = Math.max(...c); return new THREE.Color(...c.map(q => Math.pow(q / top, 1.15) + 0.012)); }, TINT = METALS.map(colour);
+  // ---- Lake, shore and town
+  const show = new THREE.Group(), lab = new THREE.Group(); scene.add(show, lab); const lake = Cinema.water(sky, { size: 90, parts: 90, waves: 0.03, rough: 0.8, fade: 80, deep: 0x02060c, shallow: 0x06141e }); show.add(lake); lake.uniforms.lampAt.value.set(0, 5, 0);
+  { const R = random(3), shape = new THREE.Shape(); shape.moveTo(-60, -1); for (let x = -60; x <= 60; x += 0.8) shape.lineTo(x, 0.55 + 1.5 * Math.pow(Math.sin(x * 0.07 + 1), 2) + 0.5 * Math.sin(x * 0.23) + 0.12 * R()); shape.lineTo(60, -1); const hills = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({ color: 0x020307 })); hills.position.z = -38; show.add(hills); const lamps = Cinema.sparks(420); let n = 0; const warm = new THREE.Color(); for (let i = 0; i < 210; i++) { const x = (R() - 0.5) * 66, y = 0.05 + Math.pow(R(), 3) * 1.1, c = R(); warm.setRGB(1, 0.55 + 0.25 * c, 0.2 + 0.5 * c * c).multiplyScalar(0.5 + 1.3 * R()); lamps.put(n++, x, y, -36, 0.075, warm); warm.multiplyScalar(0.3); lamps.put(n++, x + (R() - 0.5) * 0.12, -y - 0.05 - 0.4 * R(), -34, 0.09, warm); } lamps.done(n); lamps.material.depthTest = false; show.add(lamps); const barge = solid(new THREE.BoxGeometry(1.1, 0.07, 0.4), new THREE.MeshStandardMaterial({ color: 0x0b0d11 }), [0, 0.03, 0]); show.add(barge); }
+  // ---- Stars: position, speed, colour, age. One unit is 40 m.
+  const UNIT = 40, MAX = 9000, sparks = Cinema.sparks(MAX), mirror = Cinema.sparks(MAX), smoke = Cinema.puffs(130); mirror.material.depthTest = false; show.add(mirror, sparks, smoke); const D2 = V(), P = [], pots = [], waits = [], R = random(77), G = 9.81 / UNIT, C = new THREE.Color(), D = new THREE.Color();
+  const add = (x, y, z, vx, vy, vz, c, o) => { if (P.length < MAX) P.push(Object.assign({ x, y, z, vx, vy, vz, c, t: 0, life: 2.4, s: 0.066, drag: 1.15, k: 5, trail: 0, g: 1, fade: 1.4 }, o)); }; let glow = 0, sent = 0; const glowC = new THREE.Color(), glowAt = V(0, 4, 0);
+  function launch(m, shape, mm, x, z) { const top = 1.2 * mm / UNIT, T = Math.sqrt(2 * top / G) * 0.62, vy = top / T * 1.42; sent++; add(x * 0.2, 0.08, 0, (x - x * 0.2) / T, vy, z / T, TINT[7], { life: T, s: 0.032, drag: 0, k: 1.6, trail: 2, g: 0, rise: { m, shape, mm, top, x, z }, fade: 0.2, y0: 0.08, vy0: vy, T }); noisy.fizz(0, 0.05, T); }
+  function burst(q) { const { m, shape, mm } = q.rise, w = mm / 150, wide = 1.75 * w * 1.5, n = Math.round([330, 210, 90, 150, 330][shape] * Math.min(1.5, 0.6 + 0.4 * w)), c = TINT[m], c2 = TINT[(m + 3) % 6], a0 = R() * 6.283, tilt = 0.5 + R() * 0.6; for (let i = 0; i < n; i++) { let dx, dy, dz; if (shape === 2) { const a = i / n * 6.2832; dx = Math.cos(a); dy = Math.sin(a) * Math.cos(tilt); dz = Math.sin(a) * Math.sin(tilt); } else if (shape === 3) { const a = i / n * 6.2832; dx = 0.062 * 16 * Math.pow(Math.sin(a), 3); dy = 0.062 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) + 0.1; dz = (R() - 0.5) * 0.1; } else { const u = 1 - 2 * (i + 0.5) / n, a = i * 2.39996 + a0, s = Math.sqrt(1 - u * u); dx = s * Math.cos(a); dy = u; dz = s * Math.sin(a); } const inner = shape === 4 && i % 5 < 2, sp = wide * (shape === 1 ? 0.8 : 1) * (inner ? 0.5 : 1) * (1 + (R() - 0.5) * (shape === 2 || shape === 3 ? 0.02 : 0.12)); add(q.x, q.y, q.z, dx * sp, dy * sp, dz * sp, inner ? c2 : c, shape === 1 ? { life: 3.6 + R() * 0.9, trail: 1, s: 0.05, k: 6.5, drag: 0.95, g: 0.75, fade: 1.2 } : { life: 1.9 + 0.5 * w + R() * 0.5, trail: i % 2 ? 1 : 0, k: m === 6 ? 8 : 7.5 }); }
+    add(q.x, q.y, q.z, 0, 0, 0, TINT[6], { life: 0.16, s: 0.85 * w, k: 2.2, drag: 0, g: 0 }); glow = Math.min(2.2, glow + 1.1 * w); glowC.lerp(c, 0.75); glowAt.set(q.x, q.y, q.z); noisy.boom(Math.min(1.2, 12 * 40 / 343 * 0.5), 0.5 * Math.min(1.3, w), 2.2); for (let i = 0; i < 7; i++) if (pots.length < 130) pots.push({ x: q.x + (R() - 0.5) * wide * 0.5, y: q.y + (R() - 0.5) * wide * 0.5, z: q.z + (R() - 0.5) * wide * 0.4, s: 0.35 * w, t: 0, life: 6 + 3 * R(), w: R() * 20 }); }
+  // ---- Laboratory: a Bunsen burner and a wire with salt
+  { const top = Workshop.table(2.6, -1.0, 0x23262c); lab.add(top); const brass = metal(0xc79a45, 0.28), steel = metal(0xb9c0c8, 0.22); lab.add(solid(new THREE.CylinderGeometry(0.42, 0.52, 0.09, 64), gloss(0x24272d, { roughness: 0.5 }), [0, -0.94, 0]), solid(new THREE.CylinderGeometry(0.085, 0.1, 0.24, 40), brass, [0, -0.79, 0]), solid(new THREE.CylinderGeometry(0.105, 0.105, 0.12, 40), steel, [0, -0.63, 0]), solid(new THREE.CylinderGeometry(0.075, 0.075, 0.62, 40, 1, true), brass, [0, -0.28, 0])); const hose = solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-0.1, -0.84, 0), V(-0.5, -0.86, 0.05), V(-0.95, -0.95, 0.35), V(-1.5, -0.95, 0.2), V(-2.4, -0.95, 0.6)]), 60, 0.05, 14), gloss(0xc8622c, { roughness: 0.6 })); lab.add(hose); lab.add(solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0.0, 0.16, 0.0), V(0.3, 0.16, 0.03), V(1.15, 0.12, 0.12)]), 30, 0.008, 8), metal(0xe8ebee, 0.2)), solid(new THREE.CylinderGeometry(0.03, 0.03, 0.7, 20).rotateZ(Math.PI / 2 - 0.04), gloss(0x3a2a20), [1.5, 0.105, 0.16])); }
+  const loop = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.009, 10, 30), new THREE.MeshBasicMaterial({ color: 0xffffff })); loop.position.set(-0.035, 0.16, 0); lab.add(loop); const cone = Cinema.flame({ width: 0.2, height: 0.75 }), outer = Cinema.flame({ width: 0.36, height: 1.55, blue: 0 }), salt = Cinema.flame({ width: 0.34, height: 1.45, blue: 0, wild: 0.18 }); cone.position.set(0, 0.0, 0); outer.position.set(0, 0, 0); salt.position.set(0, 0.12, 0); cone.uniforms.tint.value.setRGB(0.02, 0.35, 2.4); outer.uniforms.tint.value.setRGB(0.015, 0.05, 0.5); lab.add(outer, cone, salt); const lampL = new THREE.PointLight(0xffffff, 1, 9, 2); lampL.position.set(0, 0.7, 0.45); lab.add(lampL); { const wall = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshStandardMaterial({ color: SceneKit.color(0x8b929c), roughness: 0.95 })); wall.position.set(0, 1.4, -2.6); lab.add(wall); } const amb = new THREE.DirectionalLight(0x9fb4d8, 0.28); amb.position.set(-3, 4, 4); lab.add(amb);
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const i = +$("metal").value, m = METALS[i], mm = +$("size").value; $("size-out").textContent = `${mm} mm`; $("size").disabled = mode === 1; say("c-title", m[0]); const peak = m[2] ? m[2].reduce((a, b) => b.s > a.s ? b : a).l : 0; rows($("c-data"), [["The light comes from", m[1]], ["Strongest colour", peak ? `${num(peak, 0)} nm` : "all colours, like a hot wire"]].concat(mode ? [] : [["It bursts at", `about ${num(1.2 * mm, 0)} m`], ["You hear it after", `${num(1.2 * mm * 1.6 / 343, 1)} s`]]));
+    say("c-note", ["SrCl glows in several bands of red. Emergency flares use the same metal.", "The same colour that you see when salty limestone gets into a flame.", "One double line wins over everything else. Old yellow street lamps used sodium, too.", "BaCl only exists for a moment, in the hot flame.", "The most difficult colour. If the flame is too hot, CuCl falls apart.", "Red and blue lines together. Your eye mixes them.", "Tiny grains so hot that they glow white. Sparklers use them.", "No lines at all, only warm glow, like an old light bulb."][i]);
+    const w = 560, H = 120; pen.fillStyle = "#05070b"; pen.fillRect(0, 0, w, H); for (let x = 0; x < w; x++) { const l = 400 + x / w * 300, p = Math.min(1, light(m, l)), c = rgb(xyz(l)).map(q => Math.max(0, q)), top = Math.max(...c, 0.05), f = 255 * Math.pow(p, 0.8); pen.fillStyle = `rgb(${c.map(q => Math.round(Math.pow(q / top, 0.45) * f * (l < 420 ? 0.7 : l > 680 ? 0.75 : 1))).join(",")})`; pen.fillRect(x, 0, 1, H - 26); } pen.fillStyle = "#93a1b3"; pen.font = "18px system-ui, sans-serif"; [400, 500, 600, 700].forEach((l, k) => { pen.textAlign = k === 0 ? "left" : k === 3 ? "right" : "center"; pen.fillText(l + (k === 3 ? " nm" : ""), (l - 400) / 300 * w, H - 6); });
+  }
+  const one = () => launch(+$("metal").value, +$("shape").value, +$("size").value, (R() - 0.5) * 3.4, (R() - 0.5) * 2); let next = 0.6; act = what => { if (v.calm) { still(what); return; } if (what === "finale") { for (let i = 0; i < 22; i++) waits.push({ t: 0.42 * i, f: () => launch(Math.floor(R() * 8), [0, 0, 0, 1, 2, 4][Math.floor(R() * 6)], 125 + 25 * Math.floor(R() * 6), (R() - 0.5) * 8, (R() - 0.5) * 3) }); next = 12; } else { one(); next = 3.2; } };
+  function still(what) { P.length = pots.length = 0; const n = what === "finale" ? 6 : 1; for (let i = 0; i < n; i++) { const mm = n > 1 ? [200, 150, 250, 125, 200, 150][i] : +$("size").value, m = n > 1 ? [0, 3, 7, 5, 4, 1][i] : +$("metal").value; burst({ x: n > 1 ? [-3.6, -1.3, 0.8, 3.0, 4.3, -5.0][i] : 0, y: n > 1 ? [5.0, 3.2, 5.6, 3.4, 5.4, 3.0][i] : 1.2 * mm / UNIT, z: n > 1 ? -i % 3 : 0, rise: { m, shape: n > 1 ? [4, 0, 1, 2, 0, 0][i] : +$("shape").value, mm } }); } for (let i = 0; i < 24; i++) move(0.05); paint(); }
+  tabs("mode", i => { mode = i; show.visible = sky.mesh.visible = !i; lab.visible = !!i; card(); if (!stage.classList.contains("telling")) fly(i ? [0.6, 0.8, 4.4] : [0, 1.0, 13], 1.2); if (v.calm && !i) still("shoot"); }); lab.visible = false;
+  on("metal shape size", () => { card(); if (!mode) act("shoot"); }); on("shoot", () => act("shoot")); on("finale", () => act("finale")); on("loud", () => { if ($("loud").checked) noisy.on(); else noisy.off(); }); card(); if (v.calm) still("shoot"); else { burst({ x: -0.4, y: 4.6, z: 0, rise: { m: 0, shape: 0, mm: 175 } }); for (let i = 0; i < 4; i++) move(0.05); }
+  function move(dt) {
+    for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.t += dt; if (p.t > p.life) { if (p.rise) burst(p); P[i] = P[P.length - 1]; P.pop(); continue; } if (p.rise) { const f = p.t / p.T; p.y = p.y0 + p.vy0 * p.t - 0.5 * p.vy0 * 0.592 / p.T * p.t * p.t; p.x += p.vx * dt; p.z += p.vz * dt; void f; } else { const m = Math.exp(-p.drag * dt); p.vx *= m; p.vy = p.vy * m - G * p.g * dt * 1.6; p.vz *= m; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; } if (p.trail && P.length < MAX - 200 && R() < dt * (p.trail === 2 ? 60 : 13)) add(p.x, p.y, p.z, (R() - 0.5) * 0.05, -0.03, (R() - 0.5) * 0.05, p.c, { life: p.trail === 2 ? 0.7 : 0.9 + R() * 0.5, s: p.s * 0.62, k: p.k * 0.34, drag: 0.5, g: 0.25, fade: 1 }); }
+    for (let i = pots.length - 1; i >= 0; i--) { const p = pots[i]; p.t += dt; p.s += 0.22 * dt; p.x += 0.12 * dt; if (p.t > p.life) pots.splice(i, 1); } glow *= Math.exp(-dt * 1.6);
+  }
+  function paint() {
+    let n = 0; for (const p of P) { const f = 1 - p.t / p.life, b = p.k * Math.pow(f, p.fade) * (f < 0.3 && !p.rise && p.trail !== 1 ? 0.6 + 0.4 * Math.sin(p.t * 40 + p.x * 90) : 1); C.copy(p.c).multiplyScalar(b); if (b > 4) C.addScalar((b - 4) * 0.12); sparks.put(n, p.x, p.y, p.z, p.s, C); D.copy(C).multiplyScalar(0.11); mirror.put(n, p.x + 0.30 * Math.sin(p.y * 9 + p.t * 3 + p.x * 5) * Math.sin(n * 1.7), -p.y * 1.02 + 0.35 * Math.sin(n * 2.3), p.z, p.s * 2.6, D); n++; } sparks.done(n); mirror.done(n);
+    pots.forEach((p, i) => { const l = 0.012 + 0.16 * glow * Math.exp(-0.25 * glowAt.distanceTo(D2.set(p.x, p.y, p.z))); C.setRGB(l * (0.4 + glowC.r), l * (0.4 + glowC.g), l * (0.45 + glowC.b)); smoke.put(i, p.x, p.y, p.z, p.s, C, 0.32 * Math.min(1, p.t * 3) * (1 - p.t / p.life), p.w); }); smoke.done(pots.length);
+    lake.uniforms.lamp.value.copy(glowC).multiplyScalar(glow * 5); lake.uniforms.lampAt.value.copy(glowAt);
+  }
+  v.run((dt, time) => {
+    if (v.calm) return; dt = Math.min(dt, 0.05); lake.uniforms.t.value = time; sky.uniforms.t.value = time;
+    if (!mode) { for (let i = waits.length - 1; i >= 0; i--) if ((waits[i].t -= dt) <= 0) { waits[i].f(); waits.splice(i, 1); } if ($("auto").checked && (next -= dt) < 0) { one(); next = 2.6 + R() * 1.6; } move(dt); paint(); }
+    else { const c = TINT[+$("metal").value], i = +$("metal").value; [cone, outer, salt].forEach(f => f.step(dt * 1.7)); salt.uniforms.tint.value.setRGB(c.r * 1.0, c.g * 1.15, c.b * 1.6).multiplyScalar(i === 6 ? 1.5 : 0.9); loop.material.color.copy(c).multiplyScalar(5).addScalar(0.6); lampL.color.copy(c); lampL.intensity = 2.6 * (0.92 + 0.08 * Math.sin(time * 13)); }
+  }, draw);
+})();
+</script>
+</body>
+</html>

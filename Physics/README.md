@@ -22,5 +22,10 @@ Interactive 3D physics simulations. Each module is a single `index.html` with th
 | [Electric Motor](electric-motor/) | A coil between two magnets, as a motor with a commutator, load and back voltage, or as a generator turned by hand. | [Open](https://ruhrbin.site/Science/Physics/electric-motor/) |
 | [Special Relativity](relativity/) | Light clocks at up to 99.5% of the speed of light, a rocket that shrinks, and the twins on a trip to four real stars. | [Open](https://ruhrbin.site/Science/Physics/relativity/) |
 | [Seasons and the Moon](seasons/) | Earth through the year at any tilt, with daylight and the height of the Sun for any latitude, and the Moon's phases and eclipses. | [Open](https://ruhrbin.site/Science/Physics/seasons/) |
+| [Rocket Launch](rocket/) | A two-stage rocket flown with real masses and thrust, from the pad through max Q and stage separation into orbit, or back down again. | [Open](https://ruhrbin.site/Science/Physics/rocket/) |
+| [Lightning](lightning/) | Bolts that feel their way down and jump to the first thing in reach, the seconds until the thunder, and five places to wait: which are safe? | [Open](https://ruhrbin.site/Science/Physics/lightning/) |
+| [Tsunami](tsunami/) | A slice of the ocean, calculated with the shallow-water equations: the wave slows down, grows, pulls the sea back and floods the coast. | [Open](https://ruhrbin.site/Science/Physics/tsunami/) |
+| [Earthquakes](earthquakes/) | Three buildings on shaking ground with resonance and rubber bearings, and P and S waves traced through the Earth model PREM. | [Open](https://ruhrbin.site/Science/Physics/earthquakes/) |
+| [Life of a Star](star-life/) | The whole life of a star between 0.1 and 40 solar masses, with its place in the Hertzsprung–Russell diagram, up to supernova, pulsar or black hole. | [Open](https://ruhrbin.site/Science/Physics/star-life/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).

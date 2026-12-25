@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bird Flocks in 3D: How a Thousand Birds Move as One | Science</title>
+<meta name="description" content="A thousand starlings dance over a lake at dusk without a leader. Change the three rules that each bird follows, send in a falcon and break the flock.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/flocking/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Bird Flocks in 3D: How a Thousand Birds Move as One | Science">
+<meta property="og:description" content="A thousand starlings dance over a lake at dusk without a leader. Change the three rules that each bird follows, send in a falcon and break the flock.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/flocking/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/flocking.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark cloud of birds twists in the evening sky above a lake.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Bird Flocks in 3D: How a Thousand Birds Move as One | Science">
+<meta name="twitter:description" content="A thousand starlings dance over a lake at dusk without a leader. Change the three rules that each bird follows, send in a falcon and break the flock.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/flocking.jpg">
+<meta name="twitter:image:alt" content="A dark cloud of birds twists in the evening sky above a lake.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/flocking/#module","name":"Bird Flocks in 3D: How a Thousand Birds Move as One","description":"A thousand starlings dance over a lake at dusk without a leader. Change the three rules that each bird follows, send in a falcon and break the flock.","url":"https://ruhrbin.site/Science/Math/flocking/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/flocking.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Bird Flocks","item":"https://ruhrbin.site/Science/Math/flocking/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a flock of birds in the evening sky">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Bird Flocks</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="apart">1. Keep your distance: <output id="apart-out"></output></label>
+    <input id="apart" type="range" min="0" max="100" step="1" value="50">
+    <label for="same">2. Fly like your neighbours: <output id="same-out"></output></label>
+    <input id="same" type="range" min="0" max="100" step="1" value="60">
+    <label for="close">3. Stay with the group: <output id="close-out"></output></label>
+    <input id="close" type="range" min="0" max="100" step="1" value="45">
+    <label for="look">Neighbours each bird watches: <output id="look-out"></output></label>
+    <input id="look" type="range" min="1" max="12" step="1" value="7">
+    <label class="check"><input type="checkbox" id="hawk"> A falcon attacks</label>
+    <label class="check"><input type="checkbox" id="ride"> Fly along</label>
+    <div class="row"><button type="button" id="scatter">Scatter them</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="130" role="img" aria-label="Order in the flock over time"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>On winter evenings, thousands of starlings meet in the sky before they go to sleep. The flock stretches, folds and turns like one living being. This is called a <strong>murmuration</strong>. For a long time people looked for the leader, or even believed that birds read each other's thoughts. There is no leader. There are only three simple rules, and every bird follows them.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Switch a rule off:</strong> without the second one, the flock turns into a swarm of mosquitoes. Without the third, it stretches and falls apart.</li>
+    <li><strong>Send in the falcon:</strong> nobody gives a signal, but the whole flock opens up and closes behind it.</li>
+    <li><strong>One neighbour is not enough.</strong> With six or seven, the birds act as one.</li>
+  </ul></div>
+  <h2>Three rules</h2>
+  <ol>
+    <li><strong>Distance:</strong> do not get too close to the others.</li>
+    <li><strong>Direction:</strong> fly the way your neighbours fly.</li>
+    <li><strong>Togetherness:</strong> move towards the middle of your neighbours.</li>
+  </ol>
+  <p>The computer artist Craig Reynolds wrote them down in 1986 and called his creatures <em>boids</em>. Soon after, they flew as bats through a Batman film. Nobody has to plan the path of each animal any more.</p>
+  <h2>Seven neighbours</h2>
+  <p>Physicists in Rome filmed starlings with several cameras and calculated the position of every single bird. They found that each bird does not watch all others within a certain distance. It watches a fixed <em>number</em>, about six or seven. That is clever: when the flock is stretched, nobody loses contact.</p>
+  <h2>From birds to people</h2>
+  <p>The same mathematics describes schools of fish, herds of sheep and crowds of people at a railway station. It helps engineers to plan safe exits, and to let hundreds of drones fly together without a crash. When simple parts create something large that none of them has planned, scientists speak of <strong>emergence</strong>. You can see it in the <a href="../game-of-life/">Game of Life</a>, too.</p>
+  <h2>How order is measured</h2>
+  <p class="formula">order = | average of all directions |</p>
+  <p>If all fly the same way, the arrows add up and the value is 1. If each flies somewhere else, they cancel out and it is close to 0.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Here are 1,000 birds, real flocks have up to a million. A gentle pull keeps them above the lake.</li>
+    <li>Real birds also need a moment to react, cannot turn on the spot and see better to the sides. Only the limited turning is included.</li>
+    <li>The strength of the rules is chosen to look right. It has not been measured.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>C. W. Reynolds, &ldquo;Flocks, Herds, and Schools: A Distributed Behavioral Model&rdquo;, <em>SIGGRAPH Computer Graphics</em> 21 (1987).</li>
+    <li>M. Ballerini et al., &ldquo;Interaction ruling animal collective behavior depends on topological rather than metric distance&rdquo;, <em>PNAS</em> 105 (2008).</li>
+    <li>T. Vicsek et al., &ldquo;Novel Type of Phase Transition in a System of Self-Driven Particles&rdquo;, <em>Physical Review Letters</em> 75 (1995).</li>
+    <li>I. D. Couzin and J. Krause, &ldquo;Self-organization and collective behavior in vertebrates&rdquo;, <em>Advances in the Study of Behavior</em> 32 (2003).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, scatter = () => {};
+  Learn.story([
+    { title: "Evening at the lake", text: "Hundreds of starlings, and no two of them crash. They turn like one animal. Who is the leader?", set: { apart: 50, same: 60, close: 45, look: 7, hawk: 0, ride: 0 }, run: () => fly([0, 1.6, 15], 3) },
+    { title: "Nobody", text: "Let us take the rules away. No rule, no flock. Each bird flies wherever it likes.", set: { apart: 0, same: 0, close: 0 }, run: () => scatter() },
+    { title: "Rule one and two", text: "Do not bump into the others. Fly in the same direction as your neighbours. Watch the order grow.", set: { apart: 50, same: 70 } },
+    { title: "Rule three", text: "Stay close to your neighbours. Now they are a flock. Nobody told them what the whole should look like.", set: { close: 50 }, run: () => fly([4, 2.2, 13], 4) },
+    { title: "The falcon", text: "A hunter dives in. Each bird only looks after itself and its neighbours. But the whole flock opens, flows around it and closes again.", set: { hawk: 1 }, run: () => fly([-3, 1.4, 13], 4) },
+    { title: "Fly along", text: "Come with them. From here, you see what a bird sees: only a few neighbours. That is all it takes.", set: { hawk: 0, ride: 1 } },
+  ]);
+  Learn.intro({ title: "Nobody is in charge", line: "A thousand birds, three simple rules, and no leader. Watch how order appears out of nothing." });
+  Learn.quiz([
+    { q: "Who leads a flock of starlings?", a: ["The oldest bird", "The bird in front", "Nobody"], right: 2, why: "Each bird only reacts to a few neighbours. The shape of the flock comes from all of them together." },
+    { q: "You switch off “fly like your neighbours”. What happens?", a: ["The birds land", "The flock becomes a disordered swarm", "They fly faster"], right: 1, why: "They stay together, but each flies in its own direction, like mosquitoes." },
+    { q: "How many neighbours does a starling watch?", a: ["All of them", "About six or seven", "None"], right: 1, why: "This was found in films of real flocks over Rome." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 1.6, 15], target: [0, 4.2, 0], fov: 50, tall: 72, min: 3, max: 30, near: 0.05, far: 600, lift: true, photo: "sky", power: 0.15, radius: 8, key: 0.1, rim: 0, exposure: 0.95 }); v.controls.maxPolarAngle = 1.75; fly = (p, s) => v.fly(p, [0, 4.2, 0], s);
+  const { scene } = v, sky = Cinema.sky(scene, { sun: [-0.45, 0.018, -0.9], clouds: 0.95, cover: 0.42, stars: 0.5, ground: 0x0a0d12 }), draw = Cinema.film(v, { glow: 0.55, from: 1.0, vignette: 0.4 }); const lake = Cinema.water(sky, { size: 160, parts: 80, waves: 0.03, rough: 0.7, fade: 90, deep: 0x04121c, shallow: 0x123240 }); scene.add(lake);
+  // Hills on the far shore and reeds in front
+  { const R = random(5), ridge = (z, h, c, k) => { const s = new THREE.Shape(); s.moveTo(-110, -1); for (let x = -110; x <= 110; x += 0.7) s.lineTo(x, h * (0.35 + 0.65 * Math.pow(Math.sin(x * 0.045 + k), 2)) + 0.35 * Math.sin(x * 0.31 + k) + 0.22 * R()); s.lineTo(110, -1); const m = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshBasicMaterial({ color: new THREE.Color(...c) })); m.position.z = z; scene.add(m); }; ridge(-74, 5.5, [0.115, 0.06, 0.07], 0.4); ridge(-58, 2.6, [0.035, 0.022, 0.03], 2.1); const n = 420, g = new THREE.ConeGeometry(0.012, 1, 4).translate(0, 0.5, 0), reeds = Workshop.crowd(g, new THREE.MeshBasicMaterial({ color: 0x040506 }), n), e = new THREE.Euler(), q = new THREE.Quaternion(), s = V(); for (let i = 0; i < n; i++) { const side = i % 2 ? 1 : -1, x = side * (3.4 + 7 * R()), z = 8.5 + 2.6 * R(); e.set((R() - 0.5) * 0.3, 0, (R() - 0.5) * 0.35); const h = 0.5 + 1.25 * R(); s.set(1, h, 1); reeds.put(i, x, -0.05, z, s, q.setFromEuler(e)); } reeds.done(n); reeds.castShadow = false; scene.add(reeds); }
+  // ---- Birds. One unit is 5 m.
+  const N = 1000, P = new Float32Array(N * 3), Q = new Float32Array(N * 3), W = new Float32Array(N), OWN = new Float32Array(N * 3), R = random(33), SPEED = 2.3, MID = [0, 4.6, 0]; const start = spread => { for (let i = 0; i < N; i++) { const a = R() * 6.283, u = 2 * R() - 1, r = spread * Math.cbrt(R()), s = Math.sqrt(1 - u * u), b = R() * 6.283, w = (R() - 0.5) * 0.8; P[3 * i] = r * s * Math.cos(a); P[3 * i + 1] = MID[1] + r * u * 0.6; P[3 * i + 2] = r * s * Math.sin(a); Q[3 * i] = Math.cos(b) * SPEED; Q[3 * i + 1] = w * SPEED; Q[3 * i + 2] = Math.sin(b) * SPEED; W[i] = R() * 6.283; } };
+  const birdG = (() => { const g = new THREE.BufferGeometry(), t = [], f = [], tri = (a, b, c, w) => { t.push(...a, ...b, ...c); f.push(...w); }; tri([0, 0, 0.55], [0.09, 0.02, 0], [-0.09, 0.02, 0], [0, 0, 0]); tri([0.09, 0.02, 0], [0, 0.01, -0.62], [-0.09, 0.02, 0], [0, 0, 0]); tri([0, -0.07, 0.1], [0, 0, 0.5], [0, 0, -0.5], [0, 0, 0]); tri([0, 0.01, -0.45], [0.13, 0.01, -0.75], [-0.13, 0.01, -0.75], [0, 0, 0]); [-1, 1].forEach(s => { tri([s * 0.05, 0.02, 0.24], [s * 0.05, 0.02, -0.14], [s * 0.52, 0.02, 0.18], [0, 0, 0.5]); tri([s * 0.05, 0.02, -0.14], [s * 0.42, 0.02, -0.12], [s * 0.52, 0.02, 0.18], [0, 0.4, 0.5]); tri([s * 0.52, 0.02, 0.18], [s * 0.42, 0.02, -0.12], [s * 1.12, 0.02, -0.26], [0.5, 0.4, 1.1]); }); g.setAttribute("position", new THREE.Float32BufferAttribute(t, 3)); g.setAttribute("wing", new THREE.Float32BufferAttribute(f, 1)); return g; })();
+  const phase = new Float32Array(N), birdM = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { sun: sky.uniforms.sun }, vertexShader: "attribute float wing, phase; varying vec3 at; varying float w; void main(){ vec3 p = position; float a = sin(phase) * 0.75 * wing; p.y += sin(a) * abs(position.x); p.x *= mix(1.0, cos(a), step(0.01, wing)); w = wing; vec4 e = modelMatrix * instanceMatrix * vec4(p, 1.0); at = e.xyz; gl_Position = projectionMatrix * viewMatrix * e; }", fragmentShader: "varying vec3 at; varying float w; uniform vec3 sun; void main(){ vec3 n = normalize(cross(dFdx(at), dFdy(at))), v = normalize(at - cameraPosition); float d = length(at - cameraPosition), back = pow(max(0.0, dot(v, sun)), 6.0); vec3 c = vec3(0.010, 0.009, 0.013) + vec3(0.10, 0.045, 0.025) * abs(dot(n, sun)) + vec3(0.32, 0.10, 0.03) * back * w * 0.5; c = mix(c, vec3(0.20, 0.10, 0.10), 1.0 - exp(-d * 0.012)); gl_FragColor = vec4(c, 1.0);" + Cinema.END + "}" }); birdM.extensions = { derivatives: true };
+  const flock = new THREE.InstancedMesh(birdG, birdM, N); birdG.setAttribute("phase", new THREE.InstancedBufferAttribute(phase, 1)); flock.frustumCulled = false; scene.add(flock); const hawkG = birdG.clone(); hawkG.setAttribute("phase", new THREE.InstancedBufferAttribute(new Float32Array(1), 1)); const hawk = new THREE.InstancedMesh(hawkG, birdM, 1); hawk.frustumCulled = false; scene.add(hawk); const HP = V(9, 9, -4), HV = V(-3, 0, 1); let hunt = 0, prey = 0;
+  // ---- The rules
+  const CELL = 1.1, grid = new Map(), cellOf = (x, y, z) => (Math.floor(x / CELL) + 64) * 16384 + (Math.floor(y / CELL) + 64) * 128 + Math.floor(z / CELL) + 64, bi = new Int32Array(12), bd = new Float32Array(12), D = [], M = new THREE.Matrix4(), X = V(), Y = V(), Z = V(), pos = V(), sc = V(), qt = new THREE.Quaternion(), UP = V(0, 1, 0); let order = 0, hist = [], close = 0;
+  for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) D.push(x * 16384 + y * 128 + z);
+  function step(dt) {
+    grid.clear(); for (let i = 0; i < N; i++) { const c = cellOf(P[3 * i], P[3 * i + 1], P[3 * i + 2]); let l = grid.get(c); if (!l) grid.set(c, l = []); l.push(i); } const a = $("apart").value / 50, s = $("same").value / 60, c3 = $("close").value / 45, K = +$("look").value, haunt = $("hawk").checked; const wild = 7.0 * Math.sqrt(dt); let sx = 0, sy = 0, sz = 0, near = 0, cnt = 0;
+    for (let i = 0; i < N; i++) {
+      const x = P[3 * i], y = P[3 * i + 1], z = P[3 * i + 2]; let vx = Q[3 * i], vy = Q[3 * i + 1], vz = Q[3 * i + 2], n = 0; const c = cellOf(x, y, z); for (let g = 0; g < 27; g++) { const l = grid.get(c + D[g]); if (!l) continue; const stepL = l.length > 24 ? Math.ceil(l.length / 24) : 1; for (let m = (i + g) % stepL; m < l.length; m += stepL) { const j = l[m]; if (j === i) continue; const dx = P[3 * j] - x, dy = P[3 * j + 1] - y, dz = P[3 * j + 2] - z, d = dx * dx + dy * dy + dz * dz; if (n < K) { let k = n++; while (k > 0 && bd[k - 1] > d) { bd[k] = bd[k - 1]; bi[k] = bi[k - 1]; k--; } bd[k] = d; bi[k] = j; } else if (d < bd[K - 1]) { let k = K - 1; while (k > 0 && bd[k - 1] > d) { bd[k] = bd[k - 1]; bi[k] = bi[k - 1]; k--; } bd[k] = d; bi[k] = j; } } }
+      let ax = 0, ay = 0, az = 0; if (n) { let cx = 0, cy = 0, cz = 0, mx = 0, my = 0, mz = 0; for (let k = 0; k < n; k++) { const j = bi[k], dx = P[3 * j] - x, dy = P[3 * j + 1] - y, dz = P[3 * j + 2] - z, d = Math.sqrt(bd[k]) + 1e-4; cx += dx; cy += dy; cz += dz; mx += Q[3 * j]; my += Q[3 * j + 1]; mz += Q[3 * j + 2]; if (d < 0.46) { const f = a * 5.2 * (0.46 - d) / 0.46 / d; ax -= dx * f; ay -= dy * f; az -= dz * f; } } near += Math.sqrt(bd[0]); cnt++; ax += (mx / n - vx) * 4.2 * s + cx / n * 2.8 * c3; ay += (my / n - vy) * 4.2 * s + cy / n * 2.8 * c3; az += (mz / n - vz) * 4.2 * s + cz / n * 2.8 * c3; }
+      const far = Math.hypot(x - MID[0], (y - MID[1]) * 1.7, z - MID[2]), f = Math.max(0, far - 2.6) * 0.20; ax -= (x - MID[0]) / (far + 0.1) * f * 2.2; ay -= (y - MID[1]) / (far + 0.1) * f * 3.4 + vy * 0.35; az -= (z - MID[2]) / (far + 0.1) * f * 2.2; if (y < 1.2) ay += (1.2 - y) * 9; for (let k = 0; k < 3; k++) { const o = 3 * i + k; OWN[o] += (R() + R() + R() - 1.5) * wild - OWN[o] * dt * 1.4; } ax += OWN[3 * i]; ay += OWN[3 * i + 1] * 0.6; az += OWN[3 * i + 2];
+      if (haunt) { const dx = x - HP.x, dy = y - HP.y, dz = z - HP.z, d = Math.hypot(dx, dy, dz); if (d < 2.6) { const k = 26 * (1 - d / 2.6) / (d + 0.1); ax += dx * k; ay += dy * k; az += dz * k; } }
+      const l = Math.hypot(ax, ay, az), lim = 11; if (l > lim) { ax *= lim / l; ay *= lim / l; az *= lim / l; } vx += ax * dt; vy += ay * dt; vz += az * dt; const sp = Math.hypot(vx, vy, vz) || 1, want = Math.max(SPEED * 0.8, Math.min(SPEED * 1.45, sp)); vx *= want / sp; vy *= want / sp; vz *= want / sp; Q[3 * i] = vx; Q[3 * i + 1] = vy; Q[3 * i + 2] = vz; P[3 * i] = x + vx * dt; P[3 * i + 1] = y + vy * dt; P[3 * i + 2] = z + vz * dt; sx += vx / want; sy += vy / want; sz += vz / want; W[i] += dt * (vy > 0.4 ? 30 : vy < -0.6 ? 5 : 20);
+    } order = Math.hypot(sx, sy, sz) / N; close = cnt ? near / cnt : 0; MID[0] = 2.6 * Math.sin(clock * 0.21); MID[2] = 2.4 * Math.sin(clock * 0.33 + 1); clock += dt;
+    if (haunt) { hunt -= dt; if (hunt < 0) { hunt = 4.5; prey = Math.floor(R() * N); } X.set(P[3 * prey], P[3 * prey + 1], P[3 * prey + 2]).sub(HP); if (hunt < 1.4) X.set(4, 6, -3).sub(HP); X.normalize().multiplyScalar(4.6); HV.lerp(X, Math.min(1, dt * 2.2)); HP.addScaledVector(HV, dt); if (HP.y < 1) HP.y = 1; }
+  }
+  let clock = 0; const orient = (vx, vy, vz) => { Z.set(vx, vy, vz).normalize(); X.crossVectors(UP, Z).normalize(); Y.crossVectors(Z, X); return qt.setFromRotationMatrix(M.makeBasis(X, Y, Z)); };
+  function paint() { for (let i = 0; i < N; i++) { pos.set(P[3 * i], P[3 * i + 1], P[3 * i + 2]); flock.setMatrixAt(i, M.compose(pos, orient(Q[3 * i], Q[3 * i + 1], Q[3 * i + 2]), sc.setScalar(0.115))); phase[i] = W[i]; } flock.instanceMatrix.needsUpdate = true; birdG.attributes.phase.needsUpdate = true; hawk.visible = $("hawk").checked; if (hawk.visible) { hawk.setMatrixAt(0, M.compose(HP, orient(HV.x, HV.y, HV.z), sc.setScalar(0.34))); hawk.instanceMatrix.needsUpdate = true; hawkG.attributes.phase.array[0] = clock * 9; hawkG.attributes.phase.needsUpdate = true; } }
+  scatter = () => { start(6.5); hist = []; if (v.calm) for (let i = 0; i < 160; i++) step(0.05); paint(); card(); }; const pen = $("graph").getContext("2d");
+  function card() { ["apart", "same", "close"].forEach(k => { const x = +$(k).value; $(k + "-out").textContent = x === 0 ? "off" : x < 34 ? "weak" : x < 67 ? "medium" : "strong"; }); $("look-out").textContent = $("look").value; const a = +$("apart").value, s = +$("same").value, c = +$("close").value; say("c-title", !a && !s && !c ? "No rules, no flock" : $("hawk").checked ? "The flock flees" : !s && order < 0.6 ? "A swarm of mosquitoes" : !c ? "They lose each other" : order > 0.75 ? "One big being" : order > 0.4 ? "Order appears" : "Still a mess"); rows($("c-data"), [["Birds", N], ["Order", `${num(order, 2)} of 1`], ["To the next bird", `${num(close * 5, 1)} m`], ["Leader", "none"]]); say("c-note", !s ? "They stay together, but each flies in its own direction." : !c ? "They fly in parallel, but nothing holds them together." : "Each bird only looks at its neighbours. Nobody knows the shape of the whole."); const w = 560, H = 130; pen.clearRect(0, 0, w, H); pen.strokeStyle = "#2c3a4c"; pen.lineWidth = 2; [0, 0.5, 1].forEach(q => { pen.beginPath(); pen.moveTo(0, H - 8 - q * (H - 16)); pen.lineTo(w, H - 8 - q * (H - 16)); pen.stroke(); }); pen.strokeStyle = "#ffb27a"; pen.lineWidth = 4; pen.beginPath(); hist.forEach((q, i) => pen.lineTo(i / 200 * w, H - 8 - q * (H - 16))); pen.stroke(); pen.fillStyle = "#93a1b3"; pen.font = "18px system-ui, sans-serif"; pen.fillText("order", 6, 24); }
+  start(3.4); for (let i = 0; i < 90; i++) step(0.05); paint(); on("apart same close look hawk", () => { if (v.calm) { for (let i = 0; i < 120; i++) step(0.05); paint(); } card(); }); on("scatter", () => scatter()); on("ride", () => { if (!$("ride").checked) { v.controls.enabled = true; fly([0, 1.6, 15], 2); } }); card(); let beat = 0; const eye = V(), aim = V();
+  v.run((dt, time) => { if (!v.calm) { lake.uniforms.t.value = time; sky.uniforms.t.value = time; const h = Math.min(dt, 0.05); step(h); paint(); if ((beat += dt) > 0.12) { beat = 0; hist.push(order); if (hist.length > 200) hist.shift(); card(); } } if ($("ride").checked) { v.controls.enabled = false; pos.set(P[0], P[1], P[2]); X.set(Q[0], Q[1], Q[2]).normalize(); eye.copy(pos).addScaledVector(X, -1.1); eye.y += 0.28; aim.copy(pos).addScaledVector(X, 2.2); const k = v.calm ? 1 : Math.min(1, dt * 2.4); v.camera.position.lerp(eye, k); v.controls.target.lerp(aim, k); } }, draw); void ease;
+})();
+</script>
+</body>
+</html>

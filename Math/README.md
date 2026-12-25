@@ -21,5 +21,10 @@ Interactive 3D mathematics. Each module is a single `index.html` with the scene 
 | [Strange Attractors](strange-attractors/) | Lorenz, Rössler, Thomas, Aizawa and Halvorsen, with two close starts drifting apart or a cloud of 300 points. | [Open](https://ruhrbin.site/Science/Math/strange-attractors/) |
 | [Game of Life](game-of-life/) | Conway's game and three related rules, with the past stacked into a tower, seven starting patterns and free drawing. | [Open](https://ruhrbin.site/Science/Math/game-of-life/) |
 | [Pi](pi/) | A rolling wheel, a circle cut into slices, the polygons of Archimedes and a rain of random drops, all leading to π. | [Open](https://ruhrbin.site/Science/Math/pi/) |
+| [Mountains from Numbers](landscapes/) | Terrain from up to nine layers of gradient noise, with any roughness, sea level and time of day, and a coastline to measure with rulers of any length. | [Open](https://ruhrbin.site/Science/Math/landscapes/) |
+| [Bird Flocks](flocking/) | 1,000 starlings at dusk that follow three rules and watch a few neighbours. Change the rules, send in a falcon or fly along. | [Open](https://ruhrbin.site/Science/Math/flocking/) |
+| [Epidemics](epidemic/) | 800 people on a square, one of them ill. Change the R number, vaccination and contacts, and compare the crowd with the SIR model. | [Open](https://ruhrbin.site/Science/Math/epidemic/) |
+| [Finding the Way](shortest-path/) | Dijkstra, A* and a greedy search in a city at night with a river, a motorway and rush hour. Choose any start and goal. | [Open](https://ruhrbin.site/Science/Math/shortest-path/) |
+| [The Power of Doubling](exponential-growth/) | Rice that doubles on a chessboard, next to things of the same scale, and savings or debts with interest on interest. | [Open](https://ruhrbin.site/Science/Math/exponential-growth/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).

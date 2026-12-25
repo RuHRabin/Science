@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rocket Launch in 3D: From the Pad to Orbit in Nine Minutes | Science</title>
+<meta name="description" content="Launch a rocket and ride along until the sky turns black. Find out why it leans over, why it drops half of itself, and what it takes to stay up there.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/rocket/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Rocket Launch in 3D: From the Pad to Orbit in Nine Minutes | Science">
+<meta property="og:description" content="Launch a rocket and ride along until the sky turns black. Find out why it leans over, why it drops half of itself, and what it takes to stay up there.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/rocket/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/rocket.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white rocket rising on a bright flame above the curved Earth.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Rocket Launch in 3D: From the Pad to Orbit in Nine Minutes | Science">
+<meta name="twitter:description" content="Launch a rocket and ride along until the sky turns black. Find out why it leans over, why it drops half of itself, and what it takes to stay up there.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/rocket.jpg">
+<meta name="twitter:image:alt" content="A white rocket rising on a bright flame above the curved Earth.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/rocket/#module","name":"Rocket Launch in 3D: From the Pad to Orbit in Nine Minutes","description":"Launch a rocket and ride along until the sky turns black. Find out why it leans over, why it drops half of itself, and what it takes to stay up there.","url":"https://ruhrbin.site/Science/Physics/rocket/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/rocket.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Rocket Launch","item":"https://ruhrbin.site/Science/Physics/rocket/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a rocket on its way from the launch pad into orbit">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Rocket Launch</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="pay">Payload: <output id="pay-out"></output></label>
+    <input id="pay" type="range" min="0" max="40" step="1" value="10">
+    <label for="stages">Build</label>
+    <select id="stages"><option value="2">Two stages</option><option value="1">One stage, same fuel</option></select>
+    <label for="kick">Lean after lift-off: <output id="kick-out"></output></label>
+    <input id="kick" type="range" min="0" max="20" step="0.5" value="9">
+    <label for="ve">Speed of the exhaust: <output id="ve-out"></output></label>
+    <input id="ve" type="range" min="2.4" max="4.5" step="0.05" value="3.4">
+    <label for="speed">Speed of time: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="1" max="30" step="1" value="4">
+    <label for="clock">Time: <output id="clock-out"></output></label>
+    <input id="clock" type="range" min="-3" max="600" step="0.1" value="-3">
+    <div class="row"><button type="button" id="go">Launch</button><button type="button" id="hold">Pause</button></div>
+    <label class="check"><input type="checkbox" id="loud"> Sound</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Path of the rocket: height against distance"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A rocket burns its fuel and throws the hot gas out at the back, more than a tonne every second. The gas is pushed down, the rocket is pushed up. It does not push against the air, so it works even better in empty space.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>It leans over.</strong> Being in orbit is not about being high. It is about being fast, sideways: 7.8 kilometres per second.</li>
+    <li><strong>It drops its lower part.</strong> Empty tanks are dead weight. Build it with one stage and it falls back to Earth.</li>
+    <li><strong>Most of it is fuel.</strong> Of 560 tonnes on the launch pad, about 520 are fuel and oxygen. Ten are payload.</li>
+  </ul></div>
+  <h2>The rocket equation</h2>
+  <p>How fast can a rocket get? In 1903 the Russian teacher Konstantin Tsiolkovsky published the answer:</p>
+  <p class="formula">change of speed = exhaust speed &times; ln(mass full / mass empty)</p>
+  <p>The logarithm is merciless. For twice the speed you do not need twice the fuel, but the <em>square</em> of the mass ratio. That is why rockets are so large, why every kilogram counts, and why they throw away what is empty.</p>
+  <h2>Falling around the world</h2>
+  <p>At a height of 200&nbsp;km, gravity is still 94% as strong as on the ground. Astronauts do not float because there is no gravity. They fall, all the time, but they move sideways so fast that the round Earth curves away below them at the same rate:</p>
+  <p class="formula">orbital speed = &radic;(<em>G M</em> / <em>r</em>) = 7.8 km/s</p>
+  <p>That is ten times as fast as a rifle bullet. One trip around the world takes 88 minutes.</p>
+  <h2>The dangerous minute</h2>
+  <p>About one minute after lift-off the rocket is already fast, but the air is still thick. The push of the air reaches its maximum here, called <em>max Q</em>. Many rockets throttle their engines for a moment. After that the air thins out, the sky turns black in the middle of the day, and the flame spreads wide because nothing presses on it any more.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The rocket has the size, masses and thrust of a medium-lift rocket of today, similar to a Falcon&nbsp;9, from published and estimated numbers. The largest payload that reaches orbit here (24&nbsp;t) is close to the published 22.8&nbsp;t.</li>
+    <li>The path is calculated in small steps with gravity, thinning air and the spin of the Earth. Steering is simple: it leans, follows its path, and in the last phase aims for 200&nbsp;km.</li>
+    <li>The lower part does not land here. Real ones keep some fuel for that and carry less.</li>
+    <li>The ground is made of a satellite map with invented detail close by.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>K. E. Tsiolkovsky, <em>Exploration of Outer Space by Means of Reaction Devices</em> (1903).</li>
+    <li>G. P. Sutton and O. Biblarz, <em>Rocket Propulsion Elements</em>, 9th ed. (2017).</li>
+    <li>SpaceX, <a href="https://www.spacex.com/vehicles/falcon-9/">Falcon 9</a>, for size, thrust and payload.</li>
+    <li>NASA Glenn Research Center, <a href="https://www.grc.nasa.gov/www/k-12/rocket/">Beginner's Guide to Rockets</a>. Map of Earth: NASA, see credits.</li>
+    <li>H. D. Curtis, <em>Orbital Mechanics for Engineering Students</em>, 4th ed. (2020), chapter 13, for the equations of the ascent.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, jump = () => {};
+  Learn.story([
+    { title: "Five hundred and sixty tonnes", text: "This is almost all fuel. In nine minutes nearly everything you see will be gone. Only the tip will be in space.", set: { pay: 10, stages: 2, kick: 9, ve: 3.4, speed: 1 }, run: () => { jump(-3, false); fly([7, 1.2, 14], 3); } },
+    { title: "Lift-off", text: "The engines throw hot gas down, and the rocket is pushed up. At first it is slow. It has to lift its own fuel.", set: { speed: 1 }, run: () => { jump(-1.5, true); fly([5, -1.5, 15], 4); } },
+    { title: "It leans over", text: "After twenty seconds it begins to lean. Going up is not enough. To stay in space it has to go sideways, faster than any bullet.", set: { speed: 4 }, run: () => { jump(18, true); fly([12, 2, 13], 5); } },
+    { title: "The sky turns black", text: "Two minutes. The air is almost gone. The flame spreads wide, because nothing presses on it any more.", set: { speed: 3 }, run: () => { jump(104, true); fly([11, 4, 15], 4); } },
+    { title: "Throw half of it away", text: "The lower tanks are empty. Now they are only weight, so off they go. The upper part flies on, five times lighter.", set: { speed: 1 }, run: () => { jump(150, true); fly([9, 2.5, 12], 3); } },
+    { title: "Orbit", text: "7.8 kilometres every second. The rocket still falls, but the Earth curves away below it just as fast. It is falling around the world.", set: { speed: 6 }, run: () => { jump(455, true); fly([6, 3, 9], 4); } },
+    { title: "Your turn", text: "How much can you carry before it falls back? And can you reach orbit with one stage?", set: { pay: 26, speed: 20 }, run: () => { jump(-1, true); fly([10, 1.5, 14], 3); } },
+  ]);
+  Learn.intro({ title: "Nine minutes to space", line: "It is not about going up. It is about going so fast that you never come down." });
+  Learn.quiz([
+    { q: "Why do astronauts float in orbit?", a: ["There is no gravity up there", "They are falling around the Earth all the time", "The air holds them up"], right: 1, why: "At 200 km gravity is still 94% as strong as on the ground. But they fall together with their spaceship." },
+    { q: "What does a rocket push against?", a: ["The air behind it", "The ground", "Its own exhaust gas"], right: 2, why: "It throws gas backwards and is pushed forwards. That works in empty space, too." },
+    { q: "Why do rockets have stages?", a: ["To get rid of empty tanks", "To look better", "To make them cheaper"], right: 0, why: "Every empty tank is dead weight. Without it, the rest of the fuel speeds up much less mass." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, metal, solid, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [7, 1.2, 14], target: [0, 0, 0], fov: 42, tall: 62, min: 3.5, max: 60, near: 0.05, far: 9000, lift: true, photo: "sky", power: 0.8, radius: 5, key: 0, rim: 0, exposure: 0.8 });
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.7, from: 1.2, vignette: 0.3 }), noisy = Cinema.sound();
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  // ---- The flight, calculated once for each setting and then played. Distances in m, masses in kg.
+  const MU = 3.986004e14, RE = 6371e3, G0 = 9.80665; let P = null;
+  function calculate() {
+    const pay = +$("pay").value * 1e3, two = $("stages").value === "2", f = $("ve").value / 3.41, S = two ? [[411e3, 25.6e3, 7.6e6, 282 * f, 311 * f], [107.5e3, 4e3, 0.981e6, 348 * f, 348 * f]] : [[518.5e3, 29.6e3, 8.2e6, 282 * f, 311 * f]], kick = $("kick").value * Math.PI / 180, spin = 465 * Math.cos(28.5 * Math.PI / 180), goal = RE + 200e3, vc = Math.sqrt(MU / goal), dt = 0.25;
+    let m = S.reduce((a, s) => a + s[0] + s[1], 0) + pay + 1.9e3, k = 0, fuel = S[0][0], r = RE, x = 0, vr = 0, vt = spin, t = 0, wait = 0, lean = 0, fair = true, res = "", stage1 = 0, fairT = 1e9, maxQ = [0, 0], cut = 0; const path = [], full = m;
+    while (t < 1500) {
+      const h = r - RE, w = vt - spin * r / RE, vrel = Math.hypot(vr, w), q = 1.225 * Math.exp(-h / 7800) * vrel * vrel / 2, p = Math.exp(-h / 7000), s = S[k]; if (q > maxQ[0] && k === 0 && !res) maxQ = [q, t]; let F = 0, isp = 1; if (fuel > 0 && wait <= 0 && res !== "orbit") { F = s[2] * (k ? 1 : 1 + 0.09 * (1 - p)); isp = s[3] * p + s[4] * (1 - p); if (q > 33e3 && !k) F *= 0.75; if (F / m > 42) F = 42 * m; }
+      let phi = Math.PI / 2; if (vrel > 70 && !lean) lean = t; if (lean) { phi = t - lean < 16 ? Math.PI / 2 - kick * Math.min(1, (t - lean) / 12) : Math.atan2(vr, w); if (k === S.length - 1 && h > 60e3 && F) { const ve = isp * G0, tg = Math.max(8, m * ve / F * (1 - Math.exp(-(Math.abs(vc - vt) + 300) / ve))), want = 6 * (goal - r) / (tg * tg) - 4 * vr / tg + MU / (r * r) - vt * vt / r; phi = Math.asin(Math.max(-0.4, Math.min(0.9, want * m / F))); } }
+      path.push([t, h, x, Math.hypot(vr, vt), phi, F / m / G0, k, k < S.length ? fuel : 0, vt, vr, F > 0 ? 1 : 0, m]);
+      const D = q * 3.7 / m, a = vrel > 1 ? vr / vrel : 0, b = vrel > 1 ? w / vrel : 0; vr += (F / m * Math.sin(phi) - MU / (r * r) + vt * vt / r - D * a) * dt; vt += (F / m * Math.cos(phi) - vr * vt / r - D * b) * dt; r += vr * dt; x += (vt / r * RE - spin) * dt; t += dt; if (F) { const d = F / (isp * G0) * dt; fuel -= d; m -= d; } if (fair && h > 110e3) { fair = false; fairT = t; m -= 1.9e3; } if (wait > 0) wait -= dt;
+      if (r < RE) { if (t < 8) { r = RE; vr = 0; vt = spin; if (t > 6) { res = "heavy"; break; } } else { if (res !== "orbit") res = "fell"; break; } }
+      if (fuel <= 0 && k < S.length - 1) { m -= s[1]; k++; fuel = S[k][0]; wait = 5; stage1 = t; } if (!res && vt >= Math.sqrt(MU / r) && h > 140e3) { res = "orbit"; cut = t; } if (res === "orbit" && t > cut + 120) break;
+    }
+    P = { path, res, stage1, fairT, maxQ, cut, full, two, dv: S.reduce((a, s, i) => a + s[4] * G0 * Math.log((S.slice(i).reduce((b, c) => b + c[0] + c[1], 0) + pay) / (S.slice(i).reduce((b, c) => b + c[0] + c[1], 0) + pay - s[0])), 0) }; $("clock").max = Math.floor(path[path.length - 1][0]);
+  }
+  const at = t => { const p = P.path, i = Math.max(0, Math.min(p.length - 1.001, t / 0.25)), k = Math.floor(i), f = i - k; return p[k].map((a, j) => j === 6 || j === 10 ? a : a + (p[k + 1][j] - a) * f); };
+  // ---- Earth, air and space in one shader. Camera height in km; local axes: x = flight direction (east), y = up.
+  const load = (n, then) => new THREE.TextureLoader().load("../../assets/" + n, t => { t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8; then(t); }), U = { unproject: { value: new THREE.Matrix4() }, high: { value: 0 }, gone: { value: 0 }, sun: { value: V(-0.5, 0.62, 0.6).normalize() }, day: { value: null }, clouds: { value: null }, ready: { value: 0 }, seen: { value: 0 } };
+  load("scale/earth-day.jpg", t => { U.day.value = t; U.ready.value = 1; }); load("solar/earth-clouds.webp", t => { U.clouds.value = t; U.seen.value = 1; });
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: U, vertexShader: "varying vec3 far; uniform mat4 unproject; void main(){ vec4 q = unproject * vec4(position.xy, 1.0, 1.0); far = q.xyz / q.w; gl_Position = vec4(position.xy, 1.0, 1.0); }",
+    fragmentShader: Cinema.NOISE + `varying vec3 far; uniform float high, gone, ready, seen; uniform vec3 sun; uniform sampler2D day, clouds; const float R = 6371.0;
+      vec2 where(vec3 n){ float a = 0.4974, l = gone / R; vec3 m = vec3(n.x * cos(l) + n.y * sin(l), n.y * cos(l) - n.x * sin(l), n.z); vec3 g = vec3(m.x, m.y * sin(a) - m.z * cos(a), m.y * cos(a) + m.z * sin(a)); return vec2(0.5 + (atan(g.x, g.z) - 1.4067) / 6.2831853, 0.5 + asin(clamp(g.y, -1.0, 1.0)) / 3.14159265); }
+      void main(){ vec3 d = normalize(far - cameraPosition); float h = max(high, 0.02), thin = exp(-h / 8.5), up = max(d.y, 0.0); vec3 blue = mix(vec3(0.10, 0.24, 0.58), vec3(0.50, 0.66, 0.88), pow(1.0 - up, 6.0)); float air = 1.0 - exp(-thin * (0.9 + 3.0 * pow(1.0 - up, 5.0)) * 1.5); vec3 c = blue * air;
+        float s = max(0.0, dot(d, sun)); c += (pow(s, 24.0) * 0.18 * thin + pow(s, 900.0) * 2.0) * vec3(1.0, 0.92, 0.8) + smoothstep(0.99994, 0.99997, s) * 40.0;
+        vec3 g = d * 170.0, i = floor(g); float q = hash(i); c += step(0.991, q) * smoothstep(0.4, 0.0, length(g - i - 0.5)) * (0.25 + 1.5 * pow(hash(i + 5.0), 5.0)) * (1.0 - air) * step(0.0, h - 25.0) * 0.7;
+        float b = (R + h) * d.y, k = h * (2.0 * R + h), disc = b * b - k; if (d.y < 0.0 && disc > 0.0) { float t = k / (-b + sqrt(disc)); vec3 p = vec3(0.0, R + h, 0.0) + d * t, n = p / R; vec2 w = where(n); vec3 m = ready > 0.5 ? texture2D(day, w).rgb : vec3(0.05, 0.12, 0.2); m *= m;
+          vec2 f = p.xz + vec2(gone, 0.0); float near = exp(-t / 60.0), wave = fbm(vec3(f * 0.35, 1.0)), fine = fbm(vec3(f * 3.0, 4.0)); float coast = f.x - 1.6 - 1.5 * (fbm(vec3(f.y * 0.4, 7.0, 0.0)) - 0.5) * 2.0; vec3 land = mix(vec3(0.045, 0.075, 0.026), vec3(0.12, 0.11, 0.055), smoothstep(0.35, 0.7, wave)) * (0.6 + 0.8 * fine), sea = vec3(0.012, 0.055, 0.095) * (0.85 + 0.3 * fine); vec3 l = mix(land, sea, smoothstep(-0.03, 0.03, coast)); l = mix(l, vec3(0.42, 0.37, 0.26), exp(-abs(coast + 0.05) * 22.0) * 0.8); m = mix(m * (0.8 + 0.4 * wave), l, near);
+          float cl = seen > 0.5 ? texture2D(clouds, w).r : 0.0; float far2 = smoothstep(6.0, 40.0, h); cl = cl * smoothstep(0.25, 0.75, fbm(vec3(f * 0.06, 2.0)) + 0.18) * far2 * (1.0 - 0.6 * near); float lit = max(0.0, dot(n, sun)); m = mix(m * 1.5, vec3(0.92), clamp(cl * 1.25, 0.0, 1.0)) * (0.12 + 1.05 * lit); vec3 r = reflect(d, n); m += pow(max(0.0, dot(r, sun)), 60.0) * 0.45 * vec3(1.0, 0.9, 0.75) * (1.0 - near) * (1.0 - cl);
+          float depth = 8.5 * (1.0 - exp(-h / 8.5)) / max(-d.y, 0.045 + 0.01 * h / 100.0); m = mix(m, vec3(0.34, 0.52, 0.86), 1.0 - exp(-depth * 0.022)); c = m; }
+        else { float low = d.y < 0.0 ? (R + h) * sqrt(max(0.0, 1.0 - d.y * d.y)) - R : h * (1.0 + 6.0 * d.y); c += vec3(0.26, 0.52, 1.0) * exp(-low / 11.0) * 1.15 * (1.0 - thin) + vec3(0.9, 0.95, 1.0) * exp(-low / 3.5) * 0.5 * (1.0 - thin); }
+        gl_FragColor = vec4(c, 1.0);${Cinema.END}}` }));
+  back.frustumCulled = false; back.renderOrder = -1000; back.onBeforeRender = (r, s, c) => U.unproject.value.multiplyMatrices(c.matrixWorld, c.projectionMatrixInverse); scene.add(back);
+  const sunL = new THREE.DirectionalLight(0xfff2e0, 2.6); sunL.position.copy(U.sun.value).multiplyScalar(30); sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048); Object.assign(sunL.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 5, far: 60 }); sunL.shadow.bias = -0.0005; sunL.shadow.normalBias = 0.02; v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap; const fire = new THREE.PointLight(0xffa050, 0, 26, 2); scene.add(sunL, fire);
+  // ---- The rocket. One unit is 10 m; the middle of the full rocket is at 0.
+  const rocket = new THREE.Group(), low = new THREE.Group(), high = new THREE.Group(); scene.add(rocket); rocket.add(low, high); const paint = document.createElement("canvas"); paint.width = 512; paint.height = 2048; { const x = paint.getContext("2d"), R = random(8); x.fillStyle = "#eceef0"; x.fillRect(0, 0, 512, 2048); for (let i = 0; i < 26; i++) { x.fillStyle = "rgba(60,70,84,.16)"; x.fillRect(0, i * 80 + 10, 512, 2); } for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(70,66,60,${0.012 + 0.03 * R()})`; x.fillRect(R() * 512, R() * 2048, 1 + R() * 3, 30 + R() * 240); } const g = x.createLinearGradient(0, 1500, 0, 2048); g.addColorStop(0, "rgba(40,36,32,0)"); g.addColorStop(1, "rgba(40,36,32,.55)"); x.fillStyle = g; x.fillRect(0, 1500, 512, 548); x.save(); x.translate(256, 640); x.rotate(-Math.PI / 2); x.fillStyle = "#1d3f73"; x.font = "700 150px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("SCIENCE", 0, 50); x.restore(); }
+  const skin = new THREE.CanvasTexture(paint); skin.encoding = THREE.sRGBEncoding; skin.anisotropy = 8; const white = new THREE.MeshPhysicalMaterial({ map: skin, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.3 }), plain = new THREE.MeshPhysicalMaterial({ color: 0xf0f1f3, roughness: 0.4, clearcoat: 0.4 }), black = gloss(0x15171b, { roughness: 0.55, clearcoat: 0.2 }), bell = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x6d6560), metalness: 1, roughness: 0.35, side: THREE.DoubleSide }), hot = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x55504c), metalness: 1, roughness: 0.4, side: THREE.DoubleSide, emissive: new THREE.Color(1, 0.18, 0.02), emissiveIntensity: 0 });
+  const nozzle = (r, l, m) => solid(new THREE.LatheGeometry([[r * 0.35, 0], [r * 0.3, -l * 0.18], [r * 0.55, -l * 0.42], [r * 0.82, -l * 0.72], [r, -l]].map(p => new THREE.Vector2(p[0], p[1])), 36), m);
+  low.add(solid(new THREE.CylinderGeometry(0.185, 0.185, 4.05, 64), white, [0, -1.25, 0]), solid(new THREE.CylinderGeometry(0.186, 0.186, 0.62, 64), black, [0, 1.09, 0]), solid(new THREE.CylinderGeometry(0.19, 0.2, 0.24, 64), black, [0, -3.36, 0])); for (let i = 0; i < 9; i++) { const n = nozzle(0.05, 0.14, bell), a = i / 8 * 6.2832; n.position.set(i < 8 ? Math.cos(a) * 0.125 : 0, -3.46, i < 8 ? Math.sin(a) * 0.125 : 0); low.add(n); } for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4, leg = solid(new THREE.BoxGeometry(0.1, 1.0, 0.035), black, [Math.cos(a) * 0.2, -2.9, Math.sin(a) * 0.2]); leg.rotation.y = -a + Math.PI / 2; low.add(leg); const fin = solid(new THREE.BoxGeometry(0.13, 0.17, 0.02), metal(0x9a9da3, 0.5), [Math.cos(a) * 0.25, 1.15, Math.sin(a) * 0.25]); fin.rotation.y = -a; low.add(fin); }
+  high.add(solid(new THREE.CylinderGeometry(0.185, 0.185, 1.0, 64), plain, [0, 1.92, 0])); const vac = nozzle(0.155, 0.4, hot); vac.position.y = 1.44; high.add(vac); const shell = [0, 1].map(i => { const g = new THREE.LatheGeometry([[0.185, 2.42], [0.26, 2.55], [0.26, 3.25], [0.235, 3.45], [0.17, 3.62], [0.08, 3.73], [0.001, 3.76]].map(p => new THREE.Vector2(p[0], p[1])), 40, i * Math.PI, Math.PI), m = solid(g, plain.clone()); m.material.side = THREE.DoubleSide; high.add(m); return m; });
+  const sat = new THREE.Group(); { const foil = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xd9a13a), metalness: 1, roughness: 0.34 }), cell = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x17306e), metalness: 0.4, roughness: 0.18, clearcoat: 1 }); sat.add(solid(new THREE.BoxGeometry(0.2, 0.32, 0.2), foil, [0, 2.64, 0]), solid(new THREE.CylinderGeometry(0.07, 0.09, 0.05, 24), metal(0xc8ccd2, 0.3), [0, 2.83, 0])); [-1, 1].forEach(s => { const w = new THREE.Group(); for (let i = 0; i < 4; i++) w.add(solid(new THREE.BoxGeometry(0.2, 0.26, 0.008), cell, [s * (0.24 + 0.22 * i), 2.64, 0])); w.name = "wing"; w.userData.s = s; sat.add(w); }); } high.add(sat);
+  // The flame: a sheet from the nozzle along the axis, always turned towards the viewer
+  const plume = (() => { const u = { t: { value: 0 }, a: { value: V() }, dir: { value: V(0, -1, 0) }, len: { value: 4 }, wide: { value: 0.3 }, power: { value: 1 }, thin: { value: 0 } }, m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: u, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, vertexShader: "varying vec2 q; uniform vec3 a, dir; uniform float len, wide; void main(){ q = vec2(position.x * 2.0, 0.5 - position.y); vec3 p = a + dir * q.y * len, s = normalize(cross(dir, cameraPosition - p)); gl_Position = projectionMatrix * viewMatrix * vec4(p + s * q.x * wide, 1.0); }",
+    fragmentShader: Cinema.NOISE + "varying vec2 q; uniform float t, power, thin; void main(){ float y = q.y, n = fbm(vec3(q.x * 2.5, y * 7.0 - t * 9.0, t * 1.5)) - 0.48, w = mix(0.30 + 0.45 * sqrt(y), 0.10 + 0.9 * sqrt(y), thin), r = abs(q.x + n * 0.22 * y) / w; float b = smoothstep(1.0, 0.1, r) * smoothstep(1.0, mix(0.35, 0.1, thin), y + n * 0.5) * mix(1.0, exp(-y * 3.0), thin); float dia = (1.0 - thin) * smoothstep(0.5, 0.0, y) * pow(0.5 + 0.5 * cos(y * 62.0), 6.0) * smoothstep(0.55, 0.0, r); vec3 c = mix(vec3(1.0, 0.33, 0.05), vec3(1.0, 0.78, 0.42), smoothstep(0.25, 0.95, b)) * b * (3.4 - 2.3 * y); c += vec3(1.0, 0.9, 0.7) * dia * 3.0; c = mix(c, vec3(0.32, 0.45, 1.0) * b * 0.75 + vec3(1.0, 0.8, 0.6) * smoothstep(0.12, 0.0, y) * b * 2.0, thin * 0.85); gl_FragColor = vec4(c * power, 1.0);" + Cinema.END + "}" })); m.frustumCulled = false; m.renderOrder = 5; m.u = u; scene.add(m); return m; })();
+  // ---- The launch site
+  const site = new THREE.Group(); scene.add(site); const steel = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x8d949c), metalness: 0.6, roughness: 0.55 }), red = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x9b3a2c), roughness: 0.7 }), concrete = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x9b9890), roughness: 0.95 });
+  const grass = new THREE.Mesh(new THREE.CircleGeometry(60, 80).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { sunny: { value: 1 } }, vertexShader: "varying vec3 w; void main(){ w = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec3 w; void main(){ float r = length(w.xz), n = fbm(vec3(w.xz * 0.5, 3.0)), f = fbm(vec3(w.xz * 6.0, 8.0)); vec3 c = mix(vec3(0.05, 0.085, 0.028), vec3(0.13, 0.12, 0.06), smoothstep(0.35, 0.65, n)) * (0.55 + 0.9 * f); float road = smoothstep(0.55, 0.45, abs(w.z + 0.6 * sin(w.x * 0.12))) * step(w.x, 0.0); c = mix(c, vec3(0.17, 0.165, 0.15) * (0.8 + 0.4 * f), road); gl_FragColor = vec4(c, smoothstep(60.0, 22.0, r));" + Cinema.END + "}" })); grass.renderOrder = -900; site.add(grass); const base = solid(new THREE.CylinderGeometry(4.2, 4.6, 0.25, 72), concrete, [0, 0.0, 0]); site.add(base); const hole = solid(new THREE.CylinderGeometry(0.75, 0.75, 0.02, 48), new THREE.MeshStandardMaterial({ color: 0x0c0c0c, roughness: 1 }), [0, 0.135, 0]); site.add(hole);
+  { const beams = []; const X = -1.35, H = 7.9; for (const sx of [-0.35, 0.35]) for (const sz of [-0.35, 0.35]) beams.push([V(X + sx, 0.1, sz), V(X + sx, H, sz), 0.035]); for (let y = 0.4; y < H; y += 0.62) { const c = [V(X - 0.35, y, -0.35), V(X + 0.35, y, -0.35), V(X + 0.35, y, 0.35), V(X - 0.35, y, 0.35)]; c.forEach((p, i) => { const q = c[(i + 1) % 4]; beams.push([p, q, 0.017]); beams.push([p, q.clone().setY(Math.min(H, y + 0.62)), 0.012]); }); } beams.push([V(X, H, 0), V(X, H + 1.7, 0), 0.02]); const body = Workshop.crowd(new THREE.CylinderGeometry(1, 1, 1, 8), steel, beams.length), d = V(), q = new THREE.Quaternion(), up = V(0, 1, 0); beams.forEach(([a, b, r], i) => { d.subVectors(b, a); const l = d.length(); q.setFromUnitVectors(up, d.divideScalar(l)); body.put(i, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, V(r, l, r), q); }); body.done(beams.length); site.add(body); [2.2, 5.4, 6.6].forEach(y => site.add(solid(new THREE.BoxGeometry(0.9, 0.1, 0.12), red, [-0.72, y, 0]))); }
+  [[6.5, 5, 0.9, 1.6], [8.2, 3.2, 0.7, 1.2], [-7, -5.5, 1.3, 0.8]].forEach(([x, z, r, h]) => site.add(solid(new THREE.CylinderGeometry(r, r, h, 48), plain, [x, h / 2, z]), solid(new THREE.SphereGeometry(r, 40, 14, 0, 6.2832, 0, Math.PI / 2).scale(1, 0.35, 1), plain, [x, h, z]))); site.add(solid(new THREE.BoxGeometry(3.4, 1.6, 2.2), concrete, [-13, 0.8, 5]));
+  const smoke = Cinema.puffs(700), pots = [], R0 = random(5), tint = new THREE.Color(), pen = $("graph").getContext("2d"), axis = V(), tail = V(); scene.add(smoke); smoke.material.uniforms.sun.value.copy(U.sun.value); smoke.material.uniforms.cool.value.setRGB(0.36, 0.42, 0.52); smoke.material.uniforms.warm.value.setRGB(1.25, 1.18, 1.08);
+  let time = -3, going = false, lowAt = V(), lowT = 0, last = -9, blast = false; const ROOT = 3.62; // from the middle of the rocket to the pad
+  jump = (t, run) => { time = t; going = run && !v.calm; pots.length = 0; blast = false; place(); card(); $("hold").textContent = going ? "Pause" : "Go on"; };
+  function place() {
+    const s = at(Math.max(0, time)), h = s[1] / 1000, tilt = Math.PI / 2 - s[4], flying = time > 0; rocket.rotation.z = -tilt; axis.set(Math.sin(tilt), Math.cos(tilt), 0); U.high.value = h + 0.035 + v.camera.position.y * 0.01; U.gone.value = s[2] / 1000; site.position.set(-s[2] / 10, -ROOT - s[1] / 10, 0); site.visible = h < 25;
+    const two = P.two, sep = two && time > P.stage1; lowT = sep ? time - P.stage1 : 0; low.position.set(0, -0.16 * lowT - 0.115 * lowT * lowT * 1.2, 0); low.rotation.z = 0.02 * lowT; low.rotation.x = 0.03 * lowT; low.visible = lowT < 14; const open = Math.max(0, time - P.fairT); shell.forEach((m, i) => { const d = i ? -1 : 1; m.visible = open < 9; m.position.set(0, -0.15 * open * open, d * (0.25 * open + 0.03 * open * open) * (open > 0 ? 1 : 0)); m.rotation.x = d * 0.35 * Math.min(2.5, open); }); const wing = P.res === "orbit" ? ease((time - P.cut - 3) / 6) : 0; sat.children.forEach(c => { if (c.name === "wing") { c.scale.x = Math.max(0.001, wing); c.visible = wing > 0.001; } }); sat.visible = open > 0 || wing > 0;
+    const on1 = flying && s[10] > 0 && time < P.path[P.path.length - 1][0] || (time > -2.2 && time <= 0), k = s[6], thin = Math.min(1, h / 55), warm = time < 0 ? ease((time + 2.2) / 2) : 1; plume.visible = on1; plume.u.dir.value.copy(axis).negate(); plume.u.a.value.copy(axis).multiplyScalar(k ? 1.08 : -3.58); plume.u.len.value = (k ? 5.5 : 4.4 + 6 * thin) * (0.6 + 0.4 * warm); plume.u.wide.value = k ? 2.0 : 0.62 + 5.2 * thin; plume.u.power.value = warm * (k ? 0.5 : 1); plume.u.thin.value = k ? 1 : Math.pow(thin, 0.6); hot.emissiveIntensity = k && on1 ? 0.7 : Math.max(0, hot.emissiveIntensity - 0.02); fire.position.copy(axis).multiplyScalar(k ? 0.4 : -4.4); fire.intensity = on1 ? (k ? 0.5 : 4.5 * warm) : 0; sunL.intensity = 2.3 + 0.5 * thin;
+    return { s, h, on1, thin, k };
+  }
+  function card() {
+    $("pay-out").textContent = `${$("pay").value} tonnes`; $("kick-out").textContent = `${num(+$("kick").value, 1)}°`; $("ve-out").textContent = `${num(+$("ve").value, 2)} km/s`; $("speed-out").textContent = `${$("speed").value} times`; $("clock-out").textContent = time < 0 ? `T − ${num(-time, 0)} s` : `${Math.floor(time / 60)} min ${String(Math.floor(time % 60)).padStart(2, "0")} s`; if (document.activeElement !== $("clock")) $("clock").value = time;
+    const s = at(Math.max(0, time)), h = s[1] / 1000, end = P.path[P.path.length - 1][0], over = time >= end - 0.3, orbit = P.res === "orbit" && time > P.cut, fuel = s[7] / 1000, dead = !s[10] && time > 10 && !orbit && !(P.two && Math.abs(time - P.stage1 - 2.5) < 3);
+    say("c-title", time < 0 ? "Ready" : orbit ? "In orbit" : over ? P.res === "heavy" ? "Too heavy to lift off" : "Back on Earth" : dead ? s[9] < 0 ? "Falling back" : "Out of fuel" : P.two && time > P.stage1 && time < P.stage1 + 6 ? "The stages separate" : h < 0.5 ? "Lift-off" : Math.abs(time - P.maxQ[1]) < 6 ? "Max Q: the air pushes hardest" : h < 60 ? "Climbing" : s[6] || !P.two ? "Racing sideways" : "At the edge of space");
+    rows($("c-data"), [["Height", h < 1 ? `${num(s[1], 0)} m` : `${num(h, h < 20 ? 1 : 0)} km`], ["Speed", `${num((time < 0 ? 0 : h < 1 ? Math.hypot(s[9], s[8] - 408.7) : s[3]) / 1000, 2)} km/s`], ["Needed for orbit", `${num(Math.sqrt(MU / (RE + 200e3)) / 1000, 2)} km/s`], ["Push on the crew", `${num(time < 0 ? 1 : s[5], 1)} g`], ["Fuel in this stage", `${num(Math.max(0, fuel), 0)} t`]]);
+    say("c-note", over && P.res !== "orbit" ? P.res === "heavy" ? "The engines cannot lift this weight." : `It could change its speed by ${num(P.dv / 1000, 1)} km/s in all. Orbit takes about 9.4, because gravity and air cost some on the way.` : orbit ? `It falls around the Earth, once every 88 minutes. ${num(fuel, 1)} t of fuel are left.` : dead ? "It is high enough for space, but too slow. So it comes down again." : time < 0 ? `${num(P.full / 1000, 0)} tonnes, and ${num((P.two ? 518500 : 518500) / P.full * 100, 0)}% of that is fuel and oxygen.` : h < 12 ? "It climbs straight up at first, to get out of the thick air." : "To stay in space it must go sideways, and fast.");
+    const w = 560, H = 190, p = P.path, X = p[p.length - 1][2] || 1, top = Math.max(230e3, p.reduce((a, b) => Math.max(a, b[1]), 0)); pen.clearRect(0, 0, w, H); pen.strokeStyle = "#35506e"; pen.setLineDash([6, 6]); pen.lineWidth = 2; pen.beginPath(); const gy = q => H - 8 - q / top * (H - 26); pen.moveTo(0, gy(200e3)); pen.lineTo(w, gy(200e3)); pen.stroke(); pen.setLineDash([]); const line = (a, c) => { pen.strokeStyle = c; pen.lineWidth = 4; pen.beginPath(); p.forEach((q, i) => { if (i % 4 || q[0] > a) return; const x = 6 + Math.max(0, q[2]) / Math.max(1e4, X) * (w - 14); if (i) pen.lineTo(x, gy(q[1])); else pen.moveTo(x, gy(q[1])); }); pen.stroke(); }; line(1e9, "#3a4657"); line(time, "#ffb547"); pen.fillStyle = "#93a1b3"; pen.font = "19px system-ui, sans-serif"; pen.fillText("200 km", 8, gy(200e3) - 6);
+  }
+  const again = () => { calculate(); jump(-3, true); }; on("pay stages kick ve", () => { calculate(); time = Math.min(time, P.path[P.path.length - 1][0]); jump(v.calm ? P.cut || 300 : -1, true); }); on("speed", card); on("clock", () => { time = +$("clock").value; pots.length = 0; place(); card(); }); on("go", again); on("hold", () => { going = !going; $("hold").textContent = going ? "Pause" : "Go on"; }); on("loud", () => { if ($("loud").checked) noisy.on(); else noisy.off(); }); calculate(); jump(v.calm ? 60 : -3, true); let beat = 0, roar = 0;
+  v.run(dt => {
+    const sp = +$("speed").value; if (going) { const slow = time < 12 ? Math.min(sp, 2) : sp; time = Math.min(P.path[P.path.length - 1][0], time + dt * slow); } const { s, h, on1, thin, k } = place(); plume.u.t.value += going ? dt : 0;
+    if (!v.calm && going) { // smoke: a cloud on the pad, then a trail
+      const n = on1 && h < 14 && !k ? (h < 0.25 ? 95 : 60) * dt : 0; let c = Math.floor(n + R0()); while (c-- > 0 && pots.length < 700) { if (h < 0.22) { const a = R0() * 6.2832, q = 3 + 5 * R0(); pots.push({ x: Math.cos(a) * 0.5, y: -ROOT + 0.3 - s[1] / 10, z: Math.sin(a) * 0.5, vx: Math.cos(a) * q, vy: 0.3 + 1.2 * R0(), vz: Math.sin(a) * q, s: 0.35, g: 1.3, t: 0, life: 6 + 4 * R0(), w: R0() * 20, d: 0.6, a: 0.75 }); } tail.copy(axis).multiplyScalar(-3.6 - 4 - 2.5 * R0()); if (h > 0.03) pots.push({ x: tail.x + (R0() - 0.5) * 0.3, y: tail.y, z: (R0() - 0.5) * 0.3, vx: 0, vy: 0, vz: 0, s: 0.3 + 0.3 * R0(), g: 0.55, t: 0, life: 4, w: R0() * 20, d: 0, a: 0.5 * (1 - h / 14) }); }
+      const rise = last === -9 || Math.abs(s[1] - last) > 4000 ? 0 : (s[1] - last) / 10, V1 = s[1] > last ? rise : 0, side = Math.max(0, (s[8] - 408.7)) / 10 * dt * Math.min(sp, 30); for (let i = pots.length - 1; i >= 0; i--) { const p = pots[i]; p.t += dt; if (p.t > p.life || p.y < -90) { pots.splice(i, 1); continue; } const m = Math.exp(-dt * 0.9); p.x += p.vx * dt - side; p.y += p.vy * dt - V1; p.z += p.vz * dt; p.vx *= m; p.vz *= m; p.vy *= m; p.s += p.g * dt; } } last = s[1];
+    pots.forEach((p, i) => { const f = p.t / p.life, w = p.d ? Math.max(0, 1 - p.t * 0.7) : Math.max(0, 1 - p.t * 2.5); tint.setRGB(0.86 + 1.6 * w, 0.85 + 0.55 * w, 0.84); smoke.put(i, p.x, p.y, p.z, p.s, tint, p.a * Math.min(1, p.t * 6) * Math.pow(1 - f, 1.3), p.w); }); smoke.done(pots.length);
+    if (!blast && time > -2 && going) { blast = true; noisy.rumble(0, 0.7, 9); } if (going && on1 && h < 20 && (roar += dt) > 2) { roar = 0; noisy.rumble(0, 0.6 * (1 - h / 20), 4); } if ((beat += dt) > 0.12) { beat = 0; card(); } void thin;
+  }, draw);
+})();
+</script>
+</body>
+</html>

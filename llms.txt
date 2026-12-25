@@ -26,6 +26,11 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [Electric Motor](https://ruhrbin.site/Science/Physics/electric-motor/): A coil between two magnets, as a motor with a commutator, load and back voltage, or as a generator turned by hand.
 - [Special Relativity](https://ruhrbin.site/Science/Physics/relativity/): Light clocks at up to 99.5% of the speed of light, a rocket that shrinks, and the twins on a trip to four real stars.
 - [Seasons and the Moon](https://ruhrbin.site/Science/Physics/seasons/): Earth through the year at any tilt, with daylight and the height of the Sun for any latitude, and the Moon's phases and eclipses.
+- [Rocket Launch](https://ruhrbin.site/Science/Physics/rocket/): A two-stage rocket flown with real masses and thrust, from the pad through max Q and stage separation into orbit, or back down again.
+- [Lightning](https://ruhrbin.site/Science/Physics/lightning/): Bolts that feel their way down and jump to the first thing in reach, the seconds until the thunder, and five places to wait: which are safe?
+- [Tsunami](https://ruhrbin.site/Science/Physics/tsunami/): A slice of the ocean, calculated with the shallow-water equations: the wave slows down, grows, pulls the sea back and floods the coast.
+- [Earthquakes](https://ruhrbin.site/Science/Physics/earthquakes/): Three buildings on shaking ground with resonance and rubber bearings, and P and S waves traced through the Earth model PREM.
+- [Life of a Star](https://ruhrbin.site/Science/Physics/star-life/): The whole life of a star between 0.1 and 40 solar masses, with its place in the Hertzsprung–Russell diagram, up to supernova, pulsar or black hole.
 
 ## Chemistry
 
@@ -46,6 +51,11 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [Plastics and Rubber](https://ruhrbin.site/Science/Chemistry/polymers/): Four plastics built link by link, and a tangle of chains that can be pulled, warmed and cross-linked into rubber.
 - [Soap](https://ruhrbin.site/Science/Chemistry/soap/): Soap molecules gather at the surface and in micelles, lift grease, and form a bubble with physically computed film colours.
 - [Radioactivity](https://ruhrbin.site/Science/Chemistry/radioactivity/): A thousand atoms decay by chance against the exact law for five isotopes, and a chain reaction with size and control rods.
+- [Fire](https://ruhrbin.site/Science/Chemistry/fire/): A candle with its zones, under a glass and in space, and three kinds of fire to put out with water, a lid or CO₂. One of them explodes.
+- [Fireworks](https://ruhrbin.site/Science/Chemistry/fireworks/): Eight metals and mixtures over a lake at night or in a Bunsen flame. The colours are calculated from their spectral lines.
+- [The Greenhouse Effect](https://ruhrbin.site/Science/Chemistry/greenhouse/): Sunlight in, heat out, and what greenhouse gases do to it, with the long-term temperature for any amount of CO₂. Then one molecule in infrared light.
+- [Snowflakes](https://ruhrbin.site/Science/Chemistry/snowflakes/): A crystal that grows from vapour on a six-sided grid. Temperature and moisture decide between stars, plates, needles and columns.
+- [Blood and Oxygen](https://ruhrbin.site/Science/Chemistry/blood-oxygen/): Red blood cells load and unload oxygen in the lungs, in a muscle, on a mountain and with carbon monoxide in the air. Plus one haemoglobin with its four seats.
 
 ## Mathematics
 
@@ -66,11 +76,16 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [Strange Attractors](https://ruhrbin.site/Science/Math/strange-attractors/): Lorenz, Rössler, Thomas, Aizawa and Halvorsen, with two close starts drifting apart or a cloud of 300 points.
 - [Game of Life](https://ruhrbin.site/Science/Math/game-of-life/): Conway's game and three related rules, with the past stacked into a tower, seven starting patterns and free drawing.
 - [Pi](https://ruhrbin.site/Science/Math/pi/): A rolling wheel, a circle cut into slices, the polygons of Archimedes and a rain of random drops, all leading to π.
+- [Mountains from Numbers](https://ruhrbin.site/Science/Math/landscapes/): Terrain from up to nine layers of gradient noise, with any roughness, sea level and time of day, and a coastline to measure with rulers of any length.
+- [Bird Flocks](https://ruhrbin.site/Science/Math/flocking/): 1,000 starlings at dusk that follow three rules and watch a few neighbours. Change the rules, send in a falcon or fly along.
+- [Epidemics](https://ruhrbin.site/Science/Math/epidemic/): 800 people on a square, one of them ill. Change the R number, vaccination and contacts, and compare the crowd with the SIR model.
+- [Finding the Way](https://ruhrbin.site/Science/Math/shortest-path/): Dijkstra, A* and a greedy search in a city at night with a river, a motorway and rush hour. Choose any start and goal.
+- [The Power of Doubling](https://ruhrbin.site/Science/Math/exponential-growth/): Rice that doubles on a chessboard, next to things of the same scale, and savings or debts with interest on interest.
 
 ## For teachers and readers
 
-- [Classroom activities](https://ruhrbin.site/Science/Teach/): Fifty-three short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
-- [Glossary](https://ruhrbin.site/Science/Glossary/): About 120 scientific words in one or two plain sentences.
+- [Classroom activities](https://ruhrbin.site/Science/Teach/): Sixty-eight short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
+- [Glossary](https://ruhrbin.site/Science/Glossary/): About 140 scientific words in one or two plain sentences.
 
 ## Number Art
 

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Greenhouse Effect in 3D: How a Few Molecules Keep the Earth Warm | Science</title>
+<meta name="description" content="Follow sunlight in and heat out. Add carbon dioxide, watch the heat get caught, and shine infrared light on single molecules to see which ones catch it.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/greenhouse/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Greenhouse Effect in 3D: How a Few Molecules Keep the Earth Warm | Science">
+<meta property="og:description" content="Follow sunlight in and heat out. Add carbon dioxide, watch the heat get caught, and shine infrared light on single molecules to see which ones catch it.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/greenhouse/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/greenhouse.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Earth with yellow sunlight coming in and red heat rays that are caught by the air.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Greenhouse Effect in 3D: How a Few Molecules Keep the Earth Warm | Science">
+<meta name="twitter:description" content="Follow sunlight in and heat out. Add carbon dioxide, watch the heat get caught, and shine infrared light on single molecules to see which ones catch it.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/greenhouse.jpg">
+<meta name="twitter:image:alt" content="The Earth with yellow sunlight coming in and red heat rays that are caught by the air.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/greenhouse/#module","name":"Greenhouse Effect in 3D: How a Few Molecules Keep the Earth Warm","description":"Follow sunlight in and heat out. Add carbon dioxide, watch the heat get caught, and shine infrared light on single molecules to see which ones catch it.","url":"https://ruhrbin.site/Science/Chemistry/greenhouse/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/greenhouse.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"The Greenhouse Effect","item":"https://ruhrbin.site/Science/Chemistry/greenhouse/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of the Earth with light and heat rays or of one molecule in infrared light">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>The Greenhouse Effect</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">The Earth</button><button type="button" aria-pressed="false">One molecule</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="co2">Carbon dioxide: <output id="co2-out"></output></label>
+      <input id="co2" type="range" min="180" max="1120" step="5" value="425">
+      <div class="row"><button type="button" id="y0">Ice age</button><button type="button" id="y1">Year 1850</button><button type="button" id="y2">Today</button></div>
+      <label class="check"><input type="checkbox" id="none"> No greenhouse gases at all</label>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="gas">Molecule</label>
+      <select id="gas"><option value="0">Nitrogen, N₂ (78% of the air)</option><option value="1">Oxygen, O₂ (21%)</option><option value="2" selected>Carbon dioxide, CO₂</option><option value="3">Water vapour, H₂O</option><option value="4">Methane, CH₄</option></select>
+      <label for="wave">Wavelength of the light: <output id="wave-out"></output></label>
+      <input id="wave" type="range" min="-0.3" max="1.3" step="0.005" value="1.175">
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="200" role="img" aria-label="Graph"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Sunlight (yellow) passes through the air almost freely and warms the ground. The warm ground gives the energy back, but not as visible light. It shines in <strong>infrared</strong> (red), which our eyes cannot see and our skin feels as warmth. Some gases in the air catch this heat and send it out again in all directions, also back down. So the ground gets warmer than it would be without them. That is the greenhouse effect.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Without it we would freeze:</strong> the average temperature would be &minus;18&nbsp;&deg;C instead of about 15.</li>
+    <li><strong>Nitrogen and oxygen do nothing.</strong> 99% of the air lets the heat pass. A few molecules in ten thousand make the difference.</li>
+    <li><strong>Each doubling counts the same:</strong> from 280 to 560 has the same effect as from 560 to 1,120.</li>
+  </ul></div>
+  <h2>Why these molecules?</h2>
+  <p>Infrared light is an electric wave that swings a trillion times per second. To catch it, a molecule must be able to swing at the same rate, and its electric charges must swing with it. Two equal atoms, as in N<sub>2</sub> and O<sub>2</sub>, have no charged ends, so the wave cannot grab them. CO<sub>2</sub>, H<sub>2</sub>O and CH<sub>4</sub> have three or more atoms and can bend and stretch. CO<sub>2</sub> bends at a wavelength of 15 micrometres. That is very close to where the Earth shines most strongly.</p>
+  <h2>How much warmer?</h2>
+  <p class="formula">extra heating = 5.35 W/m&sup2; &times; ln(CO<sub>2</sub> now / CO<sub>2</sub> before)</p>
+  <p>The physics of this has been known for a long time. Eunice Foote warmed glass jars with CO<sub>2</sub> in the sun in 1856, John Tyndall measured the heat it catches in 1859, and Svante Arrhenius calculated the warming in 1896. The best estimate today is that each doubling warms the Earth by about 3&nbsp;&deg;C in the long run, with a likely range from 2.5 to 4.</p>
+  <h2>What has happened so far</h2>
+  <p>For 10,000 years there were about 280 CO<sub>2</sub> molecules in every million molecules of air. Since 1850 we have burnt coal, oil and gas, and now there are about 425. That we are the source can be read from the carbon itself: it is old, without any carbon-14 left. The Earth has already become about 1.3 to 1.5&nbsp;&deg;C warmer. The oceans warm slowly, so the full effect of today's air has not arrived yet.</p>
+  <h2>What helps</h2>
+  <p>The warming follows the total amount of CO<sub>2</sub> that we release, so every tonne that is not released counts. Most of it comes from electricity, heating, transport, industry and farming. Clean power, less waste and living forests are the largest levers.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The temperature in the first scene is the long-term average of the whole Earth for a steady amount of CO<sub>2</sub>, with 3&nbsp;&deg;C per doubling. Clouds, ice and other gases such as methane are only included through this one number.</li>
+    <li>The rays are symbols, one for an enormous number of photons. The layer of air is drawn much too thick. Real heat is caught and sent out many times on its way up.</li>
+    <li>A garden greenhouse gets warm mainly because the glass keeps the warm air in, so the name is not a perfect match.</li>
+    <li>The movements of the molecules are strongly enlarged and slowed down. Real molecules catch light in thousands of fine lines, not in the smooth bands of the graph.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>IPCC, <a href="https://www.ipcc.ch/report/ar6/wg1/"><em>Climate Change 2021: The Physical Science Basis</em></a>, chapter 7, for the warming per doubling.</li>
+    <li>G. Myhre et al., &ldquo;New estimates of radiative forcing due to well mixed greenhouse gases&rdquo;, <em>Geophysical Research Letters</em> 25 (1998), for the formula.</li>
+    <li>NOAA Global Monitoring Laboratory, <a href="https://gml.noaa.gov/ccgg/trends/">Trends in CO₂</a>.</li>
+    <li>World Meteorological Organization, <em>State of the Global Climate 2024</em>.</li>
+    <li>R. T. Pierrehumbert, &ldquo;Infrared radiation and planetary temperature&rdquo;, <em>Physics Today</em> 64 (2011).</li>
+    <li>NIST, <a href="https://webbook.nist.gov/">Chemistry WebBook</a>, for the vibrations of the molecules.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "Light comes in", text: "Yellow rays are sunlight. About a third bounces off clouds and ice. The rest warms the ground.", tab: ["mode", 0], set: { co2: 280, none: 1 }, run: () => { glide(); fly([1.2, 1.6, 7.4], 3); } },
+    { title: "Heat goes out", text: "The warm Earth glows, but in infrared. We cannot see it. Here it is red. Without greenhouse gases, all of it escapes, and the Earth is a ball of ice at minus 18 degrees.", run: () => fly([2.6, 1.2, 5.6], 4) },
+    { title: "The blanket", text: "Now some CO₂ and water vapour. They catch part of the heat and send it out again, up and down. The ground gets warmer. This is what makes life possible.", set: { none: 0, co2: 280 } },
+    { title: "Which molecules?", text: "Let us look at one. Nitrogen is most of our air. Heat rays pass it as if it were not there.", tab: ["mode", 1], set: { gas: 0, wave: 1.175 }, run: () => { glide(); fly([0.6, 0.7, 4.6], 3); } },
+    { title: "CO₂ catches it", text: "The same light, but carbon dioxide. The wave has just the right rhythm. The molecule begins to bend, and it keeps the energy for a moment. Then it sends it out in a random direction.", set: { gas: 2 } },
+    { title: "Turn it up", text: "We have raised CO₂ from 280 to 425. Let us go on to 560, twice the old value. In the long run that means three degrees more, on average.", tab: ["mode", 0], run: () => { fly([1.2, 1.6, 7.4], 3); glide("co2", 280, 560, 9); } },
+    { title: "It is our choice", text: "This is not magic. It is well-known physics, and we know what adds the gas. So we can also stop adding it.", set: { co2: 425 }, run: () => glide() },
+  ]);
+  Learn.intro({ title: "The thin blanket", line: "Four molecules in ten thousand decide how warm the Earth is. See how they do it." });
+  Learn.quiz([
+    { q: "Which gas in the air catches heat rays?", a: ["Nitrogen", "Oxygen", "Carbon dioxide"], right: 2, why: "It can bend in rhythm with the infrared light. N₂ and O₂ have no charged ends that the wave could grab." },
+    { q: "What would the Earth be like without any greenhouse effect?", a: ["About 15 °C, as now", "Frozen, about −18 °C on average", "Very hot"], right: 1, why: "All heat would escape at once. The natural greenhouse effect makes the Earth 33 degrees warmer." },
+    { q: "CO₂ goes from 280 to 560. By about how much does the Earth warm in the long run?", a: ["0.3 °C", "3 °C", "30 °C"], right: 1, why: "The best estimate is about 3 °C for each doubling, likely between 2.5 and 4." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, solid, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [1.2, 1.6, 7.4], target: [0, 0, 0], fov: 42, tall: 60, min: 2.6, max: 18, far: 900, lift: true, radius: 4, key: 0, rim: 0, power: 0.25, exposure: 0.85 });
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.8, from: 1.0, vignette: 0.4 }); let mode = 0; fly = (p, s) => v.fly(p, [0, 0, 0], s); scene.background = new THREE.Color(0.0015, 0.002, 0.004); SceneKit.sky(scene, { bright: 0.4 });
+  const world = new THREE.Group(), lab = new THREE.Group(); scene.add(world, lab); const SUN = V(-0.86, 0.28, 0.42).normalize(), sunL = new THREE.DirectionalLight(0xfff4e4, 3.2); sunL.position.copy(SUN).multiplyScalar(20); world.add(sunL);
+  // ---- The globe
+  const T = new THREE.TextureLoader(), get = (n, then) => T.load("../../assets/" + n, t => { t.anisotropy = 8; then(t); }), G = 1.7, gu = { day: { value: null }, night: { value: null }, clouds: { value: null }, ok: { value: 0 }, sun: { value: SUN }, ice: { value: 0 }, t: { value: 0 } };
+  get("scale/earth-day.jpg", t => { gu.day.value = t; gu.ok.value++; }); get("scale/earth-night.jpg", t => { gu.night.value = t; gu.ok.value++; }); get("solar/earth-clouds.webp", t => { t.wrapS = THREE.RepeatWrapping; gu.clouds.value = t; gu.ok.value++; });
+  const globe = new THREE.Mesh(new THREE.SphereGeometry(G, 128, 80), new THREE.ShaderMaterial({ uniforms: gu, vertexShader: "varying vec2 q; varying vec3 n, p, o; void main(){ q = uv; o = normal; n = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }", fragmentShader: Cinema.NOISE + "varying vec2 q; varying vec3 n, p, o; uniform sampler2D day, night, clouds; uniform float ok, ice, t; uniform vec3 sun; void main(){ if (ok < 2.5) { gl_FragColor = vec4(0.02, 0.06, 0.12, 1.0); return; } vec3 v = normalize(cameraPosition - p), d = texture2D(day, q).rgb; d *= d; float sea = smoothstep(0.02, 0.09, d.b - d.r * 0.9) * smoothstep(0.30, 0.1, d.r); float lat = abs(o.y), white = smoothstep(1.02 - ice, 1.10 - ice, lat + 0.10 * (fbm(o * 5.0) - 0.5)); d = mix(d * 1.25, vec3(0.78, 0.84, 0.92), white); float c = texture2D(clouds, q + vec2(t * 0.0015, 0.0)).r * (1.0 - 0.5 * white), l = dot(n, sun), lit = smoothstep(-0.08, 0.25, l) * (0.25 + 0.9 * max(l, 0.0)); vec3 col = mix(d, vec3(0.95), c * 0.92) * lit * 1.5; vec3 r = reflect(-sun, n); col += sea * (1.0 - c) * (1.0 - white) * pow(max(0.0, dot(r, v)), 45.0) * vec3(1.0, 0.9, 0.7) * 1.4; vec3 city = texture2D(night, q).rgb; col += city * city * vec3(1.6, 1.0, 0.5) * smoothstep(0.05, -0.15, l) * (1.0 - c) * (1.0 - white) * 1.3; float rim = pow(1.0 - max(0.0, dot(n, v)), 3.0); col += vec3(0.16, 0.36, 0.85) * rim * smoothstep(-0.25, 0.4, l) * 0.9; gl_FragColor = vec4(col, 1.0);" + Cinema.END + "}" })); globe.rotation.set(0.32, 2.2, 0); world.add(globe);
+  const AIR = 2.12, airU = { k: { value: 0.4 }, sun: { value: SUN } }, air = new THREE.Mesh(new THREE.SphereGeometry(AIR, 96, 64), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.FrontSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, uniforms: airU, vertexShader: "varying vec3 n, p; void main(){ n = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }", fragmentShader: Cinema.NOISE + "varying vec3 n, p; uniform float k; uniform vec3 sun; void main(){ float c = max(0.0, dot(n, normalize(cameraPosition - p))), r = pow(1.0 - c, 2.2) * smoothstep(0.0, 0.25, c); gl_FragColor = vec4(mix(vec3(0.10, 0.22, 0.5), vec3(0.95, 0.28, 0.12), k) * r * (0.35 + 0.9 * k) * (0.8 + 0.4 * noise(p * 4.0)), 1.0);" + Cinema.END + "}" })); world.add(air);
+  // ---- Rays: short glowing dashes. kind 0: sunlight in, 1: sunlight bounced off, 2: heat up, 3: heat down
+  const MAX = 420, rays = [], dash = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), MAX), R = random(21), M4 = new THREE.Matrix4(), qq = new THREE.Quaternion(), up = V(0, 1, 0), sc = V(), a = V(), b = V(), C = new THREE.Color(), side = V(0, 1, 0).cross(SUN).normalize(), high = SUN.clone().cross(side); dash.frustumCulled = false; world.add(dash); const hits = Cinema.sparks(160), flashes = []; world.add(hits); let due = 0, tally = [0, 0, 0];
+  const caught = () => $("none").checked ? 0 : Math.min(0.9, 0.62 + 0.085 * Math.log2($("co2").value / 280)), warm = () => $("none").checked ? -18 : 13.5 + 3 * Math.log2($("co2").value / 280);
+  function sunny() { const r = G * Math.sqrt(R()) * 0.97, w = R() * 6.2832, p = side.clone().multiplyScalar(r * Math.cos(w)).addScaledVector(high, r * Math.sin(w)), h = Math.sqrt(G * G - r * r); rays.push({ k: 0, p: p.addScaledVector(SUN, 7.5), d: SUN.clone().negate(), left: 7.5 - h, v: 3.4 }); }
+  function heat(n) { const d = n.clone().add(b.set(R() - 0.5, R() - 0.5, R() - 0.5).multiplyScalar(0.7)).normalize(); rays.push({ k: 2, p: n.clone().multiplyScalar(G), d, left: 99, v: 1.7, air: true, n: n.clone() }); }
+  function move(dt) {
+    due += dt * 24; while (due > 1) { due--; if (rays.length < MAX - 10) sunny(); }
+    for (let i = rays.length - 1; i >= 0; i--) { const r = rays[i], s = r.v * dt; r.p.addScaledVector(r.d, s); r.left -= s; let gone = false; if (r.k === 0 && r.left <= 0) { const n = r.p.clone().normalize(); flashes.push([n.clone().multiplyScalar(G * 1.01), 0, 0]); if (R() < 0.3) { rays.push({ k: 1, p: n.clone().multiplyScalar(G * 1.02), d: n.clone().multiplyScalar(1.1).add(b.set(R() - 0.5, R() - 0.5, R() - 0.5)).normalize(), left: 6, v: 3.2 }); } else { const u = V(R() - 0.5, R() - 0.5, R() - 0.5).normalize().multiplyScalar(0.95); heat(n.add(u).normalize()); } gone = true; }
+      else if (r.k === 2 && r.air && r.p.length() > AIR) { r.air = false; if (R() < caught()) { flashes.push([r.p.clone(), 0, 1]); const n = r.p.clone().normalize(), down = R() < 0.5, d = n.clone().multiplyScalar(down ? -1.2 : 1.2).add(b.set(R() - 0.5, R() - 0.5, R() - 0.5)).normalize(); rays.push({ k: down ? 3 : 2, p: r.p.clone(), d, left: 99, v: 1.5, air: false }); gone = true; tally[down ? 1 : 0]++; } else tally[0]++; } else if (r.k === 3 && r.p.length() < G) { flashes.push([r.p.clone(), 0, 1]); heat(r.p.clone().normalize()); gone = true; } if (r.k === 1 && r.left < 0) gone = true; if (r.k === 2 && r.p.length() > 6.5) gone = true; if (gone) rays.splice(i, 1); }
+    for (let i = flashes.length - 1; i >= 0; i--) if ((flashes[i][1] += dt * 2.6) > 1) flashes.splice(i, 1); if (flashes.length > 160) flashes.splice(0, flashes.length - 160);
+  }
+  function paint() { rays.forEach((r, i) => { const l = r.k < 2 ? 0.42 : 0.26, w = r.k < 2 ? 0.009 : 0.014; a.copy(r.p).addScaledVector(r.d, -l / 2); qq.setFromUnitVectors(up, r.d); dash.setMatrixAt(i, M4.compose(a, qq, sc.set(w, l, w))); const f = Math.min(1, Math.max(0, (7 - r.p.length()) / 2.5)); if (r.k < 2) C.setRGB(3.0, 2.2, 0.8).multiplyScalar(r.k ? 0.55 : 0.9); else C.setRGB(3.4, 0.42, 0.14).multiplyScalar(r.k === 3 ? 1.4 : 1); dash.setColorAt(i, C.multiplyScalar(f)); }); dash.count = rays.length; dash.instanceMatrix.needsUpdate = true; if (dash.instanceColor) dash.instanceColor.needsUpdate = true; flashes.forEach((f, i) => { C.setRGB(f[2] ? 2.6 : 2.0, f[2] ? 0.5 : 1.6, f[2] ? 0.2 : 0.7).multiplyScalar(1 - f[1]); hits.put(i, f[0].x, f[0].y, f[0].z, 0.05 + 0.11 * f[1], C); }); hits.done(flashes.length); }
+  // ---- One molecule. Bands: [micrometres, width, how it moves]
+  const PM = 0.0105, el = { C: [0x3a3d44, 0.34], O: [0xd8342a, 0.32], N: [0x3f62d8, 0.33], H: [0xf2f3f5, 0.22] }, GAS = [["N", "nitrogen", [["N", -55, 0], ["N", 55, 0]], []], ["O", "oxygen", [["O", -60.5, 0], ["O", 60.5, 0]], []], ["CO₂", "carbon dioxide", [["C", 0, 0], ["O", -116, 0], ["O", 116, 0]], [[4.26, 0.09, "stretch"], [15, 0.10, "bend"]]], ["H₂O", "water vapour", [["O", 0, 0], ["H", -75.7, -58.6], ["H", 75.7, -58.6]], [[2.7, 0.10, "stretch"], [6.3, 0.17, "bend"]]], ["CH₄", "methane", [["C", 0, 0], ["H", 62.8, 62.8, 62.8], ["H", -62.8, -62.8, 62.8], ["H", -62.8, 62.8, -62.8], ["H", 62.8, -62.8, -62.8]], [[3.3, 0.07, "stretch"], [7.7, 0.08, "bend"]]]];
+  const mol = new THREE.Group(); lab.add(mol); const lampA = new THREE.DirectionalLight(0xffffff, 1.6), lampB = new THREE.DirectionalLight(0x6f9bff, 0.9); lampA.position.set(-3, 5, 5); lampB.position.set(4, -1, -4); lab.add(lampA, lampB); let atoms = [], bonds = [], energy = 0, waveT = 0, out = null; const wave = SceneKit.trail({ points: 260, width: 0.03, min: 1.6, from: 0xff5a2a, to: 0xffc27a, fade: false }), echo = SceneKit.trail({ points: 160, width: 0.03, min: 1.6, from: 0xff5a2a, to: 0xffc27a, fade: false }), aura = Cinema.sparks(1); lab.add(wave.mesh, echo.mesh, aura);
+  function build() { mol.children.slice().forEach(o => { if (o.geometry !== SceneKit.rodGeo) o.geometry.dispose(); mol.remove(o); }); const g = GAS[+$("gas").value]; atoms = g[2].map(([e, x, y, z]) => { const [c, r] = el[e], m = solid(new THREE.SphereGeometry(r, 48, 32), gloss(c, { roughness: 0.28 })); m.base = V(x * PM, y * PM + (g[0] === "H₂O" ? 0.2 : 0), (z || 0) * PM); mol.add(m); return m; }); bonds = []; const link = (i, j, n) => { for (let k = 0; k < n; k++) { const m = solid(new THREE.CylinderGeometry(0.05, 0.05, 1, 16), gloss(0xb9c0ca)); m.ends = [i, j, (k - (n - 1) / 2) * 0.14]; mol.add(m); bonds.push(m); } }; const k = +$("gas").value; if (k === 0) link(0, 1, 3); else if (k === 1) link(0, 1, 2); else for (let i = 1; i < atoms.length; i++) link(0, i, k === 2 ? 2 : 1); energy = 0; out = null; echo.clear(); echo.commit(); }
+  const lambda = () => Math.pow(10, +$("wave").value), band = () => GAS[+$("gas").value][3].find(q => Math.abs(Math.log(lambda() / q[0])) < q[1]);
+  function shake(time) { const g = +$("gas").value, q = band() || GAS[g][3][1], A = energy * 0.2 * Math.sin(time * (q && q[2] === "stretch" ? 17 : 10)); atoms.forEach((m, i) => { m.position.copy(m.base); if (!q || energy < 0.01) return; const bend = q[2] === "bend"; if (g === 2) { if (bend) m.position.y += i ? A * 0.85 : -A * 0.65 * 1.4; else m.position.x += i ? A * 0.6 : -A * 0.95; } else if (g === 3) { if (i) { if (bend) { const s = i === 1 ? -1 : 1; m.position.x += s * A * 0.7; m.position.y += A * 0.35; } else m.position.addScaledVector(b.copy(m.base).sub(atoms[0].base).normalize(), (i === 1 ? 1 : -1) * A * 0.8); } } else if (g === 4 && i) { b.copy(m.base).normalize(); if (bend) m.position.addScaledVector(a.set(-b.y, b.x, 0).multiplyScalar(i % 2 ? 1 : -1), A * 0.7); else m.position.addScaledVector(b, A * 0.7 * (i % 2 ? 1 : -1)); } }); bonds.forEach(m => { const p = atoms[m.ends[0]].position, r = atoms[m.ends[1]].position; a.subVectors(r, p); const l = a.length(); m.position.copy(p).add(r).multiplyScalar(0.5); m.position.z += m.ends[2]; m.scale.y = l; m.quaternion.setFromUnitVectors(up, a.divideScalar(l)); }); }
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const c = +$("co2").value, none = $("none").checked, t = warm(); $("co2-out").textContent = none ? "none" : `${c} molecules in a million`; $("co2").disabled = none; const W = 560, H = 200; pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.lineWidth = 4;
+    if (!mode) {
+      say("c-title", none ? "A frozen Earth" : c < 215 ? "Like the last ice age" : c < 300 ? "Like the year 1850" : c < 440 ? c > 410 ? "The air of today" : "On the way up" : c < 600 ? "Twice as much as in 1850" : "A very different Earth"); rows($("c-data"), [["Average temperature", `${num(t, 1)} °C`], ["Compared with 1850", none ? "−31.5 °C" : `${t > 13.5 ? "+" : ""}${num(t - 13.5, 1)} °C in the long run`], ["Likely range", none ? "–" : `${num(2.5 * Math.log2(c / 280), 1)} to ${num(4 * Math.log2(c / 280), 1)} °C`], ["Extra heating", none ? "–" : `${num(5.35 * Math.log(c / 280), 1)} W per m²`]]); say("c-note", none ? "All heat rays escape at once. Oceans would freeze from pole to pole." : c < 215 ? "Then, large ice sheets and other effects made it even colder than CO₂ alone explains." : c > 410 && c < 440 ? "About 1.3 to 1.5 °C of this warming have arrived so far. The oceans are slow." : "The first molecules count most. Each doubling adds about the same amount.");
+      const X = q => 46 + (q - 180) / 940 * (W - 60), Y = q => H - 30 - (q - 11) / 9.5 * (H - 46); pen.fillStyle = "rgba(255,120,80,.2)"; pen.beginPath(); for (let q = 180; q <= 1120; q += 10) pen.lineTo(X(q), Y(13.5 + 4 * Math.log2(q / 280))); for (let q = 1120; q >= 180; q -= 10) pen.lineTo(X(q), Y(13.5 + 2.5 * Math.log2(q / 280))); pen.fill(); pen.strokeStyle = "#ff8a5a"; pen.beginPath(); for (let q = 180; q <= 1120; q += 10) pen.lineTo(X(q), Y(13.5 + 3 * Math.log2(q / 280))); pen.stroke(); pen.fillStyle = "#93a1b3"; pen.textAlign = "center"; [280, 560, 1120].forEach(q => pen.fillText(q, Math.min(W - 22, X(q)), H - 8)); pen.textAlign = "right"; [12, 15, 18].forEach(q => pen.fillText(`${q}°`, 40, Y(q) + 6)); if (!none) { pen.fillStyle = "#ffd34f"; pen.beginPath(); pen.arc(X(c), Y(t), 8, 0, 7); pen.fill(); }
+    } else {
+      const g = GAS[+$("gas").value], l = lambda(), q = band(); $("wave-out").textContent = `${num(l, l < 10 ? 1 : 0)} µm, ${l < 0.72 ? "visible light" : "infrared"}`; say("c-title", q ? "It catches the light" : "The light passes"); rows($("c-data"), [["Molecule", `${g[0].length === 1 ? g[0] + "₂" : g[0]}, ${g[1]}`], ["It moves by", q ? q[2] === "bend" ? "bending" : "stretching" : "–"], ["It can catch", g[3].length ? g[3].map(k => `${num(k[0], 1)} µm`).join(" and ") : "no infrared light"]]); say("c-note", q ? "The rhythm fits. The molecule swings, and a moment later it sends the energy out in a random direction." : g[3].length ? "The rhythm does not fit. Move the slider to one of the coloured bands." : "Two equal atoms have no charged ends. The wave cannot grab them.");
+      const X = k => 14 + (Math.log10(k) + 0.3) / 1.6 * (W - 28), pl = k => 1 / (k ** 5 * (Math.exp(14387.77 / (k * 288)) - 1)), top = pl(10.06); pen.fillStyle = "rgba(255,110,60,.22)"; pen.beginPath(); pen.moveTo(X(2), H - 30); for (let k = 2; k <= 19.9; k += 0.2) pen.lineTo(X(k), H - 30 - pl(k) / top * 130); pen.lineTo(X(19.9), H - 30); pen.fill(); g[3].forEach(k => { pen.fillStyle = "#4fa8ff"; pen.globalAlpha = 0.75; pen.fillRect(X(k[0] * Math.exp(-k[1])), 24, X(k[0] * Math.exp(k[1])) - X(k[0] * Math.exp(-k[1])), H - 54); pen.globalAlpha = 1; }); pen.strokeStyle = "#ffd34f"; pen.beginPath(); pen.moveTo(X(l), 14); pen.lineTo(X(l), H - 28); pen.stroke(); pen.fillStyle = "#93a1b3"; pen.textAlign = "center"; [1, 3, 10].forEach(k => pen.fillText(k, X(k), H - 8)); pen.textAlign = "right"; pen.fillText("µm", W - 6, H - 8); pen.fillText("heat of the Earth", W - 8, 18);
+    }
+  }
+  tabs("mode", i => { mode = i; world.visible = !i; lab.visible = !!i; card(); if (!stage.classList.contains("telling")) fly(i ? [0.6, 0.7, 4.6] : [1.2, 1.6, 7.4], 1.2); }); lab.visible = false; on("co2 none wave", card); on("gas", () => { build(); card(); }); [["y0", 185], ["y1", 285], ["y2", 425]].forEach(([k, c]) => on(k, () => { glide(); $("none").checked = false; $("co2").value = c; card(); })); glide = Workshop.glide(v); build(); card(); for (let i = 0; i < 200; i++) move(0.05); paint();
+  v.run((dt, time) => {
+    glide.step(dt); if (!mode) { gu.ice.value += (($("none").checked ? 0.92 : Math.max(0, 0.05 - 0.02 * (warm() - 13.5))) - gu.ice.value) * Math.min(1, dt * 1.6 + (v.calm ? 1 : 0)); airU.k.value += (caught() * 0.9 - airU.k.value) * Math.min(1, dt * 3 + (v.calm ? 1 : 0)); air.visible = airU.k.value > 0.02; if (!v.calm) { gu.t.value = time; globe.rotation.y = 2.2 + time * 0.02; move(Math.min(dt, 0.05)); paint(); } return; }
+    if (!v.calm) waveT += dt; const l = lambda(), q = band(), len = 0.28 + 0.42 * (+$("wave").value + 0.3), hue = l < 0.72 ? [2.4, 2.2, 1.0] : [2.6, 0.5, 0.16]; [wave, echo].forEach(w => { w.material.uniforms.from.value.setRGB(...hue); w.material.uniforms.to.value.setRGB(hue[0], hue[1] * 1.4, hue[2]); }); const cyc = waveT % 4.2, head = -4.6 + cyc * 3.4; wave.clear(); for (let i = 0; i < 230; i++) { const x = head - 2.6 + i * 0.0113; if (x > 5 || (q && x > -0.25)) continue; const e = Math.exp(-(((i - 115) / 52) ** 2)); wave.push(x, 0.34 * e * Math.sin(x * 6.2832 / len), 0, i / 230); } if (v.calm) { wave.clear(); for (let i = 0; i < 230; i++) { const x = -4 + i * (q ? 0.016 : 0.034); wave.push(x, 0.3 * Math.sin(x * 6.2832 / len), 0, i / 230); } } wave.commit();
+    const catching = q && head > -0.4 && head < 2.2; energy += ((catching ? 1 : cyc > 2.9 || !q ? 0 : energy) - energy) * Math.min(1, dt * (catching ? 2.6 : 3.4)); if (v.calm) energy = q ? 0.6 : 0; if (q && cyc > 2.75 && !out) { const w = R() * 6.2832, z = R() - 0.5; out = { d: V(Math.cos(w), Math.sin(w) * 0.8, z).normalize(), t: 0 }; } if (cyc < 2.7) out = null; echo.clear(); if (out && !v.calm) { out.t += dt; const h = out.t * 3.4; a.set(-out.d.y, out.d.x, 0).normalize(); for (let i = 0; i < 150; i++) { const x = h - 1.6 + i * 0.0113; if (x < 0.4) continue; const e = Math.exp(-(((i - 75) / 34) ** 2)), y = 0.3 * e * Math.sin(x * 6.2832 / len); echo.push(out.d.x * x + a.x * y, out.d.y * x + a.y * y, out.d.z * x, i / 150); } } echo.commit(); shake(v.calm ? 0.15 : time); C.setRGB(0.9, 0.24, 0.07).multiplyScalar(energy * 0.8); aura.put(0, 0, 0, -0.4, 2.3, C); aura.done(energy > 0.02 ? 1 : 0); mol.rotation.y = 0.25 * Math.sin(time * 0.3); void ease;
+  }, draw);
+})();
+</script>
+</body>
+</html>

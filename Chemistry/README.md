@@ -21,5 +21,10 @@ Interactive 3D chemistry. Each module is a single `index.html` with the scene at
 | [Plastics and Rubber](polymers/) | Four plastics built link by link, and a tangle of chains that can be pulled, warmed and cross-linked into rubber. | [Open](https://ruhrbin.site/Science/Chemistry/polymers/) |
 | [Soap](soap/) | Soap molecules gather at the surface and in micelles, lift grease, and form a bubble with physically computed film colours. | [Open](https://ruhrbin.site/Science/Chemistry/soap/) |
 | [Radioactivity](radioactivity/) | A thousand atoms decay by chance against the exact law for five isotopes, and a chain reaction with size and control rods. | [Open](https://ruhrbin.site/Science/Chemistry/radioactivity/) |
+| [Fire](fire/) | A candle with its zones, under a glass and in space, and three kinds of fire to put out with water, a lid or CO₂. One of them explodes. | [Open](https://ruhrbin.site/Science/Chemistry/fire/) |
+| [Fireworks](fireworks/) | Eight metals and mixtures over a lake at night or in a Bunsen flame. The colours are calculated from their spectral lines. | [Open](https://ruhrbin.site/Science/Chemistry/fireworks/) |
+| [The Greenhouse Effect](greenhouse/) | Sunlight in, heat out, and what greenhouse gases do to it, with the long-term temperature for any amount of CO₂. Then one molecule in infrared light. | [Open](https://ruhrbin.site/Science/Chemistry/greenhouse/) |
+| [Snowflakes](snowflakes/) | A crystal that grows from vapour on a six-sided grid. Temperature and moisture decide between stars, plates, needles and columns. | [Open](https://ruhrbin.site/Science/Chemistry/snowflakes/) |
+| [Blood and Oxygen](blood-oxygen/) | Red blood cells load and unload oxygen in the lungs, in a muscle, on a mountain and with carbon monoxide in the air. Plus one haemoglobin with its four seats. | [Open](https://ruhrbin.site/Science/Chemistry/blood-oxygen/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).

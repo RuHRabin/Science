@@ -3,7 +3,7 @@
 # Science: Free Interactive 3D Simulations for Physics, Chemistry and Math
 
 **Orbit a black hole. Unzip a strand of DNA. Turn a tesseract. Raise a solar storm, melt a crystal, and let the digits of π paint a picture.**
-**Fifty-two interactive science modules with guided stories, quizzes and classroom activities, and nine pieces of generative number art. Free and open source, nothing to install, and it also works offline.**
+**Sixty-seven interactive science modules with guided stories, quizzes and classroom activities, and nine pieces of generative number art. Free and open source, nothing to install, and it also works offline.**
 
 [**Open the live site: ruhrbin.site/Science**](https://ruhrbin.site/Science/) · [MIT License](LICENSE) · Built with [three.js](https://threejs.org/) (WebGL) · [Latest changes](https://github.com/RuHRabin/Science/commits/main) · [Follow @RuHRabin on X](https://x.com/RuHRabin)
 
@@ -27,7 +27,7 @@ The project is created and maintained by **Rakib Ul Hasan Rabin** ([@RuHRabin on
 |---|---|
 | **What it is** | Interactive 3D science simulations, each with an explanatory article |
 | **Subjects** | Physics, Chemistry, Mathematics, plus a gallery of generative number art |
-| **Modules** | 52 interactive modules (51 in 3D, plus the 2D Fourier Series), 9 number artworks, 53 classroom activities and a glossary |
+| **Modules** | 67 interactive modules (66 in 3D, plus the 2D Fourier Series), 9 number artworks, 68 classroom activities and a glossary |
 | **Audience** | Secondary school and university students, teachers, science communicators, curious readers |
 | **Cost** | Free, no account, no ads, no tracking |
 | **Runs on** | Any modern browser with WebGL (Chrome, Edge, Firefox, Safari), on desktop and mobile |
@@ -168,6 +168,18 @@ Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable univer
 </tr>
 </table>
 
+**Five big scenes: physics**
+
+<table>
+<tr>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/rocket/"><img src="assets/cover/rocket-s.webp" alt="A white rocket rising on a bright flame above the curved Earth."></a><br><b><a href="https://ruhrbin.site/Science/Physics/rocket/">Rocket Launch</a></b><br>Ride a rocket from the launch pad into orbit.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/lightning/"><img src="assets/cover/lightning-s.webp" alt="A branched lightning bolt strikes a tower in a dark landscape in the rain."></a><br><b><a href="https://ruhrbin.site/Science/Physics/lightning/">Lightning</a></b><br>See how a bolt finds its way, and where you are safe.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/tsunami/"><img src="assets/cover/tsunami-s.webp" alt="A cross-section of the sea with a tsunami that grows as it runs up a beach with small houses."></a><br><b><a href="https://ruhrbin.site/Science/Physics/tsunami/">Tsunami</a></b><br>One metre high at sea, a wall of water at the beach.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/earthquakes/"><img src="assets/cover/earthquakes-s.webp" alt="Three buildings of different height sway on shaking ground."></a><br><b><a href="https://ruhrbin.site/Science/Physics/earthquakes/">Earthquakes</a></b><br>Shake a city, then look inside the Earth.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/star-life/"><img src="assets/cover/star-life-s.webp" alt="A huge glowing star with a boiling surface in front of a starry sky."></a><br><b><a href="https://ruhrbin.site/Science/Physics/star-life/">Life of a Star</a></b><br>From a cloud of gas to a black hole, in one minute.</td>
+</tr>
+</table>
+
 ### Chemistry
 
 <table>
@@ -271,6 +283,18 @@ A real **molecular dynamics** simulation of 343 argon atoms. Nothing about melti
 <td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/polymers/"><img src="assets/cover/polymers-s.webp" alt="A tangle of colourful chain molecules that is pulled apart by two clamps."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/polymers/">Plastics and Rubber</a></b><br>Build a plastic, then pull on it.</td>
 <td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/soap/"><img src="assets/cover/soap-s.webp" alt="A soap bubble with bands of pink, green and gold."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/soap/">Soap</a></b><br>A molecule with two minds, and a rainbow bubble.</td>
 <td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/radioactivity/"><img src="assets/cover/radioactivity-s.webp" alt="A cube of glowing atoms, some of which have already decayed."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/radioactivity/">Radioactivity</a></b><br>A thousand atoms, pure chance, and a strict law.</td>
+</tr>
+</table>
+
+**Five big scenes: chemistry**
+
+<table>
+<tr>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/fire/"><img src="assets/cover/fire-s.webp" alt="A candle flame in a dark room, yellow at the top and blue at the foot."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/fire/">Fire</a></b><br>Inside a candle flame, and how to put a fire out.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/fireworks/"><img src="assets/cover/fireworks-s.webp" alt="Red, green and golden fireworks burst over a dark lake and are mirrored in it."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/fireworks/">Fireworks</a></b><br>Every colour in the night sky is a metal.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/greenhouse/"><img src="assets/cover/greenhouse-s.webp" alt="The Earth with yellow sunlight coming in and red heat rays that are caught by the air."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/greenhouse/">The Greenhouse Effect</a></b><br>How a few molecules keep the Earth warm.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/snowflakes/"><img src="assets/cover/snowflakes-s.webp" alt="A six-armed snow crystal like cut glass, lit blue and violet in the dark."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/snowflakes/">Snowflakes</a></b><br>Grow a snow crystal, arm by arm.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/blood-oxygen/"><img src="assets/cover/blood-oxygen-s.webp" alt="Bright red, doughnut-shaped blood cells float through a blood vessel."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/blood-oxygen/">Blood and Oxygen</a></b><br>Ride through a blood vessel, from the lungs to a muscle.</td>
 </tr>
 </table>
 
@@ -382,6 +406,18 @@ Draw any shape and watch a chain of **spinning circles** redraw it. Each circle 
 </tr>
 </table>
 
+**Five big scenes: mathematics**
+
+<table>
+<tr>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/landscapes/"><img src="assets/cover/landscapes-s.webp" alt="Snowy mountains made by a formula stand at a calm sea in evening light."></a><br><b><a href="https://ruhrbin.site/Science/Math/landscapes/">Mountains from Numbers</a></b><br>A mountain range made of dice and one formula.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/flocking/"><img src="assets/cover/flocking-s.webp" alt="A dark cloud of birds twists in the evening sky above a lake."></a><br><b><a href="https://ruhrbin.site/Science/Math/flocking/">Bird Flocks</a></b><br>A thousand birds, three rules, no leader.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/epidemic/"><img src="assets/cover/epidemic-s.webp" alt="A crowd of small figures on a square in evening light, some of them glowing red."></a><br><b><a href="https://ruhrbin.site/Science/Math/epidemic/">Epidemics</a></b><br>See how an illness spreads, and how a crowd protects itself.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/shortest-path/"><img src="assets/cover/shortest-path-s.webp" alt="A golden route glows through the streets of a city at night."></a><br><b><a href="https://ruhrbin.site/Science/Math/shortest-path/">Finding the Way</a></b><br>How your map finds the way home.</td>
+<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/exponential-growth/"><img src="assets/cover/exponential-growth-s.webp" alt="A chessboard with small heaps of rice that double from square to square."></a><br><b><a href="https://ruhrbin.site/Science/Math/exponential-growth/">The Power of Doubling</a></b><br>From one grain of rice to a mountain, and what it does to money.</td>
+</tr>
+</table>
+
 ## Number Art gallery
 
 <a href="https://ruhrbin.site/Science/Art/"><img src="assets/preview/number-art.webp" width="720" alt="Three generative artworks: a golden-angle sunflower, threads joining the digits of pi around a circle, and the Lorenz butterfly attractor"></a>
@@ -407,9 +443,9 @@ The digits of π, e, φ and √2 are computed exactly in the browser with BigInt
 ## Features
 
 - **Guided stories.** Nineteen modules can tell their own story: press *Story* and the page moves its own controls, step by step, with an optional voice (only voices installed on your device are used). The Scale of the Universe has its own cinematic journey.
-- **Quizzes that explain.** Fifty-one modules end with three questions, and every answer says why. Elementum 3D has its own element quiz.
+- **Quizzes that explain.** Sixty-six modules end with three questions, and every answer says why. Elementum 3D has its own element quiz.
 - **Learning paths.** Five routes on the home page lead from atoms to life, out into space, through fields and light, through order and chaos, and into the fourth dimension.
-- **Works offline.** Every page you open keeps working without internet. *Save everything* on the home page stores the whole site (about 9 MB), and it can be installed like an app.
+- **Works offline.** Every page you open keeps working without internet. *Save everything* on the home page stores the whole site (about 10 MB), and it can be installed like an app.
 - **Search from anywhere.** Press `/` on any page to find modules, words and activities.
 - **Words that explain themselves.** Tap a dotted word in an article, or open the [glossary](https://ruhrbin.site/Science/Glossary/).
 - **Save a picture, start again, share the view.** All in the menu with the three dots.
@@ -447,6 +483,11 @@ The modules are designed for lessons, homework and self-study, from secondary sc
 | Magnetic force, induction, motors and generators | [Electric Motor](https://ruhrbin.site/Science/Physics/electric-motor/) |
 | Special relativity, time dilation, length contraction | [Special Relativity](https://ruhrbin.site/Science/Physics/relativity/) |
 | Seasons, day length, phases of the Moon, eclipses | [Seasons and the Moon](https://ruhrbin.site/Science/Physics/seasons/) |
+| Rockets, momentum, orbits, gravity | [Rocket Launch](https://ruhrbin.site/Science/Physics/rocket/) |
+| Electricity in nature, speed of sound, safety | [Lightning](https://ruhrbin.site/Science/Physics/lightning/) |
+| Waves, wave speed, natural hazards | [Tsunami](https://ruhrbin.site/Science/Physics/tsunami/) |
+| Resonance, seismic waves, structure of the Earth | [Earthquakes](https://ruhrbin.site/Science/Physics/earthquakes/) |
+| Stars, fusion, the origin of the elements | [Life of a Star](https://ruhrbin.site/Science/Physics/star-life/) |
 | Quantum mechanics, orbitals, quantum numbers | [Atomic Orbitals](https://ruhrbin.site/Science/Chemistry/atomic-orbitals/) |
 | Reaction rate, activation energy, equilibrium, catalysts | [Chemical Reactions](https://ruhrbin.site/Science/Chemistry/reactions/) |
 | Genes, the genetic code, mutations | [DNA](https://ruhrbin.site/Science/Chemistry/dna/) |
@@ -464,6 +505,11 @@ The modules are designed for lessons, homework and self-study, from secondary sc
 | Polymers, plastics, elasticity | [Plastics and Rubber](https://ruhrbin.site/Science/Chemistry/polymers/) |
 | Surfactants, micelles, thin-film interference | [Soap](https://ruhrbin.site/Science/Chemistry/soap/) |
 | Half-life, radiocarbon dating, chain reactions | [Radioactivity](https://ruhrbin.site/Science/Chemistry/radioactivity/) |
+| Combustion, the fire triangle, fire safety | [Fire](https://ruhrbin.site/Science/Chemistry/fire/) |
+| Flame colours, emission spectra, energy levels | [Fireworks](https://ruhrbin.site/Science/Chemistry/fireworks/) |
+| Greenhouse effect, climate, infrared light, molecular vibrations | [The Greenhouse Effect](https://ruhrbin.site/Science/Chemistry/greenhouse/) |
+| Crystal growth, water vapour, symmetry | [Snowflakes](https://ruhrbin.site/Science/Chemistry/snowflakes/) |
+| Oxygen transport, haemoglobin, carbon monoxide | [Blood and Oxygen](https://ruhrbin.site/Science/Chemistry/blood-oxygen/) |
 | Probability, binomial and normal distribution | [Probability](https://ruhrbin.site/Science/Math/probability/) |
 | Derivatives, integrals, solids of rotation | [Calculus](https://ruhrbin.site/Science/Math/calculus/) |
 | Complex numbers, iteration, fractals | [Fractals](https://ruhrbin.site/Science/Math/fractals/) |
@@ -481,9 +527,14 @@ The modules are designed for lessons, homework and self-study, from secondary sc
 | Chaos, differential equations, attractors | [Strange Attractors](https://ruhrbin.site/Science/Math/strange-attractors/) |
 | Cellular automata, algorithms, emergence | [Game of Life](https://ruhrbin.site/Science/Math/game-of-life/) |
 | Circles, circumference, area, Monte Carlo method | [Pi](https://ruhrbin.site/Science/Math/pi/) |
+| Fractals, noise, fractal dimension | [Mountains from Numbers](https://ruhrbin.site/Science/Math/landscapes/) |
+| Algorithms, emergence, vectors | [Bird Flocks](https://ruhrbin.site/Science/Math/flocking/) |
+| Exponential growth, SIR model, vaccination | [Epidemics](https://ruhrbin.site/Science/Math/epidemic/) |
+| Graphs, algorithms, computer science | [Finding the Way](https://ruhrbin.site/Science/Math/shortest-path/) |
+| Exponential growth, powers, compound interest | [The Power of Doubling](https://ruhrbin.site/Science/Math/exponential-growth/) |
 | Irrational numbers, primes, chaos, the golden ratio | [Number Art](https://ruhrbin.site/Science/Art/) |
 
-**[Fifty-three ready-made activities](https://ruhrbin.site/Science/Teach/)** open a simulation with the right settings, ask a real question and come with a checked answer. You can print them.
+**[Sixty-eight ready-made activities](https://ruhrbin.site/Science/Teach/)** open a simulation with the right settings, ask a real question and come with a checked answer. You can print them.
 
 **Project a module in class**, or **embed it** in a learning platform or slide deck:
 
@@ -536,6 +587,7 @@ Any static file server works (for example `npx serve`). Nothing is loaded from o
 | **Surfaces** | Gaussian curvature from finite-difference first and second fundamental forms |
 | **Fourier Series** | Canvas 2D: a discrete Fourier transform of the drawn path, chained as spinning circles; the Web Audio API plays the harmonics |
 | **The 30 newer modules** | One small toolbox, `assets/workshop.js`, for materials, arrows, labels, tabs, dragging and drawing thousands of equal objects at once. The physics of each page is in the page itself |
+| **The 15 big scenes** | `assets/cinema.js` adds what films use: glow around bright light, a sky from noon to night, water that mirrors it, smoke, sparks, flames and sound made from noise. The physics of each page is in the page itself |
 | **Number Art** | Canvas 2D with digits computed by BigInt (Machin's formula for π, the factorial series for e, Newton's method for square roots) |
 | **Themes** | CSS custom properties, set before first paint and kept in `localStorage` |
 
@@ -599,6 +651,21 @@ Correct information is the core promise of this project. Each module's article l
 | Strange Attractors | Lorenz (1963); Rössler (1976); Sprott (2010); Gleick (1987) |
 | Game of Life | Gardner (1970); Berlekamp, Conway and Guy (1982); Johnston and Greene (2022) |
 | Pi | Archimedes; Beckmann (1971); Berggren et al. (2004); Metropolis and Ulam (1949) |
+| Rocket Launch | Tsiolkovsky (1903); Sutton and Biblarz; Curtis, *Orbital Mechanics*; NASA; SpaceX |
+| Lightning | Rakov and Uman (2003); IEC 62305; National Weather Service; Dwyer and Uman (2014) |
+| Tsunami | NOAA; UNESCO-IOC; Synolakis and Bernard (2006); Mori et al. (2011); LeVeque (2002) |
+| Earthquakes | Dziewonski and Anderson (1981); Shearer; Chopra; Cornell et al. (1979); USGS; Ready.gov |
+| Life of a Star | Carroll and Ostlie; Ekström et al. (2012); Pecaut and Mamajek (2013); Schröder and Smith (2008); NASA |
+| Fire | Faraday (1861); National Candle Association; NASA; Drysdale (2011); U.S. Fire Administration |
+| Fireworks | Conkling and Mocella (2019); Russell (2009); Kirchhoff and Bunsen (1860); NIST |
+| The Greenhouse Effect | IPCC AR6; Myhre et al. (1998); NOAA; WMO; Pierrehumbert (2011); NIST WebBook |
+| Snowflakes | Nakaya (1954); Libbrecht (2021); Reiter (2005) |
+| Blood and Oxygen | Severinghaus (1979); West and Luks (2020); Grocott et al. (2009); Evans and Fung (1972); CDC |
+| Mountains from Numbers | Perlin (1985, 2002); Mandelbrot (1967, 1982); Ebert et al. (2003) |
+| Bird Flocks | Reynolds (1987); Ballerini et al. (2008); Vicsek et al. (1995); Couzin and Krause (2003) |
+| Epidemics | Kermack and McKendrick (1927); Anderson and May (1991); Biggerstaff et al. (2014); Guerra et al. (2017); WHO |
+| Finding the Way | Dijkstra (1959); Hart, Nilsson and Raphael (1968); Cormen et al. (2022); Bast et al. (2016) |
+| The Power of Doubling | Ibn Khallikan (1256); FAO; J. Bernoulli (1690); Bartlett (1978) |
 | Number Art | Vogel (1979); Lorenz (1963); Stein, Ulam and Wells (1964); Lagarias (2010); Graham et al. (2003); Penrose (1974) |
 
 Found an error? Please [open an issue](https://github.com/RuHRabin/Science/issues) and include a reputable source (IUPAC, NIST, NASA, a textbook or a peer-reviewed paper).
@@ -612,7 +679,7 @@ A free, open-source collection of interactive 3D simulations for physics, chemis
 Yes. It is free to use, with no account, ads or tracking, and the source code is MIT-licensed.
 
 **What can I explore right now?**
-Fifty-two modules. Physics: throws, collisions, pendulums, gyroscopes, floating, sound, lenses, motors, relativity, the seasons, a black hole, light and rainbows, the Solar System, electric fields, the aurora, a double pendulum, a ripple tank and the scale of the universe. Chemistry: bonds, acids, batteries, solutions, gases, ice, carbon, plastics, soap, radioactivity, atomic orbitals, the periodic table (Elementum 3D), molecular shapes, chemical reactions, DNA, states of matter and crystal lattices. Mathematics: Pythagoras, sine and cosine, vectors, matrices, conic sections, the golden angle, primes, chaos, the Game of Life, pi, fractals, probability, calculus, the fourth dimension, the Platonic solids, surfaces and Fourier series. There is also a Number Art gallery of nine generative artworks, a page with classroom activities and a glossary.
+Sixty-seven modules. Physics: a rocket launch, lightning, tsunamis, earthquakes, the life of a star, throws, collisions, pendulums, gyroscopes, floating, sound, lenses, motors, relativity, the seasons, a black hole, light and rainbows, the Solar System, electric fields, the aurora, a double pendulum, a ripple tank and the scale of the universe. Chemistry: fire, fireworks, the greenhouse effect, snowflakes, blood, bonds, acids, batteries, solutions, gases, ice, carbon, plastics, soap, radioactivity, atomic orbitals, the periodic table (Elementum 3D), molecular shapes, chemical reactions, DNA, states of matter and crystal lattices. Mathematics: landscapes, bird flocks, epidemics, shortest paths, doubling, Pythagoras, sine and cosine, vectors, matrices, conic sections, the golden angle, primes, chaos, the Game of Life, pi, fractals, probability, calculus, the fourth dimension, the Platonic solids, surfaces and Fourier series. There is also a Number Art gallery of nine generative artworks, a page with classroom activities and a glossary.
 
 **Do I need to install anything?**
 No. Open [ruhrbin.site/Science](https://ruhrbin.site/Science/) in any modern browser with WebGL.
@@ -664,6 +731,7 @@ Science/
 │   ├── progress.js             # Marks visited modules on the contents pages
 │   ├── cover/                  # Pictures for the cards (-s) and the opening screens
 │   ├── embed.js                # The Embed button on module pages
+│   ├── cinema.js               # Film effects: glow, sky, water, smoke, sparks, flames, sound
 │   ├── workshop.js             # Toolbox of the newer modules: materials, arrows, labels, tabs, dragging
 │   ├── scene-kit.js            # Shared 3D look: lighting, reflections, backdrop, trails, sky
 │   ├── number-art.js           # Generative art engine (home page and Art/)
@@ -674,9 +742,9 @@ Science/
 │   └── og/                     # Link-sharing images (1200×630 .jpg) and the GitHub social preview (.png)
 ├── templates/
 │   └── module-template.html    # Starter file for a new 3D module
-├── Physics/                    # black-hole/, rainbow/, electric-fields/, aurora/, double-pendulum/, solar-system/, wave-interference/, scale-of-universe/, projectiles/, collisions/, pendulum-waves/, gyroscope/, floating/, doppler/, lenses/, electric-motor/, relativity/, seasons/
-├── Chemistry/                  # atomic-orbitals/, reactions/, dna/, states-of-matter/, periodic-table/ (Elementum 3D), molecules/, crystal-lattices/, bonding/, acids-bases/, battery/, dissolving/, gas-laws/, water-ice/, carbon/, polymers/, soap/, radioactivity/
-├── Math/                       # fractals/, probability/, calculus/, fourth-dimension/, platonic-solids/, parametric-surfaces/, fourier-series/, pythagoras/, trigonometry/, vectors/, matrices/, conic-sections/, golden-spiral/, primes/, strange-attractors/, game-of-life/, pi/
+├── Physics/                    # black-hole/, rainbow/, electric-fields/, aurora/, double-pendulum/, solar-system/, wave-interference/, scale-of-universe/, projectiles/, collisions/, pendulum-waves/, gyroscope/, floating/, doppler/, lenses/, electric-motor/, relativity/, seasons/, rocket/, lightning/, tsunami/, earthquakes/, star-life/
+├── Chemistry/                  # atomic-orbitals/, reactions/, dna/, states-of-matter/, periodic-table/ (Elementum 3D), molecules/, crystal-lattices/, bonding/, acids-bases/, battery/, dissolving/, gas-laws/, water-ice/, carbon/, polymers/, soap/, radioactivity/, fire/, fireworks/, greenhouse/, snowflakes/, blood-oxygen/
+├── Math/                       # fractals/, probability/, calculus/, fourth-dimension/, platonic-solids/, parametric-surfaces/, fourier-series/, pythagoras/, trigonometry/, vectors/, matrices/, conic-sections/, golden-spiral/, primes/, strange-attractors/, game-of-life/, pi/, landscapes/, flocking/, epidemic/, shortest-path/, exponential-growth/
 ├── Art/                        # Number Art gallery
 ├── Teach/                      # Classroom activities
 ├── Glossary/                   # Glossary

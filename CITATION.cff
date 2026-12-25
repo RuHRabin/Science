@@ -13,7 +13,8 @@ abstract: >-
   molecular shapes viewer, chemical reactions, DNA, a molecular dynamics model of melting argon,
   crystal lattices, fractals, probability, calculus, regular 4D polytopes, the Platonic solids,
   parametric surfaces, Fourier series and a gallery of generative number art, together with
-  thirty further modules from projectiles, relativity and batteries to matrices and prime numbers.
+  forty-five further modules, from projectiles, batteries and matrices to a rocket launch, earthquakes,
+  epidemics and the greenhouse effect.
 authors:
   - family-names: "Rabin"
     given-names: "Rakib Ul Hasan"

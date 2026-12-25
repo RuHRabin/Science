@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fire in 3D: Inside a Candle Flame and How to Put a Fire Out | Science</title>
+<meta name="description" content="Look inside a candle flame, let it burn in space, and put a glass over it. Then learn why water is the worst thing to throw on burning oil.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/fire/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Fire in 3D: Inside a Candle Flame and How to Put a Fire Out | Science">
+<meta property="og:description" content="Look inside a candle flame, let it burn in space, and put a glass over it. Then learn why water is the worst thing to throw on burning oil.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/fire/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/fire.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A candle flame in a dark room, yellow at the top and blue at the foot.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Fire in 3D: Inside a Candle Flame and How to Put a Fire Out | Science">
+<meta name="twitter:description" content="Look inside a candle flame, let it burn in space, and put a glass over it. Then learn why water is the worst thing to throw on burning oil.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/fire.jpg">
+<meta name="twitter:image:alt" content="A candle flame in a dark room, yellow at the top and blue at the foot.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/fire/#module","name":"Fire in 3D: Inside a Candle Flame and How to Put a Fire Out","description":"Look inside a candle flame, let it burn in space, and put a glass over it. Then learn why water is the worst thing to throw on burning oil.","url":"https://ruhrbin.site/Science/Chemistry/fire/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/fire.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Fire","item":"https://ruhrbin.site/Science/Chemistry/fire/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of a burning candle or of a small fire that can be put out">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Fire</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Candle</button><button type="button" aria-pressed="false">Put it out</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="place">Where</label>
+      <select id="place"><option value="0">On Earth</option><option value="1">On a space station</option></select>
+      <label for="jar">Glass: <output id="jar-out"></output></label>
+      <input id="jar" type="range" min="0.5" max="5" step="0.5" value="1">
+      <label class="check"><input type="checkbox" id="zones"> Show the zones</label>
+      <div class="row"><button type="button" id="cover">Cover it</button><button type="button" id="light">Light it</button></div>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="what">What is burning?</label>
+      <select id="what"><option value="0">Oil in a pan</option><option value="1">Wood</option><option value="2">A plugged-in power strip</option></select>
+      <label for="tool">What do you use?</label>
+      <select id="tool"><option value="0">Water</option><option value="1">A lid or a fire blanket</option><option value="2">A CO₂ extinguisher</option></select>
+      <div class="row"><button type="button" id="use">Try it</button><button type="button" id="burn">Burn again</button></div>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A candle burns, but the wick is not what feeds it. Heat from the flame melts the wax. The liquid climbs up the wick, turns into a gas, and this <strong>gas</strong> burns. You can see it when you blow a candle out: the white smoke is wax. Hold a match into it, and the flame jumps back to the wick.</p>
+  <div class="takeaway"><h2>Remember this</h2><ul>
+    <li><strong>A fire needs three things:</strong> fuel, oxygen and heat. Take one away, and it goes out.</li>
+    <li><strong>Never pour water on burning oil.</strong> Turn off the heat, put a lid on, and leave it there.</li>
+    <li><strong>If the fire is larger than a waste bin,</strong> do not fight it. Get everybody out, close the door and call the fire service.</li>
+  </ul></div>
+  <h2>Inside the flame</h2>
+  <p>Around the wick the flame is dark. There is wax vapour here, but hardly any oxygen. At the foot, fresh air flows in and the gas burns completely: that is the blue part. Higher up there is too little oxygen. The wax breaks into tiny grains of soot, which glow yellow like the hot wire in an old light bulb. At the invisible outer edge they meet enough oxygen and burn up. It is the hottest place, at about 1,400&nbsp;&deg;C.</p>
+  <p class="formula">C<sub>25</sub>H<sub>52</sub> + 38 O<sub>2</sub> &rarr; 25 CO<sub>2</sub> + 26 H<sub>2</sub>O + heat</p>
+  <p>So a candle makes water! Hold a cold spoon above the flame for a moment and it mists over.</p>
+  <h2>Under a glass</h2>
+  <p>A candle uses about 0.1&nbsp;grams of wax and a quarter of a litre of oxygen per minute. Under a glass it goes out long before all the oxygen is gone: at about 16% instead of the normal 21%. The famous trick in which water rises into the glass is <em>not</em> caused by used-up oxygen, as is often said, but mostly by hot air that cools and shrinks.</p>
+  <h2>Why a flame has a point</h2>
+  <p>Hot gas is light and rises, and this wind pulls the flame up. On a space station there is no up. The gas spreads evenly, the flame becomes a small blue ball, and it burns so slowly that it hardly makes any soot.</p>
+  <h2>Why water makes an oil fire explode</h2>
+  <p>Water is heavier than oil and sinks to the bottom of the pan. The oil there is at more than 300&nbsp;&deg;C. The water turns to steam at once and takes up about 1,700 times as much space. It throws the burning oil into the air as fine drops, and all of them burn at the same time. One glass of water is enough for a ball of fire up to the ceiling.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The flames are drawn from random patterns, not calculated from the flow of gas. Colours, zones and the shape in space follow photographs.</li>
+    <li>The time under the glass assumes that the candle burns at a steady rate and that the air mixes well.</li>
+    <li>The temperatures of the zones are typical values. They differ from candle to candle.</li>
+    <li>The advice is general. Follow the rules of your own fire service, and read the label of the extinguisher.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>M. Faraday, <em>The Chemical History of a Candle</em> (1861), free to read and still the best book about it.</li>
+    <li>National Candle Association, <a href="https://candles.org/candle-science/">Candle science</a>, for the zones and their temperatures.</li>
+    <li>NASA, <a href="https://science.nasa.gov/svs/spherical-flames/">Spherical flames</a>.</li>
+    <li>D. Drysdale, <em>An Introduction to Fire Dynamics</em>, 3rd ed. (2011).</li>
+    <li>U.S. Fire Administration, <a href="https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/">Cooking fire safety</a>.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "A small fire", text: "Look at this flame. What is burning here? Not the wick. The heat melts the wax, the wick sucks it up, and it turns into gas. The gas burns.", tab: ["mode", 0], set: { place: 0, zones: 0 }, run: () => { act("light"); fly([0.5, 0.9, 3.0], 3); } },
+    { title: "Inside the flame", text: "Dark near the wick: no oxygen gets in here. Blue at the foot: clean burning. Yellow: tiny grains of glowing soot. And the hottest part is the edge that you cannot see.", set: { zones: 1 }, run: () => fly([0.2, 0.55, 1.7], 4) },
+    { title: "Take away the air", text: "Put a glass over it. The flame uses up the oxygen. It does not need to be all gone: at about 16 percent the flame gives up.", set: { zones: 0, jar: 1 }, run: () => { fly([0.6, 1.2, 4.2], 3); act("cover"); } },
+    { title: "A flame in space", text: "On a space station hot air does not rise. There is no up. The flame turns into a quiet blue ball.", set: { place: 1 }, run: () => { act("light"); fly([0.3, 0.6, 2.2], 3); } },
+    { title: "Burning oil", text: "Now it gets serious. The oil in this pan is on fire. Fire needs fuel, oxygen and heat. What would you do?", tab: ["mode", 1], set: { place: 0, what: 0, tool: 1 }, run: () => { act("burn"); fly([2.2, 2.5, 5.2], 3); } },
+    { title: "Not with water!", text: "The water sinks under the hot oil and turns to steam in an instant. It throws the burning oil into the air. This is how kitchens burn down.", set: { tool: 0 }, run: () => { act("burn"); fly([2.6, 2.4, 7.4], 2); act("use", 1400); } },
+    { title: "The lid", text: "Turn off the heat and slide a lid over the pan. No oxygen, no fire. Then leave it closed until it is cold. Now you know what to do.", set: { tool: 1 }, run: () => { act("burn"); fly([2.2, 2.5, 5.2], 3); act("use", 1800); } },
+  ]);
+  Learn.intro({ title: "What is a flame?", line: "Lean in close to a candle. Then learn the one thing about fire that everyone should know." });
+  Learn.quiz([
+    { q: "The oil in your pan catches fire. What do you do?", a: ["Pour water on it", "Turn off the heat and put a lid on", "Carry it outside"], right: 1, why: "The lid takes away the oxygen. Water would throw the burning oil into the air, and carrying the pan would spill it." },
+    { q: "Why is a candle flame yellow?", a: ["The wax is yellow", "Tiny grains of soot glow in the heat", "Oxygen is yellow"], right: 1, why: "They glow like the wire in an old light bulb. Where the gas burns cleanly, the flame is blue." },
+    { q: "Why does a candle go out under a glass?", a: ["The oxygen drops too low", "The glass is too cold", "All the wax is used up"], right: 0, why: "At about 16% oxygen, the flame no longer makes enough heat to keep going." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, solid, words, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.5, 0.9, 3.0], target: [0, 0.35, 0], fov: 42, tall: 58, min: 0.9, max: 12, lift: true, radius: 3, shadows: false, key: 0.05, rim: 0.1, power: 0.09, exposure: 0.9 });
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.85, from: 0.9, vignette: 0.55 }); scene.background = new THREE.Color(0.004, 0.0035, 0.004);
+  let mode = 0; fly = (p, s) => v.fly(p, [0, mode ? 0.15 : 0.35, 0], s);
+  // The room: a wooden table and a wall far behind it, lit only by the fire
+  const grain = (() => { const c = document.createElement("canvas"); c.width = c.height = 1024; const x = c.getContext("2d"), R = random(4); x.fillStyle = "#7a4e2c"; x.fillRect(0, 0, 1024, 1024); for (let b = 0; b < 6; b++) { const y0 = b * 171; x.fillStyle = `hsl(${24 + R() * 6},${42 + R() * 10}%,${26 + R() * 9}%)`; x.fillRect(0, y0, 1024, 170); for (let i = 0; i < 90; i++) { x.strokeStyle = `rgba(${R() < 0.5 ? "30,14,4" : "190,130,80"},${0.05 + R() * 0.13})`; x.lineWidth = 0.6 + R() * 2; x.beginPath(); let y = y0 + R() * 170; x.moveTo(0, y); for (let q = 0; q <= 1024; q += 64) { y += (R() - 0.5) * 5; x.lineTo(q, Math.max(y0, Math.min(y0 + 170, y))); } x.stroke(); } x.fillStyle = "rgba(10,4,0,.7)"; x.fillRect(0, y0 + 168, 1024, 3); } const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.6, 1.6); t.anisotropy = 8; return t; })();
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.6, 0.16, 96), new THREE.MeshPhysicalMaterial({ map: grain, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35 })); top.position.y = -1.08; top.receiveShadow = true; scene.add(top);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 22), new THREE.MeshStandardMaterial({ color: SceneKit.color(0x8a7f74), roughness: 0.95 })); wall.position.set(0, 4, -9); scene.add(wall);
+  const glow = new THREE.PointLight(0xff9a48, 1, 13, 2); glow.castShadow = true; glow.shadow.mapSize.set(1024, 1024); glow.shadow.bias = -0.002; glow.shadow.radius = 4; v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap; scene.add(glow);
+  const smoke = Cinema.puffs(260), embers = Cinema.sparks(260); scene.add(smoke, embers); const GREY = new THREE.Color(), HOT = new THREE.Color();
+  // ---- Candle
+  const candle = new THREE.Group(); scene.add(candle); const waxM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xf3e6cf), roughness: 0.38, clearcoat: 0.3 }); waxM.onBeforeCompile = s => { s.uniforms.lit = lit; s.vertexShader = s.vertexShader.replace("void main() {", "varying float hy; void main() { hy = position.y;"); s.fragmentShader = s.fragmentShader.replace("void main() {", "varying float hy; uniform float lit; void main() {").replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += vec3(1.0, 0.36, 0.09) * lit * exp((hy + 0.02) * 4.6) * 0.42;"); }; const lit = { value: 1 }; // light that shines through the wax
+  const R0 = random(12), prof = [[0, -1], [0.40, -1], [0.415, -0.985], [0.41, -0.3], [0.405, -0.06], [0.39, -0.015], [0.365, 0], [0.33, -0.018], [0.25, -0.05], [0.12, -0.062], [0, -0.064]].map(p => new THREE.Vector2(p[0], p[1])); const body = solid(new THREE.LatheGeometry(prof, 96), waxM); { const p = body.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z); if (r > 0.3 && y > -0.5) p.setY(i, y + 0.012 * Math.sin(a * 2 + 1) + 0.004 * Math.sin(a * 5)); } body.geometry.computeVertexNormals(); } candle.add(body);
+  [[0.7, 0.42], [2.6, 0.6], [4.4, 0.3], [5.3, 0.5]].forEach(([a, l]) => { const pts = []; for (let i = 0; i <= 8; i++) pts.push(V(Math.cos(a + 0.05 * Math.sin(i + a)) * 0.402, -0.01 - l * i / 8, Math.sin(a + 0.05 * Math.sin(i + a)) * 0.402)); const d = solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.03, 10), waxM); candle.add(d); const e = solid(new THREE.SphereGeometry(0.042, 18, 14), waxM, pts[8].toArray()); candle.add(e); });
+  const pool = new THREE.Mesh(new THREE.CircleGeometry(0.3, 64).rotateX(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xffe6b8), roughness: 0.04, clearcoat: 1, transparent: true, opacity: 0.6, emissive: SceneKit.color(0xff8a30), emissiveIntensity: 0.4 })); pool.position.y = -0.037; candle.add(pool);
+  const wick = solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0, -0.08, 0), V(0, 0.06, 0), V(0.02, 0.13, 0.01), V(0.055, 0.17, 0.015)]), 20, 0.014, 8), new THREE.MeshStandardMaterial({ color: 0x0b0908, roughness: 1 })), tipM = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 1.1, 0.15) }), wickTip = new THREE.Mesh(new THREE.SphereGeometry(0.017, 12, 10), tipM); wickTip.position.set(0.055, 0.17, 0.015); candle.add(wick, wickTip);
+  const flame = Cinema.flame({ width: 0.34, height: 0.86 }); flame.position.set(0.012, 0.05, 0); candle.add(flame);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.34, 48, 32), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { k: { value: 1 } }, vertexShader: "varying vec3 n, e; void main(){ n = normalMatrix * normal; vec4 p = modelViewMatrix * vec4(position, 1.0); e = -p.xyz; gl_Position = projectionMatrix * p; }", fragmentShader: "varying vec3 n, e; uniform float k; void main(){ float c = abs(dot(normalize(n), normalize(e))); float rim = pow(1.0 - c, 1.6) * smoothstep(0.0, 0.22, c); gl_FragColor = vec4((vec3(0.05, 0.20, 1.0) * rim * 2.4 + vec3(0.03, 0.10, 0.4) * 0.28) * k, 1.0);" + Cinema.END + "}" })); ball.position.y = 0.16; ball.scale.set(1, 0.9, 1); candle.add(ball);
+  const glass = new THREE.Group(); scene.add(glass); const glassM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.045, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 5 }); const jarMesh = new THREE.Mesh(new THREE.LatheGeometry([[0, 1], [0.8, 1], [0.93, 0.97], [0.99, 0.88], [1, 0.75], [1, 0.02], [1.02, 0], [0.98, 0], [0.965, 0.03], [0.965, 0.75], [0.95, 0.87], [0.9, 0.94], [0.8, 0.965], [0, 0.965]].map(p => new THREE.Vector2(p[0], p[1])), 96), glassM); glass.add(jarMesh);
+  const zone = new THREE.Group(); candle.add(zone); [["edge: 1,400 °C", 0.62, 0.62, 0.17, 0.52], ["yellow: 1,200 °C", -0.66, 0.44, -0.06, 0.44], ["dark: 600 to 1,000 °C", 0.72, 0.24, 0.035, 0.24], ["blue foot", -0.55, 0.1, -0.1, 0.1]].forEach(([t, x, y, a, b]) => { const w = words(t, 0.085); w.position.set(x, y, 0.1); const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(x * 0.52, y, 0.1), V(a, b, 0.1)]), new THREE.LineBasicMaterial({ color: 0xb8c4d6, transparent: true, opacity: 0.7 })); zone.add(w, l); });
+  // ---- Fires to put out
+  const hearth = new THREE.Group(); scene.add(hearth); const sets = [0, 1, 2].map(() => { const g = new THREE.Group(); hearth.add(g); return g; }), iron = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x22242a), metalness: 0.7, roughness: 0.42 });
+  { const p = new THREE.LatheGeometry([[0, -0.86], [0.92, -0.86], [1.0, -0.82], [1.18, -0.42], [1.2, -0.4], [1.17, -0.4], [0.97, -0.79], [0.9, -0.82], [0, -0.82]].map(q => new THREE.Vector2(q[0], q[1])), 96); sets[0].add(solid(p, iron)); const o = new THREE.Mesh(new THREE.CircleGeometry(1.06, 72).rotateX(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xc98618), roughness: 0.05, clearcoat: 1 })); o.position.y = -0.66; sets[0].add(o); const h = solid(new THREE.CylinderGeometry(0.075, 0.095, 1.6, 20), gloss(0x17130f, { roughness: 0.5 })); h.rotation.z = Math.PI / 2 + 0.12; h.position.set(-1.95, -0.36, 0); sets[0].add(h); sets[0].add(solid(new THREE.CylinderGeometry(1.12, 1.12, 0.1, 72), gloss(0x101114, { roughness: 0.15 }), [0, -0.95, 0])); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.03, 10, 80).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 0.35, 0.06) })); ring.position.y = -0.895; ring.name = "heat"; sets[0].add(ring); }
+  const bark = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x4a3324), roughness: 0.95 }); bark.onBeforeCompile = s => { s.uniforms.lit = coal; s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 hp; void main() { hp = position;"); s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 hp; uniform float lit; void main() {").replace("#include <color_fragment>", "float bn = fbm(hp * 7.0), near = smoothstep(0.75, 0.1, abs(hp.y)); diffuseColor.rgb *= mix(1.0, 0.12, near) * (0.5 + bn);").replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += vec3(3.4, 0.62, 0.07) * lit * near * smoothstep(0.5, 0.68, fbm(hp * 9.0));"); }; const coal = { value: 1 };
+  for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283 + 0.3, l = solid(new THREE.CylinderGeometry(0.1 + 0.03 * R0(), 0.13 + 0.03 * R0(), 1.7, 18, 14), bark); l.position.set(Math.cos(a) * 0.42, -0.72 + 0.1 * (i % 2), Math.sin(a) * 0.42); l.rotation.order = "YXZ"; l.rotation.set(0, -a, 0.98); sets[1].add(l); } for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, s = solid(new THREE.DodecahedronGeometry(0.17 + 0.05 * R0(), 1), new THREE.MeshStandardMaterial({ color: SceneKit.color(0x6d6a66), roughness: 0.9 }), [Math.cos(a) * 1.22, -0.92, Math.sin(a) * 1.22]); s.scale.set(1.1, 0.7, 0.95); s.rotation.set(R0() * 6, R0() * 6, 0); sets[1].add(s); }
+  { const strip = solid(new THREE.BoxGeometry(2.2, 0.26, 0.6), gloss(0xe9e9e6, { roughness: 0.45 }), [0, -0.87, 0]); sets[2].add(strip); for (let i = 0; i < 4; i++) { const x = -0.8 + i * 0.5; sets[2].add(solid(new THREE.CylinderGeometry(0.19, 0.19, 0.02, 40), gloss(0xcfcfcc), [x, -0.735, 0])); [-0.075, 0.075].forEach(d => sets[2].add(solid(new THREE.CylinderGeometry(0.025, 0.025, 0.03, 14), gloss(0x111111), [x + d, -0.728, 0]))); if (i === 1 || i === 2) { sets[2].add(solid(new THREE.CylinderGeometry(0.16, 0.18, 0.2, 32), gloss(0x24262b, { roughness: 0.5 }), [x, -0.63, 0])); sets[2].add(solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(x, -0.55, 0), V(x, -0.38, 0.1), V(x + 0.2, -0.5, 0.7), V(x + 0.5, -0.97, 1.1), V(x + 1.6, -0.97, 1.6 + i * 0.3)]), 60, 0.035, 10), gloss(0x1c1d21, { roughness: 0.6 }))); } } sets[2].add(solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-1.1, -0.88, 0), V(-1.7, -0.95, 0.1), V(-2.4, -0.97, 0.7), V(-4, -0.97, 0.5)]), 50, 0.05, 10), gloss(0xe0e0dc, { roughness: 0.5 }))); }
+  const lid = solid(new THREE.LatheGeometry([[0, 0.3], [0.25, 0.29], [0.8, 0.17], [1.2, 0.02], [1.24, 0], [1.2, -0.02], [0.8, 0.13], [0, 0.26]].map(q => new THREE.Vector2(q[0], q[1])), 96), metal(0xb8bec8, 0.3)); lid.add(solid(new THREE.SphereGeometry(0.12, 28, 20), iron, [0, 0.42, 0]), solid(new THREE.CylinderGeometry(0.05, 0.05, 0.14, 16), iron, [0, 0.33, 0])); hearth.add(lid);
+  const blanket = solid(new THREE.PlaneGeometry(3.4, 3.0, 48, 42).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: SceneKit.color(0xc9402c), roughness: 0.95, side: THREE.DoubleSide })); hearth.add(blanket); const flat = blanket.geometry.attributes.position.array.slice();
+  const drape = h => { const p = blanket.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = flat[3 * i], z = flat[3 * i + 2], q = +$("what").value === 2 ? Math.max(Math.abs(x) / 1.2, Math.abs(z) / 0.42) : Math.hypot(x, z) / 1.05, up = +$("what").value === 2 ? -0.6 : -0.25, low = up - 0.74 * ease((q - 0.75) / 1.0) + (q < 1 ? 0.08 * (1 - q) : 0) + 0.03 * Math.sin(x * 5 + z * 3) * Math.min(1, q); p.setXYZ(i, x, Math.max(low, -0.985) + h * (1 + 0.12 * Math.sin(x * 2 + h * 3)), z); } p.needsUpdate = true; blanket.geometry.computeVertexNormals(); };
+  const jug = new THREE.Group(); { const m = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xa8d8f0), roughness: 0.05, transparent: true, opacity: 0.35, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 6 }); jug.add(new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.27, 0.8, 48, 1, true), m), new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.26, 0.5, 48), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x3a9ad0), roughness: 0.05, transparent: true, opacity: 0.55, envMapIntensity: 5 }))); jug.children[1].position.y = -0.12; } hearth.add(jug);
+  const horn = new THREE.Group(); horn.add(solid(new THREE.CylinderGeometry(0.06, 0.26, 0.8, 40), gloss(0x15161a, { roughness: 0.5 })), solid(new THREE.CylinderGeometry(0.045, 0.045, 0.7, 20), gloss(0xc22a22), [0, 0.7, 0])); hearth.add(horn);
+  const fires = Array.from({ length: 11 }, (_, i) => { const f = Cinema.flame({ width: 0.8, height: 1.5, wild: 1, blue: 0.12 }); hearth.add(f); f.at = [Math.cos(i * 2.4) * 0.27 * Math.sqrt(i), Math.sin(i * 2.4) * 0.27 * Math.sqrt(i)]; return f; });
+  const pots = [], bits = []; let burning = true, o2 = 20.9, covered = false, drop = 0, out = 0, time = 0, use = null, strength = 1, lastTool = -1;
+  const puff = (x, y, z, o) => { if (pots.length < 260) pots.push(Object.assign({ x, y, z, vx: 0, vy: 0.5, vz: 0, s: 0.1, g: 0.35, a: 0.4, c: 0.35, life: 2.5, t: 0, w: R0() * 9 }, o)); };
+  const spark = (x, y, z, o) => { if (bits.length < 260) bits.push(Object.assign({ x, y, z, vx: (R0() - 0.5) * 0.7, vy: 1.4 + R0(), vz: (R0() - 0.5) * 0.7, s: 0.018, life: 1.2 + R0(), t: 0, k: 9 }, o)); };
+  const RESULT = [ // [good?, title, what happens, what is taken away]
+    [[0, "A ball of fire!", "The water sinks, turns to steam and throws the burning oil into the air. Never do this.", "nothing"], [1, "Out", "No oxygen reaches the oil. Heat off, lid on, and leave it until it is cold.", "oxygen"], [0, "Dangerous", "The strong jet can blow burning oil out of the pan, and the hot oil lights up again. A lid is better.", "oxygen, for a moment"]],
+    [[1, "Out", "The water cools the wood below the temperature at which it burns. Stir the ashes and pour again.", "heat"], [1, "Out", "Good for a small fire. Keep it covered: embers stay hot for hours.", "oxygen"], [0, "It comes back", "The flames go out, but the glowing embers have kept their heat. They light up again.", "oxygen, for a moment"]],
+    [[0, "Electric shock!", "Tap water conducts electricity. First switch off or unplug, if you can do it safely.", "nothing"], [1, "Out", "Good for a small fire. Switch off the power as well, or the wire heats up again.", "oxygen"], [1, "Out", "CO₂ does not conduct electricity and leaves no dirt. Switch off the power as well.", "oxygen"]]];
+  function light() { burning = true; o2 = 20.9; covered = false; out = 0; card(); }
+  function burn() { use = null; strength = 1; card(); }
+  const timers = []; act = (what, wait) => { timers.splice(0).forEach(clearTimeout); const go = () => ({ light, cover: () => { if (!burning) light(); covered = true; card(); }, burn, use: () => { burn(); use = { t: 0, k: +$("what").value, tool: +$("tool").value }; if (v.calm) { use.t = 6; strength = RESULT[use.k][use.tool][0] ? 0 : 1; } card(); } })[what](); if (wait && !v.calm) timers.push(setTimeout(go, wait)); else go(); };
+  const secs = () => (20.9 - 16) / 100 * $("jar").value / 0.257 * 60; // litres of oxygen that may be used, at 0.257 litres per minute
+  function card() {
+    $("jar-out").textContent = `${num(+$("jar").value, 1)} litres`; zone.visible = $("zones").checked && burning && $("place").value === "0"; hearth.visible = mode === 1; candle.visible = mode === 0; sets.forEach((s, i) => { s.visible = i === +$("what").value; });
+    if (mode === 0) {
+      const sp = $("place").value === "1"; $("cover").disabled = sp; say("c-title", !burning ? "Out" : sp ? "A flame without up" : covered ? "Running out of oxygen" : "A candle flame");
+      rows($("c-data"), [["Oxygen in the air", `${num(o2, 1)}%`], ["Wax burnt per minute", !burning ? "0" : sp ? "much less" : "about 0.1 g"], ["Lasts under this glass", sp ? "–" : `about ${num(secs(), 0)} s`], ["Makes", "CO₂ and water"]]);
+      say("c-note", !burning ? "The white smoke is wax. It could still burn." : sp ? "Hot gas does not rise here. Oxygen comes in slowly from all sides, so the flame is round, blue and cool." : covered ? "The flame goes out at about 16% oxygen. That is still enough for you to breathe, but not for the candle." : "Wax melts, climbs up the wick, turns to gas and burns.");
+    } else {
+      const r = use && RESULT[use.k][use.tool], done = use && use.t > 1.6, names = [["oil", "Oil, at more than 300 °C"], ["wood", "Wood gas"], ["plastic", "Plastic"]][+$("what").value]; say("c-title", done ? r[1] : use ? "Watch…" : "It burns"); rows($("c-data"), [["Fuel", names[1]], ["Oxygen", "from the air"], ["Heat", "from the fire itself"], ["You take away", done ? r[3] : "–"]]);
+      say("c-note", done ? r[2] : "Fuel, oxygen and heat keep it going. Which of them can you take away?"); $("c-title").style.color = done ? r[0] ? "#7fe0a8" : "#ff9a86" : "";
+    }
+    if (mode === 0) $("c-title").style.color = "";
+  }
+  mode = 0; tabs("mode", i => { mode = i; act(i ? "burn" : "light"); pots.length = bits.length = 0; if (!stage.classList.contains("telling")) fly(i ? [2.2, 2.5, 5.2] : [0.5, 0.9, 3.0], 1.2); });
+  on("place zones jar", e => { if (e.target.id === "place") light(); card(); }); on("cover", () => act("cover")); on("light", () => act("light")); on("what tool", () => act("burn")); on("burn", () => act("burn")); on("use", () => act("use")); card();
+  let gone = 0;
+  v.run(dt => {
+    time += dt; const flick = v.calm ? 1 : 0.92 + 0.08 * Math.sin(time * 9.7) * Math.sin(time * 3.1) + 0.05 * Math.sin(time * 17), sp = mode === 0 && $("place").value === "1";
+    let shine = 0;
+    if (mode === 0) {
+      const L = Math.cbrt($("jar").value / Math.PI / 1.7) * 0.94, high = 1.7 * L + 0.55; jarMesh.scale.set(Math.max(0.62, L), Math.max(1.75, high), Math.max(0.62, L)); drop += ((covered ? 0 : 1) - drop) * Math.min(1, dt * 4); glass.visible = drop < 0.97 && !sp; glass.position.set(0, -1.0 + drop * 3.2, 0);
+      if (covered && burning && drop < 0.05) { o2 -= dt * 4.9 / secs(); if (v.calm) o2 = 16; if (o2 <= 16) { burning = false; out = 0; card(); } else if (Math.floor(time * 5) !== gone) { gone = Math.floor(time * 5); card(); } }
+      const p = burning ? covered ? Math.max(0.25, (o2 - 15.2) / 5.7) : 1 : 0; flame.visible = p > 0 && !sp; flame.uniforms.power.value = 0.55 + 0.45 * p; flame.scale.set(0.34 * 2.4 * (0.6 + 0.4 * p), 0.86 * (0.35 + 0.65 * p) * flick, 1); flame.step(v.calm ? 0 : dt); ball.visible = sp && burning; tipM.color.setRGB(5, 1.1, 0.15).multiplyScalar(burning ? 1 : Math.max(0.02, 1 - out / 3)); out += dt;
+      lit.value += ((burning ? (sp ? 0.03 : p) * flick : 0) - lit.value) * Math.min(1, dt * 8); pool.material.emissiveIntensity = 0.5 * lit.value; shine = lit.value * 1.25 + 0.05; glow.color.setRGB(1, sp ? 1 : 0.5, sp ? 2.6 : 0.17); glow.position.set(0.02 + 0.02 * Math.sin(time * 5), 0.5, 0.06); if (sp) shine = 0.22; if (!burning) shine = 0.12;
+      if (!burning && out < 7 && !v.calm && R0() < dt * 26) puff(0.055, 0.19, 0.015, { vy: 0.42, s: 0.022, g: 0.05, a: 0.28 * (1 - out / 7), c: 0.8, life: 2.6, vx: 0.03 * Math.sin(time * 2) });
+    } else {
+      const k = +$("what").value, tool = +$("tool").value, r = RESULT[k][tool], t = use ? use.t += dt : 0, good = r[0]; if (use && Math.floor(t * 4) !== gone) { gone = Math.floor(t * 4); card(); }
+      const boil = use && k === 0 && tool === 0 && t > 0.9 ? Math.exp(-((t - 1.7) ** 2) / 0.9) : 0; let want = 1; if (use && t > 1.1) want = good ? 0 : tool === 2 ? t < 3.4 ? 0.06 : 1 : k === 2 ? 1.15 : 1; strength += (want - strength) * Math.min(1, dt * (want < strength ? 3.2 : 1.5)); if (use && v.calm) strength = want;
+      const base = [-0.66, -0.8, -0.7][k], wide = [1, 1.05, 0.9][k];
+      fires.forEach((f, i) => { const z = strength * (0.75 + 0.35 * Math.sin(i * 7.7)) * (1 + boil * 2.6); f.visible = strength > 0.03; f.position.set(f.at[0] * wide * (1 + boil), base + boil * 0.3, f.at[1] * (k === 2 ? 0.35 : wide) * (1 + boil)); f.scale.set(0.8 * 2.4 * (0.45 + 0.55 * strength) * (1 + boil * 1.7), 1.45 * z + 0.02, 1); f.uniforms.power.value = 0.3 + 0.35 * Math.min(1, strength) + boil * 0.3; f.step(v.calm ? 0 : dt * (1 + boil)); });
+      coal.value += ((use && good && tool === 0 ? 0 : 0.35 + 0.65 * strength) - coal.value) * Math.min(1, dt * 2); const heat = sets[0].getObjectByName("heat"); heat.visible = !(use && good && t > 0.7);
+      lid.visible = !!use && tool === 1 && k === 0; lid.position.set(1.8 * (1 - ease(t / 1.2)), -0.4 + 1.5 * (1 - ease((t - 0.6) / 0.8)), 0); lid.rotation.z = -0.5 * (1 - ease((t - 0.6) / 0.8)); if (v.calm && use) { lid.position.set(0, -0.4, 0); lid.rotation.z = 0; }
+      blanket.visible = !!use && tool === 1 && k !== 0; if (blanket.visible) drape(v.calm ? 0 : 2.4 * (1 - ease(t / 1.3)));
+      jug.visible = !!use && tool === 0 && t < 3.6; const pour = ease(t / 0.8) * (1 - ease((t - 2.4) / 0.8)); jug.position.set(1.75, 1.25, 0); jug.rotation.z = pour * 1.75; jug.children[1].scale.y = Math.max(0.05, 1 - ease((t - 0.7) / 1.6)); if (use && tool === 0 && t > 0.7 && t < 2.3 && !v.calm) for (let i = 0; i < 4; i++) spark(1.3 + 0.1 * R0(), 1.15, (R0() - 0.5) * 0.12, { vx: -1.25 - 0.4 * R0(), vy: 0.1, vz: (R0() - 0.5) * 0.2, s: 0.045, life: 0.75, k: -1 });
+      horn.visible = !!use && tool === 2 && t < 4.2; horn.position.set(2.1, 0.75, 0.3); horn.rotation.z = Math.PI / 2 - 0.45 + Math.PI; if (horn.visible && t > 0.4 && t < 3.0 && !v.calm) for (let i = 0; i < 3; i++) puff(1.7, 0.55, 0.3, { vx: -3.6 + R0() * 0.8, vy: -1.55 + (R0() - 0.5) * 0.6, vz: -0.4 + (R0() - 0.5) * 0.9, s: 0.12, g: 0.75, a: 0.3, c: 0.95, life: 0.9 });
+      if (!v.calm) { if (strength > 0.1 && R0() < dt * 14 * strength) puff((R0() - 0.5) * 1.1, 0.7 + R0() * 0.5 + boil * 2, (R0() - 0.5) * 0.8, { vy: 1.1 + boil, s: 0.28, g: 0.42, a: k === 1 ? 0.13 : 0.24, c: k === 1 ? 0.24 : 0.09, life: 3 }); if (strength > 0.1 && R0() < dt * (k === 1 ? 26 : 7)) spark((R0() - 0.5) * 1.1, -0.4, (R0() - 0.5) * 0.8, {}); if (boil > 0.1) for (let i = 0; i < 4; i++) { const a = R0() * 6.283, q = 1 + R0() * 2.4; spark(0, -0.4, 0, { vx: Math.cos(a) * q, vz: Math.sin(a) * q, vy: 2.5 + R0() * 3, s: 0.05, life: 1.3, k: 14 }); }
+        if (use && good && t > 1.1 && t < 4 && tool === 0 && R0() < dt * 40) puff((R0() - 0.5) * 1.2, -0.5, (R0() - 0.5) * 1.2, { vy: 1, s: 0.2, g: 0.5, a: 0.24, c: 0.9, life: 2.4 }); if (use && k === 2 && tool === 0 && t > 1 && t < 3 && R0() < dt * 60) spark((R0() - 0.5) * 1.2, -0.6, 0.1, { vx: (R0() - 0.5) * 5, vy: R0() * 4, vz: (R0() - 0.5) * 4, s: 0.03, life: 0.35, k: -9 }); }
+      shine = (0.2 + 1.9 * Math.min(1.2, strength) + 5 * boil) * flick; glow.color.setRGB(1, 0.45, 0.13); glow.position.set(0.1 * Math.sin(time * 6), 0.35 + boil * 1.4, 0.35);
+    }
+    glow.intensity += (shine - glow.intensity) * Math.min(1, dt * 14);
+    for (let i = pots.length - 1; i >= 0; i--) { const p = pots[i]; p.t += dt; if (p.t > p.life) { pots.splice(i, 1); continue; } p.x += (p.vx + 0.05 * Math.sin(p.w + p.t * 2)) * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.vx *= 1 - dt; p.vz *= 1 - dt; p.vy *= 1 - 0.3 * dt; p.s += p.g * dt; }
+    pots.forEach((p, i) => { const f = p.t / p.life, w = Math.min(1, glow.intensity / 2) * Math.exp(-Math.max(0, p.y - 0.8) * 0.8); GREY.setRGB(p.c * (0.07 + 0.5 * w), p.c * (0.075 + 0.25 * w), p.c * (0.085 + 0.12 * w)); smoke.put(i, p.x, p.y, p.z, p.s, GREY, p.a * Math.min(1, f * 6) * (1 - f), p.w + p.t * 0.08); }); smoke.done(pots.length);
+    for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.t += dt; if (p.t > p.life || p.y < -1) { bits.splice(i, 1); continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.k === 9) { p.vx += (R0() - 0.5) * 6 * dt; p.vy += 0.6 * dt; } else p.vy -= (p.k === -9 ? 5 : p.k < 0 ? 6 : 3) * dt; }
+    bits.forEach((p, i) => { const f = 1 - p.t / p.life; if (p.k === -1) HOT.setRGB(0.25, 0.5, 0.75).multiplyScalar(0.9); else if (p.k === -9) HOT.setRGB(6, 9, 16).multiplyScalar(f); else HOT.setRGB(1, 0.36 * f + 0.05, 0.05 * f).multiplyScalar(p.k * f); embers.put(i, p.x, p.y, p.z, p.s, HOT, 1); }); embers.done(bits.length);
+  }, draw);
+})();
+</script>
+</body>
+</html>

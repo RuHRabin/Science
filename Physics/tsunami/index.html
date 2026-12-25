@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tsunami in 3D: From the Deep Ocean to the Beach | Science</title>
+<meta name="description" content="A wave you would not notice on a ship becomes a wall of water at the coast. Follow it, see why the sea pulls back first, and learn what to do.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/tsunami/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Tsunami in 3D: From the Deep Ocean to the Beach | Science">
+<meta property="og:description" content="A wave you would not notice on a ship becomes a wall of water at the coast. Follow it, see why the sea pulls back first, and learn what to do.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/tsunami/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/tsunami.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cross-section of the sea with a tsunami that grows as it runs up a beach with small houses.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Tsunami in 3D: From the Deep Ocean to the Beach | Science">
+<meta name="twitter:description" content="A wave you would not notice on a ship becomes a wall of water at the coast. Follow it, see why the sea pulls back first, and learn what to do.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/tsunami.jpg">
+<meta name="twitter:image:alt" content="A cross-section of the sea with a tsunami that grows as it runs up a beach with small houses.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/tsunami/#module","name":"Tsunami in 3D: From the Deep Ocean to the Beach","description":"A wave you would not notice on a ship becomes a wall of water at the coast. Follow it, see why the sea pulls back first, and learn what to do.","url":"https://ruhrbin.site/Science/Physics/tsunami/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/tsunami.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Tsunami","item":"https://ruhrbin.site/Science/Physics/tsunami/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a strip of ocean with a coast and a tsunami">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Tsunami</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="deep">Depth of the open sea: <output id="deep-out"></output></label>
+    <input id="deep" type="range" min="500" max="6000" step="100" value="4000">
+    <label for="high">Height of the wave out there: <output id="high-out"></output></label>
+    <input id="high" type="range" min="0.2" max="3" step="0.1" value="1">
+    <label for="lead">What arrives first?</label>
+    <select id="lead"><option value="1">The valley: the sea pulls back</option><option value="0">The crest: no warning</option></select>
+    <label for="speed">Speed of time: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="0" max="600" step="10" value="240">
+    <div class="row"><button type="button" id="quake">Start the wave</button><button type="button" id="beach">Go to the beach</button><button type="button" id="far">See it all</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Profile of the sea floor and the water surface"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A tsunami usually starts when an earthquake lifts or drops the sea floor. All the water above it, from top to bottom, moves with it. A normal wave is only a ripple in the skin of the ocean, made by wind. A tsunami is the whole ocean moving.</p>
+  <div class="takeaway"><h2>If you are at the coast</h2><ul>
+    <li><strong>A long or strong earthquake,</strong> a sea that suddenly pulls back, or a loud roar from the water: each of them is a warning. Do not wait for a siren.</li>
+    <li><strong>Go to high ground or far inland at once,</strong> on foot if you can. As high as possible, at least 30 metres above the sea or 3 kilometres away from it. If there is no time, use the upper floors of a strong concrete building.</li>
+    <li><strong>Stay there.</strong> More waves follow, often for hours, and the first is often not the largest.</li>
+  </ul></div>
+  <h2>Fast as a jet, flat as a floor</h2>
+  <p>A tsunami is so long, often more than 100&nbsp;km from crest to crest, that even the deepest ocean is shallow for it. Then the speed depends only on the depth <em>h</em>:</p>
+  <p class="formula">speed = &radic;(<em>g h</em>)</p>
+  <p>At a depth of 4,000&nbsp;m that is 198 metres per second, or 713&nbsp;km/h. But the wave is perhaps only one metre high and takes a quarter of an hour to pass. Sailors on the open sea do not notice it.</p>
+  <h2>Why it grows</h2>
+  <p>Near the coast the water gets shallow, and the front of the wave slows down. The back is still in deep water and catches up. The wave is squeezed together, and the water has only one way to go: up. As long as the slope is gentle, the height grows like this:</p>
+  <p class="formula">height &prop; 1 / <em>h</em><sup>1/4</sup></p>
+  <p>From 4,000&nbsp;m to 10&nbsp;m of water, a wave becomes about four and a half times as high. Bays and valleys can focus it much more. After the great T&#333;hoku earthquake of 2011, water ran up almost 40 metres above the sea at one place in Japan.</p>
+  <h2>Why the sea pulls back</h2>
+  <p>A wave has a crest and a valley. If the valley arrives first, the sea drains away and leaves the ground bare. It looks like a very low tide that comes within minutes. People have walked out to look at the fish. The crest follows a few minutes later. If the crest arrives first, there is no such sign.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Heights are drawn far larger than distances, and waves are drawn larger than the sea floor. The scale of the picture is not the same in all directions.</li>
+    <li>The motion of the water is calculated with the shallow-water equations along one line, on a simple slope and with a little friction. A real coast has bays, reefs and buildings that change a lot.</li>
+    <li>The breaking front is a sudden step in this model. The foam is drawn where the step is.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>NOAA / U.S. Tsunami Warning System, <a href="https://www.tsunami.gov/">tsunami.gov</a>, and National Weather Service, <a href="https://www.weather.gov/safety/tsunami">Tsunami safety</a>.</li>
+    <li>UNESCO Intergovernmental Oceanographic Commission, <em>Tsunami: The Great Waves</em>.</li>
+    <li>C. E. Synolakis and E. N. Bernard, &ldquo;Tsunami science before and beyond Boxing Day 2004&rdquo;, <em>Philosophical Transactions of the Royal Society A</em> 364 (2006).</li>
+    <li>N. Mori et al., &ldquo;Survey of 2011 Tohoku earthquake tsunami inundation and run-up&rdquo;, <em>Geophysical Research Letters</em> 38 (2011).</li>
+    <li>R. J. LeVeque, <em>Finite Volume Methods for Hyperbolic Problems</em> (2002), for the method of calculation.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, start = () => {};
+  Learn.story([
+    { title: "A quiet ocean", text: "This is a slice of the sea, from deep water on the left to a beach on the right. Four kilometres of water. Everything is calm.", set: { deep: 4000, high: 1, lead: 1, speed: 0 }, run: () => { start(false); fly("all", 3); } },
+    { title: "The sea floor moves", text: "Far out, an earthquake shifts the bottom. All the water above it moves. The wave is only one metre high here, but it races off as fast as a jet plane.", set: { speed: 160 }, run: () => { start(true); fly("sea", 4); } },
+    { title: "Brakes on", text: "The water gets shallow and the front slows down. The back pushes on. The wave is squeezed together, and it begins to rise.", set: { speed: 120 }, run: () => fly("slope", 5) },
+    { title: "The sea pulls back", text: "Look at the beach. The water runs away and leaves the ground bare. This is not a low tide. This is the last warning. Run uphill, now.", set: { speed: 60 }, run: () => { start(true, 0.9); fly("beach", 3); } },
+    { title: "The wall", text: "A few minutes later it comes. Not one wave that breaks and is gone, but a sea that keeps on rising, minute after minute.", set: { speed: 60 }, run: () => { start(true, 1.0); fly("beach", 3); } },
+    { title: "What saves lives", text: "A long earthquake, a sea that pulls back, a roar: do not wait for a siren. Go up, or far inland, and stay there. More waves will follow.", set: { speed: 90 }, run: () => fly("hill", 4) },
+  ]);
+  Learn.intro({ title: "The wave nobody sees", line: "Out at sea it is one metre high. On the beach it can flood a town. Five minutes here could save your life one day." });
+  Learn.quiz([
+    { q: "You are at the beach and the sea suddenly pulls far back. What do you do?", a: ["Look at the fish on the ground", "Run to high ground at once", "Wait for a siren"], right: 1, why: "The valley of a tsunami has arrived. The crest follows within minutes." },
+    { q: "Why does a tsunami grow near the coast?", a: ["The wind is stronger there", "Its front slows down in shallow water and the back catches up", "It collects rain"], right: 1, why: "The wave is squeezed together, so the water has to go up." },
+    { q: "The first wave has gone. Is it safe to go back?", a: ["Yes, it is over", "No, more waves can follow for hours", "Yes, if the Sun is shining"], right: 1, why: "Later waves are often larger than the first. Wait until the authorities give the all-clear." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, solid, crowd, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [1.5, 5.4, 17], target: [0, -0.6, 0], fov: 42, tall: 66, min: 2, max: 34, near: 0.05, far: 400, lift: true, photo: "sky", power: 1.1, radius: 8, key: 0, rim: 0, exposure: 0.85 });
+  const { scene } = v, sky = Cinema.sky(scene, { sun: [-0.55, 0.42, -0.72], clouds: 1, cover: 0.44, stars: 0, ground: 0x27425c, soft: 0.8 }), draw = Cinema.film(v, { glow: 0.35, from: 1.4, vignette: 0.3 });
+  const SPOT = { all: [[1.5, 5.4, 17], [0, -0.6, 0]], sea: [[-9, 3.2, 9.5], [-4.5, -0.6, 0]], slope: [[1.6, 2.4, 8.6], [2.6, -0.4, 0]], beach: [[4.6, 1.5, 5.6], [7.0, 0.25, -0.4]], hill: [[4.2, 2.8, 6.4], [8.6, 0.8, -0.8]] };
+  fly = (k, s) => v.fly(SPOT[k][0], SPOT[k][1], s);
+  const sunLight = new THREE.DirectionalLight(0xfff0d8, 2.0); sunLight.position.set(-5.5, 6.5, 3.2); sunLight.castShadow = true; sunLight.shadow.mapSize.set(2048, 2048); Object.assign(sunLight.shadow.camera, { left: -7, right: 7, top: 5, bottom: -5, near: 1, far: 30 }); sunLight.target.position.set(7.5, 0, 0); sunLight.shadow.bias = -0.0006; sunLight.shadow.normalBias = 0.02; v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap; scene.add(sunLight, sunLight.target);
+  // ---- The sea floor. x runs from 0 (open sea) to L (hill), in metres. Heights are drawn on a bent scale: small ones enlarged.
+  const LAND = 14e3, SHORE = 600e3, L = SHORE + LAND, W = 5; let DEEP = 4000;
+  const bed = x => { const s = x / SHORE; if (s < 0.45) return -DEEP; if (s < 0.94) { const q = (s - 0.45) / 0.49; return -DEEP + (DEEP - 150) * (q * q * (3 - 2 * q)); } if (s < 1) return -150 * Math.pow((1 - s) / 0.06, 1.1); return Math.min(60, (x - SHORE) / LAND * 60 * (0.35 + 0.65 * (x - SHORE) / LAND)); };
+  // Picture coordinates: the open sea is squeezed, the coast is stretched
+  const px = x => { const s = x / SHORE; return s < 0.94 ? -10 + s / 0.94 * 12.4 : s < 1 ? 2.4 + 3.6 * Math.pow((s - 0.94) / 0.06, 1.4) : 6 + (x - SHORE) / LAND * 4.6; }, py = h => h >= 0 ? h * 0.052 : -Math.pow(-h, 0.42) * 0.088, side = z => 0.12 * Math.sin(z * 1.7) + 0.08 * Math.sin(z * 3.1 + 1);
+  const inv = X => { let a = 0, b = L; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (px(m) < X) a = m; else b = m; } return a; };
+  // ---- Shallow-water equations (finite volumes, HLL fluxes, hydrostatic reconstruction). The cells get smaller where the waves get slower.
+  const g = 9.81, DRY = 0.02; let N = 0, xc, dx, h, q, zb, fh, sl, sr, t = 0, moving = false, top = 0, runup = 0;
+  function calm() { DEEP = +$("deep").value; const xs0 = [], ds = []; let x = 0; while (x < L) { const d = Math.max(35, Math.min(900, 2.6 * Math.sqrt(g * Math.max(0, -bed(x))))), w = x > SHORE + 9e3 ? 250 : d; xs0.push(x + w / 2); ds.push(w); x += w; } N = ds.length; xc = Float64Array.from(xs0); dx = Float64Array.from(ds); h = new Float64Array(N); q = new Float64Array(N); zb = new Float64Array(N); fh = new Float64Array(N + 1); sl = new Float64Array(N); sr = new Float64Array(N); for (let i = 0; i < N; i++) { zb[i] = bed(xc[i]); h[i] = Math.max(0, -zb[i]); } t = 0; top = runup = 0; }
+  const LONG = () => 52e3 * Math.sqrt(DEEP / 4000), FROM = 120e3; // half a wave, and where it starts
+  function wave() { const A = +$("high").value, lead = $("lead").value === "1", c = Math.sqrt(g * DEEP), len = LONG(); for (let i = 0; i < N; i++) { const a = (xc[i] - FROM) / len, e = A * (lead ? 1.09 * Math.exp(-((a + 0.55) ** 2) * 2.6) - 0.78 * Math.exp(-((a - 0.65) ** 2) * 2.6) : Math.exp(-(a * a) * 2.2)); if (h[i] > DRY && Math.abs(e) > 1e-4) { h[i] += e; q[i] = e * c; } } moving = true; }
+  function step(dt) {
+    for (let i = 0; i <= N; i++) {
+      const a = Math.max(0, i - 1), b = Math.min(N - 1, i), zm = Math.max(zb[a], zb[b]), hl = Math.max(0, h[a] + zb[a] - zm), hr = Math.max(0, h[b] + zb[b] - zm), ul = h[a] > DRY ? q[a] / h[a] : 0, ur = h[b] > DRY ? q[b] / h[b] : 0;
+      let F = 0, G = 0; if (hl > 0 || hr > 0) { const cl = Math.sqrt(g * hl), cr = Math.sqrt(g * hr), s1 = Math.min(ul - cl, ur - cr, 0), s2 = Math.max(ul + cl, ur + cr, 0), ql = hl * ul, qr = hr * ur, gl = ql * ul + g * hl * hl / 2, gr = qr * ur + g * hr * hr / 2, w = s2 - s1 || 1; F = (s2 * ql - s1 * qr + s1 * s2 * (hr - hl)) / w; G = (s2 * gl - s1 * gr + s1 * s2 * (qr - ql)) / w; }
+      if (i === N) F = 0; fh[i] = F; if (i < N) sl[i] = G + (i > 0 ? g / 2 * (h[i] * h[i] - hr * hr) : 0); if (i > 0) sr[i - 1] = G + (i < N ? g / 2 * (h[i - 1] * h[i - 1] - hl * hl) : 0);
+    }
+    for (let i = 0; i < N; i++) { h[i] = Math.max(0, h[i] - dt / dx[i] * (fh[i + 1] - fh[i])); q[i] -= dt / dx[i] * (sr[i] - sl[i]); if (h[i] < DRY) q[i] = 0; else q[i] /= 1 + dt * g * 0.0005 * Math.abs(q[i]) / Math.pow(h[i], 7 / 3); }
+    t += dt;
+  }
+  const ADV = T => { let left = T; while (left > 0) { let r = 1e-3; for (let i = 0; i < N; i += 2) if (h[i] > DRY) r = Math.max(r, (Math.abs(q[i] / h[i]) + Math.sqrt(g * h[i])) / dx[i]); const d = Math.min(left, 0.45 / r); step(d); left -= d; } for (let i = 0; i < N; i++) { if (h[i] > 0.3) { const e = h[i] + zb[i]; if (xc[i] > SHORE && zb[i] > runup) runup = zb[i]; if (e > top) top = e; } } };
+  // ---- The land: one block with a cut front, coloured by height
+  const NX = 420, NZ = 40, land = new THREE.PlaneGeometry(1, 1, NX, NZ), landM = new THREE.MeshStandardMaterial({ roughness: 0.95, vertexColors: true }); landM.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 wp; void main() { wp = position;"); s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 wp; void main() {").replace("#include <color_fragment>", "#include <color_fragment>\nfloat ln = fbm(wp * vec3(5.0, 9.0, 5.0)), fine = noise(wp * 46.0); diffuseColor.rgb *= 0.55 + 0.65 * ln + 0.22 * fine;"); };
+  const ground = new THREE.Mesh(land, landM); ground.receiveShadow = true; ground.frustumCulled = false; scene.add(ground); const X0 = -10, X1 = 10.6, cuts = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, NX, 1), new THREE.ShaderMaterial({ vertexShader: "varying vec2 w; varying vec2 k; attribute float deep; void main(){ w = position.xy; k = vec2(position.x, deep); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec2 w, k; void main(){ float n = fbm(vec3(w.x * 0.9, w.y * 7.0 + 0.8 * fbm(vec3(w * 1.3, 2.0)), 1.0)); vec3 c = mix(vec3(0.10, 0.065, 0.042), vec3(0.26, 0.17, 0.10), n) * (0.75 + 0.5 * noise(vec3(w * 38.0, 0.0))); c = mix(c, vec3(0.35, 0.27, 0.16), smoothstep(0.09, 0.0, k.y)); gl_FragColor = vec4(c * 0.85, 1.0);" + Cinema.END + "}", side: THREE.DoubleSide })); cuts.frustumCulled = false; scene.add(cuts); cuts.geometry.setAttribute("deep", new THREE.BufferAttribute(new Float32Array((NX + 1) * 2), 1));
+  const COLR = [[-4000, 0x1c2a33], [-900, 0x33454a], [-60, 0x8f8a68], [0, 0xd9c79a], [2.6, 0xd8c594], [4.2, 0x7d9a4a], [16, 0x5d8a3c], [40, 0x4a7434], [60, 0x3f662e]].map(([a, c]) => [a, SceneKit.color(c)]), tone = z => { let i = 0; while (i < COLR.length - 2 && z > COLR[i + 1][0]) i++; const [a, c] = COLR[i], [b, d] = COLR[i + 1]; return new THREE.Color().copy(c).lerp(d, Math.max(0, Math.min(1, (z - a) / (b - a)))); };
+  const topY = (X, z) => { const x = inv(Math.max(X0, Math.min(X1, X + side(z) * Math.max(0, 1 - Math.abs(X - 6) / 3)))); return py(bed(x)) + (x > SHORE + 6e3 ? 0.10 * Math.sin(X * 2.1 + z) * Math.min(1, (x - SHORE - 6e3) / 6e3) : 0); };
+  function shapeLand() { const p = land.attributes.position, c = new Float32Array(p.count * 3); for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const k = j * (NX + 1) + i, X = X0 + (X1 - X0) * i / NX, z = (j / NZ - 0.5) * W, y = topY(X, z), m = tone(bed(inv(X + side(z) * Math.max(0, 1 - Math.abs(X - 6) / 3)))); p.setXYZ(k, X, y, z); c.set([m.r, m.g, m.b], 3 * k); } land.setAttribute("color", new THREE.BufferAttribute(c, 3)); p.needsUpdate = true; land.computeVertexNormals(); const n = land.attributes.normal; if (n.getY(5) < 0) { const ix = land.index.array; for (let i = 0; i < ix.length; i += 3) [ix[i], ix[i + 1]] = [ix[i + 1], ix[i]]; land.index.needsUpdate = true; land.computeVertexNormals(); }
+    const f = cuts.geometry.attributes.position, d = cuts.geometry.attributes.deep; for (let i = 0; i <= NX; i++) { const X = X0 + (X1 - X0) * i / NX, y = topY(X, W / 2); f.setXYZ(i, X, y, W / 2); f.setXYZ(i + NX + 1, X, -4.0, W / 2); d.setX(i, 0); d.setX(i + NX + 1, y + 4.0); } f.needsUpdate = d.needsUpdate = true; }
+  // ---- The water: a top surface and a glassy front
+  const sea = Cinema.water(sky, { size: X1 - X0, depth: W, parts: 520, partsZ: 26, waves: 0.012, rough: 0.75, clear: 0.86, fade: 120, deep: 0x04304a, shallow: 0x2f9aa0 }); sea.position.x = (X0 + X1) / 2; scene.add(sea);
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 520, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { t: { value: 0 } }, vertexShader: "varying vec2 w; varying float d; attribute float under; void main(){ w = position.xy; d = under; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec2 w; varying float d; uniform float t; void main(){ if (d < -0.5) discard; float rays = noise(vec3(w.x * 3.0 + w.y * 1.1, t * 0.25, 0.0)); vec3 c = mix(vec3(0.05, 0.36, 0.46), vec3(0.004, 0.045, 0.10), smoothstep(0.0, 1.7, d)) * (0.75 + 0.5 * rays * exp(-d * 1.2)); c += vec3(0.5, 0.7, 0.7) * smoothstep(0.03, 0.0, d) * 0.7; gl_FragColor = vec4(c, 0.88);" + Cinema.END + "}" })); front.frustumCulled = false; front.renderOrder = 2; front.geometry.setAttribute("under", new THREE.BufferAttribute(new Float32Array(521 * 2), 1)); scene.add(front);
+  const level = x => { let a0 = 0, b0 = N - 1; while (b0 - a0 > 1) { const m = (a0 + b0) >> 1; if (xc[m] <= x) a0 = m; else b0 = m; } const k = a0, f = Math.max(0, Math.min(1, (x - xc[k]) / (xc[k + 1] - xc[k]))); const a = h[k] > 0.05 ? h[k] + zb[k] : null, b = h[k + 1] > 0.05 ? h[k + 1] + zb[k + 1] : null; if (a === null && b === null) return null; if (a === null) return b; if (b === null) return a; return a + (b - a) * f; }, BIG = e => Math.sign(e) * Math.pow(Math.abs(e), 0.9) * 0.062 * 1.0; // waves are drawn larger than the sea floor
+  const cols = Array.from({ length: 521 }, (_, i) => X0 + (X1 - X0) * i / 520), ys = new Float32Array(521), fo = new Float32Array(521), xs = cols.map(inv);
+  function shapeSea() {
+    for (let i = 0; i <= 520; i++) { const e = level(xs[i]); ys[i] = e === null ? -99 : BIG(e); const a = level(Math.max(0, xs[i] - 350)), b = level(Math.min(L, xs[i] + 350)), s = a !== null && b !== null ? Math.abs(b - a) : a !== null || b !== null ? 0.5 : 0; const depth = e === null ? 0 : e - bed(xs[i]); fo[i] += ((depth > 0 && depth < 60 ? Math.min(1.4, s * 0.9 + (depth < 2.5 && moving ? 0.8 : 0) + (depth < 0.6 ? 0.5 : 0)) : 0) - fo[i]) * 0.25; }
+    const at = (X, z) => { const s = side(z) * Math.max(0, 1 - Math.abs(X - 6) / 3), u = Math.max(0, Math.min(519.999, (X + s - X0) / (X1 - X0) * 520)), k = Math.floor(u), f = u - k; let a = ys[k], b = ys[k + 1]; if (a < -50 && b < -50) return [topY(X, z) - 0.05, 0]; if (a < -50) a = b; if (b < -50) b = a; return [a + (b - a) * f, fo[k] + (fo[k + 1] - fo[k]) * f]; };
+    sea.heights((x, z) => at(x + sea.position.x, z)); const p = front.geometry.attributes.position, d = front.geometry.attributes.under; for (let i = 0; i <= 520; i++) { const X = cols[i], g0 = topY(X, W / 2), e = at(X, W / 2)[0], y = Math.max(e, g0 - 0.01); p.setXYZ(i, X, y, W / 2 + 0.002); p.setXYZ(i + 521, X, g0, W / 2 + 0.002); d.setX(i, y - g0 < 0.002 ? -1 : 0); d.setX(i + 521, y - g0 < 0.002 ? -1 : y - g0); } p.needsUpdate = d.needsUpdate = true;
+  }
+  // ---- Houses, trees, a boat
+  const R = random(31), houses = [], put = (geo, mat, x, y, z, s, r) => { const o = solid(geo, mat, [x, y, z]); o.scale.set(s[0], s[1], s[2]); o.rotation.y = r || 0; scene.add(o); return o; }, box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), roof = new THREE.CylinderGeometry(0.001, 0.76, 1, 4).rotateY(Math.PI / 4).translate(0, 0.5, 0), wallM = [0xf2ead8, 0xe8d9c0, 0xdfe6ea, 0xf0dcc8].map(c => new THREE.MeshStandardMaterial({ color: SceneKit.color(c), roughness: 0.85 })), roofM = [0xb5472f, 0x9c3f2c, 0x5b6470].map(c => new THREE.MeshStandardMaterial({ color: SceneKit.color(c), roughness: 0.8 })), dark = new THREE.MeshStandardMaterial({ color: 0x20303c, roughness: 0.2, metalness: 0.3 });
+  for (let i = 0; i < 34; i++) { const X = 6.55 + 2.9 * Math.pow(R(), 0.9), z = (R() - 0.5) * (W - 0.7); if (houses.some(k => Math.hypot(k[0] - X, k[1] - z) < 0.36)) continue; houses.push([X, z]); const s = 0.17 + 0.09 * R(), tall = R() < 0.18 ? 2.2 : 1, a = R() * 0.6 - 0.3, y = topY(X, z) - 0.02; put(box, wallM[i % 4], X, y, z, [s, s * 0.75 * tall, s * 1.2], a); if (tall === 1) put(roof, roofM[i % 3], X, y + s * 0.75, z, [s * 1.12, s * 0.5, s * 1.3], a); for (let f = 0; f < (tall > 1 ? 4 : 1); f++) [-0.27, 0.27].forEach(o => { const w = put(box, dark, X, y + s * (0.25 + 0.38 * f), z, [s * 1.01, s * 0.2, s * 0.24], a); w.translateZ(o * s * 1.2); }); }
+  const trunk = crowd(new THREE.CylinderGeometry(0.008, 0.013, 0.2, 7).translate(0, 0.1, 0), new THREE.MeshStandardMaterial({ color: SceneKit.color(0x6b4a30), roughness: 1 }), 260), leaf = crowd(new THREE.IcosahedronGeometry(0.075, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, flatShading: true }), 520); { let n = 0; const s = V(), c = new THREE.Color(); while (n < 260) { const X = 6.5 + 4.0 * Math.pow(R(), 0.55), z = (R() - 0.5) * (W - 0.15); if (houses.some(k => Math.hypot(k[0] - X, k[1] - z) < 0.2)) { continue; } const y = topY(X, z) - 0.01, k = 0.7 + 0.8 * R(); trunk.put(n, X, y, z, s.set(k, k, k)); [0, 1].forEach(j => { leaf.put(2 * n + j, X + (R() - 0.5) * 0.05, y + k * (0.2 + 0.055 * j), z + (R() - 0.5) * 0.05, s.set(k * (1 - 0.25 * j), k * 0.9, k * (1 - 0.25 * j))); leaf.tint(2 * n + j, c.setHSL(0.27 + 0.05 * R(), 0.42, 0.2 + 0.1 * R()).convertSRGBToLinear()); }); n++; } trunk.done(260); leaf.done(520); scene.add(trunk, leaf); }
+  const boat = new THREE.Group(); { const hull = solid(new THREE.SphereGeometry(0.16, 24, 12, 0, 6.283, Math.PI / 2, Math.PI / 2), new THREE.MeshStandardMaterial({ color: SceneKit.color(0xf6f6f2), roughness: 0.4, side: THREE.DoubleSide })); hull.scale.set(1.5, 0.55, 0.55); const mast = solid(new THREE.CylinderGeometry(0.006, 0.008, 0.6, 8), dark, [0, 0.3, 0]), sail = new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([V(0.01, 0.08, 0), V(0.01, 0.58, 0), V(0.24, 0.1, 0.04), V(-0.01, 0.55, 0), V(-0.01, 0.1, 0), V(-0.2, 0.1, 0.03)]), new THREE.MeshStandardMaterial({ color: 0xffffff, side: THREE.DoubleSide, roughness: 0.8 })); sail.geometry.computeVertexNormals(); sail.castShadow = true; const deck = solid(new THREE.CylinderGeometry(0.158, 0.158, 0.01, 32), new THREE.MeshStandardMaterial({ color: SceneKit.color(0xa8743e) })); deck.scale.set(1.5, 1, 0.55); boat.add(hull, deck, mast, sail); boat.scale.setScalar(1.15); } boat.position.set(-3.6, 0, 0.9); scene.add(boat);
+  const pen = $("graph").getContext("2d");
+  function card() {
+    $("deep-out").textContent = `${num(+$("deep").value, 0)} m`; $("high-out").textContent = `${num(+$("high").value, 1)} m`; $("speed-out").textContent = +$("speed").value ? `${$("speed").value} times` : "stopped";
+    let hi = -1, at = 0; for (let i = 0; i < N; i++) { const x = xc[i]; if (h[i] > 0.3) { const e = h[i] + zb[i]; if (e > hi && (x < SHORE || h[i] > 0.5)) { hi = e; at = i; } } } const d = Math.max(0, h[at]), c = Math.sqrt(g * d), x = xc[at], wet = moving && hi > 0.05, back = level(SHORE - 1500) === null || (level(SHORE - 1500) || 0) < -1; const inland = x > SHORE - 2000 && hi > 2;
+    say("c-title", !wet ? moving ? "The sea calms down" : "A calm sea" : inland ? runup > 0.3 ? "It floods the land" : "It reaches the beach" : back && x > 0.94 * SHORE ? "The sea pulls back" : x < 0.62 * SHORE ? "Fast and flat" : "Slower and higher"); rows($("c-data"), [["Time since the quake", `${num(t / 60, 0)} min`], ["Height of the crest", wet ? `${num(hi, 1)} m` : "0 m"], ["Water below it", wet ? `${num(d, 0)} m deep` : "–"], ["Its speed", wet && x < SHORE ? `${num(c * 3.6, 0)} km/h` : "–"], ["Highest ground flooded", runup > 0.3 ? `${num(runup, 1)} m above the sea` : "–"]]);
+    say("c-note", !wet ? "In water this deep, a tsunami would travel at " + num(Math.sqrt(g * +$("deep").value) * 3.6, 0) + " km/h." : inland ? "It is not a thin wave. Behind the front the sea stays high for many minutes." : back && x > 0.94 * SHORE ? "The bare sea floor is a warning. The crest is only minutes away." : x < 0.62 * SHORE ? "A ship would hardly feel it. It rises and falls by this much within many minutes." : "The front brakes in shallow water, the back catches up.");
+    const w = 560, H = 190; pen.clearRect(0, 0, w, H); const gx = xx => (px(xx) + 10) / 20.6 * w, gy = e => 70 - e * Math.min(4, 58 / Math.max(6, top)); pen.fillStyle = "#6b553c"; pen.beginPath(); pen.moveTo(0, H); for (let i = 0; i < N; i += 4) pen.lineTo(gx(xc[i]), zb[i] < 0 ? 70 + Math.pow(-zb[i], 0.42) * 3.1 : gy(zb[i])); pen.lineTo(w, H); pen.fill(); pen.strokeStyle = "#7fd6ff"; pen.lineWidth = 4; pen.beginPath(); let on1 = false; for (let i = 0; i < N; i += 2) { if (h[i] < 0.05) { on1 = false; continue; } const X = gx(xc[i]), Y = gy(h[i] + zb[i]); if (on1) pen.lineTo(X, Y); else pen.moveTo(X, Y); on1 = true; } pen.stroke(); pen.fillStyle = "#93a1b3"; pen.font = "19px system-ui, sans-serif"; pen.fillText("water surface, enlarged", 8, 20);
+  }
+  const REACH = () => { let s = 0; for (let i = 0; i < N && xc[i] < SHORE - 1500; i++) if (xc[i] > FROM) s += dx[i] / Math.sqrt(g * Math.max(4, -zb[i])); return s; }; // travel time to the beach
+  start = (go, share) => { calm(); moving = false; fo.fill(0); if (go) { wave(); if (share || v.calm) ADV((share || 1) * REACH()); } shapeLand(); shapeSea(); card(); };
+  on("deep high lead", () => start(true)); on("speed", card); on("quake", () => { start(true); }); on("beach", () => fly("beach", 3)); on("far", () => fly("all", 3)); start(true);
+  let tick = 0; v.run((dt, time) => { sea.uniforms.t.value = front.material.uniforms.t.value = v.calm ? 0 : time; sky.uniforms.t.value = v.calm ? 0 : time; const s = +$("speed").value; if (!v.calm && s && moving) { ADV(Math.min(dt, 0.05) * s); shapeSea(); } const e = level(inv(boat.position.x)) || 0; boat.position.y = BIG(e) + 0.02 + 0.008 * Math.sin(time * 1.4); boat.rotation.z = 0.03 * Math.sin(time * 1.1); boat.rotation.x = 0.03 * Math.sin(time * 0.9); if ((tick += dt) > 0.15) { tick = 0; card(); } void ease; }, draw);
+})();
+</script>
+</body>
+</html>
