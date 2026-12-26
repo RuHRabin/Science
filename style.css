@@ -149,3 +149,4 @@ footer { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--rule);
   body, .cinema .slide { transition: none; }
   .cinema .slide.on img { animation: none; }
 }
+.stars-sum { margin: -.5rem 0 1.4rem; color: var(--muted); }

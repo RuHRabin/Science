@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nerve Cells in 3D: How a Signal Races Through Your Body | Science</title>
+<meta name="description" content="Fire a nerve cell and watch the spark run along its cable. See why insulation makes it many times faster, then measure your own reaction time.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/neuron/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Nerve Cells in 3D: How a Signal Races Through Your Body | Science">
+<meta property="og:description" content="Fire a nerve cell and watch the spark run along its cable. See why insulation makes it many times faster, then measure your own reaction time.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/neuron/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/neuron.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing nerve cell with many branches and a long, insulated cable.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Nerve Cells in 3D: How a Signal Races Through Your Body | Science">
+<meta name="twitter:description" content="Fire a nerve cell and watch the spark run along its cable. See why insulation makes it many times faster, then measure your own reaction time.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/neuron.jpg">
+<meta name="twitter:image:alt" content="A glowing nerve cell with many branches and a long, insulated cable.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/neuron/#module","name":"Nerve Cells in 3D: How a Signal Races Through Your Body","description":"Fire a nerve cell and watch the spark run along its cable. See why insulation makes it many times faster, then measure your own reaction time.","url":"https://ruhrbin.site/Science/Biology/neuron/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/neuron.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"Nerve Cells","item":"https://ruhrbin.site/Science/Biology/neuron/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D view of a nerve cell with a signal that runs along its cable">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>Nerve Cells</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">The signal</button><button type="button" aria-pressed="false">Your reaction</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="push">Strength of the touch: <output id="push-out"></output></label>
+      <input id="push" type="range" min="0" max="100" step="1" value="60">
+      <div class="row"><button type="button" id="fire">Touch it</button></div>
+      <label class="check"><input type="checkbox" id="myelin" checked> Insulated cable (myelin)</label>
+      <label for="thick">Thickness of the cable: <output id="thick-out"></output></label>
+      <input id="thick" type="range" min="0.5" max="20" step="0.5" value="10">
+      <label class="check"><input type="checkbox" id="auto" checked> Keep firing</label>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <div class="row"><button type="button" id="ready">Start</button><button type="button" id="clear">Clear my times</button></div>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Voltage of the nerve cell over time"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>This is a nerve cell, also called a <strong>neuron</strong>. You have about 86 billion of them in your head alone. The branches on one side collect messages from other cells. When there are enough, the cell fires: a short electric pulse runs down a long cable, the <strong>axon</strong>, to the next cell. The longest ones in your body reach from your back to your toes, about a metre.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>All or nothing:</strong> a weak touch does nothing. Above a certain strength the cell fires, and always with the same full pulse.</li>
+    <li><strong>Insulation makes it fast:</strong> without the white sleeves, the same signal would creep.</li>
+    <li><strong>Your own speed:</strong> in the second scene you can measure how long it takes from your eye to your finger.</li>
+  </ul></div>
+  <h2>A spark made of salt</h2>
+  <p>The inside of a resting nerve cell is a little negative, &minus;65 to &minus;70 thousandths of a volt. Outside there is a lot of sodium, the same as in table salt. When the cell is excited enough, tiny gates in its wall open and sodium rushes in. For a thousandth of a second the voltage jumps to about +40. Then other gates let potassium out, and everything returns to rest. This jump opens the next gates, and so the pulse runs on, like a row of falling dominoes that set themselves up again.</p>
+  <p>Alan Hodgkin and Andrew Huxley worked this out in 1952 on the giant axons of squids, which are as thick as a pencil lead. The curve in the card is calculated with their equations.</p>
+  <h2>Why the sleeves help</h2>
+  <p>In cables without insulation, the pulse has to be renewed at every point. In your thinnest nerves it moves at only about one metre per second. They carry dull, slow pain. In your thick nerves, fatty sleeves of <strong>myelin</strong> cover the cable, with small gaps between them. The pulse jumps from gap to gap, up to 120 metres per second. That is faster than a car on a motorway. In the illness multiple sclerosis, the body attacks these sleeves, and the messages get lost.</p>
+  <p class="formula">with sleeves: speed &asymp; 6 m/s &times; thickness in thousandths of a millimetre</p>
+  <h2>From eye to finger</h2>
+  <p>In the reaction game, light hits your eye, the eye informs the brain, the brain recognises the change and decides, and then a message runs down your arm. The travel takes only about 20 thousandths of a second. The rest is thinking. Most people need about 250 thousandths of a second. At 50&nbsp;km/h, a car moves 3.5 metres in that time. After a glance at the phone, it is much more.</p>
+  <h2>The gap between two cells</h2>
+  <p>At the end of the cable there is a tiny gap, the <strong>synapse</strong>. The electric pulse cannot jump over it. Instead, the cell sends out chemical messengers. Learning means that some of these connections get stronger. Right now, while you read, your brain is changing.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The cable is far too short and thick here. If the cell body were as large as a tennis ball, the longest axons would be more than a kilometre long.</li>
+    <li>The pulse on the screen runs in extreme slow motion.</li>
+    <li>The voltage is calculated for a squid at 6.3&nbsp;&deg;C. In your warm body, the pulse is shorter.</li>
+    <li>Your screen, mouse and browser add a few hundredths of a second to your reaction time.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>A. L. Hodgkin and A. F. Huxley, &ldquo;A quantitative description of membrane current and its application to conduction and excitation in nerve&rdquo;, <em>Journal of Physiology</em> 117 (1952).</li>
+    <li>E. R. Kandel et al., <em>Principles of Neural Science</em>, 6th ed. (2021).</li>
+    <li>F. A. C. Azevedo et al., &ldquo;Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain&rdquo;, <em>Journal of Comparative Neurology</em> 513 (2009), for the 86 billion.</li>
+    <li>J. B. Hursh, &ldquo;Conduction velocity and diameter of nerve fibers&rdquo;, <em>American Journal of Physiology</em> 127 (1939).</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "One of 86 billion", text: "This is a nerve cell. Everything you see, feel and think runs through cells like this one. Its branches collect messages from thousands of others.", tab: ["mode", 0], set: { push: 60, myelin: 1, thick: 10, auto: 0 }, run: () => fly([-2.6, 1.6, 7.0], 3) },
+    { title: "Too weak", text: "A light touch. The voltage rises a little and falls back. Nothing happens. The cell does not even answer.", set: { push: 20 }, run: () => { act(); fly([-1.6, 1.0, 5.4], 4); } },
+    { title: "All or nothing", text: "Now a stronger one. Salt rushes in through thousands of tiny gates, and a pulse runs off. Always the same size, no matter how hard you push.", set: { push: 70 }, run: () => { act(); fly([1.5, 1.4, 8.4], 4); } },
+    { title: "Without insulation", text: "Take the sleeves away. The signal creeps, at three metres a second. If all your nerves worked like this, your brain would hear from your toes half a second later.", set: { myelin: 0, auto: 1 }, run: () => { act(); fly([2.4, 1.2, 7.4], 4); } },
+    { title: "Jump, jump, jump", text: "With sleeves, the pulse jumps from gap to gap. Sixty metres a second. This is why you can catch a falling glass.", set: { myelin: 1 }, run: act },
+    { title: "And how fast are you?", text: "Now it is your turn. Press start, wait until the cell lights up green, and tap as fast as you can.", tab: ["mode", 1], run: () => fly([-0.6, 1.0, 7.4], 3) },
+  ]);
+  Learn.intro({ title: "A spark that thinks", line: "Touch a nerve cell and watch the signal race. Then find out how fast your own nerves are." });
+  Learn.quiz([
+    { q: "You press harder on your skin. What does a single nerve cell do?", a: ["It sends a larger pulse", "It sends more pulses of the same size", "Nothing changes"], right: 1, why: "Each pulse is all or nothing. A stronger touch makes the cell fire more often." },
+    { q: "What does myelin do?", a: ["It feeds the cell", "It lets the signal jump and makes it much faster", "It stops the signal"], right: 1, why: "The pulse jumps from gap to gap instead of creeping along the whole cable." },
+    { q: "How does the signal get to the next cell?", a: ["With chemical messengers across a tiny gap", "Through a wire", "By sound"], right: 0, why: "The gap is called a synapse. Many medicines and drugs work exactly there." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, solid, random, ease, words } = Workshop;
+  const v = SceneKit.view(stage, { camera: [-2.6, 1.6, 7.0], target: [0.4, 0, 0], fov: 44, tall: 64, min: 2, max: 18, far: 200, lift: true, radius: 5, key: 0.7, rim: 1.2, power: 0.45, exposure: 0.9 }); let mode = 0; fly = (p, s) => v.fly(p, [0.4, 0, 0], s);
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.95, from: 0.8, vignette: 0.5 }), R = random(23); scene.background = new THREE.Color(0.004, 0.005, 0.014); scene.fog = new THREE.FogExp2(0x03040c, 0.045);
+  const dim = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { k: { value: 0 }, c: { value: new THREE.Color(0, 0, 0) } }, vertexShader: "varying vec2 q; void main(){ q = position.xy; gl_Position = vec4(q, 1.0, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec2 q; uniform vec3 c; void main(){ float r = length(q * vec2(0.8, 1.0)), n = fbm(vec3(q * 1.4, 2.0)); vec3 k = mix(vec3(0.018, 0.026, 0.085), vec3(0.002, 0.003, 0.010), smoothstep(0.0, 1.4, r)) * (0.4 + 1.2 * n) + c * exp(-r * 1.6); gl_FragColor = vec4(k, 1.0);" + Cinema.END + "}" })); dim.frustumCulled = false; dim.renderOrder = -1000; scene.add(dim);
+  // ---- The cell: body, branches and cable. Every point knows its distance from the body, so light can run along it
+  const U = { head: { value: -9 }, wide: { value: 0.5 }, power: { value: 1 }, col: { value: new THREE.Color(0.4, 1.0, 2.6) }, body: { value: 0 }, dend: { value: -1 } }, flesh = (hex, more) => { const m = new THREE.MeshPhysicalMaterial(Object.assign({ color: SceneKit.color(hex), roughness: 0.42, clearcoat: 0.5 }, more || {})); m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace("void main() {", "attribute float way; varying float vw; varying vec3 op; void main() { vw = way; op = position;"); s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying float vw; varying vec3 op; uniform float head, wide, power, body, dend; uniform vec3 col; void main() {").replace("#include <color_fragment>", "diffuseColor.rgb *= 0.65 + 0.6 * fbm(op * 5.0);").replace("#include <emissivemap_fragment>", "float g = exp(-pow((vw - head) / wide, 2.0)) * power * step(0.0, vw); g += (1.0 - step(0.0, vw)) * (body * (0.45 + 0.8 * exp(vw * 1.1)) + exp(-pow((vw - dend) * 2.2, 2.0)) * step(dend, -0.02) * 1.1); float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.5); totalEmissiveRadiance += col * g + col * 0.055 * fr;"); }; return m; };
+  const limb = (pts, r0, r1, w0, w1, mat, seg) => { const c = new THREE.CatmullRomCurve3(pts), n = seg || 30, g = new THREE.TubeGeometry(c, n, 1, 10), p = g.attributes.position, w = new Float32Array(p.count), o = V(); for (let i = 0; i <= n; i++) { c.getPointAt(i / n, o); const r = r0 + (r1 - r0) * i / n + 0.012 * Math.sin(i * 1.9); for (let j = 0; j <= 10; j++) { const k = i * 11 + j; p.setXYZ(k, o.x + (p.getX(k) - o.x) * r, o.y + (p.getY(k) - o.y) * r, o.z + (p.getZ(k) - o.z) * r); w[k] = w0 + (w1 - w0) * i / n; } } g.setAttribute("way", new THREE.BufferAttribute(w, 1)); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); return m; };
+  const cell = new THREE.Group(); scene.add(cell); const pink = flesh(0x6d8fe8), AX = new THREE.CatmullRomCurve3([V(-2.0, 0, 0), V(-1.1, -0.12, 0.1), V(0.2, 0.14, 0.05), V(1.6, -0.1, -0.12), V(3.0, 0.12, 0.05), V(4.2, 0.0, 0.0)]), AL = 6.3; { const g = new THREE.IcosahedronGeometry(0.62, 30), p = g.attributes.position, q = V(), way = new Float32Array(p.count).fill(-0.02); for (let i = 0; i < p.count; i++) { q.fromBufferAttribute(p, i).normalize(); const s = Math.pow(Math.max(0, q.x), 3) * 0.5 + 0.10 * Math.sin(q.y * 6 + 1) * Math.sin(q.z * 5) + 0.05 * Math.sin(q.x * 11) * Math.sin(q.y * 9); q.multiplyScalar(0.6 * (1 + s)); p.setXYZ(i, q.x - 2.5, q.y, q.z); } g.setAttribute("way", new THREE.BufferAttribute(way, 1)); g.computeVertexNormals(); cell.add(new THREE.Mesh(g, pink)); }
+  const grow = (from, dir, len, r, w, deep) => { const pts = [from.clone()], d = dir.clone().normalize(), p = from.clone(); for (let i = 0; i < 4; i++) { d.add(V((R() - 0.5) * 0.7, (R() - 0.5) * 0.7, (R() - 0.5) * 0.7)).normalize(); p.addScaledVector(d, len / 4); pts.push(p.clone()); } cell.add(limb(pts, r, r * 0.5, w, w - len, pink, 20)); if (deep > 0) { const n = deep > 1 ? 3 : 2; for (let k = 0; k < n; k++) grow(p, d.clone().add(V((R() - 0.5) * 1.7, (R() - 0.5) * 1.7, (R() - 0.5) * 1.7)), len * 0.68, r * 0.5, w - len, deep - 1); } else for (let i = 1; i < 5; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 6), pink); s.geometry.setAttribute("way", new THREE.BufferAttribute(new Float32Array(s.geometry.attributes.position.count).fill(w - len * i / 5), 1)); s.position.copy(pts[i]).add(V((R() - 0.5) * 0.07, 0.035, (R() - 0.5) * 0.07)); cell.add(s); } };
+  [[-0.9, 0.8, 0.3], [-1, -0.1, 0.8], [-0.8, -0.9, 0.2], [-0.3, 1, -0.6], [-1, 0.2, -0.7], [-0.2, -0.9, -0.7], [0.1, 0.7, 0.9]].forEach(d => grow(V(-2.5 + d[0] * 0.42, d[1] * 0.42, d[2] * 0.42), V(...d), 1.05, 0.115, -0.05, 2)); const axPts = AX.getSpacedPoints(40), axon = limb(axPts, 0.085, 0.07, 0, AL, pink, 120); cell.add(axon); const tips = []; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, e = V(5.2 + 0.5 * R(), Math.sin(a) * (0.5 + 0.5 * R()), Math.cos(a) * (0.5 + 0.5 * R())), m = V(4.7, e.y * 0.35, e.z * 0.35); cell.add(limb([V(4.18, 0, 0), m, e], 0.05, 0.025, AL, AL + 1.1, pink, 16)); const b = new THREE.Mesh(new THREE.SphereGeometry(0.105, 20, 14), pink); b.geometry.setAttribute("way", new THREE.BufferAttribute(new Float32Array(b.geometry.attributes.position.count).fill(AL + 1.15), 1)); b.position.copy(e); cell.add(b); tips.push(e); }
+  // Sleeves of myelin with gaps between them
+  const sleeves = new THREE.Group(); cell.add(sleeves); const fat = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xf3e6d0), roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.2, transparent: true, opacity: 0.93 }), NS = 9, gaps = []; for (let i = 0; i < NS; i++) { const a = 0.07 + i * 0.1005, b = a + 0.084, pts = []; for (let k = 0; k <= 8; k++) pts.push(AX.getPointAt(a + (b - a) * k / 8)); const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 1, 22), p = g.attributes.position, o = V(); for (let k = 0; k <= 24; k++) { new THREE.CatmullRomCurve3(pts).getPointAt(k / 24, o); const r = 0.205 * Math.pow(Math.sin(Math.PI * Math.min(0.985, Math.max(0.015, k / 24))), 0.22); for (let j = 0; j <= 22; j++) { const n = k * 23 + j; p.setXYZ(n, o.x + (p.getX(n) - o.x) * r, o.y + (p.getY(n) - o.y) * r, o.z + (p.getZ(n) - o.z) * r); } } g.computeVertexNormals(); sleeves.add(solid(g, fat)); gaps.push(b + 0.008); }
+  // Other cells far behind, out of focus
+  const far = Cinema.sparks(160), FA = Array.from({ length: 160 }, () => [V((R() - 0.5) * 26, (R() - 0.5) * 15, -4 - 13 * R()), 0.15 + 0.5 * R(), R() * 6, 0.4 + 1.4 * R()]), tint = new THREE.Color(); far.material.fragmentShader = far.material.fragmentShader.replace("float k = pow(1.0 - r, 2.2);", "float k = smoothstep(1.0, 0.6, r) * (0.6 + 0.4 * r);"); scene.add(far); const web = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x1c2c66, transparent: true, opacity: 0.35 })); { const p = []; for (let i = 0; i < 150; i++) { const a = FA[Math.floor(R() * 160)][0], b = FA[Math.floor(R() * 160)][0]; if (a.distanceTo(b) < 8) p.push(a.x, a.y, a.z, b.x, b.y, b.z); } web.geometry.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); scene.add(web); } const sparks = Cinema.sparks(260), SP = []; scene.add(sparks);
+  // ---- The voltage: equations of Hodgkin and Huxley (1952), time in ms
+  function hh(strength) { let V0 = -65, m = 0.0529, h = 0.5961, n = 0.3177; const l = [], dt = 0.01, I = strength * 0.32; for (let i = 0; i <= 2000; i++) { const t = i * dt, u = V0 + 65, ex = (a, b) => Math.abs(a) < 1e-6 ? b : a / (1 - Math.exp(-a / b)), am = 0.1 * ex(V0 + 40, 10), bm = 4 * Math.exp(-u / 18), ah = 0.07 * Math.exp(-u / 20), bh = 1 / (1 + Math.exp(-(V0 + 35) / 10)), an = 0.01 * ex(V0 + 55, 10), bn = 0.125 * Math.exp(-u / 80), J = t > 1 && t < 2 ? I : 0; if (i % 5 === 0) l.push(V0); V0 += dt * (J - 120 * m ** 3 * h * (V0 - 50) - 36 * n ** 4 * (V0 + 77) - 0.3 * (V0 + 54.387)); m += dt * (am * (1 - m) - bm * m); h += dt * (ah * (1 - h) - bh * h); n += dt * (an * (1 - n) - bn * n); } return l; }
+  let line = hh(60), top = Math.max(...line), run = -1, wait = 0, times = [], state = "idle", due = 0, shown = 0, last = 0; const fires = () => top > 0, speed = () => $("myelin").checked ? 6 * $("thick").value : 1.0 * Math.sqrt($("thick").value);
+  const verdict = t => t < 100 ? "Too early: nobody is that fast" : t < 200 ? "Lightning fast" : t < 260 ? "Very good" : t < 340 ? "Normal" : t < 500 ? "A little sleepy" : "Were you dreaming?";
+  function card() {
+    const p = +$("push").value; $("push-out").textContent = p < 15 ? "a feather" : p < 35 ? "gentle" : p < 70 ? "firm" : "strong"; $("thick-out").textContent = `${num(+$("thick").value, 1)} thousandths of a mm`; $("c-title").style.color = ""; const s = speed(), W = 560, H = 190; pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif";
+    if (!mode) { say("c-title", fires() ? "It fires!" : p ? "Too weak: nothing happens" : "At rest"); rows($("c-data"), [["Highest voltage", `${num(top, 0)} thousandths of a volt`], ["Speed of the signal", fires() ? `${num(s, s < 10 ? 1 : 0)} m/s, ${num(s * 3.6, 0)} km/h` : "–"], ["From toe to brain", fires() ? `${num(1.7 / s * 1000, 0)} thousandths of a second` : "–"]]); say("c-note", !fires() ? "The voltage rises a little and falls back. Push harder." : $("myelin").checked ? "The pulse jumps from gap to gap." : "Without sleeves, every point of the cable has to do the work.");
+      const Y = q => H - 26 - (q + 85) / 135 * (H - 40); pen.strokeStyle = "#2c3a4c"; pen.lineWidth = 2; [-65, 0].forEach(q => { pen.beginPath(); pen.moveTo(52, Y(q)); pen.lineTo(W, Y(q)); pen.stroke(); }); pen.strokeStyle = "#7a5a3a"; pen.setLineDash([7, 7]); pen.beginPath(); pen.moveTo(52, Y(-52)); pen.lineTo(W, Y(-52)); pen.stroke(); pen.setLineDash([]); pen.strokeStyle = fires() ? "#7fd0ff" : "#8492a6"; pen.lineWidth = 4; pen.beginPath(); line.forEach((q, i) => pen.lineTo(52 + i / 400 * (W - 56), Y(q))); pen.stroke(); pen.fillStyle = "#93a1b3"; pen.textAlign = "right"; pen.fillText("0", 46, Y(0) + 6); pen.fillText("−65", 46, Y(-65) + 6); pen.textAlign = "left"; pen.fillText("20 thousandths of a second", 56, H - 6); }
+    else { const best = times.length ? Math.min(...times.filter(t => t >= 100).concat(1e9)) : 1e9, ok = times.filter(t => t >= 100), avg = ok.length ? ok.reduce((a, b) => a + b, 0) / ok.length : 0; say("c-title", state === "idle" ? last ? verdict(last) : "How fast are you?" : state === "wait" ? "Wait for green…" : state === "go" ? "Tap now!" : "Too early! Wait for green"); if (state === "go") $("c-title").style.color = "#7fe0a8"; if (state === "early") $("c-title").style.color = "#ff9a86"; rows($("c-data"), [["Last time", last ? `${num(last, 0)} ms` : "–"], ["Your best", best < 1e9 ? `${num(best, 0)} ms` : "–"], ["Average", ok.length ? `${num(avg, 0)} ms of ${ok.length} tries` : "–"], ["A car at 50 km/h moves", last ? `${num(last / 1000 * 13.89, 1)} m` : "–"]]); say("c-note", state === "idle" ? last ? "Your nerves need only about 20 of these thousandths of a second. The rest is thinking." : "Press Start. When the cell lights up green, tap the picture or press the space key." : "Tap anywhere in the picture."); const m = Math.max(500, ...times); times.slice(-14).forEach((t, i) => { const h = t / m * (H - 40); pen.fillStyle = t < 100 ? "#5a3a3a" : t === best ? "#7fe0a8" : "#4f8fe0"; pen.fillRect(8 + i * 39, H - 22 - h, 30, h); }); pen.strokeStyle = "#c9a24a"; pen.setLineDash([7, 7]); pen.lineWidth = 2; pen.beginPath(); pen.moveTo(0, H - 22 - 250 / m * (H - 40)); pen.lineTo(W, H - 22 - 250 / m * (H - 40)); pen.stroke(); pen.setLineDash([]); pen.fillStyle = "#c9a24a"; pen.fillText("250 ms: most people", 330, H - 28 - 250 / m * (H - 40)); $("ready").textContent = state === "idle" ? times.length ? "Again" : "Start" : "Waiting…"; }
+  }
+  const pen = $("graph").getContext("2d"); act = () => { line = hh(+$("push").value); top = Math.max(...line); run = 0; wait = 0; if (v.calm) run = 0.72 + 3.3 / ($("myelin").checked ? 5.2 : 1.35); card(); };
+  const startGame = () => { if (state === "wait" || state === "go") return; state = "wait"; due = performance.now() + 1400 + 2600 * Math.random(); card(); }, tap = () => { if (!mode) return; if (state === "wait") { state = "early"; card(); setTimeout(() => { if (state === "early") { state = "idle"; card(); } }, 1300); } else if (state === "go") { last = performance.now() - shown; times.push(last); state = "idle"; run = 0; if (last < 260 && last >= 100 && window.Play) Play.party(); card(); } };
+  on("ready", startGame); on("clear", () => { times = []; last = 0; state = "idle"; card(); }); v.renderer.domElement.addEventListener("pointerdown", () => tap()); addEventListener("keydown", e => { if (mode && e.key === " " && !e.repeat && !stage.classList.contains("telling")) { if (state === "wait" || state === "go") { e.preventDefault(); tap(); } } }); tabs("mode", i => { mode = i; state = "idle"; card(); if (!stage.classList.contains("telling")) fly(i ? [-0.6, 1.0, 7.4] : [-2.6, 1.6, 7.0], 1.2); }); on("push thick myelin", () => act()); on("fire", () => act()); on("auto", card); act();
+  let burst = false; const lamp = new THREE.PointLight(0x7fc0ff, 0, 4, 2); scene.add(lamp); fat.emissive = new THREE.Color(0.12, 0.35, 1.0); fat.emissiveIntensity = 0; const tmp = V(), BLUE = new THREE.Color(0.35, 1.0, 2.9), GREEN = new THREE.Color(0.3, 2.6, 0.7), AMB = new THREE.Color(2.2, 0.5, 0.2);
+  v.run((dt, time) => {
+    sleeves.visible = $("myelin").checked; if (mode && state === "wait" && performance.now() >= due) { state = "go"; shown = performance.now(); card(); } const strong = fires(), my = $("myelin").checked, th = 0.65 + 0.7 * Math.sqrt($("thick").value / 20); sleeves.scale.set(1, th, th); let head = -9, body = 0, dend = -9, power = 2.2;
+    if (run >= 0) { if (!v.calm) run += dt; const go = my ? 5.2 : 1.35; dend = -2.9 + run * 4.2; if (dend > 0) dend = -9; const t = run - 0.62; body = t > 0 ? (strong ? 1.6 : 0.28 * $("push").value / 40) * Math.exp(-t * 2.4) * Math.min(1, t * 9) : 0; if (strong && t > 0.1) { let d = (t - 0.1) * go; if (my && d < AL) { const u = d / AL; let k = 0; while (k < gaps.length - 1 && gaps[k] < u) k++; d = gaps[k] * AL; power = 3.4; } head = d; if (d > AL + 1.0 && !burst) { burst = true; tips.forEach(e => { for (let i = 0; i < 12; i++) SP.push([e.clone().add(V(0.08, 0, 0)), V(0.5 + R() * 0.8, (R() - 0.5) * 0.7, (R() - 0.5) * 0.7), 0, R()]); }); } if (d > AL + 2.4) { run = -1; burst = false; wait = 1.0; } } else if (t > 1.8) { run = -1; wait = 1.2; } } else if (!mode && $("auto").checked && !v.calm && (wait -= dt) <= 0) { run = 0; }
+    U.head.value = head; U.wide.value = my && head < AL ? 0.30 : 0.42; U.power.value = power; U.body.value = body; U.dend.value = dend; const g = mode && state === "go"; U.col.value.copy(g ? GREEN : state === "early" && mode ? AMB : BLUE); if (g) { U.body.value = 1.7; U.head.value = AL * 0.5; U.wide.value = 3.5; U.power.value = 0.8; } dim.material.uniforms.c.value.setRGB(0, 0, 0); if (g) dim.material.uniforms.c.value.setRGB(0.02, 0.16, 0.05); if (mode && state === "early") { U.body.value = 1.0; dim.material.uniforms.c.value.setRGB(0.10, 0.015, 0.01); }
+    FA.forEach((f, i) => { const b = 0.05 + 0.32 * Math.pow(Math.max(0, Math.sin((v.calm ? 1 : time) * f[3] + f[2])), 14); tint.setRGB(0.35 * b, 0.6 * b, 1.7 * b); far.put(i, f[0].x, f[0].y, f[0].z, f[1], tint); }); far.done(160); for (let i = SP.length - 1; i >= 0; i--) { SP[i][2] += dt * 0.9; if (SP[i][2] > 1) SP.splice(i, 1); } SP.forEach((s, i) => { tmp.copy(s[0]).addScaledVector(s[1], ease(s[2])); tint.setRGB(2.8, 1.5, 0.5).multiplyScalar(1 - s[2]); sparks.put(i, tmp.x, tmp.y, tmp.z, 0.032, tint); }); let ns = Math.min(255, SP.length); const on1 = run >= 0 && head > 0 && head < AL + 0.05 && !(mode && state === "go"); lamp.intensity = on1 ? 2.2 : 0; if (on1) { AX.getPointAt(Math.min(1, head / AL), tmp); lamp.position.copy(tmp).add(V(0, 0.35, 0.45)); tint.setRGB(0.5, 1.2, 3.2); sparks.put(ns++, tmp.x, tmp.y, tmp.z, my ? 0.34 : 0.26, tint); tint.setRGB(3, 3.4, 4); sparks.put(ns++, tmp.x, tmp.y, tmp.z, 0.12, tint); } sparks.done(ns); cell.rotation.x = v.calm ? 0 : 0.06 * Math.sin(time * 0.3);
+  }, draw); void words;
+})();
+</script>
+</body>
+</html>

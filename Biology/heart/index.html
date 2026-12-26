@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Heart in 3D: How It Beats and How to Save a Life | Science</title>
+<meta name="description" content="Open a beating heart and follow the blood through its four rooms. Then learn chest compressions with a rhythm game that could save a life one day.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/heart/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="The Heart in 3D: How It Beats and How to Save a Life | Science">
+<meta property="og:description" content="Open a beating heart and follow the blood through its four rooms. Then learn chest compressions with a rhythm game that could save a life one day.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/heart/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/heart.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A beating human heart, cut open so that its four chambers can be seen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="The Heart in 3D: How It Beats and How to Save a Life | Science">
+<meta name="twitter:description" content="Open a beating heart and follow the blood through its four rooms. Then learn chest compressions with a rhythm game that could save a life one day.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/heart.jpg">
+<meta name="twitter:image:alt" content="A beating human heart, cut open so that its four chambers can be seen.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/heart/#module","name":"The Heart in 3D: How It Beats and How to Save a Life","description":"Open a beating heart and follow the blood through its four rooms. Then learn chest compressions with a rhythm game that could save a life one day.","url":"https://ruhrbin.site/Science/Biology/heart/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/heart.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"The Heart","item":"https://ruhrbin.site/Science/Biology/heart/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D view of a beating heart that can be opened">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>The Heart</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">The beat</button><button type="button" aria-pressed="false">Save a life</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="rate">Beats per minute: <output id="rate-out"></output></label>
+      <input id="rate" type="range" min="35" max="190" step="1" value="70">
+      <label class="check"><input type="checkbox" id="open"> Open the heart</label>
+      <label class="check"><input type="checkbox" id="blood" checked> Show the blood</label>
+      <label for="slow">Slow motion: <output id="slow-out"></output></label>
+      <input id="slow" type="range" min="1" max="10" step="1" value="1">
+      <label class="check"><input type="checkbox" id="names"> Show the names</label>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <div class="row"><button type="button" id="push">Push! (or press the P key)</button><button type="button" id="again">Start again</button></div>
+      <label class="check"><input type="checkbox" id="lead" checked> Show the right rhythm</label>
+    </div>
+    <label class="check"><input type="checkbox" id="loud"> Sound</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="130" role="img" aria-label="Electric signal of the heart"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>This is a muscle the size of your fist. It beats about 100,000 times a day, and you never have to think about it. Each beat pushes a small glass of blood into your body. In a long life that adds up to three billion beats.</p>
+  <div class="takeaway"><h2>How to save a life</h2><ul>
+    <li><strong>Somebody collapses, does not react and does not breathe normally?</strong> Call the emergency number at once, and put the phone on loudspeaker. Ask somebody to bring a defibrillator (AED).</li>
+    <li><strong>Push hard and fast</strong> in the middle of the chest: 5 to 6 centimetres deep, 100 to 120 times a minute. Let the chest come up again each time.</li>
+    <li><strong>Do not stop</strong> until help arrives. You can hardly do anything wrong. The only mistake is to do nothing.</li>
+  </ul></div>
+  <h2>Two pumps in one</h2>
+  <p>The heart has four rooms. The two upper ones, the <strong>atria</strong>, collect the blood. The two lower ones, the <strong>ventricles</strong>, push it out. The right half receives used blood from the body (blue in the picture) and sends it to the lungs. The left half receives fresh blood from the lungs (red) and sends it to the whole body. That is why the left wall is three times as thick. In the picture you look at the heart of a person who faces you, so its left side is on your right.</p>
+  <p>Between the rooms there are four doors that open in only one direction: the <strong>valves</strong>. When a doctor listens to your heart, the &ldquo;lub-dub&rdquo; is the sound of these doors closing.</p>
+  <h2>It has its own clock</h2>
+  <p>A few cells at the top of the right atrium give the beat. Their electric signal runs over the atria first, waits a tenth of a second, and then races through the ventricles. So the upper rooms empty before the lower ones push. This signal can be measured on the skin. The curve in the card is such an <strong>ECG</strong>. The small bump is the atria, the sharp peak is the ventricles.</p>
+  <h2>How much does it pump?</h2>
+  <p class="formula">blood per minute = blood per beat &times; beats per minute</p>
+  <p>At rest that is about 70&nbsp;ml &times; 70 = 5 litres a minute, all the blood you have. When you run, it can be 20 litres. The heart of a trained athlete is larger and gives more blood with each beat. That is why it can rest at only 40 beats a minute.</p>
+  <h2>Why pushing on the chest helps</h2>
+  <p>In a cardiac arrest, the heart only trembles and pumps nothing. After about five minutes the brain begins to die. If you press the chest, you press the heart between breastbone and spine, and some blood flows again, perhaps a third of normal. That is enough to win time. Help from bystanders can double or triple the chance to survive.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The shape is simplified. The vessels around the heart are shortened, and the fine strings that hold the valves are left out.</li>
+    <li>The amount of blood per beat follows typical values for a healthy adult who is not an athlete.</li>
+    <li>The game only trains the rhythm. Depth and hand position are best learned in a first-aid course, which takes just a few hours. For children and babies, and after drowning, the rules are a little different.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>J. E. Hall and M. E. Hall, <em>Guyton and Hall Textbook of Medical Physiology</em>, 14th ed. (2020), chapters 9 to 11.</li>
+    <li>European Resuscitation Council, <a href="https://www.erc.edu/">Guidelines for resuscitation</a>.</li>
+    <li>American Heart Association, <a href="https://cpr.heart.org/">CPR and emergency care</a>.</li>
+    <li>W. Harvey, <em>De Motu Cordis</em> (1628), the book that showed that blood goes around in a circle.</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A muscle that never rests", text: "It is as large as your fist. It has been beating since before you were born, a hundred thousand times a day.", tab: ["mode", 0], set: { rate: 70, open: 0, blood: 1, slow: 1, names: 0 }, run: () => { glide(); fly([0.6, 0.6, 6.4], 3); } },
+    { title: "Four rooms", text: "Let us open it. Two rooms above collect the blood, two rooms below push it out. Between them are doors that open in only one direction.", set: { open: 1, names: 1, slow: 3 }, run: () => fly([0.2, 0.4, 5.0], 4) },
+    { title: "Blue and red", text: "Used blood arrives on one side and is sent to the lungs. Fresh blood comes back on the other side and goes out into the whole body.", set: { names: 0, slow: 2 }, run: () => fly([-0.8, 0.9, 5.2], 5) },
+    { title: "When you run", text: "Your muscles need oxygen, so the heart beats faster and pumps more with every beat. More than three times as much as at rest.", set: { slow: 1 }, run: () => { glide("rate", 70, 170, 8); fly([0.9, 0.5, 6.0], 4); } },
+    { title: "When it stops", text: "Sometimes a heart stops beating properly. Then every minute counts. You can be the pump until help arrives. It is easier than you think.", tab: ["mode", 1], set: { lead: 1 }, run: () => { glide(); fly([0.5, 0.5, 6.4], 4); } },
+    { title: "Find the rhythm", text: "Push hard and fast in the middle of the chest, two times every second. Try it now with the Push button. One day it could save somebody you love.", set: { lead: 1 } },
+  ]);
+  Learn.intro({ title: "Three billion beats", line: "Open a heart, follow the blood, and learn the one rhythm that can save a life." });
+  Learn.quiz([
+    { q: "Somebody collapses and does not breathe normally. What do you do first?", a: ["Give them water", "Call the emergency number, then push on the chest", "Wait and see"], right: 1, why: "Call, then push hard and fast. Every minute without help lowers the chance to survive by about 10%." },
+    { q: "How fast should you push?", a: ["Once per second", "About twice per second", "As fast as possible"], right: 1, why: "100 to 120 times a minute. “Stayin' Alive” has just the right beat." },
+    { q: "Why is the wall of the left ventricle so thick?", a: ["It pumps blood through the whole body", "It stores fat", "By chance"], right: 0, why: "The right one only has to reach the lungs, which are close by." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, solid, random, words, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.6, 0.6, 6.4], target: [0, 0.15, 0], fov: 42, tall: 60, min: 2.6, max: 14, lift: true, radius: 3, key: 1.5, rim: 0.8, power: 0.55, exposure: 0.85 }); let mode = 0; fly = (p, s) => v.fly(p, [0, 0.15, 0], s);
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.6, from: 0.95, vignette: 0.5 }), noisy = Cinema.sound(); scene.background = new THREE.Color(0.012, 0.003, 0.006);
+  const dim = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { k: { value: 0 } }, vertexShader: "varying vec2 q; void main(){ q = position.xy; gl_Position = vec4(q, 1.0, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec2 q; uniform float k; void main(){ float r = length(q * vec2(0.8, 1.0)); vec3 c = mix(vec3(0.085, 0.018, 0.026) * (1.0 + 0.2 * k), vec3(0.006, 0.002, 0.005), smoothstep(0.0, 1.35, r)); c *= 0.75 + 0.5 * fbm(vec3(q * 2.2, 1.0)); gl_FragColor = vec4(c, 1.0);" + Cinema.END + "}" })); dim.frustumCulled = false; dim.renderOrder = -1000; scene.add(dim);
+  // ---- The shape: soft blobs and tubes melted together (a distance field), then turned into a mesh
+  const mix = (a, b, k) => { const h = Math.max(0, k - Math.abs(a - b)) / k; return Math.min(a, b) - h * h * k / 4; }, less = (a, b, k) => -mix(-a, b, k); // smooth union, smooth cut
+  const ball = (p, c, r) => { const x = (p[0] - c[0]) / r[0], y = (p[1] - c[1]) / r[1], z = (p[2] - c[2]) / r[2], l = Math.hypot(x, y, z), g = Math.hypot(x / r[0], y / r[1], z / r[2]); return g > 1e-6 ? l * (l - 1) / g : -Math.min(...r); }, tilt = (p, a, c) => { const x = p[0] - c[0], y = p[1] - c[1], C = Math.cos(a), S = Math.sin(a); return [c[0] + C * x + S * y, c[1] - S * x + C * y, p[2]]; };
+  const pipe = (p, l, r) => { let d = 9; for (let i = 0; i < l.length - 1; i++) { const a = l[i], b = l[i + 1], ax = b[0] - a[0], ay = b[1] - a[1], az = b[2] - a[2], x = p[0] - a[0], y = p[1] - a[1], z = p[2] - a[2], t = Math.max(0, Math.min(1, (x * ax + y * ay + z * az) / (ax * ax + ay * ay + az * az))); d = Math.min(d, Math.hypot(x - ax * t, y - ay * t, z - az * t)); } return d - r; };
+  // You face the person: the right half of the heart (blue) is on the left of the picture
+  const LV = [0.30, -0.52, -0.05], RV = [-0.30, -0.24, 0.24], RA = [-0.80, 0.52, 0.0], LA = [0.55, 0.62, -0.32], AO = [[0.16, 0.15, -0.02], [0.06, 0.72, 0.06], [-0.04, 1.25, 0.08], [0.14, 1.62, -0.02], [0.46, 1.68, -0.22], [0.72, 1.44, -0.44], [0.76, 1.0, -0.62], [0.74, 0.2, -0.78]], PA = [[-0.12, 0.05, 0.42], [0.06, 0.55, 0.46], [0.22, 0.95, 0.30], [0.34, 1.12, 0.04]], PL = [[0.34, 1.12, 0.04], [0.85, 1.16, -0.12], [1.35, 1.20, -0.2]], PR = [[0.34, 1.10, 0.0], [-0.2, 1.12, -0.28], [-0.9, 1.16, -0.4], [-1.25, 1.12, -0.42]], SV = [[-0.72, 0.5, -0.02], [-0.68, 1.1, -0.04], [-0.62, 1.9, -0.06]], IV = [[-0.78, 0.3, -0.12], [-0.74, -0.5, -0.32], [-0.7, -1.3, -0.4]], VL = [[0.6, 0.64, -0.38], [1.1, 0.72, -0.5], [1.5, 0.76, -0.52]], VR = [[0.4, 0.6, -0.5], [-0.3, 0.62, -0.72], [-1.2, 0.66, -0.72]];
+  [AO, PA].forEach(l => { const c = new THREE.CatmullRomCurve3(l.map(p => V(...p))); l.splice(0, l.length, ...c.getSpacedPoints(l === AO ? 15 : 7).map(p => p.toArray())); }); // rounder bends
+  const field = (p, cut) => {
+    const q = tilt(p, 0.42, LV), w = tilt(p, 0.12, RV); let d = mix(ball(q, LV, [0.64, 1.10, 0.62]), ball(w, RV, [0.62, 0.80, 0.46]), 0.28); const atria = mix(ball(p, RA, [0.46, 0.52, 0.48]), ball(p, LA, [0.52, 0.42, 0.42]), 0.15); d = mix(d, atria, 0.16); d = mix(d, ball(p, [-0.58, 0.68, 0.34], [0.30, 0.22, 0.2]), 0.12); d = mix(d, ball(p, [0.62, 0.42, 0.18], [0.24, 0.26, 0.2]), 0.12);
+    const veins = Math.min(pipe(p, SV, 0.185), pipe(p, IV, 0.2), pipe(p, VL, 0.115), pipe(p, VR, 0.115)), arteries = Math.min(pipe(p, AO, 0.225), pipe(p, PA, 0.215), pipe(p, PL, 0.15), pipe(p, PR, 0.15)); d = mix(d, veins, 0.1); d = mix(d, arteries, 0.09);
+    if (cut) { // rooms inside, hollow vessels, and the front taken away
+      let r = Math.min(ball(q, [LV[0], LV[1] + 0.06, LV[2]], [0.34, 0.80, 0.34]), ball(w, [RV[0], RV[1] + 0.05, RV[2] - 0.04], [0.46, 0.62, 0.30]), ball(p, RA, [0.36, 0.42, 0.38]), ball(p, LA, [0.42, 0.33, 0.33])); r = mix(r, pipe(p, [[-0.72, 0.32, 0.02], [-0.48, 0.0, 0.1]], 0.17), 0.05); r = mix(r, pipe(p, [[0.48, 0.48, -0.24], [0.36, 0.05, -0.1]], 0.16), 0.05); r = Math.min(r, pipe(p, SV, 0.135), pipe(p, IV, 0.15), pipe(p, VL, 0.075), pipe(p, VR, 0.075), pipe(p, AO, 0.17), pipe(p, PA, 0.16), pipe(p, PL, 0.105), pipe(p, PR, 0.105)); d = less(d, r, 0.03); const front = p[2] - (0.06 - 0.10 * p[0]) , keep = p[1] > 0.95 ? (p[1] - 0.95) * 1.4 : 0; d = Math.max(d, front - keep); return [d, r, front - keep]; }
+    return [d, 1, -1];
+  };
+  // Surface nets: one vertex for each cell that the surface crosses
+  function mesh(cut) {
+    const S = 0.052, lo = [-1.62, -1.78, -1.05], n = [64, 74, 40], N = (n[0] + 1) * (n[1] + 1), F = new Float32Array(N * (n[2] + 1)), at = (i, j, k) => k * N + j * (n[0] + 1) + i; for (let k = 0; k <= n[2]; k++) for (let j = 0; j <= n[1]; j++) for (let i = 0; i <= n[0]; i++) F[at(i, j, k)] = field([lo[0] + i * S, lo[1] + j * S, lo[2] + k * S], cut)[0]; const id = new Int32Array(F.length).fill(-1), P = [], I = [], E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+    for (let k = 0; k < n[2]; k++) for (let j = 0; j < n[1]; j++) for (let i = 0; i < n[0]; i++) { const c = []; for (let m = 0; m < 8; m++) c.push(F[at(i + (m & 1), j + (m >> 1 & 1), k + (m >> 2))]); let s = 0; c.forEach(q => { s += q < 0; }); if (!s || s === 8) continue; let x = 0, y = 0, z = 0, t = 0; E.forEach(([a, b]) => { if ((c[a] < 0) === (c[b] < 0)) return; const f = c[a] / (c[a] - c[b]); x += (a & 1) + ((b & 1) - (a & 1)) * f; y += (a >> 1 & 1) + ((b >> 1 & 1) - (a >> 1 & 1)) * f; z += (a >> 2) + ((b >> 2) - (a >> 2)) * f; t++; }); id[at(i, j, k)] = P.length / 3; P.push(lo[0] + (i + x / t) * S, lo[1] + (j + y / t) * S, lo[2] + (k + z / t) * S); }
+    const quad = (a, b, c, d, flip) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (flip) I.push(a, c, b, b, c, d); else I.push(a, b, c, b, d, c); }; for (let k = 1; k < n[2]; k++) for (let j = 1; j < n[1]; j++) for (let i = 1; i < n[0]; i++) { const o = F[at(i, j, k)] < 0; if (o !== F[at(i + 1, j, k)] < 0) quad(id[at(i, j - 1, k - 1)], id[at(i, j, k - 1)], id[at(i, j - 1, k)], id[at(i, j, k)], !o); if (o !== F[at(i, j + 1, k)] < 0) quad(id[at(i - 1, j, k - 1)], id[at(i, j, k - 1)], id[at(i - 1, j, k)], id[at(i, j, k)], o); if (o !== F[at(i, j, k + 1)] < 0) quad(id[at(i - 1, j - 1, k)], id[at(i, j - 1, k)], id[at(i - 1, j, k)], id[at(i, j, k)], !o); }
+    const g = new THREE.BufferGeometry(), col = new Float32Array(P.length), sq = new Float32Array(P.length / 3 * 2), nn = new Float32Array(P.length), e = 0.012, C = c => SceneKit.color(c), MUS = C(0xa8322c), DARKM = C(0x7a1c1c), FAT = C(0xe2b765), RED = C(0xc9383a), BLUE = C(0x41619f), CUT = C(0xcf6a5f), IN_R = C(0x8f1d20), IN_B = C(0x3a3463), t = new THREE.Color(), hs = random(3), wob = (x, y, z) => Math.sin(x * 5 + 1) * Math.sin(y * 4.3 + 2) * Math.sin(z * 5.1) + 0.5 * Math.sin(x * 11 + y * 7) * Math.sin(z * 9 + y * 3); void hs;
+    for (let i = 0; i < P.length / 3; i++) { const p = [P[3 * i], P[3 * i + 1], P[3 * i + 2]], f = q => field(q, cut)[0], gx = f([p[0] + e, p[1], p[2]]) - f([p[0] - e, p[1], p[2]]), gy = f([p[0], p[1] + e, p[2]]) - f([p[0], p[1] - e, p[2]]), gz = f([p[0], p[1], p[2] + e]) - f([p[0], p[1], p[2] - e]), l = Math.hypot(gx, gy, gz) || 1; nn.set([gx / l, gy / l, gz / l], 3 * i); const [, room, front] = field(p, cut), body = mix(ball(tilt(p, 0.42, LV), LV, [0.64, 1.10, 0.62]), ball(tilt(p, 0.12, RV), RV, [0.62, 0.80, 0.46]), 0.28), up = Math.min(ball(p, RA, [0.46, 0.52, 0.48]), ball(p, LA, [0.52, 0.42, 0.42])), blue = Math.min(pipe(p, SV, 0.185), pipe(p, IV, 0.2), pipe(p, PA, 0.215), pipe(p, PL, 0.15), pipe(p, PR, 0.15)), red = Math.min(pipe(p, AO, 0.225), pipe(p, VL, 0.115), pipe(p, VR, 0.115)); t.copy(MUS).lerp(DARKM, 0.35 + 0.35 * wob(...p)); const fat = Math.max(0, Math.min(1, (0.22 - Math.abs(p[1] - 0.12 - 0.15 * wob(p[0], 0, p[2]))) * 4 + wob(...p) * 0.7 - 0.35)); t.lerp(FAT, fat * 0.8); if (blue < 0.05 && blue < body + 0.02 && blue < up) t.copy(BLUE); else if (red < 0.05 && red < body + 0.02 && red < up) t.copy(RED); if (cut && Math.abs(front) < 0.03 && room > 0.02) { t.copy(CUT).multiplyScalar(0.92 + 0.12 * wob(p[0] * 2, p[1] * 2, 0)); if (Math.min(blue, red) < 0.03 && Math.min(body, up) > 0.02) t.lerp(new THREE.Color(0.75, 0.62, 0.58), 0.6); } else if (cut && room < 0.05) t.copy(p[0] < (p[1] > 0.95 ? 0.0 : -0.02 + 0.25 * (p[1] + 0.4)) && !(red < 0.05) || (blue < 0.06 && red > 0.02) ? IN_B : IN_R); col.set([t.r, t.g, t.b], 3 * i); const vent = Math.max(0, Math.min(1, 1.1 - Math.max(0, body) * 7)) * Math.max(0, Math.min(1, (0.35 - p[1]) * 2.2)), atr = Math.max(0, 1 - Math.max(0, up) * 8) * Math.max(0, Math.min(1, (p[1] - 0.05) * 3)); sq[2 * i] = vent; sq[2 * i + 1] = atr; }
+    g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nn, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.setAttribute("squeeze", new THREE.BufferAttribute(sq, 2)); g.setIndex(I); return g;
+  }
+  const U = { vent: { value: 0 }, atr: { value: 0 }, shock: { value: 0 } }, flesh = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.36, clearcoat: 0.75, clearcoatRoughness: 0.28, side: THREE.DoubleSide }); flesh.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace("void main() {", "attribute vec2 squeeze; uniform float vent, atr, shock; varying vec3 hp; varying float mus; void main() { hp = position; mus = squeeze.x;").replace("#include <begin_vertex>", "vec3 transformed = position; vec3 c0 = vec3(0.05, -0.15 - 0.55 * smoothstep(0.3, -1.6, position.y), 0.0); transformed += (c0 - position) * vec3(0.20, 0.13, 0.20) * vent * squeeze.x; float tw = 0.16 * vent * squeeze.x * smoothstep(0.2, -1.5, position.y); transformed.xz = mat2(cos(tw), sin(tw), -sin(tw), cos(tw)) * transformed.xz; transformed += normal * (0.045 * (1.0 - atr) - 0.03) * squeeze.y; transformed.z -= shock * 0.18 * smoothstep(-0.2, 0.7, position.z) ;"); s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 hp; varying float mus; void main() {").replace("#include <color_fragment>", "#include <color_fragment>\nfloat fib = noise(vec3(hp.x * 9.0 + hp.y * 5.0, hp.y * 3.0 - hp.x * 6.0, hp.z * 9.0) * 1.6), wet = fbm(hp * 5.0); diffuseColor.rgb *= 0.72 + 0.32 * fib + 0.22 * wet; float cor = 1.0 - abs(2.0 * fbm(hp * vec3(2.2, 1.3, 2.2) + 7.0) - 1.0); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.36, 0.02, 0.03), smoothstep(0.965, 0.992, cor) * 0.75 * smoothstep(0.25, 0.6, mus));").replace("#include <normal_fragment_maps>", "vec3 bn = vec3(noise(hp * 22.0), noise(hp * 22.0 + 5.0), noise(hp * 22.0 + 9.0)) - 0.5; normal = normalize(normal + bn * 0.16);"); };
+  const heart = new THREE.Group(); scene.add(heart); const whole = new THREE.Mesh(mesh(false), flesh); heart.add(whole); let opened = null; const need = () => { if (!opened) { opened = new THREE.Mesh(mesh(true), flesh); heart.add(opened); } }; const inner = new THREE.PointLight(0xffc0a8, 0.8, 5, 2); inner.position.set(0, 0.2, 2.2); scene.add(inner);
+  // ---- Valves: small flaps that open and close
+  const flapM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xf2dcc8), roughness: 0.4, clearcoat: 0.6, side: THREE.DoubleSide }), VALVES = [[[-0.60, 0.13, 0.0], [0.62, -0.75, 0.1], 0.17, 0], [[0.42, 0.24, -0.16], [-0.25, -0.95, 0.2], 0.16, 0], [[0.12, 0.42, 0.0], [-0.17, 1, 0.1], 0.165, 1], [[0.0, 0.36, 0.40], [0.3, 0.95, 0.1], 0.155, 1]].map(([p, d, r, k]) => { const g = new THREE.Group(); g.position.set(...p); g.quaternion.setFromUnitVectors(V(0, 1, 0), V(...d).normalize()); const n = k ? 3 : 2, flaps = []; for (let i = 0; i < n; i++) { const h = new THREE.Group(); h.rotation.y = i / n * 6.2832; const f = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 10, -Math.PI / n, 2 * Math.PI / n, 0.35, 1.2).scale(1, 0.55, 1).translate(0, -r * 0.05, 0), flapM); f.rotation.order = "YXZ"; const hinge = new THREE.Group(); hinge.position.x = 0; hinge.add(f); h.add(hinge); g.add(h); flaps.push(hinge); } heart.add(g); g.k = k; g.flaps = flaps; return g; });
+  // ---- Blood: drops that follow the way through the heart
+  const path = l => new THREE.CatmullRomCurve3(l.map(p => V(...p)), false, "centripetal"), WAYS = [[path([[-0.62, 1.9, -0.06], [-0.68, 1.1, -0.04], [-0.80, 0.55, 0.0], [-0.60, 0.13, 0.02], [-0.48, -0.30, 0.14], [-0.22, -0.68, 0.14], [-0.14, -0.25, 0.22], [-0.06, 0.2, 0.40], [0.06, 0.55, 0.46], [0.24, 0.98, 0.26], [0.85, 1.16, -0.12], [1.35, 1.2, -0.2]]), 0], [path([[-0.7, -1.3, -0.4], [-0.74, -0.5, -0.32], [-0.78, 0.35, -0.08], [-0.58, 0.12, 0.02], [-0.44, -0.40, 0.16], [-0.20, -0.62, 0.16], [-0.12, -0.2, 0.24], [-0.04, 0.25, 0.42], [0.08, 0.6, 0.45], [0.28, 1.05, 0.12], [-0.3, 1.12, -0.32], [-1.25, 1.12, -0.42]]), 0], [path([[1.5, 0.76, -0.52], [1.1, 0.72, -0.5], [0.58, 0.62, -0.34], [0.42, 0.22, -0.16], [0.46, -0.5, -0.06], [0.52, -1.0, -0.05], [0.28, -0.6, -0.02], [0.14, 0.2, -0.01], [0.05, 0.8, 0.06], [-0.02, 1.28, 0.07], [0.3, 1.68, -0.12], [0.72, 1.44, -0.44], [0.75, 0.6, -0.7]]), 1], [path([[-1.2, 0.66, -0.72], [-0.3, 0.62, -0.72], [0.45, 0.6, -0.42], [0.40, 0.2, -0.16], [0.36, -0.55, -0.1], [0.42, -0.9, -0.06], [0.24, -0.5, 0.0], [0.13, 0.25, 0.0], [0.05, 0.85, 0.06], [-0.03, 1.25, 0.08], [0.2, 1.65, -0.05], [0.7, 1.46, -0.4], [0.76, 0.5, -0.74]]), 1]], R = random(5), ND = 360, drops = Cinema.sparks(ND), DR = Array.from({ length: ND }, (_, i) => ({ w: WAYS[i % 4], f: R(), o: V(R() - 0.5, R() - 0.5, R() - 0.5).multiplyScalar(0.2) })), CB = new THREE.Color(0.22, 0.42, 1.9), CR = new THREE.Color(2.3, 0.22, 0.12), tmp = V(), tint = new THREE.Color(); drops.material.depthTest = false; heart.add(drops);
+  const tags = new THREE.Group(); heart.add(tags); [["right atrium", -1.55, 0.55], ["left atrium", 1.5, 0.42], ["right ventricle", -1.5, -0.5], ["left ventricle", 1.5, -0.6], ["aorta, to the body", 1.2, 1.95], ["to the lungs", 1.75, 1.15], ["from the body", -1.35, 1.85]].forEach(([t, x, y]) => { const w = words(t, 0.15); w.position.set(x, y, 0.35); tags.add(w); });
+  // ---- The rhythm. phase 0 to 1 is one beat: atria first, then the ventricles
+  let phase = 0, vent = 0, atr = 0, trace = [], clock = 0, taps = [], good = 0, total = 0, brain = 60, press = 0, hits = 0, beatNo = 0; const bump = (x, m, w) => Math.exp(-(((x - m) / w) ** 2)), ecg = (p, T) => { const s = Math.min(1, T / 0.75), a = 0.13; return 0.13 * bump(p, a, 0.028) - 0.12 * bump(p, a + 0.105 / Math.sqrt(s), 0.009) + 1.0 * bump(p, a + 0.135 / Math.sqrt(s), 0.011) - 0.26 * bump(p, a + 0.165 / Math.sqrt(s), 0.011) + 0.27 * bump(p, a + 0.40, 0.05); };
+  const volume = r => r < 70 ? 70 + (70 - r) * 0.5 : r < 130 ? 70 + (r - 70) * 0.55 : 103 - (r - 130) * 0.18, bpm = () => { if (taps.length < 3) return 0; const l = taps.slice(-9); return 60000 * (l.length - 1) / (l[l.length - 1] - l[0]); };
+  function card() {
+    const r = +$("rate").value; $("rate-out").textContent = r; $("slow-out").textContent = $("slow").value === "1" ? "off" : `${$("slow").value} times slower`; $("c-title").style.color = "";
+    if (!mode) { const s = volume(r); say("c-title", r < 50 ? "Asleep, or an athlete" : r < 90 ? "At rest" : r < 130 ? "Walking fast" : r < 170 ? "Running" : "At the limit"); rows($("c-data"), [["Blood per beat", `${num(s, 0)} ml`], ["Blood per minute", `${num(s * r / 1000, 1)} litres`], ["Beats per day", `about ${num(Math.round(r * 1440 / 1000) * 1000, 0)}`], ["One beat takes", `${num(60 / r, 2)} s`]]); say("c-note", $("open").checked ? "Blue: used blood on its way to the lungs. Red: fresh blood on its way to the body." : r > 150 ? "Between two beats there is hardly time to fill. So it cannot get much faster." : "First the upper rooms squeeze, then the lower ones."); }
+    else { const b = bpm(), ok = b >= 100 && b <= 120; say("c-title", !total ? "The heart has stopped" : total < 4 ? "Go on!" : ok ? "Perfect rhythm!" : b < 100 ? "Faster!" : "A little slower"); $("c-title").style.color = !total ? "#ff9a86" : ok ? "#7fe0a8" : total > 3 ? "#ffd27a" : ""; rows($("c-data"), [["Your speed", b ? `${num(b, 0)} per minute` : "–"], ["The right speed", "100 to 120 per minute"], ["Pushes", `${total}`], ["Good ones in a row", `${good}`], ["Blood for the brain", `${num(brain, 0)}%`]]); say("c-note", !total ? "Press the button or the P key about twice a second. Push hard: 5 to 6 centimetres deep." : good >= 30 ? "You have done it! With real help on the way, this can save a life. Take a first-aid course!" : ok ? "Keep going. 30 in a row, and do not stop." : "Follow the beating ring. The song “Stayin' Alive” has this rhythm."); }
+  }
+  const pen = $("graph").getContext("2d"); function plot() { const W = 560, H = 130; pen.clearRect(0, 0, W, H); pen.strokeStyle = "rgba(127,224,168,.13)"; pen.lineWidth = 1; for (let x = 0; x < W; x += 28) { pen.beginPath(); pen.moveTo(x, 0); pen.lineTo(x, H); pen.stroke(); } for (let y = 9; y < H; y += 28) { pen.beginPath(); pen.moveTo(0, y); pen.lineTo(W, y); pen.stroke(); } pen.strokeStyle = "#7fe0a8"; pen.lineWidth = 3; pen.beginPath(); trace.forEach((q, i) => pen.lineTo(i / 280 * W, H * 0.72 - q * H * 0.58)); pen.stroke(); }
+  // ---- The game
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.018, 128), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.1, 0.4), transparent: true, side: THREE.DoubleSide, depthWrite: false })); scene.add(ring); const pushNow = () => { if (!mode) return; const t = performance.now(), last = taps[taps.length - 1]; if (last && t - last > 2000) { taps = []; good = 0; } taps.push(t); if (taps.length > 12) taps.shift(); total++; press = 1; const b = bpm(); if (taps.length > 3) good = b >= 100 && b <= 120 ? good + 1 : 0; brain = Math.min(100, brain + (b >= 95 && b <= 125 ? 2.4 : 1)); noisy.boom(0, 0.5, 0.3); card(); if (good === 30 && window.Play) Play.party(true); };
+  addEventListener("keydown", e => { if ((e.key === "p" || e.key === "P") && !e.repeat && !(e.target.closest && e.target.closest("input[type=text], select, textarea"))) pushNow(); }); $("push").addEventListener("pointerdown", e => { e.preventDefault(); pushNow(); }); $("push").addEventListener("click", e => { if (e.detail === 0) pushNow(); }); on("again", () => { taps = []; total = good = 0; brain = 60; card(); });
+  tabs("mode", i => { mode = i; trace = []; taps = []; total = good = 0; brain = 60; card(); if (!stage.classList.contains("telling")) fly([0.6, 0.6, 6.4], 1.2); }); on("rate slow blood names", card); on("open", () => { if ($("open").checked) need(); card(); }); on("loud", () => { if ($("loud").checked) noisy.on(); else noisy.off(); }); glide = Workshop.glide(v); card();
+  let beat = 0, plotT = 0; v.run((dt, time) => {
+    glide.step(dt); const cut = !mode && $("open").checked && !!opened; whole.visible = !cut; if (opened) opened.visible = cut; VALVES.forEach(g => { g.visible = cut; }); drops.visible = !mode && $("blood").checked; tags.visible = !mode && $("names").checked; const T = 60 / $("rate").value, sp = 1 / $("slow").value, was = phase; let flow = [0, 0];
+    if (!mode) { if (!v.calm) phase += dt / T * sp; if (phase >= 1) { phase -= 1; beatNo++; } const s = Math.min(1, T / 0.8), a0 = 0.14, v0 = 0.27, vl = Math.min(0.5, 0.30 / Math.max(0.33, T)); atr = bump(phase, a0 + 0.04, 0.06); vent = phase > v0 && phase < v0 + vl ? Math.pow(Math.sin((phase - v0) / vl * Math.PI), 0.7) : 0; if (v.calm) { vent = 0.35; atr = 0; } if (was < v0 && phase >= v0) noisy.boom(0, 0.45, 0.22); if (was < v0 + vl && phase >= v0 + vl) noisy.boom(0, 0.3, 0.14); const out = phase > v0 && phase < v0 + vl * 0.6 ? 1 : 0, fill = out ? 0 : phase > v0 + vl || phase < v0 - 0.02 ? 1 : 0.2; flow = [fill * (0.8 + 1.6 * atr), out * 3.4]; VALVES.forEach(g => { const open = g.k ? out : fill; g.flaps.forEach(f => { f.rotation.x = 0; f.rotation.z += (((open > 0.5 ? 0.95 : 0.0)) - f.rotation.z) * Math.min(1, dt * 18 * sp); }); }); if (v.calm) flow = [0, 0]; void s; press = 0; }
+    else { press *= Math.exp(-dt * 7); vent = press * 0.9; atr = press * 0.6; brain = Math.max(0, brain - dt * 2.6); if (total === 0) vent = v.calm ? 0 : 0.05 * Math.abs(Math.sin(time * 31) * Math.sin(time * 23)); }
+    U.vent.value = vent; U.atr.value = atr; U.shock.value = mode ? press : 0; heart.rotation.y = v.calm ? 0 : 0.10 * Math.sin(time * 0.35); heart.position.y = -0.02 * vent; dim.material.uniforms.k.value = vent; const lead = mode && $("lead").checked; ring.visible = !!lead; if (lead) { const q = v.calm ? 0.4 : time * 110 / 60 % 1; ring.scale.setScalar(1.75 + 0.5 * (1 - q)); ring.material.opacity = 0.15 + 0.85 * Math.pow(1 - q, 1.5) ; ring.quaternion.copy(v.camera.quaternion); }
+    if (drops.visible) { DR.forEach((d, i) => { const m = d.f, mid = 0.50, g = m < mid ? flow[0] : flow[1] + 0.12 * flow[0]; if (!v.calm) d.f += dt * sp * 0.16 * (0.15 + g) * Math.min(2, 70 / 60 / T * 0.9 + 0.4); if (d.f > 1) d.f -= 1; d.w[0].getPoint(d.f, tmp); const wide = m > 0.28 && m < 0.55 ? 1.3 : 0.75; tint.copy(d.w[1] ? CR : CB).multiplyScalar((cut ? 1 : 0.5) * Math.min(1, m * 9, (1 - m) * 9)); drops.put(i, tmp.x + d.o.x * wide, tmp.y + d.o.y * wide * (1 - 0.13 * vent), tmp.z + d.o.z * wide, 0.05, tint); }); drops.done(ND); }
+    clock += dt; if ((plotT += dt) > 0.016) { const k = Math.max(1, Math.min(4, Math.round(plotT / 0.016))); plotT = 0; for (let i = 0; i < k; i++) trace.push(mode ? (total ? press * 0.8 : 0.10 * Math.sin(clock * 38) * Math.sin(clock * 7.3) + 0.05 * Math.sin(clock * 61)) : v.calm ? ecg((trace.length / 280 * 4) % 1, T) : ecg(phase, T)); while (trace.length > 280) trace.shift(); } if ((beat += dt) > 0.1) { beat = 0; plot(); if (mode) card(); }
+  }, draw); void ease; void solid; void hits; void beatNo;
+})();
+</script>
+</body>
+</html>

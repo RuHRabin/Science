@@ -8,6 +8,7 @@ body {
 }
 body[data-subject="physics"] { --accent: var(--physics); --c: var(--physics); --beam: #8ba6ee; }
 body[data-subject="chemistry"] { --accent: var(--chemistry); --c: var(--chemistry); --beam: #6fd0bd; }
+body[data-subject="biology"] { --accent: var(--biology); --c: var(--biology); --beam: #a6d66e; }
 body[data-subject="math"] { --accent: var(--math); --c: var(--math); --beam: #d99acb; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -71,7 +72,7 @@ a { color: var(--accent); }
 :where(.stage) .tabs button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 :where(.stage) .card { right: 1rem; top: 4rem; width: min(19rem, calc(100% - 2rem)); }
 :where(.stage) .card h2 { margin: 0 0 .4rem; font-size: 1.15rem; line-height: 1.3; }
-:where(.stage) .card dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .9rem; margin: 0; font-size: .89rem; }
+:where(.stage) .card dl { display: grid; grid-template-columns: fit-content(56%) 1fr; gap: .2rem .9rem; margin: 0; font-size: .89rem; }
 :where(.stage) .card dt { color: var(--mute); }
 :where(.stage) .card dd { margin: 0; font-variant-numeric: tabular-nums; }
 :where(.stage) .card p { margin: .6rem 0 0; font-size: .89rem; line-height: 1.5; color: var(--mute); }
@@ -119,6 +120,59 @@ a { color: var(--accent); }
 .story-row { display: flex; align-items: center; gap: .4rem; }
 .story-row .count { margin-right: auto; font-size: .85rem; color: var(--mute); font-variant-numeric: tabular-nums; }
 .toast { position: absolute; z-index: 8; left: 50%; top: 4rem; transform: translateX(-50%); padding: .5rem 1rem; font-size: .9rem; background: #1f2a3a; border: 1px solid var(--rule); border-radius: 999px; }
+
+/* ---------- After the story ---------- */
+.stage > .ending { position: absolute; z-index: 7; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; padding: 1.5rem; text-align: center; background: radial-gradient(rgba(4, 7, 12, .72), rgba(4, 7, 12, .92)); animation: fade .5s; }
+.ending h2 { margin: 0; font: 300 clamp(2rem, 5vw, 3.6rem)/1.1 Spectral, Georgia, serif; }
+.ending p { margin: .3rem 0 1.2rem; color: #cbd5e1; font-size: 1.1rem; }
+.ending .opening-row { justify-content: center; }
+.ending .tool { height: 2.9rem; padding: 0 1.25rem; font-size: 1rem; text-decoration: none; }
+@keyframes fade { from { opacity: 0; } }
+
+/* ---------- Missions (assets/play.js) ---------- */
+.tool.star-tool { background: #ffd27a; border-color: #ffd27a; }
+.star-tool svg, .mission-star.won svg { fill: currentColor; }
+.stage.telling .star-tool { visibility: hidden; }
+.missions {
+  position: absolute; z-index: 5; left: 21.5rem; right: 1rem; bottom: 1rem; max-width: 41rem; margin: 0 auto; padding: .55rem .9rem .75rem;
+  background: rgba(24, 22, 14, .9); border: 1px solid #6b5a30; border-radius: 16px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: rise .45s cubic-bezier(.2, .7, .2, 1);
+}
+.missions-head { display: flex; align-items: center; gap: .7rem; }
+.missions-head .tool { min-width: 2rem; height: 2rem; margin-left: auto; background: none; border-color: transparent; }
+.missions-stars { display: flex; gap: .1rem; }
+.mission-star { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; padding: 0; color: #8d8468; background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.mission-star svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.mission-star.won { color: #ffd27a; }
+.mission-star[aria-current="true"] { background: rgba(255, 210, 122, .16); }
+.missions-kicker { margin: 0; font-size: .86rem; color: #e2cf9c; }
+.missions-text { margin: .1rem 0 0; font: 600 1.18rem/1.35 Spectral, Georgia, serif; text-wrap: balance; }
+.missions-hint { margin: .25rem 0 0; font-size: .92rem; line-height: 1.45; color: #d9cfae; }
+.missions-row { display: flex; align-items: center; gap: .4rem; margin-top: .55rem; overflow-x: auto; scrollbar-width: none; }
+.missions-row::-webkit-scrollbar { display: none; }
+.missions-row > * { flex: none; }
+.missions-row button { min-height: 2.1rem; padding: 0 .85rem; font: 500 .87rem/1.2 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: rgba(255, 255, 255, .07); border: 1px solid #54492c; border-radius: 999px; cursor: pointer; }
+.missions-row button:hover { border-color: #ffd27a; }
+.missions-row .go { color: #1b1608; background: #ffd27a; border-color: #ffd27a; font-weight: 600; }
+.missions-if { margin-left: .5rem; font-size: .87rem; color: #e2cf9c; }
+.stage.playing > .hint { display: none; }
+@media (min-width: 761px) and (max-width: 1500px) { .stage.playing > .card { max-height: calc(100% - 6rem - var(--missions, 7rem)); overflow-y: auto; } }
+.party { position: absolute; z-index: 9; inset: 0; width: 100% !important; height: 100% !important; pointer-events: none; }
+
+/* The main controls first; the others wait behind a button */
+.panel:not(.all) .extra { display: none !important; }
+:where(.stage) .panel .fold { display: block; margin-top: .7rem; padding: .35rem 0; color: var(--mute); background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; }
+:where(.stage) .panel .fold:hover { color: var(--ink); }
+
+/* ---------- Cinema mode: only the picture, between two black bars ---------- */
+.stage::before, .stage::after { content: ""; position: absolute; z-index: 6; left: 0; right: 0; height: 0; background: #000; transition: height .8s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
+.stage::before { top: 0; }
+.stage::after { bottom: 0; }
+.stage.cinema::before, .stage.cinema::after { height: 10.5%; }
+.stage.cinema { cursor: none; }
+.stage.cinema > *:not(canvas):not(.cinema-exit) { opacity: 0 !important; visibility: hidden !important; }
+.stage > .cinema-exit { position: absolute; z-index: 8; left: 50%; bottom: 3%; transform: translateX(-50%); padding: .4rem 1rem; font: .85rem/1.3 system-ui, sans-serif; color: #cbd5e1; background: none; border: 0; cursor: pointer; animation: leave 1s 4s forwards; }
+.cinema-exit:focus-visible { outline: none; }
+@keyframes leave { to { opacity: 0; } }
 
 /* ---------- Article ---------- */
 .article { position: relative; max-width: 43rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; color: var(--ink); }
@@ -183,10 +237,21 @@ a { color: var(--accent); }
   .stage .card.full .legend { display: flex; }
   :where(.stage) .panel { left: .75rem; bottom: .75rem; max-height: 62%; }
   .panel[open] ~ .card { display: none; }
+  .missions { top: 3.4rem; bottom: auto; left: .6rem; right: .6rem; padding: .5rem .7rem .65rem; }
+  .missions-text { font-size: 1.05rem; }
+  .missions-row { margin-top: .45rem; }
+  .story-tool { font-size: 0; gap: 0; min-width: 2.35rem; padding: 0; }
   .story { height: min(17rem, 44%); padding: .7rem 1rem .8rem; }
+  .stage.playing > .panel { top: auto; bottom: .75rem; }
   .story-text h2 { font-size: 1.15rem; }
   .story-text p { font-size: .96rem; }
 }
+@media (max-width: 359px) {
+  .bar { padding: .55rem .4rem; gap: .3rem; }
+  .bar h1 { display: none; }
+  .tools { gap: .2rem; }
+  .tool.star-tool { padding: 0 .5rem; gap: .25rem; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .stage > *, .opening { transition: none !important; animation: none !important; }
+  .stage > *, .opening, .stage::before, .stage::after { transition: none !important; animation: none !important; }
 }

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blood and Oxygen in 3D: Ride Through a Vessel, From Lung to Muscle | Science</title>
+<meta name="description" content="Float between red blood cells and see how they load oxygen in the lungs and drop it in the muscles. Climb Mount Everest and learn why carbon monoxide kills.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/blood-oxygen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Blood and Oxygen in 3D: Ride Through a Vessel, From Lung to Muscle | Science">
+<meta property="og:description" content="Float between red blood cells and see how they load oxygen in the lungs and drop it in the muscles. Climb Mount Everest and learn why carbon monoxide kills.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/blood-oxygen/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/blood-oxygen.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bright red, doughnut-shaped blood cells float through a blood vessel.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Blood and Oxygen in 3D: Ride Through a Vessel, From Lung to Muscle | Science">
+<meta name="twitter:description" content="Float between red blood cells and see how they load oxygen in the lungs and drop it in the muscles. Climb Mount Everest and learn why carbon monoxide kills.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/blood-oxygen.jpg">
+<meta name="twitter:image:alt" content="Bright red, doughnut-shaped blood cells float through a blood vessel.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/blood-oxygen/#module","name":"Blood and Oxygen in 3D: Ride Through a Vessel, From Lung to Muscle","description":"Float between red blood cells and see how they load oxygen in the lungs and drop it in the muscles. Climb Mount Everest and learn why carbon monoxide kills.","url":"https://ruhrbin.site/Science/Biology/blood-oxygen/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/blood-oxygen.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"Blood and Oxygen","item":"https://ruhrbin.site/Science/Biology/blood-oxygen/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D view inside a blood vessel or of one haemoglobin molecule">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>Blood and Oxygen</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">In the vessel</button><button type="button" aria-pressed="false">Haemoglobin</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="place">Where in the body?</label>
+      <select id="place"><option value="0">In the lungs</option><option value="1">In a resting muscle</option><option value="2">In a running muscle</option></select>
+      <label for="high">Height above the sea: <output id="high-out"></output></label>
+      <input id="high" type="range" min="0" max="8800" step="100" value="0">
+      <label for="co">Carbon monoxide in the air: <output id="co-out"></output></label>
+      <input id="co" type="range" min="0" max="1000" step="10" value="0">
+      <label for="flow">Speed: <output id="flow-out"></output></label>
+      <input id="flow" type="range" min="0" max="3" step="0.1" value="1">
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="po2">Oxygen pressure: <output id="po2-out"></output></label>
+      <input id="po2" type="range" min="0" max="120" step="1" value="40">
+      <label class="check"><input type="checkbox" id="acid"> Working muscle: warm and acidic</label>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="210" role="img" aria-label="Oxygen bound to haemoglobin against oxygen pressure"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>You are inside a small blood vessel. The red discs are red blood cells, eight thousandths of a millimetre wide. You have about 25 trillion of them, and your body makes two million new ones every second. Their only job is to carry oxygen.</p>
+  <div class="takeaway"><h2>What can save a life</h2><ul>
+    <li><strong>Carbon monoxide (CO)</strong> has no smell, no colour and no taste. It comes from stoves, heaters, charcoal grills and engines. Never use them in closed rooms, and install a CO alarm.</li>
+    <li><strong>Headache, dizziness and sickness</strong> in several people at once, at home? Go out into the fresh air at once and call for help.</li>
+    <li><strong>High in the mountains:</strong> climb slowly. If headache and sickness get worse, go down. Do not wait.</li>
+  </ul></div>
+  <h2>A molecule with four seats</h2>
+  <p>Each red blood cell is packed with about 270 million molecules of <strong>haemoglobin</strong>. Each molecule has four parts, and each part holds one iron atom. One oxygen molecule can sit on each. With oxygen, the blood is bright red. Without it, it is dark red, but never blue. Veins only look blue through the skin.</p>
+  <h2>The clever curve</h2>
+  <p>The four parts help each other. When the first oxygen has taken its seat, the molecule changes its shape a little, and the next ones find it easier. The result is a curve like an S. In the lungs, where there is a lot of oxygen, almost all seats are taken. In the muscles, where there is little, it lets go easily. If the curve were straight, you could not run.</p>
+  <p>A working muscle also gets warm and acidic. That pushes even more oxygen off the haemoglobin, just where it is needed. This is called the <strong>Bohr effect</strong>.</p>
+  <h2>On the highest mountain</h2>
+  <p>There are 21% of oxygen on Mount Everest, just as at the beach. But the air is so thin that each breath holds only a third as much. Without a bottle, the blood of a climber is only about half full. The body can adapt: it breathes faster and makes more red blood cells. That takes weeks.</p>
+  <h2>Why carbon monoxide is so dangerous</h2>
+  <p>CO sits on the same seats as oxygen but holds on more than 200 times as strongly. A little of it in the air is enough to block half of the seats. The victims do not feel short of breath. And because blood with CO is bright red, a simple clip on the finger can show a normal value while a person is suffocating.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The vessel is a smooth tube, and white blood cells, platelets and proteins are left out. In the narrowest vessels the cells have to pass one by one and fold up.</li>
+    <li>The oxygen values are for a healthy adult who has had time to adapt. They follow textbook formulas and are not medical advice.</li>
+    <li>The four parts of the haemoglobin are drawn as soft lumps. A real one has a well-known, more complicated shape.</li>
+    <li>The share of CO is the value after many hours in the same air.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>J. W. Severinghaus, &ldquo;Simple, accurate equations for human blood O<sub>2</sub> dissociation computations&rdquo;, <em>Journal of Applied Physiology</em> 46 (1979).</li>
+    <li>J. B. West and A. M. Luks, <em>West's Respiratory Physiology</em>, 11th ed. (2020).</li>
+    <li>M. P. W. Grocott et al., &ldquo;Arterial blood gases and oxygen content in climbers on Mount Everest&rdquo;, <em>New England Journal of Medicine</em> 360 (2009).</li>
+    <li>E. Evans and Y.-C. Fung, &ldquo;Improved measurements of the erythrocyte geometry&rdquo;, <em>Microvascular Research</em> 4 (1972), for the shape of the cells.</li>
+    <li>Centers for Disease Control and Prevention, <a href="https://www.cdc.gov/carbon-monoxide/">Carbon monoxide poisoning</a>.</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "Inside a blood vessel", text: "Welcome to the inside of your body. These are red blood cells, a hundred times thinner than a coin. In every second, two million new ones are made.", tab: ["mode", 0], set: { place: 0, high: 0, co: 0, flow: 1 }, run: () => { glide(); fly("in", 3); } },
+    { title: "Fill up in the lungs", text: "Tiny blue sparks are oxygen. In the lungs they stream in from the wall, and the cells turn bright red. Almost every seat is taken: 97 percent." },
+    { title: "Deliver in the muscle", text: "Now a muscle that is running. It has used up its oxygen, so the cells let theirs go. The blood turns dark.", set: { place: 2 } },
+    { title: "Four seats", text: "This is haemoglobin. Four parts, four iron atoms, four seats for oxygen. When the first one sits down, the others follow more easily.", tab: ["mode", 1], set: { acid: 0 }, run: () => { fly("mol", 3); glide("po2", 0, 100, 10); } },
+    { title: "On the roof of the world", text: "On Mount Everest the air is thin. Even with the fastest breathing, the blood is only about half full. This is why climbers move so slowly.", tab: ["mode", 0], set: { place: 0 }, run: () => { fly("in", 2); glide("high", 0, 8800, 8); } },
+    { title: "The silent killer", text: "Carbon monoxide from a faulty heater. No smell, no warning. It takes the seats and does not let go. The blood stays bright red, but it carries nothing.", set: { high: 0 }, run: () => glide("co", 0, 400, 6) },
+    { title: "What you can do", text: "A CO alarm costs little. Never burn charcoal indoors. And if several people at home get a headache at once: out into the fresh air, then call for help.", set: { co: 0 }, run: () => glide() },
+  ]);
+  Learn.intro({ title: "The river inside you", line: "Twenty-five trillion red cells carry every breath to every corner of your body. Ride along." });
+  Learn.quiz([
+    { q: "What makes blood red?", a: ["Haemoglobin with iron", "The vessel wall", "Red food"], right: 0, why: "Haemoglobin is bright red with oxygen and dark red without it." },
+    { q: "Several people in a house get a headache and feel sick. A heater is running. What do you do?", a: ["Lie down", "Go outside at once and call for help", "Open a window and wait"], right: 1, why: "It may be carbon monoxide. You cannot smell it, and it makes you too weak to leave." },
+    { q: "Why do climbers get too little oxygen on a high mountain?", a: ["The air there has a smaller share of oxygen", "The air is thinner, so each breath holds less", "It is too cold"], right: 1, why: "The share is still 21%, but the pressure is only about a third." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, solid, crowd, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.6, 0.35, 5.2], target: [0, 0, -3], fov: 58, tall: 78, min: 1.5, max: 14, far: 120, lift: true, radius: 5, key: 0.0, rim: 0, power: 0.35, exposure: 0.95 });
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.55, from: 0.9, vignette: 0.55 }); let mode = 0; const SPOT = { in: [[0.6, 0.35, 5.2], [0, 0, -3]], mol: [[1.8, 1.2, 5.6], [0, 0, 0]] }; fly = (k, s) => v.fly(SPOT[k][0], SPOT[k][1], s); scene.background = new THREE.Color(0.02, 0.002, 0.003); scene.fog = new THREE.FogExp2(0x3a0508, 0.062);
+  const tube = new THREE.Group(), lab = new THREE.Group(); scene.add(tube, lab); const headL = new THREE.PointLight(0xffe2d0, 2.2, 22, 1.6), backL = new THREE.PointLight(0xff5a48, 2.2, 26, 1.4); backL.position.set(0, 0.6, -13); tube.add(backL); scene.add(headL);
+  // ---- The vessel
+  const RAD = 2.5, wall = new THREE.Mesh(new THREE.CylinderGeometry(RAD, RAD, 44, 120, 160, true).rotateX(Math.PI / 2), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { t: { value: 0 }, at: { value: V() } }, vertexShader: Cinema.NOISE + "varying vec3 p, n, w; void main(){ p = position; float a = 0.16 * (fbm(vec3(position.xy * 0.9, position.z * 0.45)) - 0.5) * 2.0; vec3 q = position + normal * a; n = normalize(normalMatrix * -normal); vec4 e = modelMatrix * vec4(q, 1.0); w = e.xyz; gl_Position = projectionMatrix * viewMatrix * e; }", fragmentShader: Cinema.NOISE + "varying vec3 p, n, w; uniform vec3 at; void main(){ float a = atan(p.y, p.x); vec2 g = vec2(a * 5.0, p.z * 0.55); vec3 c0 = vec3(cos(a) * 3.0, sin(a) * 3.0, p.z * 0.6); float f = fbm(c0 * 1.6), cells = fbm(vec3(c0.xy * 2.6, c0.z * 0.9 + 4.0)); float edge = smoothstep(0.05, 0.0, abs(fract(cells * 5.0) - 0.5) * 0.4); vec3 nn = normalize(n + 0.9 * (vec3(noise(c0 * 6.0), noise(c0 * 6.0 + 5.0), noise(c0 * 6.0 + 9.0)) - 0.5)); vec3 v = normalize(cameraPosition - w), l = at - w; float d = length(l); l /= d; float dif = 0.35 + 0.65 * abs(dot(nn, normalize((viewMatrix * vec4(l, 0.0)).xyz))), att = 1.0 / (1.0 + d * d * 0.045); vec3 c = mix(vec3(0.42, 0.055, 0.05), vec3(0.78, 0.20, 0.15), f) * (0.6 + 0.6 * cells); c *= 1.0 - 0.35 * edge; c = c * dif * att * 1.5 + vec3(0.6, 0.35, 0.3) * pow(abs(dot(nn, normalize((viewMatrix * vec4(normalize(l + v), 0.0)).xyz))), 26.0) * att * 0.55; float z = length(cameraPosition - w); c = mix(vec3(0.13, 0.008, 0.012), c, exp(-pow(z * 0.062, 2.0))); gl_FragColor = vec4(c, 1.0);" + Cinema.END + "}" })); wall.position.z = -8; tube.add(wall);
+  // ---- Red blood cells with their measured shape, 7.8 micrometres wide
+  const thick = r => { const q = r * r; return 0.5 * Math.sqrt(Math.max(0, 1 - q)) * (0.81 + 7.83 * q - 4.39 * q * q) / 3.91; }, pts = []; for (let i = 0; i <= 36; i++) { const r = Math.sin(i / 36 * Math.PI / 2); pts.push(new THREE.Vector2(Math.max(1e-4, r), -thick(r))); } for (let i = 35; i >= 0; i--) { const r = Math.sin(i / 36 * Math.PI / 2); pts.push(new THREE.Vector2(Math.max(1e-4, r), thick(r))); } const N = 230, cellM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.42, clearcoat: 0.45, clearcoatRoughness: 0.35, envMapIntensity: 0.5 }); cellM.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <emissivemap_fragment>", "float thinE = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.0); totalEmissiveRadiance += diffuseColor.rgb * (0.10 + 0.55 * thinE);"); };
+  const cells = crowd(new THREE.LatheGeometry(pts, 48), cellM, N), R = random(14), CE = Array.from({ length: N }, () => { const a = R() * 6.283, r = Math.pow(R(), 0.6) * (RAD - 0.75); return { x: Math.cos(a) * r, y: Math.sin(a) * r, z: 7 - 30 * R(), v: 1.25 * (1 - 0.62 * (r / RAD) ** 2), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(R() * 6, R() * 6, R() * 6)), ax: V(R() - 0.5, R() - 0.5, R() - 0.5).normalize(), w: 0.25 + 0.5 * R(), s: 0.35 + 0.04 * R(), o: 0.7, c: R() }; }); cells.castShadow = cells.receiveShadow = false; tube.add(cells);
+  const gas = Cinema.sparks(260), O = []; tube.add(gas); const spin = new THREE.Quaternion(), D = V(), C = new THREE.Color(), BR = new THREE.Color(0.86, 0.035, 0.02), DK = new THREE.Color(0.20, 0.006, 0.018), CH = new THREE.Color(0.95, 0.05, 0.075);
+  // ---- Physiology
+  const sat = p => p <= 0 ? 0 : 1 / (1 + 23400 / (p * p * p + 150 * p)), press = h => 760 * Math.pow(1 - 2.25577e-5 * h, 5.2559);
+  function body() { const h = +$("high").value, pb = press(h), pi = 0.2093 * (pb - 47), pc = Math.max(10, 40 - 3.2 * h / 1000), pa = Math.max(5, pi - pc / 0.83), art = pa - Math.min(5, pa * 0.05), place = +$("place").value, coP = $("co").value * 1e-6 * (pb - 47), ratio = 220 * coP / Math.max(20, pa); let free = sat(art); const cohb = ratio * free / (1 + ratio * free) , left = 1 - cohb; const lungs = free * left; const local = place === 0 ? art : place === 1 ? Math.min(40, art * 0.55) : Math.min(20, art * 0.4), shift = place === 2 ? 0.75 : 1; const s = sat(local * shift) * left; return { h, pb, pi, art, local, shift, cohb, lungs, s: Math.min(s, lungs), place, clip: lungs + cohb }; }
+  // ---- One haemoglobin: four soft lumps, each with a haem and its iron
+  const hb = new THREE.Group(); lab.add(hb); const lampA = new THREE.DirectionalLight(0xfff0e4, 1.7), lampB = new THREE.DirectionalLight(0x7f9cff, 1.0); lampA.position.set(-4, 5, 5); lampB.position.set(5, -2, -4); lab.add(lampA, lampB); const PART = [0, 1, 2, 3].map(i => { const g = new THREE.Group(), geo = new THREE.IcosahedronGeometry(1, 24), p = geo.attributes.position, b = Array.from({ length: 70 }, () => V(R() - 0.5, R() - 0.5, R() - 0.5).normalize()), t = V(); for (let k = 0; k < p.count; k++) { t.fromBufferAttribute(p, k).normalize(); let h = 0; for (const q of b) h = Math.max(h, 1 - t.distanceTo(q) / 0.36); const d = 0.88 + 0.17 * Math.sqrt(Math.max(0, h)); p.setXYZ(k, t.x * d, t.y * d * 0.9, t.z * d * 0.94); } geo.computeVertexNormals(); const m = new THREE.MeshPhysicalMaterial({ color: SceneKit.color([0xd9604e, 0xe8a05a, 0xc84a5c, 0xe2b878][i]), roughness: 0.45, clearcoat: 0.35, transparent: true, opacity: 0.94 }); g.add(solid(geo, m)); const haem = new THREE.Group(), red = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x8a1010), roughness: 0.3, clearcoat: 1 }); haem.add(solid(new THREE.CylinderGeometry(0.36, 0.36, 0.06, 6), red)); const fe = solid(new THREE.SphereGeometry(0.12, 32, 24), gloss(0xffa04a), [0, 0.06, 0]); haem.add(fe); const ox = new THREE.Group(); [[-0.07, 0.27], [0.09, 0.4]].forEach(([x, y]) => ox.add(solid(new THREE.SphereGeometry(0.135, 32, 24), gloss(0x3fa4ff, { emissive: SceneKit.color(0x2a80ff), emissiveIntensity: 0.6 }), [x, y, 0]))); haem.add(ox); const dir = [[-0.86, 0.62, 0.5], [0.86, 0.62, -0.5], [-0.86, -0.62, -0.5], [0.86, -0.62, 0.5]][i]; const d = V(...dir).normalize(); haem.position.copy(d).multiplyScalar(0.93); haem.quaternion.setFromUnitVectors(V(0, 1, 0), d); g.add(haem); g.home = V(...dir); g.ox = ox; g.on = 0; g.red = red; hb.add(g); return g; }), loose = Cinema.sparks(90), LO = Array.from({ length: 90 }, () => [V((R() - 0.5) * 7, (R() - 0.5) * 5, (R() - 0.5) * 6), V(R() - 0.5, R() - 0.5, R() - 0.5), R()]); lab.add(loose);
+  const pen = $("graph").getContext("2d"), hbSat = () => sat($("po2").value * ($("acid").checked ? 0.75 : 1));
+  function card() {
+    const b = body(); $("high-out").textContent = `${num(b.h, 0)} m`; $("co-out").textContent = +$("co").value ? `${num(+$("co").value, 0)} in a million` : "none"; $("flow-out").textContent = +$("flow").value ? `${num(+$("flow").value, 1)} times` : "stopped"; $("po2-out").textContent = `${$("po2").value} mmHg`; const W = 560, H = 210, X = p => 48 + p / 120 * (W - 60), Y = s => H - 32 - s * (H - 48); pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.strokeStyle = "#2c3a4c"; pen.lineWidth = 2; [0, 0.5, 1].forEach(s => { pen.beginPath(); pen.moveTo(48, Y(s)); pen.lineTo(W, Y(s)); pen.stroke(); }); pen.fillStyle = "#93a1b3"; pen.textAlign = "right"; ["0", "50%", "100%"].forEach((t, i) => pen.fillText(t, 44, Y(i / 2) + 6)); pen.textAlign = "center"; [40, 80, 120].forEach(p => pen.fillText(p === 120 ? "120" : p, Math.min(W - 18, X(p)), H - 10)); const curve = (k, m, c) => { pen.strokeStyle = c; pen.lineWidth = 4; pen.beginPath(); for (let p = 0; p <= 120; p += 2) pen.lineTo(X(p), Y(sat(p * k) * m)); pen.stroke(); }, dot = (p, s, c) => { pen.fillStyle = c; pen.beginPath(); pen.arc(X(Math.min(120, p)), Y(s), 9, 0, 7); pen.fill(); };
+    if (!mode) { const bad = b.cohb > 0.1; curve(b.shift, 1 - b.cohb, "#ff6a5a"); dot(b.art, b.lungs, "#ffb0a4"); dot(b.local, b.s, "#ffd34f"); say("c-title", b.cohb > 0.4 ? "Deadly danger" : bad ? "Carbon monoxide poisoning" : b.h > 5500 && b.place === 0 ? "Thin air" : ["Loading oxygen", "Delivering a quarter", "Delivering most of it"][b.place]); rows($("c-data"), [["Seats with oxygen", `${num(b.s * 100, 0)}%`], ["Seats blocked by CO", b.cohb > 0.005 ? `${num(b.cohb * 100, 0)}%` : "none"], ["Given to the body here", b.place ? `${num((b.lungs - b.s) * 100, 0)}%` : "–"], ["Air pressure", `${num(b.pb / 7.60, 0)}% of sea level`], ["A finger clip would show", `${num(b.clip * 100, 0)}%`]]); say("c-note", bad ? "The blood is bright red and the finger clip looks fine, but the seats are taken. Out into the fresh air!" : b.h > 5500 ? "People can visit this height, but nobody can live here for long." : b.h > 2500 ? "From about 2,500 m on, people can get mountain sickness. Climb slowly." : ["Yellow: here. Pink: in the lungs. The curve is flat here, so there is a reserve.", "At rest the muscle takes only about a quarter. The rest is a reserve.", "Low pressure, warmth and acid: the haemoglobin lets go."][b.place]); }
+    else { const s = hbSat(), p = +$("po2").value; curve(1, 1, $("acid").checked ? "#5a3a40" : "#ff6a5a"); if ($("acid").checked) curve(0.75, 1, "#ff6a5a"); dot(p, s, "#ffd34f"); say("c-title", `${num(s * 4, 1)} of 4 seats taken`); rows($("c-data"), [["Oxygen pressure", `${p} mmHg`], ["Seats taken on average", `${num(s * 100, 0)}%`], ["In the lungs", "about 100 mmHg"], ["In a resting muscle", "about 40 mmHg"]]); say("c-note", $("acid").checked ? "Warm and acidic: the curve moves to the right, and more oxygen is set free." : p < 20 ? "The first oxygen finds it hard to sit down." : p < 60 ? "The steep part: a small change in pressure moves a lot of oxygen." : "Nearly full. More pressure hardly adds anything."); }
+  }
+  tabs("mode", i => { mode = i; tube.visible = !i; lab.visible = !!i; scene.fog.density = i ? 0 : 0.062; headL.intensity = i ? 0 : 2.2; scene.background.setRGB(...(i ? [0.012, 0.006, 0.012] : [0.02, 0.002, 0.003])); card(); if (!stage.classList.contains("telling")) fly(i ? "mol" : "in", 1.2); }); lab.visible = false; on("place high co flow po2 acid", card); glide = Workshop.glide(v); card(); const last = b => { const w = b.s; CE.forEach(c => { c.o = w; }); }; last(body());
+  let puffT = 0; v.run((dt, time) => {
+    glide.step(dt); headL.position.copy(v.camera.position).add(D.set(0.3, 0.7, -0.6)); wall.material.uniforms.at.value.copy(headL.position); if (!mode) {
+      const b = body(), f = v.calm ? 0 : +$("flow").value, beatV = 1 + 0.45 * Math.max(0, Math.sin(time * 6.6)) ** 3; CE.forEach((c, i) => { c.z += c.v * f * beatV * dt * 1.6; if (c.z > 7) { c.z -= 30; } if (!v.calm) { spin.setFromAxisAngle(c.ax, c.w * dt * (0.3 + 0.7 * f)); c.q.premultiply(spin).normalize(); } for (let j = i + 1; j < Math.min(N, i + 46); j++) { const e = CE[j], dx = c.x - e.x, dy = c.y - e.y, dz = c.z - e.z, d = dx * dx + dy * dy + dz * dz; if (d < 0.36 && d > 1e-4) { const k = (0.6 - Math.sqrt(d)) * 0.03; c.x += dx * k; c.y += dy * k; e.x -= dx * k; e.y -= dy * k; } } const r = Math.hypot(c.x, c.y); if (r > RAD - 0.48) { c.x *= (RAD - 0.48) / r; c.y *= (RAD - 0.48) / r; } c.o += (b.s - c.o) * Math.min(1, dt * 0.9); C.copy(DK).lerp(BR, c.o).lerp(CH, Math.min(1, b.cohb * 1.3)).multiplyScalar(0.8 + 0.35 * c.c); const near = D.set(c.x, c.y, c.z).distanceTo(v.camera.position); if (near < 1.5) { const k = dt * 1.6 * (1.5 - near) / Math.max(0.3, near); c.x += (c.x - v.camera.position.x) * k; c.y += (c.y - v.camera.position.y) * k; } cells.put(i, c.x, c.y, c.z, c.s * Math.max(0.001, Math.min(1, (near - 0.45) / 0.55)), c.q); /* no cell may cover the whole view */ cells.tint(i, C); }); cells.done(N);
+      const want = b.place === 0 ? 26 + 60 * b.lungs : 16 + 110 * (b.lungs - b.s); puffT += dt * want * (v.calm ? 0 : 1); while (puffT > 1 && O.length < 260) { puffT--; const a = R() * 6.283, z = 4 - 16 * R(), c = CE[Math.floor(R() * N)], w = V(Math.cos(a) * (RAD - 0.1), Math.sin(a) * (RAD - 0.1), z); if (c.z > 4 || c.z < -13) continue; O.push(b.place === 0 ? { a: w.setZ(c.z - 0.5), c, t: 0, k: 1 } : { a: V(Math.cos(a) * RAD, Math.sin(a) * RAD, c.z), c, t: 0, k: 0 }); } for (let i = O.length - 1; i >= 0; i--) { O[i].t += dt * 0.55; if (O[i].t > 1) O.splice(i, 1); } O.forEach((o, i) => { const e = ease(o.t), q = o.k ? e : 1 - e; D.set(o.a.x + (o.c.x - o.a.x) * q, o.a.y + (o.c.y - o.a.y) * q, o.k ? o.a.z + (o.c.z - o.a.z) * q : o.c.z + 0.2 * (1 - q)); D.x += 0.12 * Math.sin(o.t * 9 + i); D.y += 0.12 * Math.cos(o.t * 8 + i * 2); C.setRGB(0.5, 1.5, 3.6).multiplyScalar(Math.sin(Math.PI * Math.min(1, o.t * 1.02))); gas.put(i, D.x, D.y, D.z, 0.05, C); }); gas.done(O.length);
+    } else { const s = hbSat(), n = s * 4; PART.forEach((g, i) => { const want = v.calm ? (n > i + 0.5 ? 1 : 0) : n > i + 0.5 + 0.35 * Math.sin(time * 1.3 + i * 1.7) * (n > 0.3 && n < 3.7 ? 1 : 0) ? 1 : 0; g.on += (want - g.on) * Math.min(1, dt * 4 + (v.calm ? 1 : 0)); g.ox.scale.setScalar(Math.max(0.001, g.on)); g.ox.position.y = 0.7 * (1 - g.on); g.red.color.setRGB(0.12 + 0.62 * g.on, 0.008 + 0.012 * g.on, 0.02); const open = 1.03 + 0.09 * (1 - s); g.position.copy(g.home).multiplyScalar(open); g.rotation.z = 0.13 * (1 - s) * (i % 2 ? 1 : -1); }); hb.rotation.y = v.calm ? 0.4 : time * 0.12; const m = Math.round($("po2").value / 120 * 90); LO.forEach((l, i) => { if (!v.calm) { l[0].addScaledVector(l[1], dt * 1.1); ["x", "y", "z"].forEach((k, j) => { const e = [4, 3, 3.4][j]; if (Math.abs(l[0][k]) > e) l[1][k] = -Math.sign(l[0][k]) * Math.abs(l[1][k]); }); } C.setRGB(0.4, 1.3, 3.2); loose.put(i, l[0].x, l[0].y, l[0].z, 0.07, C); }); loose.done(m); }
+  }, draw);
+})();
+</script>
+</body>
+</html>

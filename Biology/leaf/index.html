@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Leaf in 3D: How Plants Turn Light into Sugar and Air | Science</title>
+<meta name="description" content="Dive into a green leaf, open its tiny mouths and make sugar out of sunlight, air and water. Find out what a plant needs most, and what it does at night.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/leaf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="The Leaf in 3D: How Plants Turn Light into Sugar and Air | Science">
+<meta property="og:description" content="Dive into a green leaf, open its tiny mouths and make sugar out of sunlight, air and water. Find out what a plant needs most, and what it does at night.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/leaf/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/leaf.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A block cut out of a leaf with green cells, a vein and rays of sunlight.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="The Leaf in 3D: How Plants Turn Light into Sugar and Air | Science">
+<meta name="twitter:description" content="Dive into a green leaf, open its tiny mouths and make sugar out of sunlight, air and water. Find out what a plant needs most, and what it does at night.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/leaf.jpg">
+<meta name="twitter:image:alt" content="A block cut out of a leaf with green cells, a vein and rays of sunlight.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/leaf/#module","name":"The Leaf in 3D: How Plants Turn Light into Sugar and Air","description":"Dive into a green leaf, open its tiny mouths and make sugar out of sunlight, air and water. Find out what a plant needs most, and what it does at night.","url":"https://ruhrbin.site/Science/Biology/leaf/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/leaf.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"The Leaf","item":"https://ruhrbin.site/Science/Biology/leaf/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D view of a block cut out of a leaf, with cells, a vein and pores">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>The Leaf</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="light">Light: <output id="light-out"></output></label>
+    <input id="light" type="range" min="0" max="100" step="1" value="60">
+    <label for="water">Water in the soil: <output id="water-out"></output></label>
+    <input id="water" type="range" min="0" max="100" step="1" value="80">
+    <label for="air">Carbon dioxide in the air: <output id="air-out"></output></label>
+    <input id="air" type="range" min="50" max="1200" step="10" value="425">
+    <label for="temp">Temperature: <output id="temp-out"></output></label>
+    <input id="temp" type="range" min="0" max="50" step="1" value="25">
+    <label class="check"><input type="checkbox" id="names"> Show the names</label>
+    <div class="row"><button type="button" id="under">Look from below</button><button type="button" id="front">From the front</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="170" role="img" aria-label="Sugar production against the amount of light"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>This is a tiny block cut out of a leaf, thinner than your fingernail. It is one of the most important factories on Earth. It takes sunlight, water and a gas from the air and makes sugar. Everything you have ever eaten was made here first, by plants, or by animals that ate plants.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The slowest helper decides.</strong> In dim light, more carbon dioxide helps only a little. In bright light, it helps a lot.</li>
+    <li><strong>Dry soil closes the mouths.</strong> The leaf saves water, but now no carbon dioxide can come in.</li>
+    <li><strong>At night the leaf breathes</strong> like you. It uses oxygen and gives off carbon dioxide.</li>
+  </ul></div>
+  <h2>Food from air and light</h2>
+  <p class="formula">6 CO<sub>2</sub> + 6 H<sub>2</sub>O + light &rarr; C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub></p>
+  <p>This is called <strong>photosynthesis</strong>. It happens in the small green grains, the <strong>chloroplasts</strong>. The green dye in them, chlorophyll, catches red and blue light. It cannot use green light so well and throws a part of it back. That is why leaves are green.</p>
+  <p>The oxygen is only waste for the plant. For us it is everything. About half of the oxygen that is made on Earth each year comes from land plants, the other half from tiny algae in the sea.</p>
+  <h2>How a leaf is built</h2>
+  <ul>
+    <li><strong>The skin</strong> on top is as clear as glass, so that light can pass. A thin layer of wax keeps it dry.</li>
+    <li><strong>The upper cells</strong> stand close together like columns. They hold most of the chloroplasts.</li>
+    <li><strong>The lower cells</strong> lie loosely. Air can flow between them.</li>
+    <li><strong>The vein</strong> brings water and takes the sugar away.</li>
+    <li><strong>The mouths</strong> at the bottom, called stomata, let carbon dioxide in and oxygen out.</li>
+  </ul>
+  <h2>A difficult choice</h2>
+  <p>When the mouths are open, water escapes. For each molecule of carbon dioxide that comes in, a plant loses several hundred molecules of water. So on a dry day it has to choose between hunger and thirst. A large tree can lose hundreds of litres a day. This is also why it is so pleasantly cool under trees.</p>
+  <h2>Where does a tree come from?</h2>
+  <p>Most people say: from the soil. In 1648 a report was published about Jan Baptist van Helmont, who had planted a small willow in a pot. After five years it weighed 74 kilograms more, but the soil had lost only 57 grams. He thought the tree was made of water. He was half right: the rest comes from the air. A wooden table is made of air and water, held together by sunlight.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The numbers come from a simple model for a typical plant of cool regions, such as wheat or a beech tree. Maize and cactuses work differently.</li>
+    <li>More carbon dioxide helps this leaf in the short run. In nature, heat, drought and poor soil often take the advantage away.</li>
+    <li>The cells are drawn regularly and in bright colours. Gas and water are shown as coloured dots.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>L. Taiz, I. M. M&oslash;ller, A. Murphy and E. Zeiger, <em>Plant Physiology and Development</em>, 7th ed. (2022).</li>
+    <li>G. D. Farquhar, S. von Caemmerer and J. A. Berry, &ldquo;A biochemical model of photosynthetic CO<sub>2</sub> assimilation in leaves of C<sub>3</sub> species&rdquo;, <em>Planta</em> 149 (1980).</li>
+    <li>C. B. Field et al., &ldquo;Primary Production of the Biosphere: Integrating Terrestrial and Oceanic Components&rdquo;, <em>Science</em> 281 (1998).</li>
+    <li>J. B. van Helmont, <em>Ortus Medicinae</em> (1648), for the willow.</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A factory as thin as paper", text: "We have cut a tiny block out of a leaf. The skin is clear like glass. Below it stand green columns, full of little green grains.", set: { light: 60, water: 80, air: 425, temp: 25, names: 0 }, run: () => { glide(); fly("front", 3); } },
+    { title: "Light comes in", text: "The green grains catch the sunlight. With its energy they build sugar. This is the beginning of all the food on Earth.", run: () => { fly("top", 4); glide("light", 5, 90, 7); } },
+    { title: "Little mouths", text: "At the bottom there are tiny mouths. Carbon dioxide comes in, the grey dots. Oxygen goes out, the blue ones. You are breathing it right now.", run: () => fly("under", 4) },
+    { title: "A dry day", text: "No rain. The mouths close to save water. But now no carbon dioxide can come in, and the factory stops.", run: () => glide("water", 80, 5, 7) },
+    { title: "Night", text: "Without light there is no sugar. Now the leaf breathes like you do. It uses oxygen and gives off carbon dioxide.", set: { water: 80, light: 0 }, run: () => { glide(); fly("front", 4); } },
+    { title: "Your turn", text: "Can you build the perfect day for this plant? Find out what is holding it back, and change it.", set: { light: 40, names: 1 }, run: () => fly("front", 3) },
+  ]);
+  Learn.intro({ title: "Made of air and light", line: "A tree is not made of soil. Dive into a leaf and see where wood, bread and your breath come from." });
+  Learn.quiz([
+    { q: "Where does most of the material of a tree come from?", a: ["From the soil", "From air and water", "From the seed"], right: 1, why: "The carbon comes from carbon dioxide in the air. The soil only gives a little salt." },
+    { q: "It has not rained for weeks. Why does the plant stop growing?", a: ["It closes its pores to save water, so no carbon dioxide gets in", "It is sad", "The light gets weaker"], right: 0, why: "Without carbon dioxide there is nothing to build sugar from." },
+    { q: "What does a plant do at night?", a: ["Nothing", "It breathes like us and uses oxygen", "It makes more sugar"], right: 1, why: "It lives on the sugar that it has made during the day." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, solid, crowd, random, words, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [3.6, 2.4, 6.6], target: [0, -0.1, 0], fov: 42, tall: 60, min: 2, max: 14, lift: true, photo: "sky", radius: 4, key: 0.35, rim: 0.5, power: 0.55, exposure: 0.85 }); const SPOT = { front: [[3.6, 1.7, 6.8], [0, -0.1, 0]], top: [[2.6, 4.2, 5.2], [0, 0.3, 0]], under: [[2.2, -2.9, 5.0], [0, -0.7, 0]] }; fly = (k, s) => v.fly(SPOT[k][0], SPOT[k][1], s);
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.6, from: 1.0, vignette: 0.45 }), U = { t: { value: 0 }, day: { value: 0.6 } }; scene.background = new THREE.Color(0.01, 0.02, 0.01); const dim = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: U, vertexShader: "varying vec2 q; void main(){ q = position.xy; gl_Position = vec4(q, 1.0, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec2 q; uniform float t, day; void main(){ float r = length(q * vec2(0.7, 0.9) - vec2(-0.3, 0.5)), n = fbm(vec3(q * 1.3 + vec2(t * 0.01, 0.0), 1.0)); vec3 d = mix(vec3(0.13, 0.23, 0.045), vec3(0.008, 0.03, 0.010), smoothstep(0.0, 1.5, r)) * (0.5 + n), k = mix(vec3(0.012, 0.022, 0.055), vec3(0.002, 0.004, 0.012), smoothstep(0.0, 1.5, r)) * (0.6 + n); vec2 g = q * vec2(3.2, 2.2) + 7.0; vec2 i = floor(g), f = fract(g) - 0.5; float h = hash(vec3(i, 1.0)); float b = smoothstep(0.34, 0.30, length(f - 0.2 * vec2(h - 0.5, hash(vec3(i, 4.0)) - 0.5))) * step(0.55, h); d += b * vec3(0.05, 0.07, 0.015) * h; gl_FragColor = vec4(mix(k, d, day), 1.0);" + Cinema.END + "}" })); dim.frustumCulled = false; dim.renderOrder = -1000; scene.add(dim);
+  const sun = new THREE.DirectionalLight(0xfff0c8, 2); sun.position.set(-3, 7, 3); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 16 }); sun.shadow.bias = -0.001; sun.shadow.normalBias = 0.02; v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap; const hemi = new THREE.HemisphereLight(0xdff0ff, 0x4a7a30, 0.6); scene.add(sun, hemi);
+  // ---- The block: x from −2.6 to 2.6, z from −1.5 to 1.5
+  const R = random(17), leaf = new THREE.Group(); scene.add(leaf); const wallOf = (hex, o) => { const m = new THREE.MeshStandardMaterial({ color: SceneKit.color(hex), roughness: 0.22, envMapIntensity: 0.4, transparent: true, opacity: o, side: THREE.DoubleSide, depthWrite: false }); m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\nfloat fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.2); gl_FragColor.a = mix(gl_FragColor.a, 0.62, fr);"); }; return m; };
+  const skin = wallOf(0x9fc860, 0.16), brick = (y, h, n) => { const g = new THREE.BoxGeometry(1, 1, 1, 6, 4, 6), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) * 2, yy = p.getY(i) * 2, z = p.getZ(i) * 2, l = Math.pow(Math.abs(x) ** 6 + Math.abs(yy) ** 6 + Math.abs(z) ** 6, 1 / 6) || 1; p.setXYZ(i, x / l / 2, yy / l / 2, z / l / 2); } g.computeVertexNormals(); const c = crowd(g, skin, n[0] * n[1]); let k = 0; for (let j = 0; j < n[1]; j++) for (let i = 0; i < n[0]; i++) { const w = 5.2 / n[0], d = 3.0 / n[1], X = -2.6 + (i + 0.5) * w, Z = -1.5 + (j + 0.5) * d; if (y < 0 && pores.some(q => Math.hypot(q[0] - X, q[1] - Z) < 0.4)) continue; c.put(k++, X, y, Z, V(w * 0.99, h, d * 0.99)); } c.done(k); c.castShadow = false; leaf.add(c); return c; }, pores = [[-1.45, 0.65], [0.35, 1.0], [1.75, 0.55], [-0.5, -0.65], [1.3, -0.85]]; brick(1.22, 0.30, [9, 5]); brick(-1.52, 0.24, [11, 6]); { const wax = new THREE.Mesh(new THREE.BoxGeometry(5.26, 0.05, 3.06), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xeaf6c8), roughness: 0.25, clearcoat: 0.4, envMapIntensity: 0.4, transparent: true, opacity: 0.12, depthWrite: false })); wax.position.y = 1.40; leaf.add(wax); }
+  // Columns and round cells, each with green grains
+  const cellM = wallOf(0x6fb03a, 0.15), pal = [], spo = [], grains = []; for (let j = 0; j < 5; j++) for (let i = 0; i < 11; i++) { const x = -2.36 + i * 0.472 + (R() - 0.5) * 0.05, z = -1.22 + j * 0.61 + (R() - 0.5) * 0.05; if (Math.hypot(x + 0.1, (z + 0.35) * 0.4) < 0.0) continue; pal.push([x, 0.42, z, 0.215 + 0.012 * R(), 1.24]); } const inVein = (x, y, z, r) => Math.hypot(x - 0.35, y + 0.52) < 0.42 + r && z < 9; let guard = 0; while (spo.length < 46 && guard++ < 3000) { const r = 0.21 + 0.09 * R(), p = [(R() - 0.5) * 4.9, -0.40 - 0.92 * R(), (R() - 0.5) * 2.75, r]; if (inVein(p[0], p[1], p[2], r) || spo.some(q => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < (q[3] + r) * 0.93) || pores.some(q => Math.hypot(q[0] - p[0], q[1] - p[2]) < 0.34 && p[1] < -0.95)) continue; spo.push(p); }
+  { const g = new THREE.SphereGeometry(1, 26, 20), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), s = Math.pow(Math.max(0, 1 - Math.abs(y) ** 7), 0.5) / Math.max(1e-3, Math.sqrt(Math.max(1e-6, 1 - y * y))); p.setX(i, p.getX(i) * Math.min(3, s)); p.setZ(i, p.getZ(i) * Math.min(3, s)); } g.computeVertexNormals(); const a = crowd(g, cellM, pal.length); pal.forEach((c, i) => { a.put(i, c[0], c[1], c[2], V(c[3], c[4] / 2, c[3])); for (let k = 0; k < 17; k++) { const w = R() * 6.283, y = (R() - 0.5) * c[4] * 0.86; grains.push([c[0], c[1] + y, c[2], c[3] * 0.80, w, 0.15 + 0.25 * R(), 0]); } }); a.done(pal.length); a.castShadow = false; leaf.add(a); const b = crowd(new THREE.IcosahedronGeometry(1, 5), cellM, spo.length); spo.forEach((c, i) => { b.put(i, c[0], c[1], c[2], V(c[3], c[3] * 0.88, c[3])); for (let k = 0; k < 9; k++) { const u = 2 * R() - 1, w = R() * 6.283; grains.push([c[0], c[1] + u * c[3] * 0.72, c[2], c[3] * 0.82 * Math.sqrt(1 - u * u), w, 0.15 + 0.25 * R(), 1]); } }); b.done(spo.length); b.castShadow = false; leaf.add(b); }
+  const grainM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, emissive: 0xffffff, emissiveIntensity: 0 }), green = crowd(new THREE.SphereGeometry(1, 10, 7).scale(1, 0.55, 1), grainM, grains.length), GC = new THREE.Color(); grainM.onBeforeCompile = s => { s.uniforms.day = glowU; s.fragmentShader = s.fragmentShader.replace("void main() {", "uniform float day; void main() {").replace("#include <emissivemap_fragment>", "totalEmissiveRadiance = diffuseColor.rgb * day * 0.55;"); }; const glowU = { value: 0 }; grains.forEach((g, i) => green.tint(i, GC.setHSL(0.27 + 0.05 * R(), 0.75, 0.24 + 0.08 * R()).convertSRGBToLinear())); green.castShadow = false; leaf.add(green);
+  // The vein: water pipes (blue) and sugar pipes (amber), running through the block
+  { const mk = (x, y, r, m) => { const o = solid(new THREE.CylinderGeometry(r, r, 3.0, 22, 1, true).rotateX(Math.PI / 2), m, [x, y, 0]); o.castShadow = false; leaf.add(o); }, wood = wallOf(0xc8a070, 0.42), soft = wallOf(0xe6b04a, 0.36), sheath = wallOf(0xa8c86a, 0.22); mk(0.35, -0.52, 0.42, sheath); [[0.24, -0.38, 0.12], [0.47, -0.38, 0.11], [0.35, -0.24, 0.085], [0.14, -0.55, 0.075]].forEach(p => mk(...p, wood)); [[0.33, -0.66, 0.095], [0.5, -0.62, 0.075], [0.2, -0.74, 0.07], [0.44, -0.79, 0.075]].forEach(p => mk(...p, soft)); }
+  // The mouths: two bent cells each; they open when the plant has water and light
+  const lipM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x6fae3a), roughness: 0.35, clearcoat: 0.6 }), mouths = pores.map(([x, z], i) => { const g = new THREE.Group(); g.position.set(x, -1.54, z); g.rotation.y = i * 0.9; const lips = [1, -1].map(s => { const pts = []; for (let k = 0; k <= 12; k++) { const a = -Math.PI / 2 + Math.PI * k / 12; pts.push(V(Math.cos(a) * 0.16 * s, 0, Math.sin(a) * 0.26)); } const m = solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 26, 0.088, 14), lipM); g.add(m); return m; }); g.lips = lips; leaf.add(g); return g; }); const dirt = crowd(new THREE.SphereGeometry(0.014, 6, 5), lipM, 1); void dirt;
+  // Rays of light, gas, water, sugar
+  const ray = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, uniforms: U, vertexShader: "varying vec2 q; void main(){ q = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec2 q; uniform float t, day; void main(){ float b = 0.0; for (int i = 0; i < 6; i++) { float k = float(i); b += exp(-pow((q.x - 0.09 - k * 0.165 - 0.012 * sin(t * 0.2 + k)) * (20.0 + 7.0 * sin(k * 2.0)), 2.0)) * (0.6 + 0.4 * sin(t * 0.5 + k * 1.9)); } b *= smoothstep(1.0, 0.86, q.y) * smoothstep(0.05, 0.55, q.y); gl_FragColor = vec4(vec3(1.0, 0.86, 0.45) * b * 0.42 * day * day, 1.0);" + Cinema.END + "}" })); ray.scale.set(6.6, 5.2, 1); ray.position.set(-0.55, 1.5, 0.1); ray.rotation.z = -0.28; ray.renderOrder = 6; scene.add(ray); const ray2 = ray.clone(); ray2.position.z = -0.9; scene.add(ray2);
+  const bits = Cinema.sparks(420), P = [], CC = new THREE.Color(0.75, 0.75, 0.78), CO = new THREE.Color(0.25, 1.1, 2.8), CW = new THREE.Color(0.15, 0.55, 2.2), CS = new THREE.Color(2.8, 1.7, 0.35); scene.add(bits); const tags = new THREE.Group(); leaf.add(tags); [["clear skin", -3.1, 1.28, 1.2], ["columns full of chloroplasts", -3.55, 0.5, 1.2], ["loose cells and air", -3.35, -0.75, 1.2], ["vein: water and sugar", 1.35, -0.42, 1.95], ["mouths (stomata)", -3.2, -1.6, 1.2]].forEach(([t, x, y, z]) => { const w = words(t, 0.16); w.position.set(x, y, z); tags.add(w); });
+  // ---- A simple leaf: net sugar production from light, carbon dioxide, water and temperature (per m² and second)
+  function rate(l) { const I = l === undefined ? $("light").value * 20 : l, w = $("water").value / 100, T = +$("temp").value, ca = +$("air").value, open = ease((w - 0.06) / 0.5) * (I > 5 ? 0.35 + 0.65 * Math.min(1, I / 500) : 0.08), heat = Math.max(0, Math.exp(-(((T - 25) / 18) ** 2)) * (T < 1 || T > 46 ? 0 : 1)), ci = 40 + (ca * 0.7 - 40) * Math.min(1, open * 1.15), J = 0.5 * (0.30 * I + 140 - Math.sqrt(Math.max(0, (0.30 * I + 140) ** 2 - 4 * 0.7 * 0.30 * I * 140))) / 0.7, G = 43, byLight = J / 4 * Math.max(0, ci - G) / (ci + 2 * G), byAir = 70 * Math.max(0, ci - G) / (ci + 710), Rd = 1.1 * Math.pow(2, (T - 25) / 10), gross = Math.min(byLight, byAir) * heat; return { net: gross - Rd, gross, Rd, open, heat, byLight, byAir, I, w }; }
+  function why(r) { if (r.I < 5) return "light"; if (r.w < 0.4 && r.open < 0.62) return "water"; if (r.heat < 0.62) return "temp"; return r.byLight < r.byAir ? "light" : "air"; }
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const r = rate(), y = why(r), l = +$("light").value, best = 16.6; $("light-out").textContent = l === 0 ? "night" : l < 12 ? "dawn" : l < 45 ? "in the shade" : l < 80 ? "sunny" : "bright noon"; $("water-out").textContent = +$("water").value < 20 ? "very dry" : +$("water").value < 50 ? "dry" : "moist"; $("air-out").textContent = `${$("air").value} in a million`; $("temp-out").textContent = `${$("temp").value} °C`; say("c-title", r.net < 0 ? l === 0 ? "Night: the leaf breathes" : "It uses more than it makes" : r.net > 15 ? "A perfect day" : r.net > 7 ? "The factory is running" : "Slow work"); rows($("c-data"), [["Sugar it gains", r.net > 0 ? `${num(r.net * 0.0001 * 3600 * 30 / 1000, 2)} mg/h per cm²` : "none, it loses some"], ["Compared with a good summer day", `${num(Math.max(0, r.net / best) * 100, 0)}%`], ["Its mouths are", r.open > 0.6 ? "wide open" : r.open > 0.25 ? "half open" : "almost closed"], ["What holds it back", { light: "too little light", water: "too little water", temp: +$("temp").value > 25 ? "too hot" : "too cold", air: "too little carbon dioxide" }[y]]]); say("c-note", l === 0 ? "No light, no sugar. It lives on what it made during the day." : y === "water" ? "The mouths are closed to save water. So no carbon dioxide gets in." : y === "light" ? "Light is the slowest helper now. More carbon dioxide would help only a little." : y === "temp" ? "The tools of the cell only work well when it is pleasantly warm." : "There is plenty of light. Now carbon dioxide is the slowest helper."); $("under").disabled = false;
+    const W = 560, H = 170, X = q => 40 + q / 2000 * (W - 50), Y = q => H - 34 - (q + 3) / 32 * (H - 46); pen.clearRect(0, 0, W, H); pen.strokeStyle = "#3a4657"; pen.lineWidth = 2; pen.beginPath(); pen.moveTo(40, Y(0)); pen.lineTo(W, Y(0)); pen.stroke(); pen.strokeStyle = "#a6d66e"; pen.lineWidth = 4; pen.beginPath(); for (let q = 0; q <= 2000; q += 25) pen.lineTo(X(q), Y(rate(q).net)); pen.stroke(); pen.fillStyle = "#ffd34f"; pen.beginPath(); pen.arc(X(r.I), Y(r.net), 9, 0, 7); pen.fill(); pen.fillStyle = "#93a1b3"; pen.font = "18px system-ui, sans-serif"; pen.fillText("dark", 40, H - 8); pen.textAlign = "right"; pen.fillText("bright", W - 6, H - 8); pen.textAlign = "left"; pen.save(); pen.translate(22, H - 40); pen.rotate(-Math.PI / 2); pen.fillText("sugar", 0, 0); pen.restore();
+  }
+  on("light water air temp names", card); on("under", () => fly("under", 2)); on("front", () => fly("front", 2)); glide = Workshop.glide(v); card(); let due = [0, 0, 0, 0], wide = 0.5; const tmp = V(), T = new THREE.Color();
+  v.run((dt, time) => {
+    glide.step(dt); const r = rate(), day = Math.pow(r.I / 2000, 0.55), t = v.calm ? 1 : time; U.t.value = t; U.day.value += (day - U.day.value) * Math.min(1, dt * 4 + (v.calm ? 1 : 0)); const d = U.day.value; sun.intensity = 0.10 + 1.7 * d; hemi.intensity = 0.10 + 0.40 * d; sun.color.setRGB(1, 0.80 + 0.14 * d, 0.55 + 0.25 * d); glowU.value = d * 0.9; tags.visible = $("names").checked; wide += (r.open - wide) * Math.min(1, dt * 2.5 + (v.calm ? 1 : 0)); mouths.forEach(g => g.lips.forEach((m, i) => { const s = i ? -1 : 1; m.position.x = s * (-0.075 + 0.085 * wide); m.scale.x = 0.55 + 0.55 * wide; }));
+    grains.forEach((g, i) => { const w = g[4] + t * g[5] * (0.15 + 0.5 * d); green.put(i, g[0] + Math.cos(w) * g[3], g[1], g[2] + Math.sin(w) * g[3], 0.064); }); green.done(grains.length);
+    if (!v.calm) { const make = Math.max(0, r.gross) / 22, night = r.I < 5 ? 1 : 0; due[0] += dt * (26 * make + 3 * r.open); due[1] += dt * (26 * make); due[2] += dt * 16 * r.open * r.w; due[3] += dt * 15 * make; if (night) due[0] += 0; while (due[0] > 1) { due[0]--; const p = pores[Math.floor(R() * 5)], c = pal[Math.floor(R() * pal.length)]; if (P.length < 410) P.push([V(p[0] + (R() - 0.5) * 0.7, -2.7, p[1] + (R() - 0.5) * 0.7), V(p[0], -1.5, p[1]), V(c[0], c[1] - 0.3 * R(), c[2]), 0, CC, 0.30]); } while (due[1] > 1 || (night && R() < dt * 5)) { if (due[1] > 1) due[1]--; const p = pores[Math.floor(R() * 5)], c = pal[Math.floor(R() * pal.length)]; if (P.length < 410) P.push([V(c[0], c[1], c[2]), V(p[0], -1.5, p[1]), V(p[0] + (R() - 0.5), -2.8, p[1] + (R() - 0.5)), 0, night ? CC : CO, 0.28]); if (night) break; } while (due[2] > 1) { due[2]--; const c = pal[Math.floor(R() * pal.length)]; if (P.length < 410) P.push([V(0.24 + 0.23 * R(), -0.36, 1.5), V(0.3, -0.36, c[2]), V(c[0], c[1], c[2]), 0, CW, 0.26]); } while (due[3] > 1) { due[3]--; const c = pal[Math.floor(R() * pal.length)]; if (P.length < 410) P.push([V(c[0], c[1], c[2]), V(0.36, -0.7, c[2]), V(0.36 + 0.1 * (R() - 0.5), -0.72, 1.6), 0, CS, 0.24]); } }
+    for (let i = P.length - 1; i >= 0; i--) { P[i][3] += dt * P[i][5]; if (P[i][3] > 1) P.splice(i, 1); } P.forEach((p, i) => { const f = p[3], a = (1 - f) * (1 - f), b = 2 * f * (1 - f), c = f * f, mid = p[1]; if (f < 0.5) tmp.lerpVectors(p[0], mid, ease(f * 2)); else tmp.lerpVectors(mid, p[2], ease(f * 2 - 1)); void a; void b; void c; tmp.x += 0.05 * Math.sin(f * 14 + i); tmp.y += 0.03 * Math.cos(f * 12 + i * 2); T.copy(p[4]).multiplyScalar(Math.min(1, f * 7, (1 - f) * 7)); bits.put(i, tmp.x, tmp.y, tmp.z, 0.038, T); }); bits.done(P.length);
+  }, draw);
+})();
+</script>
+</body>
+</html>
