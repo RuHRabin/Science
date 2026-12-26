@@ -14,12 +14,19 @@
   "use strict";
   var stage = document.querySelector(".stage"), article = document.querySelector(".article") || document.querySelector("main");
   var root = (document.currentScript.src || "").replace(/assets\/learn\.js.*$/, "");
-  var here = (location.pathname.match(/(Physics|Chemistry|Math)\/[^\/]+/) || [""])[0];
+  var here = (location.pathname.match(/(Physics|Chemistry|Biology|Math)\/[^\/]+/) || [""])[0];
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var params = new URLSearchParams(location.search);
   var KEY = "science-progress";
 
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  var MOVED = { "Chemistry/dna": "Biology/dna", "Chemistry/blood-oxygen": "Biology/blood-oxygen" }; // progress from before the move is kept
+  function load() {
+    try {
+      var all = JSON.parse(localStorage.getItem(KEY)) || {};
+      for (var old in MOVED) if (all[old] && !all[MOVED[old]]) { all[MOVED[old]] = all[old]; delete all[old]; }
+      return all;
+    } catch (e) { return {}; }
+  }
   function save(change) {
     if (!here) return;
     try {
@@ -42,6 +49,7 @@
     play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', link: '<path d="M9.5 14.5l5-5M8 11l-2.5 2.5a3.5 3.5 0 0 0 5 5L13 16M11 8l2.5-2.5a3.5 3.5 0 0 1 5 5L16 13"/>',
     eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/>',
     full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', pause: '<path d="M8 5v14M16 5v14"/>',
+    star: '<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/>', film: '<path d="M4 6h16v12H4zM8 6v12M16 6v12M4 10h4M4 14h4M16 10h4M16 14h4"/>',
     find: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>', more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>', reset: '<path d="M5 5v5h5M5.6 10A7.5 7.5 0 1 1 4.5 14"/>', photo: '<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/>',
     back: '<path d="M14.5 5.5L8 12l6.5 6.5"/>', next: '<path d="M9.5 5.5L16 12l-6.5 6.5"/>', voice: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'
   };
@@ -100,7 +108,7 @@
   }
 
   /* ---------- Toolbar ---------- */
-  var tools = null, begin = null;
+  var tools = null, begin = null, item = function () {};
   if (stage && stage.querySelector(".bar")) {
     tools = el("div", "tools");
     var hide = button("eye", "Hide or show the panels (H)", function () { hide.setAttribute("aria-pressed", String(stage.classList.toggle("clean"))); }, "icon show");
@@ -117,11 +125,11 @@
     more.setAttribute("aria-expanded", "false");
     menu.hidden = true;
     var openMenu = function (yes) { menu.hidden = !yes; more.setAttribute("aria-expanded", String(yes)); };
-    var item = function (name, label, act) {
+    item = function (name, label, act) {
       var b = button(name, label, function () { openMenu(false); act(); }, "item");
       b.appendChild(document.createTextNode(label));
       b.removeAttribute("aria-label");
-      menu.appendChild(b);
+      menu.insertBefore(b, menu.querySelector("[data-embed], .more-keys")); // embed and the key list stay at the end
     };
     item("find", "Search the site", function () { if (window.Finder) Finder.open(); });
     item("eye", "Hide panels", function () { hide.click(); });
@@ -149,7 +157,7 @@
     slot.setAttribute("data-embed", "tool item embed-btn");
     slot.addEventListener("click", function () { openMenu(false); });
     menu.appendChild(slot);
-    var keysLine = el("p", "more-keys", "Keys: / search, H hide panels");
+    var keysLine = el("p", "more-keys", "Keys: / search, H hide panels, C cinema");
     menu.appendChild(keysLine);
     document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) openMenu(false); });
     wrap.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { e.stopPropagation(); openMenu(false); more.focus(); } });
@@ -184,9 +192,9 @@
       play.appendChild(document.createTextNode("Play the story"));
       row.appendChild(play);
     }
-    var own = el("button", "tool", "Explore on my own");
+    var own = el("button", "tool", "Play and explore");
     own.type = "button";
-    own.addEventListener("click", leave);
+    own.addEventListener("click", function () { leave(); if (window.Play && Play.start) Play.start(); });
     row.appendChild(own);
     box.appendChild(row);
     stage.insertBefore(box, stage.querySelector(".bar").nextSibling);
@@ -198,7 +206,7 @@
     if (!stage || !tools) return;
     var box = null, k = 0, playing = false, talk = false, spent = 0, last = 0, timer = 0, bars = [], ui = {}, from = null;
 
-    var start = button("play", "Play the guided story", function () { box ? end() : begin(); }, "main");
+    var start = button("play", "Play the guided story", function () { box ? end() : begin(); }, "main story-tool");
     start.appendChild(document.createTextNode("Story"));
     tools.insertBefore(start, tools.firstChild);
 
@@ -254,14 +262,14 @@
     function keys(e) {
       if (e.target.closest && e.target.closest("input, select, textarea")) return;
       if (e.key === "Escape") end();
-      else if (e.key === "ArrowRight") show(k + 1);
+      else if (e.key === "ArrowRight") { if (k < steps.length - 1) show(k + 1); else end(true); }
       else if (e.key === "ArrowLeft") show(k - 1);
       else if (e.key === " " && !(e.target.closest && e.target.closest("button"))) play(!playing);
       else return;
       e.preventDefault();
       e.stopPropagation();
     }
-    function end() {
+    function end(finished) {
       if (!box) return;
       clearInterval(timer);
       if (window.speechSynthesis) speechSynthesis.cancel();
@@ -272,6 +280,7 @@
       if (k === steps.length - 1) save({ story: 1 });
       if (opts.end) opts.end();
       if (from && from.isConnected) from.focus({ preventScroll: true });
+      if (finished === true) after();
     }
     begin = function () {
       if (box) return;
@@ -306,8 +315,8 @@
       }
       ui.back = row.appendChild(button("back", "Back (left arrow)", function () { show(k - 1); }));
       ui.play = row.appendChild(button("pause", "Pause", function () { play(!playing); }));
-      ui.next = row.appendChild(button("next", "Next (right arrow)", function () { if (k < steps.length - 1) show(k + 1); else end(); }));
-      row.appendChild(button("close", "End the story (Esc)", end));
+      ui.next = row.appendChild(button("next", "Next (right arrow)", function () { if (k < steps.length - 1) show(k + 1); else end(true); }));
+      row.appendChild(button("close", "End the story (Esc)", function () { end(); }));
       box.appendChild(line); box.appendChild(ui.box); box.appendChild(row);
       stage.appendChild(box);
       document.addEventListener("keydown", keys, true);
@@ -316,6 +325,23 @@
       ui.next.focus({ preventScroll: true });
       timer = setInterval(tick, 100);
     };
+  }
+
+  /* ---------- After the story: what to do next ---------- */
+  function after() {
+    var box = el("section", "ending keep"), row = el("div", "opening-row"), game = window.Play && Play.start, next = window.SCIENCE && SCIENCE.modules[here] && SCIENCE.modules[here].next[0];
+    box.setAttribute("aria-label", "What next?");
+    function add(text, act, cls) { var b = el("button", "tool " + (cls || ""), text); b.type = "button"; b.addEventListener("click", function () { box.remove(); act(); }); row.appendChild(b); return b; }
+    box.appendChild(el("h2", "", "Now it is your turn"));
+    box.appendChild(el("p", "", game ? "You have seen how it works. Can you solve the missions?" : "You have seen how it works. Try it yourself."));
+    var lead = game ? add("Play the missions", function () { Play.start(); }, "main") : add("Try it", function () {}, "main");
+    if (document.getElementById("quiz")) add("Check yourself", function () { document.getElementById("quiz").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); });
+    if (next) { var a = el("a", "tool", "Next: " + SCIENCE.modules[next].title); a.href = root + next + "/"; row.appendChild(a); }
+    box.appendChild(row);
+    box.addEventListener("keydown", function (e) { if (e.key === "Escape") box.remove(); });
+    stage.appendChild(box);
+    if (game) Play.party();
+    lead.focus({ preventScroll: true });
   }
 
   /* ---------- Quiz ---------- */
@@ -346,6 +372,7 @@
             line.textContent = "You got " + good + " of " + list.length + ".";
             var old = (load()[here] || {}).quiz || 0;
             save({ quiz: Math.max(old, good), of: list.length });
+            if (good === list.length) { line.textContent += " Perfect!"; if (window.Play) Play.party(); }
             var again = el("button", "again", "Try again");
             again.type = "button";
             again.addEventListener("click", function () { fill(); box.scrollIntoView({ block: "start" }); });
@@ -450,5 +477,12 @@
     article.parentNode.insertBefore(nav, article.nextSibling);
   }
 
-  window.Learn = { intro: intro, story: story, quiz: quiz, link: stage ? link : null, begin: function () { if (begin) begin(); } };
+  // What play.js needs. It is loaded after the module's own script, so that all controls are ready.
+  var parts = { here: here, stage: stage, get tools() { return tools; }, calm: calm, el: el, icon: icon, button: button, item: function (a, b, c) { item(a, b, c); }, toast: toast, load: load, save: save, write: write, press: press, pressed: pressed };
+  if (stage && tools) addEventListener("load", function () {
+    var list = ["missions.js", "play.js"];
+    (function more() { var n = list.shift(); if (!n) return; var s = el("script"); s.src = root + "assets/" + n; s.onload = more; document.head.appendChild(s); })();
+  });
+
+  window.Learn = { parts: parts, intro: intro, story: story, quiz: quiz, link: stage ? link : null, begin: function () { if (begin) begin(); } };
 })();

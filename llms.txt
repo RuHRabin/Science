@@ -1,6 +1,6 @@
 # Science
 
-> Science is a free, open-source collection of interactive 3D simulations for physics, chemistry and mathematics that runs in a web browser. Each module is a single web page with a 3D scene the reader can rotate and control, usually with a guided story and a short quiz, followed by a short article that explains the science, lists its sources and states its simplifications. Built with three.js (WebGL). No installation or account needed. Works offline after the first visit. MIT License. Created by Rakib Ul Hasan Rabin; content verified by Arbin.
+> Science is a free, open-source collection of interactive 3D simulations for physics, chemistry, biology and mathematics that runs in a web browser. Each module is a single web page with a 3D scene the reader can rotate and control, usually with a guided story and a short quiz, followed by a short article that explains the science, lists its sources and states its simplifications. Built with three.js (WebGL). No installation or account needed. Works offline after the first visit. MIT License. Created by Rakib Ul Hasan Rabin; content verified by Arbin.
 
 Live site: https://ruhrbin.site/Science/
 Source code: https://github.com/RuHRabin/Science
@@ -36,7 +36,6 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 
 - [Chemical Reactions](https://ruhrbin.site/Science/Chemistry/reactions/): Colliding molecules swap atoms. Temperature, activation energy, released energy and a catalyst can be changed; rate and equilibrium are compared with theory.
 - [Atomic Orbitals](https://ruhrbin.site/Science/Chemistry/atomic-orbitals/): The exact orbitals of hydrogen for n = 1 to 5 as a cloud, as the 90% surface or as single measurements, with nodes, energies and the radial distribution.
-- [DNA](https://ruhrbin.site/Science/Chemistry/dna/): A B-DNA double helix. Type a sequence, unzip it and read it codon by codon. Includes the start of the human insulin and beta-haemoglobin genes and the sickle-cell change.
 - [States of Matter](https://ruhrbin.site/Science/Chemistry/states-of-matter/): Molecular dynamics of 343 argon atoms: melting, evaporation and condensation, with live speeds against the Maxwell–Boltzmann curve.
 - [Elementum 3D: interactive 3D periodic table](https://ruhrbin.site/Science/Chemistry/periodic-table/): What all 118 elements look like: a realistic 3D sample of each, shown solid, liquid and gas with its atoms, as a Bohr-style atom, weighed against water, and in an everyday use. State of every element at any temperature, height charts (density, melting point, atom size, electronegativity, abundance), search, a game, a full data table and deep links such as #Fe.
 - [Molecular Shapes: 3D VSEPR viewer](https://ruhrbin.site/Science/Chemistry/molecules/): Eleven molecules (H2O, NH3, CH4, CO2, BF3, PCl5, SF6, XeF4, C2H4, C2H2, C6H6) built from measured bond lengths and angles (NIST CCCBDB). Ball-and-stick or space-filling, lone pairs, molecular shape, bond angle and dipole moment.
@@ -55,7 +54,16 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [Fireworks](https://ruhrbin.site/Science/Chemistry/fireworks/): Eight metals and mixtures over a lake at night or in a Bunsen flame. The colours are calculated from their spectral lines.
 - [The Greenhouse Effect](https://ruhrbin.site/Science/Chemistry/greenhouse/): Sunlight in, heat out, and what greenhouse gases do to it, with the long-term temperature for any amount of CO₂. Then one molecule in infrared light.
 - [Snowflakes](https://ruhrbin.site/Science/Chemistry/snowflakes/): A crystal that grows from vapour on a six-sided grid. Temperature and moisture decide between stars, plates, needles and columns.
-- [Blood and Oxygen](https://ruhrbin.site/Science/Chemistry/blood-oxygen/): Red blood cells load and unload oxygen in the lungs, in a muscle, on a mountain and with carbon monoxide in the air. Plus one haemoglobin with its four seats.
+
+## Biology
+
+- [The Cell](https://ruhrbin.site/Science/Biology/cell/): An animal and a plant cell, cut open, with twelve parts to click, traffic along the microtubules and a search game.
+- [The Heart](https://ruhrbin.site/Science/Biology/heart/): A beating heart to open, with chambers, valves, blood flow and ECG at any pulse, and a rhythm game for chest compressions.
+- [Nerve Cells](https://ruhrbin.site/Science/Biology/neuron/): A nerve cell that fires or stays silent after the equations of Hodgkin and Huxley, with and without myelin, and a test of your reaction time.
+- [Evolution](https://ruhrbin.site/Science/Biology/evolution/): Sixty beetles on moss, sand, soil, snow or leaves. You or a bird eat those that stand out, the others have children, and the colours shift.
+- [The Leaf](https://ruhrbin.site/Science/Biology/leaf/): A block cut out of a leaf with its cells, vein and pores. Light, water, carbon dioxide and temperature decide how much sugar it makes.
+- [DNA](https://ruhrbin.site/Science/Biology/dna/): A B-DNA double helix. Type a sequence, unzip it and read it codon by codon. Includes the start of the human insulin and beta-haemoglobin genes and the sickle-cell change.
+- [Blood and Oxygen](https://ruhrbin.site/Science/Biology/blood-oxygen/): Red blood cells load and unload oxygen in the lungs, in a muscle, on a mountain and with carbon monoxide in the air. Plus one haemoglobin with its four seats.
 
 ## Mathematics
 
@@ -84,8 +92,8 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 
 ## For teachers and readers
 
-- [Classroom activities](https://ruhrbin.site/Science/Teach/): Sixty-eight short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
-- [Glossary](https://ruhrbin.site/Science/Glossary/): About 140 scientific words in one or two plain sentences.
+- [Classroom activities](https://ruhrbin.site/Science/Teach/): Seventy-three short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
+- [Glossary](https://ruhrbin.site/Science/Glossary/): About 160 scientific words in one or two plain sentences.
 
 ## Number Art
 

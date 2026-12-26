@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DNA Double Helix in 3D: Base Pairs, Genes &amp; the Genetic Code | Science</title>
+<meta name="description" content="Turn a DNA double helix, type your own sequence, unzip the strands and read real genes letter by letter into protein, including the sickle-cell change.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/dna/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="DNA Double Helix in 3D: Base Pairs, Genes &amp; the Genetic Code | Science">
+<meta property="og:description" content="Turn a DNA double helix, type your own sequence, unzip the strands and read real genes letter by letter into protein, including the sickle-cell change.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/dna/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/dna.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glossy DNA double helix with coloured base pairs, partly unzipped into two strands.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="DNA Double Helix in 3D: Base Pairs, Genes &amp; the Genetic Code | Science">
+<meta name="twitter:description" content="Turn a DNA double helix, type your own sequence, unzip the strands and read real genes letter by letter into protein, including the sickle-cell change.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/dna.jpg">
+<meta name="twitter:image:alt" content="A glossy DNA double helix with coloured base pairs, partly unzipped into two strands.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<style>
+  .reader { margin: .3rem 0 .6rem; font: 600 .95rem/1.55 ui-monospace, Menlo, Consolas, monospace; }
+  .reader div { display: grid; grid-template-columns: 4.2rem repeat(4, 1fr); }
+  .reader small { font: .78rem/1.9 system-ui, sans-serif; color: var(--mute); }
+  .reader span { padding: 0 .1rem; text-align: center; opacity: .55; }
+  .reader .now { opacity: 1; background: rgba(111, 208, 189, .16); }
+</style>
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/dna/#module","name":"DNA Double Helix in 3D: Base Pairs, Genes & the Genetic Code","description":"Turn a DNA double helix, type your own sequence, unzip the strands and read real genes letter by letter into protein, including the sickle-cell change.","url":"https://ruhrbin.site/Science/Biology/dna/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/dna.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"DNA","item":"https://ruhrbin.site/Science/Biology/dna/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D model of a DNA double helix">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>DNA</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="gene">Sequence</label>
+    <select id="gene">
+      <option value="0">Start of the insulin gene</option><option value="1">Start of the haemoglobin gene</option>
+      <option value="2">Haemoglobin, sickle-cell change</option><option value="3">Telomere, a chromosome's end cap</option><option value="4">Your own</option>
+    </select>
+    <label for="letters">Letters A, C, G, T (up to 60)</label>
+    <input id="letters" type="text" maxlength="60" spellcheck="false" autocomplete="off" autocapitalize="characters">
+    <label for="open">Unzip: <output id="open-out"></output></label>
+    <input id="open" type="range" min="0" max="1" step="0.01" value="0">
+    <label for="twist">Twist: <output id="twist-out"></output></label>
+    <input id="twist" type="range" min="0" max="1" step="0.01" value="1">
+    <label class="check"><input type="checkbox" id="spin" checked> Slow spin</label>
+    <div class="row"><button type="button" id="read">Read the gene</button><button type="button" id="step">Next codon</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-name"></h2>
+    <div class="reader" id="reader" aria-live="polite"></div>
+    <dl id="c-data"></dl>
+    <ul class="legend"><li style="--k:#5fd38d"><i></i>A adenine</li><li style="--k:#ff7a70"><i></i>T thymine</li><li style="--k:#ffd166"><i></i>G guanine</li><li style="--k:#5aa9ff"><i></i>C cytosine</li></ul>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p><strong>DNA</strong> is the molecule that carries the instructions for building every living thing. It is a twisted ladder. The two rails are chains of sugar and phosphate. Each rung is a pair of flat molecules called <strong>bases</strong>, and there are only four kinds: adenine (A), thymine (T), guanine (G) and cytosine (C). The order of these four letters is the information.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li>A always faces T, and G always faces C. Every rung has the same width, so the rails stay evenly spaced.</li>
+    <li>The rails are not opposite each other. That leaves a wide groove and a narrow groove running around the helix.</li>
+    <li>Three letters at a time spell one building block of a protein.</li>
+  </ul></div>
+
+  <h2>Why the pairs always match</h2>
+  <p>A and G are large bases with two rings. T and C are small, with one. A large one always pairs with a small one. The pairs are held by <strong>hydrogen bonds</strong>, drawn as small white beads: two between A and T, three between G and C. Each bond is weak, so the strands can be pulled apart like a zip, but thousands together hold firmly.</p>
+  <p>This matching is the secret of inheritance. If you know one strand, you know the other. When a cell divides, it unzips its DNA and builds a new partner for each half. Move the <em>Unzip</em> slider to see the first step.</p>
+
+  <h2>From gene to protein</h2>
+  <p>A <strong>gene</strong> is a stretch of DNA that is copied into a messenger molecule, <strong>RNA</strong>. RNA uses the letter U in place of T. A machine called the ribosome reads the RNA three letters at a time. Each group of three, a <strong>codon</strong>, stands for one <strong>amino acid</strong>, and the ribosome links them into a protein. There are 64 codons for 20 amino acids and a &ldquo;stop&rdquo;, so most amino acids have more than one codon. ATG means &ldquo;start here&rdquo; and also stands for methionine.</p>
+  <p>Press <em>Read the gene</em>. The first example is the true beginning of the human gene for <strong>insulin</strong>, the hormone that controls blood sugar. This code is almost the same in every living thing, which is why bacteria can be given the human gene and made to produce insulin for people with diabetes.</p>
+
+  <h2>One letter can matter</h2>
+  <p>Compare the two haemoglobin examples. In the second, a single letter has changed: the codon GAG has become GTG. The protein gets valine where glutamic acid should be. That one swap, out of 146 amino acids, makes haemoglobin molecules stick together when oxygen is low and bends red blood cells into a sickle shape. A person with two copies has <strong>sickle-cell disease</strong>. A person with one copy is usually healthy and is better protected against malaria, which is why the change is common where malaria is.</p>
+
+  <h2>Some sizes</h2>
+  <div class="scroll"><table><tbody>
+    <tr><td>Width of the helix</td><td>2 nm, about 40,000 times thinner than a hair</td></tr>
+    <tr><td>Distance between rungs</td><td>0.34 nm</td></tr>
+    <tr><td>One full turn</td><td>about 10.5 rungs, 3.6 nm</td></tr>
+    <tr><td>Letters in one human cell</td><td>about 6.2 billion pairs, counting both sets of chromosomes</td></tr>
+    <tr><td>Length of that DNA, stretched out</td><td>about 2 metres</td></tr>
+  </tbody></table></div>
+
+  <h2>Simplifications</h2>
+  <ul>
+    <li>This is a <strong>schematic model</strong> in the right proportions, not every atom. The twist, the rise, the width and the two grooves follow the common &ldquo;B&rdquo; form of DNA. The sugar is drawn as one ball, and the bases as flat rings without their side groups.</li>
+    <li>In a cell, <strong>enzymes</strong> do the unzipping, and DNA is wound around proteins, not floating straight.</li>
+    <li>Real genes also contain long stretches that are cut out of the RNA before it is read. The examples show only the first part of the finished message.</li>
+    <li>The colours are a convention. The bases have no colour of their own.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>J. D. Watson and F. H. C. Crick, &ldquo;Molecular Structure of Nucleic Acids&rdquo;, and R. E. Franklin and R. G. Gosling, &ldquo;Molecular Configuration in Sodium Thymonucleate&rdquo;, <em>Nature</em> 171 (1953).</li>
+    <li>S. Arnott and D. W. L. Hukins, &ldquo;Optimised parameters for A-DNA and B-DNA&rdquo;, <em>Biochemical and Biophysical Research Communications</em> 47 (1972), for the positions of the rails.</li>
+    <li>J. C. Wang, &ldquo;Helical repeat of DNA in solution&rdquo;, <em>PNAS</em> 76 (1979), for the number of pairs in a turn.</li>
+    <li>B. Alberts et al., <em>Molecular Biology of the Cell</em>, 7th ed. (2022), for the genetic code, genes and genome size.</li>
+    <li>NCBI RefSeq: <a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_000207">NM_000207</a> (insulin) and <a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_000518">NM_000518</a> (beta haemoglobin).</li>
+    <li>V. M. Ingram, &ldquo;Gene Mutations in Human Haemoglobin&rdquo;, <em>Nature</em> 180 (1957), for the sickle-cell change.</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, read = () => {};
+  Learn.story([
+    { title: "The longest message", text: "Every cell in your body carries about two metres of this molecule, folded into a space smaller than a speck of dust. Written along it are the instructions for building you.", set: { gene: 0, open: 0, twist: 1, spin: 1 }, run: () => { read(false); fly([5.5, 2, 8], [0, 0, 0], 0.1); } },
+    { title: "Untwist it", text: "Take out the twist and DNA is just a ladder. Two rails of sugar and phosphate, and a rung every third of a nanometre.", set: { twist: 0, spin: 0 }, run: () => fly([1.2, 0.4, 7.5], [0, 0, 0], 5) },
+    { title: "Four letters, two pairs", text: "Green A always meets red T. Yellow G always meets blue C. Two bonds hold the first pair, three hold the second. So one side tells you the other.", run: () => fly([0.5, 0.3, 3.0], [0, 0.2, 0], 5) },
+    { title: "Unzip", text: "To copy itself, DNA opens like a zip. Each half then collects new partners. One molecule becomes two, letter for letter the same.", set: { twist: 1, open: 0.55 }, run: () => fly([1.5, -1, 9.5], [0, -0.8, 0], 6) },
+    { title: "Read it in threes", text: "This is the real beginning of the gene for insulin. The cell reads three letters at a time, and each triplet adds one building block to the protein.", set: { open: 0, gene: 0, spin: 0 }, run: () => { fly([4, -2, 6], [0, -2, 0], 5); read(true); } },
+    { title: "One wrong letter", text: "Here, one A has become a T. That single change alters one building block of haemoglobin, and it causes sickle-cell disease.", set: { gene: 2 }, run: () => { read(false, 6); fly([2.6, 0.6, 3.4], [0, 0.3, 0], 5); } },
+    { title: "Your turn", text: "Type your own letters, unzip them, and read the protein they spell. Can you write a sequence that starts with ATG and ends with a stop?", set: { gene: 0, spin: 1 }, run: () => { read(false); fly([5.5, 2, 8], [0, 0, 0], 4); } },
+  ]);
+  Learn.intro({ title: "Written in four letters", line: "Turn the double helix, unzip it, and read a real human gene the way a cell does: three letters at a time." });
+  Learn.quiz([
+    { q: "One strand reads A T G C. What does the strand facing it read, letter by letter?", a: ["A T G C", "T A C G", "G C A T"], right: 1, why: "A pairs with T, and G pairs with C." },
+    { q: "Why is DNA with many G–C pairs harder to pull apart?", a: ["G–C pairs have three hydrogen bonds, A–T pairs two", "G and C are heavier", "G–C pairs are glued to the rails"], right: 0, why: "One more bond per pair, and the G–C rungs also stack more strongly on each other." },
+    { q: "How many letters code for one amino acid?", a: ["1", "2", "3"], right: 2, why: "Two letters would give only 16 combinations, too few for 20 amino acids. Three give 64." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const v = SceneKit.view(stage, { camera: [5.5, 2, 8], fov: 40, tall: 58, min: 1.6, max: 26, inner: 0x12262a, outer: 0x04090d, radius: 4, contact: 0.28, key: 1.45, rim: 0.9, drift: 0 });
+  const { scene } = v;
+  fly = (p, t, s) => v.fly(p, t, s);
+  if (v.calm) $("spin").checked = false;
+
+  // Lengths in nanometres. In one rung the x axis points to the narrow (minor) groove and y runs along the rung.
+  const RISE = 0.34, TURN = 2 * Math.PI / 10.5, RAIL = 0.93, LEAN = 73 * Math.PI / 180, MAX = 60;
+  const COLOR = { A: 0x5fd38d, T: 0xff7a70, G: 0xffd166, C: 0x5aa9ff }, PAIR = { A: "T", T: "A", G: "C", C: "G" };
+  const HEX = 0.136, PENT = 0.116;
+  const ring = (n, r, turn, x, y) => [...Array(n)].map((_, i) => [x + r * Math.cos(turn + i * 2 * Math.PI / n), y + r * Math.sin(turn + i * 2 * Math.PI / n)]);
+  // Flat plates in the shape of the rings, for the strand on the +y side.
+  function plate(rings) {
+    const shapes = rings.map(pts => { const s = new THREE.Shape(); pts.forEach((p, i) => i ? s.lineTo(...p) : s.moveTo(...p)); s.closePath(); return s; });
+    const g = new THREE.ExtrudeGeometry(shapes, { depth: 0.05, bevelEnabled: true, bevelSize: 0.022, bevelThickness: 0.022, bevelSegments: 4, curveSegments: 1 });
+    g.translate(0, 0, -0.025);
+    g.computeVertexNormals();
+    return g;
+  }
+  const PUR = [-0.02, 0.255], FIVE = [PUR[0] + 0.125, PUR[1] + 0.165], PYR = [0.02, 0.305], SUGAR = [0.27, 0.57];
+  const purine = plate([ring(6, HEX, Math.atan2(0.165, 0.125) + Math.PI / 6, ...PUR), ring(5, PENT, Math.atan2(0.165, 0.125) + Math.PI, ...FIVE)]);
+  const pyrimidine = plate([ring(6, HEX, Math.PI / 2, ...PYR)]);
+
+  const gloss = (color, more) => new THREE.MeshPhysicalMaterial({ color: SceneKit.color(color), roughness: 0.38, clearcoat: 0.9, clearcoatRoughness: 0.12, envMapIntensity: 0.5, ...more });
+  const mesh = (geo, mat, n) => { const m = new THREE.InstancedMesh(geo, mat, n); m.setColorAt(0, new THREE.Color(1, 1, 1)); m.count = 0; m.frustumCulled = false; scene.add(m); return m; };
+  const ball = new THREE.SphereGeometry(1, 28, 20);
+  const parts = {
+    A: mesh(purine, gloss(COLOR.A), MAX * 2), G: mesh(purine, gloss(COLOR.G), MAX * 2), T: mesh(pyrimidine, gloss(COLOR.T), MAX * 2), C: mesh(pyrimidine, gloss(COLOR.C), MAX * 2),
+    rail1: mesh(SceneKit.rodGeo, gloss(0xe9edf4, { metalness: 0.1 }), MAX * 5), rail2: mesh(SceneKit.rodGeo, gloss(0x8fa3c4, { metalness: 0.1 }), MAX * 5),
+    knot1: mesh(ball, gloss(0xe9edf4, { metalness: 0.1 }), MAX * 5), knot2: mesh(ball, gloss(0x8fa3c4, { metalness: 0.1 }), MAX * 5),
+    phos: mesh(ball, gloss(0xff9a3d), MAX * 2), sugar: mesh(ball, gloss(0xb9c4d4), MAX * 2), stick: mesh(SceneKit.rodGeo, gloss(0xb9c4d4), MAX * 4),
+    bond: mesh(ball, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 }), MAX * 9),
+  };
+
+  // ---- Sequences
+  const GENES = [
+    { name: "Insulin, start of the gene", s: "ATGGCCCTGTGGATGCGCCTCCTGCCCCTGCTGGCGCTGCTG", note: "The real human gene. The full message for the insulin precursor is 333 letters long." },
+    { name: "Haemoglobin, start of the gene", s: "ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCC", note: "The beta chain of the protein that carries oxygen in your blood." },
+    { name: "Haemoglobin with the sickle-cell change", s: "ATGGTGCATCTGACTCCTGTGGAGAAGTCTGCCGTTACTGCC", note: "The seventh codon is GTG (valine) and not GAG (glutamic acid)." },
+    { name: "Telomere", s: "TTAGGGTTAGGGTTAGGGTTAGGGTTAGGGTTAGGG", note: "Human chromosomes end in TTAGGG, repeated thousands of times. It is a protective cap, not a gene, so it is not read into protein." },
+    { name: "Your sequence", s: "", note: "Reading starts at the first letter you typed." },
+  ];
+  // The standard genetic code, in the order T, C, A, G for each of the three letters.
+  const AMINO = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG", ORDER = "TCAG";
+  const FULL = { A: "Ala", R: "Arg", N: "Asn", D: "Asp", C: "Cys", Q: "Gln", E: "Glu", G: "Gly", H: "His", I: "Ile", L: "Leu", K: "Lys", M: "Met", F: "Phe", P: "Pro", S: "Ser", T: "Thr", W: "Trp", Y: "Tyr", V: "Val", "*": "Stop" };
+  const amino = c => c.length < 3 ? "" : FULL[AMINO[16 * ORDER.indexOf(c[0]) + 4 * ORDER.indexOf(c[1]) + ORDER.indexOf(c[2])]];
+  let seq = "", at = -1, playing = 0, wait = 0, dirty = true, angle = 0;
+
+  const paint = l => `<b style="color:#${(COLOR[l === "U" ? "T" : l]).toString(16)}">${l}</b>`;
+  function card() {
+    const g = GENES[+$("gene").value], codons = seq.match(/.{1,3}/g) || [], from = Math.max(0, Math.min(at - 1, codons.length - 4)), show = codons.slice(from, from + 4), gene = +$("gene").value !== 3;
+    const row = (name, f) => `<div><small>${name}</small>${show.map((c, i) => `<span class="${from + i === at ? "now" : ""}">${f(c)}</span>`).join("")}</div>`;
+    $("c-name").textContent = g.name;
+    $("reader").innerHTML = row("DNA 5′→3′", c => [...c].map(paint).join("")) + row("Partner", c => [...c].map(l => paint(PAIR[l])).join("")) +
+      (gene ? row("RNA copy", c => [...c.replace(/T/g, "U")].map(paint).join("")) + row("Protein", c => amino(c) || "–") : "");
+    const gc = seq.replace(/[AT]/g, "").length;
+    $("c-data").innerHTML = [["Rungs", seq.length], ["Length", `${(seq.length * RISE).toFixed(1)} nm`], ["G–C pairs", `${Math.round(100 * gc / (seq.length || 1))}%`]].map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("");
+    $("c-note").textContent = g.note;
+  }
+  function setGene() {
+    const g = GENES[+$("gene").value];
+    if (g.s) { seq = g.s; $("letters").value = seq; }
+    at = -1; playing = 0; $("read").textContent = "Read the gene";
+    $("read").disabled = $("step").disabled = +$("gene").value === 3;
+    dirty = true; card();
+  }
+  $("gene").addEventListener("input", setGene);
+  $("letters").addEventListener("input", () => {
+    const clean = $("letters").value.toUpperCase().replace(/U/g, "T").replace(/[^ACGT]/g, "").slice(0, MAX);
+    if ($("letters").value !== clean) $("letters").value = clean;
+    if (clean === seq) return;
+    seq = clean || "A";
+    if (!GENES.some((g, i) => g.s === seq && i === +$("gene").value)) $("gene").value = 4;
+    at = -1; playing = 0; $("read").textContent = "Read the gene"; $("read").disabled = $("step").disabled = false;
+    dirty = true; card();
+  });
+  function next() {
+    const n = Math.floor(seq.length / 3);
+    at = at + 1 >= n ? 0 : at + 1;
+    if (playing && (at === n - 1 || amino(seq.substr(at * 3, 3)) === "Stop")) { playing = 0; $("read").textContent = "Read the gene"; }
+    dirty = true; card();
+  }
+  read = (go, spot = -1) => { at = spot; playing = go ? 1 : 0; wait = 0; $("read").textContent = go ? "Pause" : "Read the gene"; dirty = true; card(); };
+  $("read").addEventListener("click", () => { playing = playing ? 0 : 1; if (at < 0) wait = 9; $("read").textContent = playing ? "Pause" : "Read the gene"; });
+  $("step").addEventListener("click", () => { playing = 0; $("read").textContent = "Read the gene"; next(); });
+
+  // ---- Building the molecule: every part is an instance, placed again whenever something changes
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), Sc = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), D = new THREE.Vector3();
+  const bx = new THREE.Vector3(), by = new THREE.Vector3(), bz = new THREE.Vector3(), white = new THREE.Color(1, 1, 1), dim = new THREE.Color(0.16, 0.18, 0.22);
+  const put = (m, matrix, shade) => { m.setMatrixAt(m.count, matrix); m.setColorAt(m.count, shade); m.count++; };
+  const dot = (m, p, r, shade) => put(m, M.compose(p, Q.identity(), Sc.setScalar(r)), shade);
+  function link(m, a, b, r, shade) { D.copy(b).sub(a); const len = D.length(); put(m, M.compose(P.copy(a).addScaledVector(D, 0.5), Q.setFromUnitVectors(Y, D.divideScalar(len || 1)), Sc.set(r, len, r)), shade); }
+  const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  let unzip = 0, twist = 1;
+
+  function build() {
+    const n = seq.length, mid = (n - 1) / 2, front = unzip * (n + 7);
+    for (const k in parts) parts[k].count = 0;
+    // The turn between rungs relaxes where the strands are apart. Counted from the closed end, so that end holds still.
+    const phi = new Float64Array(n + 1), wide = i => ease((front - i) / 7);
+    for (let i = n - 1; i >= 0; i--) phi[i] = phi[i + 1] - TURN * twist * (1 - 0.7 * wide(i));
+    const spotAt = (i, side, x, y, out) => { // a point of rung i (may be fractional) on one strand
+      const k = Math.max(0, Math.min(n - 1, Math.floor(i))), f = i - k, a = phi[k] + (phi[Math.min(n, k + 1)] - phi[k]) * f + angle, o = wide(i);
+      const c = Math.cos(a), s = Math.sin(a), X = x * c - y * s, Z = x * s + y * c;
+      return out.set(X + side * o * 1.55, (i - mid) * RISE - o * 0.25, -Z);
+    };
+    const rail = (side, x) => [x, side * Math.sqrt(RAIL * RAIL - x * x)];
+    const railX = RAIL * Math.cos(LEAN);
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+    for (let i = 0; i < n; i++) {
+      const codon = at < 0 || Math.floor(i / 3) === at, shade = codon ? white : dim, o = wide(i);
+      // The typed strand runs 5′ to 3′ upwards. In right-handed B-DNA that is the one on the −y side of the rung.
+      [[-1, seq[i], "1"], [1, PAIR[seq[i]], "2"]].forEach(([side, letter, id]) => {
+        const turn = phi[i] + angle, cs = Math.cos(turn), sn = Math.sin(turn);
+        spotAt(i, -side, 0, 0, a);
+        bx.set(cs, 0, -sn); by.set(-sn * side, 0, -cs * side); bz.crossVectors(bx, by);
+        M.makeBasis(bx, by, bz).setPosition(a);
+        put(parts[letter], M, shade);
+        const size = "AG".includes(letter) ? FIVE : PYR;
+        spotAt(i, -side, SUGAR[0], side * SUGAR[1], b);
+        spotAt(i, -side, size[0] + 0.09, side * (size[1] + 0.08), c);
+        link(parts.stick, c, b, 0.026, shade);
+        dot(parts.sugar, b, 0.085, shade);
+        spotAt(i, -side, ...rail(side, railX), c);
+        link(parts.stick, b, c, 0.03, shade);
+        dot(parts.phos, c, 0.115, shade);
+        // The rail, in four short pieces per rung
+        for (let k = 0; k < 4 && i < n - 1; k++) {
+          spotAt(i + k / 4, -side, ...rail(side, railX), b); spotAt(i + (k + 1) / 4, -side, ...rail(side, railX), c);
+          link(parts["rail" + id], b, c, 0.062, white);
+          dot(parts["knot" + id], b, 0.062, white);
+        }
+      });
+      if (o < 0.12) {
+        const three = "GC".includes(seq[i]), big = "AG".includes(seq[i]) ? -1 : 1; // the gap lies nearer to the small base
+        (three ? [-0.11, 0, 0.11] : [-0.06, 0.06]).forEach(x => [-0.35, 0.35].forEach(e => dot(parts.bond, spotAt(i, 1, x, -big * 0.025 + e * 0.13, b), 0.016, shade)));
+      }
+    }
+    for (const k in parts) { parts[k].instanceMatrix.needsUpdate = true; if (parts[k].instanceColor) parts[k].instanceColor.needsUpdate = true; }
+  }
+
+  function labels() {
+    $("open-out").textContent = +$("open").value ? `${Math.round($("open").value * 100)}%` : "closed";
+    $("twist-out").textContent = +$("twist").value > 0.99 ? "10.5 rungs per turn" : +$("twist").value < 0.01 ? "none, a ladder" : `${(10.5 / $("twist").value).toFixed(0)} rungs per turn`;
+  }
+  ["open", "twist"].forEach(id => $(id).addEventListener("input", labels));
+  labels(); setGene();
+
+  v.run(dt => {
+    const goalO = +$("open").value, goalT = +$("twist").value, k = v.calm ? 1 : Math.min(1, dt * 3.5);
+    if (Math.abs(goalO - unzip) > 1e-4 || Math.abs(goalT - twist) > 1e-4) { unzip += (goalO - unzip) * k; twist += (goalT - twist) * k; dirty = true; }
+    if ($("spin").checked) { angle += dt * 0.35; dirty = true; }
+    if (playing && (wait += dt) > 1.5) { wait = 0; next(); }
+    if (dirty) { build(); dirty = false; }
+  });
+})();
+</script>
+</body>
+</html>

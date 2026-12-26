@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ruhrbin.site/Science/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -20,11 +20,20 @@
   </url>
   <url>
     <loc>https://ruhrbin.site/Science/Chemistry/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://ruhrbin.site/Science/assets/og/chemistry.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Biology/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/biology.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -163,8 +172,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/dna/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <loc>https://ruhrbin.site/Science/Biology/dna/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -200,7 +209,7 @@
   </url>
   <url>
     <loc>https://ruhrbin.site/Science/Teach/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -209,7 +218,7 @@
   </url>
   <url>
     <loc>https://ruhrbin.site/Science/Glossary/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -615,8 +624,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/blood-oxygen/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://ruhrbin.site/Science/Biology/blood-oxygen/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -666,6 +675,51 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://ruhrbin.site/Science/assets/og/exponential-growth.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Biology/cell/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/cell.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Biology/heart/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/heart.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Biology/neuron/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/neuron.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Biology/evolution/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/evolution.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Biology/leaf/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/leaf.jpg</image:loc>
     </image:image>
   </url>
 </urlset>

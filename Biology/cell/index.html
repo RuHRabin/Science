@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Cell in 3D: Explore the Tiny City Inside You | Science</title>
+<meta name="description" content="Fly into a living cell and find its power stations, factories and library. Compare animal and plant cells, then play the search game against yourself.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/cell/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="The Cell in 3D: Explore the Tiny City Inside You | Science">
+<meta property="og:description" content="Fly into a living cell and find its power stations, factories and library. Compare animal and plant cells, then play the search game against yourself.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/cell/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/cell.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cut-open animal cell with a nucleus and colourful organelles.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="The Cell in 3D: Explore the Tiny City Inside You | Science">
+<meta name="twitter:description" content="Fly into a living cell and find its power stations, factories and library. Compare animal and plant cells, then play the search game against yourself.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/cell.jpg">
+<meta name="twitter:image:alt" content="A cut-open animal cell with a nucleus and colourful organelles.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/cell/#module","name":"The Cell in 3D: Explore the Tiny City Inside You","description":"Fly into a living cell and find its power stations, factories and library. Compare animal and plant cells, then play the search game against yourself.","url":"https://ruhrbin.site/Science/Biology/cell/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/cell.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"The Cell","item":"https://ruhrbin.site/Science/Biology/cell/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D view of a cut-open cell with its organelles. Click a part to learn what it does">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>The Cell</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Explore</button><button type="button" aria-pressed="false">Find it!</button></div>
+    <label for="kind">Cell</label>
+    <select id="kind"><option value="0">Animal cell</option><option value="1">Plant cell</option></select>
+    <div data-for="0" data-tabs="mode">
+      <label for="part">Show me</label>
+      <select id="part"></select>
+      <label class="check"><input type="checkbox" id="names"> Show all names</label>
+      <label class="check"><input type="checkbox" id="busy" checked> Traffic in the cell</label>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="guess">Click in the picture, or choose here</label>
+      <select id="guess"></select>
+      <div class="row"><button type="button" id="again">New game</button><button type="button" id="skip">I do not know</button></div>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Click a part of the cell &middot; drag to rotate &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>You are made of about 30 trillion cells. Each of them is so small that fifty would fit side by side on one millimetre, and yet it is as busy as a city. It has power stations, factories, roads, a post office and a library with the building plans for your whole body.</p>
+  <div class="takeaway"><h2>The city in the cell</h2><ul>
+    <li><strong>Library:</strong> the nucleus keeps the plans, your <a href="../dna/">DNA</a>.</li>
+    <li><strong>Factories:</strong> ribosomes build proteins from these plans.</li>
+    <li><strong>Post office:</strong> the Golgi apparatus packs and labels what the factories make.</li>
+    <li><strong>Power stations:</strong> mitochondria turn sugar and oxygen into energy.</li>
+    <li><strong>Recycling:</strong> lysosomes take old parts apart.</li>
+  </ul></div>
+  <h2>Power for everything</h2>
+  <p>Your cells use a small molecule called <strong>ATP</strong> as money. The mitochondria make it from sugar and the oxygen you breathe in. Each day your body makes and spends about its own weight in ATP. The same molecules are charged again and again.</p>
+  <p>Mitochondria have a strange history. They have their own small DNA, and they look like bacteria. About two billion years ago, a cell swallowed a bacterium and did not digest it. The two stayed together. Every animal and every plant comes from this friendship.</p>
+  <h2>What plants have in addition</h2>
+  <p>A plant cell has the same parts and three more. <strong>Chloroplasts</strong> catch sunlight and make sugar, see <a href="../leaf/">The Leaf</a>. A stiff <strong>cell wall</strong> gives it shape. And a huge bag of water, the <strong>vacuole</strong>, presses against the wall and keeps the plant upright. When it runs dry, the plant hangs its head.</p>
+  <h2>Traffic</h2>
+  <p>Fine tubes cross the whole cell like railway lines. On them, tiny motor proteins walk step by step and pull parcels many times their own size. A step is eight millionths of a millimetre long, and there are about a hundred steps each second.</p>
+  <h2>Who found it?</h2>
+  <p>In 1665 Robert Hooke looked at a thin slice of cork through his microscope. The small boxes reminded him of the rooms of monks, so he called them <em>cells</em>. In 1855 Rudolf Virchow put into words what biology is built on: every cell comes from a cell.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Real cells are much more crowded. If everything were drawn, you could not see anything.</li>
+    <li>The colours are invented. Most parts of a cell are as clear as glass.</li>
+    <li>The parts are not all drawn to the same scale. Ribosomes and the walls are far too large here, and a real cell has hundreds of mitochondria.</li>
+    <li>Not every cell looks like this. Red blood cells have no nucleus, and nerve cells can be a metre long.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>B. Alberts et al., <em>Molecular Biology of the Cell</em>, 7th ed. (2022).</li>
+    <li>R. Sender, S. Fuchs and R. Milo, &ldquo;Revised Estimates for the Number of Human and Bacteria Cells in the Body&rdquo;, <em>PLoS Biology</em> 14 (2016).</li>
+    <li>L. Sagan (Margulis), &ldquo;On the origin of mitosing cells&rdquo;, <em>Journal of Theoretical Biology</em> 14 (1967), on the origin of mitochondria.</li>
+    <li>R. Hooke, <em>Micrographia</em> (1665).</li>
+    <li>R. Milo and R. Phillips, <a href="http://book.bionumbers.org/"><em>Cell Biology by the Numbers</em></a> (2015), free to read.</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, look = () => {};
+  Learn.story([
+    { title: "A city too small to see", text: "Fifty of these fit on one millimetre. You are made of thirty trillion of them. Let us go inside.", tab: ["mode", 0], set: { kind: 0, names: 0, busy: 1 }, run: () => { look(-1); fly([2.4, 2.4, 7.6], 3); } },
+    { title: "The library", text: "In the middle is the nucleus. It keeps the building plans for your whole body: two metres of DNA, packed into a ball that you cannot see.", run: () => { look(0); fly([1.0, 1.4, 4.6], 4); } },
+    { title: "Factories and post office", text: "Around it are folded walls with tiny factories on them. They build proteins. The stack next to it, the Golgi, packs them and sends them on.", run: () => { look(3); fly([-2.2, 1.6, 4.6], 4); } },
+    { title: "Power stations", text: "These beans are mitochondria. They burn sugar with the oxygen you breathe. Everything you do runs on their energy.", run: () => { look(2); fly([3.0, 1.2, 4.4], 4); } },
+    { title: "The plant cell", text: "Plants have all this and more: a stiff wall, a big bag of water, and green chloroplasts that turn sunlight into food.", set: { kind: 1 }, run: () => { look(-1); fly([2.6, 2.6, 8.0], 4); } },
+    { title: "Your turn", text: "Click on anything to find out what it does. Or play Find it, and see how well you know the city.", set: { kind: 0 }, run: () => fly([2.4, 2.4, 7.6], 3) },
+  ]);
+  Learn.intro({ title: "The city inside you", line: "Power stations, factories, a post office and a library. All of it in something smaller than a dot." });
+  Learn.quiz([
+    { q: "Which part of the cell makes energy from sugar and oxygen?", a: ["The nucleus", "The mitochondria", "The cell wall"], right: 1, why: "They are the power stations. Muscle cells have thousands of them." },
+    { q: "What do plant cells have that animal cells do not?", a: ["A nucleus", "Chloroplasts and a cell wall", "Mitochondria"], right: 1, why: "Chloroplasts make sugar from light. And yes, plants have mitochondria, too!" },
+    { q: "Where is most of your DNA?", a: ["In the nucleus", "In the membrane", "In the blood"], right: 0, why: "A tiny part is in the mitochondria, which once were bacteria." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, solid, random, words, crowd, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [2.4, 2.4, 7.6], target: [0, -0.1, 0], fov: 42, tall: 60, min: 2, max: 14, lift: true, radius: 4, key: 1.1, rim: 1.0, power: 0.7, exposure: 0.85 }); let mode = 0; fly = (p, s) => v.fly(p, [0, -0.1, 0], s);
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.65, from: 0.95, vignette: 0.45 }); scene.background = new THREE.Color(0.004, 0.009, 0.012);
+  const dim = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { t: { value: 0 } }, vertexShader: "varying vec2 q; void main(){ q = position.xy; gl_Position = vec4(q, 1.0, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec2 q; uniform float t; void main(){ float r = length(q * vec2(0.8, 1.0)), n = fbm(vec3(q * 1.6, t * 0.03)); vec3 c = mix(vec3(0.018, 0.075, 0.075), vec3(0.002, 0.008, 0.014), smoothstep(0.0, 1.4, r)) * (0.5 + n); gl_FragColor = vec4(c, 1.0);" + Cinema.END + "}" })); dim.frustumCulled = false; dim.renderOrder = -1000; scene.add(dim);
+  const PARTS = [ // key, name, in the city, what it does, size, number
+    ["nucleus", "The nucleus", "the library", "It keeps the DNA, the plans for everything the cell builds.", "6 thousandths of a mm", "1"], ["nucleolus", "The nucleolus", "the toolmaker", "It makes the parts for the ribosomes.", "2 thousandths of a mm", "1 or more"], ["mito", "A mitochondrion", "a power station", "It turns sugar and oxygen into energy for the cell.", "1 to 2 thousandths of a mm", "hundreds"], ["golgi", "The Golgi apparatus", "the post office", "It finishes proteins, packs them and sends them to the right address.", "1 to 2 thousandths of a mm", "1 to 100 stacks"], ["rer", "The rough ER", "the factory halls", "On its walls sit ribosomes that build proteins.", "folded through the cell", "1 network"], ["ribosome", "Ribosomes", "the workers", "They read copies of the plans and build proteins, link by link.", "25 millionths of a mm", "millions"], ["lyso", "A lysosome", "the recycling yard", "It takes old parts and germs to pieces.", "half a thousandth of a mm", "hundreds"], ["membrane", "The cell membrane", "the city wall with gates", "It decides what may come in and what goes out.", "7 millionths of a mm thick", "1"], ["centro", "The centrosome", "the railway station", "The roads of the cell start here. It also helps when the cell divides.", "1 thousandth of a mm", "1"], ["chloro", "A chloroplast", "a solar power station", "It turns sunlight, water and carbon dioxide into sugar.", "5 thousandths of a mm", "20 to 100"], ["vacuole", "The vacuole", "the water tower", "It is full of water and keeps the plant stiff.", "up to 90% of the cell", "1"], ["wall", "The cell wall", "the brick wall", "Stiff cellulose, the stuff that paper and cotton are made of.", "a thousandth of a mm thick", "1"]], has = [[0, 1, 2, 3, 4, 5, 6, 7, 8], [0, 1, 2, 3, 4, 5, 7, 9, 10, 11]];
+  const R = random(11), cells = [0, 1].map(() => { const g = new THREE.Group(); scene.add(g); return g; }), clicks = [[], []], spots = [{}, {}], mats = {}; const tone = (k, hex, more) => mats[k] || (mats[k] = new THREE.MeshPhysicalMaterial(Object.assign({ color: SceneKit.color(hex), roughness: 0.42, clearcoat: 0.45, clearcoatRoughness: 0.3, side: THREE.DoubleSide, emissive: SceneKit.color(hex), emissiveIntensity: 0.05 }, more || {}))), add = (c, k, mesh, at) => { mesh.part = k; cells[c].add(mesh); clicks[c].push(mesh); if (at) spots[c][k] = at; return mesh; };
+  const lump = (g, a, f, s) => { const p = g.attributes.position, q = V(); for (let i = 0; i < p.count; i++) { q.fromBufferAttribute(p, i); const n = Math.sin(q.x * f + s) * Math.sin(q.y * f * 1.1 + s * 2) * Math.sin(q.z * f * 0.9 + s * 3), l = q.length() || 1; q.multiplyScalar(1 + a * n / l); p.setXYZ(i, q.x, q.y, q.z); } g.computeVertexNormals(); return g; };
+  // Cut-away shapes: three quarters of a ball, with flat faces where the knife went through
+  function cutBall(c, k, r, thickM, faceM, at, sq) { const g = new THREE.Group(); g.position.set(...at); const shell = new THREE.Mesh(new THREE.SphereGeometry(r, 72, 48, Math.PI, Math.PI * 1.5), thickM); shell.scale.set(1, sq || 1, 1); g.add(shell); const half = new THREE.CircleGeometry(r, 64, -Math.PI / 2, Math.PI), a = new THREE.Mesh(half, faceM), b = new THREE.Mesh(half, faceM); a.scale.y = b.scale.y = sq || 1; b.rotation.y = -Math.PI / 2; g.add(a, b); cells[c].add(g); [shell, a, b].forEach(m => { m.part = k; clicks[c].push(m); }); return g; }
+  const skinM = k => new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false, uniforms: { t: dim.material.uniforms.t, hi: { value: 0 }, tint: { value: SceneKit.color(k ? 0x8fd05a : 0x58b8c8) } }, vertexShader: Cinema.NOISE + "varying vec3 p, n, e; uniform float t; void main(){ p = position; vec3 d = normalize(position); vec3 q = position + d * 0.07 * (noise(d * 3.0 + t * 0.25) - 0.5); vec4 w = modelViewMatrix * vec4(q, 1.0); e = -w.xyz; n = normalMatrix * normal; gl_Position = projectionMatrix * w; }", fragmentShader: Cinema.NOISE + "varying vec3 p, n, e; uniform vec3 tint; uniform float hi; void main(){ float c = abs(dot(normalize(n), normalize(e))), rim = pow(1.0 - c, 2.0); float dots = noise(normalize(p) * 46.0); vec3 col = tint * (0.18 + 0.9 * rim + 0.35 * smoothstep(0.62, 0.85, dots)) + tint * hi * 0.8; gl_FragColor = vec4(col, 1.0);" + Cinema.END + " gl_FragColor.a = 0.16 + 0.62 * rim + 0.18 * smoothstep(0.62, 0.85, dots); }" });
+  const face = (inner, edge, r, dots) => new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, uniforms: { hi: { value: 0 }, a: { value: SceneKit.color(inner) }, b: { value: SceneKit.color(edge) } }, vertexShader: "varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: Cinema.NOISE + `varying vec3 p; uniform vec3 a, b; uniform float hi; void main(){ float r = length(p) / ${r.toFixed(3)}, n = fbm(p * ${(dots * 1.6).toFixed(1)}), f = noise(p * ${(dots * 9).toFixed(1)}); vec3 c = mix(a, a * 1.7, smoothstep(0.42, 0.7, n)) * (0.7 + 0.5 * f); c = mix(c, b, smoothstep(0.955, 0.975, r)); gl_FragColor = vec4(c * (1.0 + hi * 1.2), 1.0);${Cinema.END} gl_FragColor.a = ${dots > 3 ? "1.0" : "0.80"}; }` });
+  const memM = [skinM(0), skinM(1)], RB = tone("ribosome", 0xf2d48a, { emissiveIntensity: 0.15 });
+  function mito(c, x, y, z, s, a, open) { const g = new THREE.Group(), out = tone("mito", 0xe8713a), inn = tone("mitoIn", 0xffb27a); g.position.set(x, y, z); g.rotation.set(a, a * 2.1, a * 1.3); g.scale.setScalar(s); if (open) { const sh = new THREE.Mesh(new THREE.SphereGeometry(0.42, 40, 28, 0, Math.PI * 2, 0, Math.PI).scale(1.75, 0.8, 0.8), out); const p = sh.geometry, ix = p.index.array, keep = [], pos = p.attributes.position; for (let i = 0; i < ix.length; i += 3) { const yy = (pos.getY(ix[i]) + pos.getY(ix[i + 1]) + pos.getY(ix[i + 2])) / 3; if (yy < 0.06) keep.push(ix[i], ix[i + 1], ix[i + 2]); } p.setIndex(keep); g.add(sh); for (let i = 0; i < 9; i++) { const X = -0.58 + i * 0.145, h = 0.30 * Math.sqrt(Math.max(0, 1 - (X / 0.74) ** 2)); const f = new THREE.Mesh(new THREE.CylinderGeometry(h, h, 0.034, 28, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateX(i % 2 ? 0.35 : -0.35), inn); f.position.set(X, 0.02, i % 2 ? 0.05 : -0.05); f.rotation.x = Math.PI; g.add(f); } } else g.add(new THREE.Mesh(lump(new THREE.SphereGeometry(0.42, 36, 24).scale(1.75, 0.8, 0.8), 0.02, 9, a), out)); g.children.forEach(m => { m.part = "mito"; m.castShadow = true; clicks[c].push(m); }); cells[c].add(g); g.home = g.position.clone(); g.ph = a * 7; float.push(g); return g; }
+  const float = []; const sheet = (c, r0, th0, th1, k, m, at, h) => { const g = new THREE.PlaneGeometry(1, 1, 60, 14), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getX(i) + 0.5, w = p.getY(i), a = th0 + (th1 - th0) * u, r = r0 + 0.07 * Math.sin(u * 16 + r0 * 9) + 0.05 * Math.sin(w * 7 + u * 5), e = 1 - 0.35 * Math.pow(Math.abs(u - 0.5) * 2, 3); p.setXYZ(i, at[0] + Math.cos(a) * r, at[1] + w * h * e, at[2] + Math.sin(a) * r); } g.computeVertexNormals(); const o = new THREE.Mesh(g, m); o.part = k; clicks[c].push(o); cells[c].add(o); return o; };
+  [0, 1].forEach(c => {
+    const C = c ? [0.9, 0.35, -0.5] : [0.05, 0.1, -0.25], nr = c ? 0.95 : 1.12, chroma = tone("nucleusIn", 0x7a5ad0), nm = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x7a63c8), roughness: 0.5, clearcoat: 0.4, side: THREE.DoubleSide }); mats["nucleus" + c] = nm; nm.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 op; void main() { op = position;"); s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 op; void main() {").replace("#include <color_fragment>", "vec3 g = op * 9.0; vec3 id = floor(g), f = fract(g) - 0.5; float pore = smoothstep(0.16, 0.22, length(f)); diffuseColor.rgb *= mix(0.25, 1.0, max(pore, step(0.6, hash(id))));"); }; const fM = face(0x4a2f8f, 0xb7a2ff, nr, 5); mats["nucleusFace" + c] = fM; cutBall(c, "nucleus", nr, nm, fM, C); spots[c].nucleus = [C[0] - nr * 0.5, C[1] + nr * 0.95, C[2]]; void chroma;
+    add(c, "nucleolus", solid(lump(new THREE.IcosahedronGeometry(nr * 0.36, 12), 0.03, 14, 1), tone("nucleolus", 0xff7ab8), [C[0] - 0.02, C[1] + 0.05, C[2] - 0.02])); spots[c].nucleolus = [C[0] + 0.2, C[1] + 0.35, C[2] + 0.45];
+    const er = tone("rer", 0x4f8fe0, { transparent: true, opacity: 0.92 }), rib = []; for (let k = 0; k < 4; k++) { const r = nr + 0.22 + k * 0.17, a0 = Math.PI * 0.62 + k * 0.10, a1 = Math.PI * 1.45 - k * 0.12; sheet(c, r, a0, a1, "rer", er, C, 1.25 - 0.16 * k); for (let i = 0; i < 46; i++) { const a = a0 + (a1 - a0) * R(), w = (R() - 0.5) * (1.05 - 0.15 * k), u = (a - a0) / (a1 - a0), q = r + 0.07 * Math.sin(u * 16 + r * 9) + 0.05 * Math.sin(w * 7 + u * 5) + (R() < 0.5 ? 0.035 : -0.035); rib.push([C[0] + Math.cos(a) * q, C[1] + w, C[2] + Math.sin(a) * q]); } } spots[c].rer = [C[0] - nr - 0.75, C[1] + 0.8, C[2] + 0.1]; for (let i = 0; i < 150; i++) { const a = R() * 6.283, u = 2 * R() - 1, r = nr + 0.35 + 1.1 * R(), s = Math.sqrt(1 - u * u); const p = [C[0] + r * s * Math.cos(a), C[1] + r * u * 0.8, C[2] + r * s * Math.sin(a)]; if (p[0] > 0.1 && p[2] > 0.1 && R() < 0.4) continue; if (Math.hypot(...p) < 2.35) rib.push(p); } const rc = crowd(new THREE.IcosahedronGeometry(0.032, 1), RB, rib.length); rib.forEach((p, i) => rc.put(i, ...p, 1)); rc.done(rib.length); rc.part = "ribosome"; clicks[c].push(rc); cells[c].add(rc); spots[c].ribosome = [C[0] - nr - 0.4, C[1] - 0.85, C[2] + 0.35];
+    const gx = c ? [-0.2, -0.55, 0.9] : [-1.15, -0.55, 1.15], gm = tone("golgi", 0xf0b93a); for (let k = 0; k < 6; k++) { const g = new THREE.TorusGeometry(0.62 - 0.035 * k, 0.055, 14, 48, 2.2).scale(1, 0.62, 1.9), o = solid(g, gm, [gx[0], gx[1] + k * 0.125, gx[2]]); o.rotation.set(-Math.PI / 2 + 0.12, 0, 0.45); add(c, "golgi", o); } spots[c].golgi = [gx[0] + 0.1, gx[1] + 0.95, gx[2]];
+    const MI = c ? [[1.7, -0.95, 0.7, 0.62, 0.4, 1], [-1.6, 0.95, -0.9, 0.55, 1.2], [0.4, -1.35, -0.6, 0.55, 2.1], [2.0, 0.9, 0.4, 0.5, 2.9]] : [[1.55, -0.15, 0.75, 0.95, 0.25, 1], [0.75, -1.25, 0.95, 0.72, 1.9], [-0.45, 1.65, -0.35, 0.66, 2.6], [-1.75, 0.65, -0.55, 0.62, 0.9], [1.45, 1.2, -0.6, 0.7, 3.4], [-0.7, -1.6, -0.35, 0.68, 4.4], [1.6, -1.1, -0.8, 0.6, 5.1]]; MI.forEach(m => mito(c, ...m)); spots[c].mito = [MI[0][0] + 0.1, MI[0][1] + 0.6, MI[0][2]];
+    if (!c) { [[-1.75, 0.3, 0.95, 0.24], [0.35, 1.25, 0.95, 0.2], [-0.25, -1.1, 1.35, 0.22], [1.15, 0.75, 1.0, 0.17]].forEach(([x, y, z, r]) => add(c, "lyso", solid(lump(new THREE.IcosahedronGeometry(r, 10), 0.02, 16, x), tone("lyso", 0x7fd05a), [x, y, z]))); spots[c].lyso = [0.35, 1.6, 0.95]; [0, 1].forEach(k => { const m = add(c, "centro", solid(new THREE.CylinderGeometry(0.085, 0.085, 0.3, 9), tone("centro", 0xff6a6a), [0.55 + 0.16 * k, 0.62 - 0.06 * k, 1.15])); m.rotation.set(k ? 1.5 : 0.3, 0, k ? 0.2 : 1.2); }); spots[c].centro = [0.75, 0.95, 1.2]; }
+    if (c) { const vac = new THREE.Mesh(lump(new THREE.IcosahedronGeometry(1.35, 24).scale(1.15, 0.85, 0.72), 0.16, 2.2, 2), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x7fc8ff), roughness: 0.06, clearcoat: 1, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.4 })); vac.position.set(-1.25, 0.15, -0.35); mats.vacuole = vac.material; add(1, "vacuole", vac, [-1.4, 1.45, -0.2]); [[1.9, 0.0, 1.05, 0.9], [-1.9, -0.95, 0.95, 0.4], [-0.6, 1.35, 0.75, 1.7], [1.0, 1.45, 0.4, 2.6], [-2.35, 0.95, 0.4, 3.2], [2.35, -0.6, -0.4, 4.0], [0.9, -1.45, 0.85, 5.0], [-0.9, -1.5, -0.2, 5.8]].forEach(([x, y, z, a], i) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.set(a * 0.7, a, a * 0.5); const body = new THREE.Mesh(new THREE.SphereGeometry(0.42, 36, 24).scale(1.25, 0.55, 0.85), tone("chloro", 0x4fae3a, { transparent: true, opacity: 0.62 })); g.add(body); for (let k = 0; k < 5; k++) { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.24, 20), tone("grana", 0x1f7a2a)); s.position.set((k - 2) * 0.17, 0, (k % 2 - 0.5) * 0.22); g.add(s); } g.children.forEach(m => { m.part = "chloro"; clicks[1].push(m); }); cells[1].add(g); g.home = g.position.clone(); g.ph = i; float.push(g); }); spots[1].chloro = [1.9, 0.5, 1.15]; }
+  });
+  cutBall(0, "membrane", 2.55, memM[0], face(0x123c44, 0x9fe8f0, 2.55, 1), [0, 0, 0], 0.88); spots[0].membrane = [-1.6, 2.1, -0.4]; { const box = new THREE.BoxGeometry(6.4, 4.4, 4.0, 40, 28, 26), p = box.attributes.position, ix = box.index.array, keep = [], q = V(); for (let i = 0; i < ix.length; i += 3) { q.set(0, 0, 0); for (let k = 0; k < 3; k++) q.add(V().fromBufferAttribute(p, ix[i + k])); q.divideScalar(3); if (!(q.z > 1.98) && !(q.y > 2.18 && q.z > -0.4)) keep.push(ix[i], ix[i + 1], ix[i + 2]); } box.setIndex(keep); const round = (g, k) => { const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i) / 3.2, y = a.getY(i) / 2.2, z = a.getZ(i) / 2.0, l = Math.pow(Math.abs(x) ** 8 + Math.abs(y) ** 8 + Math.abs(z) ** 8, 1 / 8) || 1; a.setXYZ(i, x / l * 3.2 * k, y / l * 2.2 * k, z / l * 2.0 * k); } g.computeVertexNormals(); return g; }; const inside = round(box.clone(), 0.965), wallM = tone("wall", 0xa9c46a, { roughness: 0.85, clearcoat: 0 }); wallM.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 op; void main() { op = position;"); s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 op; void main() {").replace("#include <color_fragment>", "float fb = noise(vec3(op.x * 3.0 + op.y * 14.0, op.y * 3.0 - op.x * 9.0, op.z * 12.0)); diffuseColor.rgb *= 0.55 + 0.7 * fb;"); }; add(1, "wall", new THREE.Mesh(round(box, 1), wallM), [2.6, 2.45, -1.2]); add(1, "membrane", new THREE.Mesh(inside, memM[1]), [-2.7, 2.3, -1.2]); }
+  // ---- Roads and parcels
+  const roads = [[], []], roadM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.10, 0.30, 0.34), transparent: true, opacity: 0.6 }); [0, 1].forEach(c => { for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + 0.2, u = (R() - 0.5) * 1.3, r = c ? 2.2 : 2.35, s = c ? V(0.6, 0.4, 0.9) : V(0.6, 0.6, 1.15), e = V(Math.cos(a) * r * Math.sqrt(1 - u * u * 0.4), u * 1.3, Math.sin(a) * r * 0.75); if (e.x > 0.4 && e.z > 0.9) e.z = 0.9; const m = s.clone().lerp(e, 0.5).add(V((R() - 0.5) * 0.6, (R() - 0.5) * 0.6, (R() - 0.5) * 0.4)), q = new THREE.CatmullRomCurve3([s, m, e]); roads[c].push(q); const t = new THREE.Mesh(new THREE.TubeGeometry(q, 30, 0.010, 6), roadM); cells[c].add(t); } }); const parcels = [0, 1].map(c => { const m = crowd(new THREE.IcosahedronGeometry(0.062, 3), tone("parcel", 0xffe08a, { emissiveIntensity: 0.35 }), 40); cells[c].add(m); return m; }), PA = Array.from({ length: 40 }, (_, i) => [i % 16, R(), 0.05 + 0.07 * R(), R() < 0.5 ? 1 : -1]), motes = Cinema.sparks(240), MO = Array.from({ length: 240 }, () => [V((R() - 0.5) * 5, (R() - 0.5) * 4, (R() - 0.5) * 4), R() * 6]); scene.add(motes);
+  // ---- Names, highlight, game
+  const tags = [new THREE.Group(), new THREE.Group()]; tags.forEach((g, c) => { cells[c].add(g); has[c].forEach(i => { const p = PARTS[i], w = words(p[1].replace(/^(The|An?) /, ""), 0.19), s = spots[c][p[0]] || [0, 2, 0]; w.position.set(s[0], s[1], s[2] + 0.25); w.part = p[0]; g.add(w); }); });
+  let pick = -1, game = null, flash = 0; const glowOf = { nucleus: ["nucleus0", "nucleus1", "nucleusFace0", "nucleusFace1"], mito: ["mito", "mitoIn"], chloro: ["chloro", "grana"] };
+  function light() { Object.keys(mats).forEach(k => { const m = mats[k]; if (m.emissive && m.emissiveIntensity !== undefined) { if (m.base0 === undefined) m.base0 = m.emissiveIntensity; m.emissiveIntensity = m.base0; } if (m.uniforms && m.uniforms.hi) m.uniforms.hi.value = 0; }); memM.forEach(m => { m.uniforms.hi.value = 0; }); if (pick < 0) return; const k = PARTS[pick][0]; if (k === "membrane") memM.forEach(m => { m.uniforms.hi.value = 1; }); (glowOf[k] || [k]).forEach(n => { const m = mats[n]; if (!m) return; if (m.uniforms) m.uniforms.hi.value = 0.6; else { if (!m.emissive.getHex()) m.emissive.copy(m.color); m.emissiveIntensity = 0.75; } }); }
+  look = i => { pick = i; $("part").value = String(i); light(); card(); };
+  const NEW = () => { const c = +$("kind").value, l = has[c].slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } game = { list: l, at: 0, right: 0, tries: 0, msg: "" }; pick = -1; light(); card(); };
+  function card() {
+    const c = +$("kind").value; tags.forEach((g, k) => { g.visible = k === c && !mode; g.children.forEach(w => { w.visible = $("names").checked || (pick >= 0 && PARTS[pick][0] === w.part); }); }); $("c-title").style.color = ""; if (!mode) { if (pick < 0) { say("c-title", c ? "A plant cell" : "An animal cell"); rows($("c-data"), [["Width", c ? "about 0.05 mm" : "about 0.02 mm"], ["In your body", c ? "none" : "about 30 trillion"], ["Parts to discover", has[c].length]]); say("c-note", "Click on any part to find out what it does."); } else { const p = PARTS[pick]; say("c-title", p[1]); rows($("c-data"), [["In the city", p[2]], ["Size", p[4]], ["How many", p[5]]]); say("c-note", p[3]); } }
+    else if (game) { const done = game.at >= game.list.length, p = done ? null : PARTS[game.list[game.at]]; say("c-title", done ? game.right === game.list.length ? "All found. You know the city!" : "Done!" : `Find ${p[2]}`); rows($("c-data"), [["Found at the first try", `${game.right} of ${game.list.length}`], ["Question", done ? "–" : `${game.at + 1} of ${game.list.length}`], ["Last answer", game.msg || "–"]]); say("c-note", done ? "Play again, or try the other cell." : p[3].replace(/^It /, "Which part ").replace(/^They /, "Which parts ").replace(/^On its walls/, "On which walls").replace(/^The roads of the cell start here\./, "Where do the roads of the cell start?").replace(/^Stiff cellulose/, "Which part is made of stiff cellulose") .replace(/\.$/, "?") + " Click on it."); }
+  }
+  function answer(k) { if (!game || game.at >= game.list.length) return; const want = PARTS[game.list[game.at]]; if (k === want[0] || (k === "ribosome" && want[0] === "rer")) { if (!game.tries) game.right++; game.msg = `right: ${want[1].replace(/^(The|An?) /, "")}`; pick = game.list[game.at]; light(); flash = 1.2; game.at++; game.tries = 0; if (game.at >= game.list.length && game.right >= game.list.length - 1 && window.Play) Play.party(true); } else { game.tries++; game.msg = `no, that is ${PARTS.find(p => p[0] === k)[1].toLowerCase()}`; } card(); }
+  function fill() { const c = +$("kind").value, s = $("part"), old = s.value; s.innerHTML = '<option value="-1">the whole cell</option>' + has[c].map(i => `<option value="${i}">${PARTS[i][1].replace(/^(The|An?) /, "").replace(/^./, x => x.toUpperCase())}</option>`).join(""); $("guess").innerHTML = s.innerHTML.replace("the whole cell", "…"); $("guess").value = "-1"; s.value = old !== "" && has[c].includes(+old) ? old : "-1"; pick = +s.value; cells.forEach((g, k) => { g.visible = k === c; }); if (mode) NEW(); light(); card(); }
+  { const ray = new THREE.Raycaster(), el = v.renderer.domElement, m = new THREE.Vector2(); let down = null; const at = e => { const r = el.getBoundingClientRect(); m.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(m, v.camera); const h = ray.intersectObjects(clicks[+$("kind").value], false); const solidHit = h.find(q => q.object.part !== "membrane" && q.object.part !== "vacuole" && q.object.part !== "wall"); return (solidHit && (solidHit.distance < h[0].distance + 2.6) ? solidHit : h[0]); }; el.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; }); el.addEventListener("pointerup", e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const h = at(e); if (!h) return; if (mode) answer(h.object.part); else look(PARTS.findIndex(p => p[0] === h.object.part)); }); el.addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !e.buttons) el.style.cursor = at(e) ? "pointer" : ""; }); }
+  tabs("mode", i => { mode = i; if (i) NEW(); else { game = null; pick = +$("part").value; light(); } card(); }); on("kind", fill); on("part", () => look(+$("part").value)); on("names busy", card); on("guess", () => { const i = +$("guess").value; $("guess").value = "-1"; if (i >= 0) answer(PARTS[i][0]); }); on("again", NEW); on("skip", () => { if (!game || game.at >= game.list.length) return; game.tries = 9; answer(PARTS[game.list[game.at]][0]); }); fill(); const tmp = V(), T = new THREE.Color(); void ease; void num;
+  v.run((dt, time) => { const c = +$("kind").value, t = v.calm ? 0 : time; dim.material.uniforms.t.value = t; if (!v.calm) float.forEach(g => { g.position.set(g.home.x + 0.03 * Math.sin(t * 0.5 + g.ph), g.home.y + 0.04 * Math.sin(t * 0.43 + g.ph * 2), g.home.z + 0.03 * Math.cos(t * 0.37 + g.ph)); }); cells[c].rotation.y = v.calm ? 0 : 0.10 * Math.sin(t * 0.17); const busy = $("busy").checked; parcels[c].visible = busy; if (busy) { PA.forEach((p, i) => { if (!v.calm) { p[1] += p[2] * p[3] * dt * (0.6 + 0.4 * Math.sin(t * 9 + i)); if (p[1] > 1) { p[1] = 1; p[3] = -1; } if (p[1] < 0) { p[1] = 0; p[3] = 1; } } roads[c][p[0]].getPoint(p[1], tmp); parcels[c].put(i, tmp.x, tmp.y + 0.05, tmp.z, 1); }); parcels[c].done(40); } MO.forEach((m, i) => { T.setRGB(0.10, 0.30, 0.30).multiplyScalar(0.5 + 0.5 * Math.sin(t * 0.8 + m[1])); motes.put(i, m[0].x + 0.12 * Math.sin(t * 0.21 + m[1]), m[0].y + 0.12 * Math.cos(t * 0.17 + m[1] * 2), m[0].z, 0.022, T); }); motes.done(240); if (flash > 0 && (flash -= dt) <= 0 && mode) { pick = -1; light(); } }, draw);
+})();
+</script>
+</body>
+</html>

@@ -286,6 +286,45 @@
     return out;
   }
 
+  // A soft lens: bright spots glow a little and the corners darken, as in a film. It works on the finished picture,
+  // so it suits every scene. Call it after drawing. Scenes that use Cinema.film() do not need it.
+  function lens(renderer) {
+    if (!renderer.capabilities.isWebGL2) return function () {};
+    var size = new THREE.Vector2(), was = new THREE.Vector2(), at = new THREE.Vector2(), shot = null, a = null, b = null, options = { depthBuffer: false };
+    var vert = "varying vec2 q; void main(){ q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
+    function mat(uniforms, code, more) { return new THREE.ShaderMaterial(Object.assign({ uniforms: uniforms, vertexShader: vert, fragmentShader: "varying vec2 q; uniform sampler2D map; uniform vec2 px; void main(){" + code + "}", depthTest: false, depthWrite: false, toneMapped: false }, more || {})); }
+    var pick = mat({ map: { value: null }, px: { value: new THREE.Vector2() } }, "vec3 c = vec3(0.0); for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) c += texture2D(map, q + vec2(i, j) * px * 1.33).rgb; c /= 9.0; float b = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(0.62, 1.0, b), 1.0);");
+    var blur = mat({ map: { value: null }, px: { value: new THREE.Vector2() } }, "vec3 c = texture2D(map, q).rgb * 0.227; c += (texture2D(map, q + px * 1.385).rgb + texture2D(map, q - px * 1.385).rgb) * 0.316 + (texture2D(map, q + px * 3.231).rgb + texture2D(map, q - px * 3.231).rgb) * 0.0702; gl_FragColor = vec4(c, 1.0);");
+    var glow = mat({ map: { value: null }, px: { value: new THREE.Vector2() } }, "gl_FragColor = vec4(texture2D(map, q).rgb * 0.34, 1.0);", { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcColorFactor });
+    var dark = mat({ map: { value: null }, px: { value: new THREE.Vector2() } }, "vec2 v = q - 0.5; gl_FragColor = vec4(vec3(1.0 - 0.34 * smoothstep(0.12, 0.72, dot(v, v) * 1.7)), 1.0);", { blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor });
+    var quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), pick), pass = new THREE.Scene(), eye = new THREE.Camera();
+    quad.frustumCulled = false;
+    pass.add(quad);
+    function run(m, map, x, y, target) { m.uniforms.map.value = map; m.uniforms.px.value.set(x, y); quad.material = m; renderer.setRenderTarget(target); renderer.render(pass, eye); }
+    return function () {
+      if (renderer.simple) return; // see keepPace
+      renderer.getDrawingBufferSize(size);
+      if (!size.equals(was)) {
+        was.copy(size);
+        [shot, a, b].forEach(function (t) { if (t) t.dispose(); });
+        shot = new THREE.DataTexture(new Uint8Array(size.x * size.y * 3), size.x, size.y, THREE.RGBFormat);
+        shot.unpackAlignment = 1; shot.generateMipmaps = false; shot.minFilter = shot.magFilter = THREE.LinearFilter; shot.needsUpdate = true;
+        a = new THREE.WebGLRenderTarget(Math.max(2, size.x >> 2), Math.max(2, size.y >> 2), options);
+        b = a.clone();
+      }
+      renderer.copyFramebufferToTexture(at, shot);
+      var shadows = renderer.shadowMap.autoUpdate, clear = renderer.autoClear;
+      renderer.shadowMap.autoUpdate = false;
+      run(pick, shot, 1 / size.x, 1 / size.y, a);
+      for (var k = 1; k < 5; k += 1.6) { run(blur, a.texture, k / a.width, 0, b); run(blur, b.texture, 0, k / a.height, a); }
+      renderer.autoClear = false;
+      run(glow, a.texture, 0, 0, null);
+      run(dark, a.texture, 0, 0, null);
+      renderer.autoClear = clear;
+      renderer.shadowMap.autoUpdate = shadows;
+    };
+  }
+
   // Everything a module needs before its own objects: renderer, scene, camera, controls, lights and loop.
   // opts: camera [x, y, z], target, fov, tall (fov on portrait screens), near, far, inner / outer (backdrop colours,
   // leave out for a black sky), radius (size of the model), shadows, contact (radius of contact shading), lift (true: re-centre the picture while a story is told), drift (slow orbit, rad/s).
@@ -307,8 +346,11 @@
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var out = { renderer: renderer, scene: scene, camera: camera, controls: controls, lights: rig, shade: shade, calm: calm, drift: calm ? 0 : opts.drift || 0 };
 
+    // Opening shot: on a normal visit the camera glides in from the side. Links with settings show the scene at once.
+    var seat = camera.position.clone(), aim = controls.target.clone(), opening = !calm && !location.search && opts.opening !== false;
+    if (opening) camera.position.copy(seat).sub(aim).applyAxisAngle(new THREE.Vector3(0, 1, 0), -0.55).multiplyScalar(1.32).add(aim);
     window.SceneKit.home = function () { out.fly(opts.camera || [0, 2, 6], opts.target || [0, 0, 0], 1.6); };
-    var flight = null, idle = 0, offset = new THREE.Vector3(), ball = new THREE.Spherical();
+    var flight = null, roam = 0, idle = 0, offset = new THREE.Vector3(), ball = new THREE.Spherical();
     controls.addEventListener("start", function () { flight = null; idle = 1e9; });
     controls.addEventListener("end", function () { idle = 4; });
     renderer.domElement.addEventListener("wheel", function () { flight = null; }, { passive: true });
@@ -320,6 +362,8 @@
       flight = { a: a, b: b, from: controls.target.clone(), to: to, t: 0, T: calm ? 0.001 : seconds || 3 };
       idle = 0;
     };
+    if (opening) out.fly(seat.toArray(), aim.toArray(), 5);
+    window.SceneKit.roam = function (speed) { roam = calm ? 0 : speed || 0; idle = 0; }; // a slow orbit, for cinema mode
     function resize() {
       var w = stage.clientWidth, h = stage.clientHeight;
       if (!w || !h) return;
@@ -337,7 +381,7 @@
       new ResizeObserver(resize).observe(stage);
       if (opts.lift) new MutationObserver(resize).observe(stage, { attributes: true, attributeFilter: ["class"] });
       resize();
-      var clock = new THREE.Clock(), time = 0;
+      var clock = new THREE.Clock(), time = 0, finish = draw || opts.lens === false ? null : lens(renderer);
       var loop = function () {
         var dt = Math.min(clock.getDelta(), 0.05);
         time += dt;
@@ -350,9 +394,9 @@
           controls.target.lerpVectors(flight.from, flight.to, s);
           camera.position.setFromSpherical(ball).add(controls.target);
           if (flight.t >= 1) flight = null;
-        } else if ((idle -= dt) <= 0 && out.drift) {
+        } else if ((idle -= dt) <= 0 && (out.drift || roam || (!calm && stage.classList.contains("telling")))) {
           ball.setFromVector3(offset.copy(camera.position).sub(controls.target));
-          ball.theta += out.drift * dt;
+          ball.theta += (roam || out.drift || 0.018) * dt; // during a story the camera is never quite still
           camera.position.setFromSpherical(ball).add(controls.target);
         }
         controls.update();
@@ -360,6 +404,7 @@
         if (rig) rig.update();
         step(dt, time);
         if (draw) draw(); else if (shade) shade.render(); else renderer.render(scene, camera);
+        if (finish) finish();
       };
       renderer.setAnimationLoop(loop);
       out.pause = function (stop) { renderer.setAnimationLoop(stop ? null : loop); }; // for a stage that is not always on screen
@@ -499,6 +544,6 @@
   window.SceneKit = {
     adaptive: true, root: here,
     color: color, createRenderer: createRenderer, studio: studio, backdrop: backdrop,
-    view: view, lights: lights, contact: contact, photo: photo, PHOTO: PHOTO, rod: rod, rodGeo: rodGeo, label: label, trail: trail, sky: sky
+    view: view, lights: lights, contact: contact, lens: lens, photo: photo, PHOTO: PHOTO, rod: rod, rodGeo: rodGeo, label: label, trail: trail, sky: sky
   };
 })();

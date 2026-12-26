@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Evolution in 3D: Be the Bird and Watch the Beetles Change | Science</title>
+<meta name="description" content="You are a hungry bird. Catch the beetles you can see, and the hidden ones have babies. After a few generations, the whole species has changed its colour.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/evolution/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Evolution in 3D: Be the Bird and Watch the Beetles Change | Science">
+<meta property="og:description" content="You are a hungry bird. Catch the beetles you can see, and the hidden ones have babies. After a few generations, the whole species has changed its colour.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/evolution/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/evolution.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Beetles of many colours crawl over a forest floor.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Evolution in 3D: Be the Bird and Watch the Beetles Change | Science">
+<meta name="twitter:description" content="You are a hungry bird. Catch the beetles you can see, and the hidden ones have babies. After a few generations, the whole species has changed its colour.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/evolution.jpg">
+<meta name="twitter:image:alt" content="Beetles of many colours crawl over a forest floor.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/evolution/#module","name":"Evolution in 3D: Be the Bird and Watch the Beetles Change","description":"You are a hungry bird. Catch the beetles you can see, and the hidden ones have babies. After a few generations, the whole species has changed its colour.","url":"https://ruhrbin.site/Science/Biology/evolution/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/evolution.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"Evolution","item":"https://ruhrbin.site/Science/Biology/evolution/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D view of beetles on the ground. Click a beetle to eat it">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>Evolution</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="place">Where do they live?</label>
+    <select id="place"><option value="0">On green moss</option><option value="1">On yellow sand</option><option value="2">On dark soil</option><option value="3">On snow</option><option value="4">On red leaves</option></select>
+    <div class="row"><button type="button" id="hunt">Let a bird hunt</button><button type="button" id="ten">10 generations</button><button type="button" id="peck">Catch one</button><button type="button" id="again">Start again</button></div>
+    <label for="mut">Difference between parents and children: <output id="mut-out"></output></label>
+    <input id="mut" type="range" min="0" max="100" step="1" value="40">
+    <label for="eye">Eyes of the bird: <output id="eye-out"></output></label>
+    <input id="eye" type="range" min="0" max="100" step="1" value="75">
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="170" role="img" aria-label="Colours of the beetles in each generation"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Click beetles to eat them &middot; drag to rotate &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Sixty beetles live here, in all colours. You are the bird. You eat half of them, and of course you catch those you see best. The others have children, and the children look like their parents, but not quite the same. Then you are hungry again. After a few rounds the beetles have the colour of the ground, although no beetle ever changed its colour.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>No beetle tries to change.</strong> The group changes, because some have more children than others.</li>
+    <li><strong>Take the differences away</strong> (slider to zero), and it soon stops. Without differences there is nothing to choose from.</li>
+    <li><strong>Change the ground</strong> when they have adapted. What was good yesterday can be deadly today.</li>
+  </ul></div>
+  <h2>Three simple steps</h2>
+  <ol>
+    <li><strong>Variation:</strong> children are a little different from their parents. The reason is small copying errors in the <a href="../dna/">DNA</a> and the mixing of genes.</li>
+    <li><strong>Inheritance:</strong> they get most things from their parents.</li>
+    <li><strong>Selection:</strong> some fit better into their world and have more children.</li>
+  </ol>
+  <p>That is all. Charles Darwin and Alfred Russel Wallace published this idea in 1858. Repeated over millions of generations, it has made eyes, wings, flowers and you. Chance makes the differences, but the selection is not chance.</p>
+  <h2>We have seen it happen</h2>
+  <p>In England, most peppered moths used to be light, like the bark of the trees. When soot from the factories turned the trees black, dark moths became common within 50 years. After the air got cleaner, the light ones came back. In 2012, a biologist published a test with almost 5,000 moths that he had put on trees. Birds really did eat more of those that were easy to see.</p>
+  <p>The same process has a dangerous side. When bacteria meet an antibiotic, the few that can resist survive and multiply. That is why you should take antibiotics only when a doctor says so, and exactly as prescribed.</p>
+  <h2>Common misunderstandings</h2>
+  <ul>
+    <li><em>&ldquo;Survival of the strongest.&rdquo;</em> No: of those that fit best. Here the best beetle is simply the one nobody sees.</li>
+    <li><em>&ldquo;Evolution has a goal.&rdquo;</em> No. It only answers to what helps right now.</li>
+    <li><em>&ldquo;Humans come from monkeys.&rdquo;</em> We and today's apes have common ancestors, who lived about six to seven million years ago.</li>
+  </ul>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Each beetle has one parent, and its colour is passed on directly, with a small random change. In reality two parents mix their genes, and many genes work together.</li>
+    <li>The changes are much larger and the hunt is much stricter than in nature. So you see in ten generations what can take hundreds.</li>
+    <li>The number of beetles is always filled up to sixty.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>C. Darwin, <em>On the Origin of Species</em> (1859), free to read.</li>
+    <li>L. M. Cook, B. S. Grant, I. J. Saccheri and J. Mallet, &ldquo;Selective bird predation on the peppered moth: the last experiment of Michael Majerus&rdquo;, <em>Biology Letters</em> 8 (2012).</li>
+    <li>D. J. Futuyma and M. Kirkpatrick, <em>Evolution</em>, 5th ed. (2022).</li>
+    <li>University of California Museum of Paleontology, <a href="https://evolution.berkeley.edu/">Understanding Evolution</a>.</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "Sixty beetles", text: "They live on green moss, in all colours of the rainbow. Some are easy to see, others are not. You are a hungry bird. Which ones do you spot first?", set: { place: 0, mut: 40, eye: 75 }, run: () => { act("again"); fly([0, 5.6, 5.0], 3); } },
+    { title: "Lunch", text: "The bird eats half of them. The red and the blue ones go first. Those that look like moss are left over.", run: () => { act("hunt"); fly([0.6, 4.6, 4.4], 4); } },
+    { title: "Children", text: "The survivors have children, and the children look almost like them. Almost! A little greener, a little browner, by chance.", run: () => { act("hunt", 1500); } },
+    { title: "Again and again", text: "Hunt, children, hunt, children. After ten rounds nearly all of them are green. No beetle has changed. The group has.", run: () => act("ten") },
+    { title: "The world changes", text: "Now it snows. Green was perfect yesterday. Today it is deadly. And they are all so alike now that it takes them much longer to change.", set: { place: 3 }, run: () => { act("ten", 2500); fly([-0.6, 5.0, 4.8], 4); } },
+    { title: "Your turn", text: "Be the bird. Eat every beetle you can see as fast as you can. You will find out that you are shaping a species.", set: { place: 1 }, run: () => { act("again"); fly([0, 5.6, 5.0], 3); } },
+  ]);
+  Learn.intro({ title: "You are the bird", line: "Eat what you see. Miss what you do not. After ten rounds, you will have changed a whole species." });
+  Learn.quiz([
+    { q: "Why are the beetles green after ten generations on moss?", a: ["Each beetle turned green to hide", "Green ones survived and had more children", "They ate moss"], right: 1, why: "No beetle changes its colour. The group changes, because the hidden ones have more children." },
+    { q: "What happens if children are exact copies of their parents?", a: ["Evolution stops when no differences are left", "It gets faster", "Nothing changes"], right: 0, why: "Selection needs differences. Without new ones, there is soon nothing left to choose from." },
+    { q: "Why can bacteria become resistant to antibiotics?", a: ["They learn it", "The few that resist survive and multiply", "Antibiotics make them stronger"], right: 1, why: "It is the same rule as here. That is why antibiotics should only be used when they are really needed." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, crowd, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 5.6, 5.0], target: [0, 0, 0.1], fov: 42, tall: 66, min: 2, max: 11, lift: true, photo: "sky", power: 0.75, radius: 5, key: 0, rim: 0, exposure: 0.85 }); v.controls.maxPolarAngle = 1.35; fly = (p, s) => v.fly(p, [0, 0, 0.1], s);
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.4, from: 1.3, vignette: 0.5 }); scene.background = new THREE.Color(0.01, 0.012, 0.01); const sun = new THREE.DirectionalLight(0xffecd0, 1.45); sun.position.set(-5, 7, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 18 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.008; v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap; scene.add(sun, new THREE.HemisphereLight(0xa8c4e8, 0x4a4030, 0.35));
+  // ---- Five kinds of ground: colour, second colour, how rough, how many leaves or stones
+  const GROUND = [["green moss", [0.17, 0.30, 0.07], [0.08, 0.17, 0.035]], ["yellow sand", [0.62, 0.47, 0.25], [0.50, 0.36, 0.18]], ["dark soil", [0.085, 0.055, 0.038], [0.045, 0.030, 0.022]], ["snow", [0.80, 0.84, 0.90], [0.66, 0.72, 0.82]], ["red leaves", [0.46, 0.11, 0.045], [0.30, 0.06, 0.03]]], AX = 3.5, AZ = 2.6; const gu = { a: { value: new THREE.Color() }, b: { value: new THREE.Color() }, kind: { value: 0 } }, soil = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }); soil.onBeforeCompile = s => { Object.assign(s.uniforms, { ga: gu.a, gb: gu.b, kind: gu.kind }); s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 gp; void main() { gp = position;"); s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 gp; uniform vec3 ga, gb; uniform float kind; void main() {").replace("#include <color_fragment>", "float n1 = fbm(gp * vec3(2.2, 1.0, 2.2)), n2 = fbm(gp * vec3(13.0, 1.0, 13.0) + 5.0), n3 = noise(gp * vec3(60.0, 1.0, 60.0)); diffuseColor.rgb = mix(gb, ga, smoothstep(0.25, 0.7, n1 * 0.45 + n2 * 0.65)) * (0.72 + 0.45 * n3); if (kind == 3.0) diffuseColor.rgb = mix(gb, ga, smoothstep(0.2, 0.6, n1)) * (0.95 + 0.1 * n3); diffuseColor.rgb *= 1.0 - 0.985 * smoothstep(3.4, 6.2, length(gp.xz * vec2(0.8, 1.05)));").replace("#include <normal_fragment_maps>", "float k = kind == 3.0 ? 0.18 : 0.55; vec3 bn = vec3(noise(gp * 26.0) + 0.6 * noise(gp * 70.0), 0.0, noise(gp * 26.0 + 7.0) + 0.6 * noise(gp * 70.0 + 7.0)) - vec3(0.8, 0.0, 0.8); normal = normalize(normal + (viewMatrix * vec4(bn * k, 0.0)).xyz);"); };
+  const hill = (x, z) => 0.10 * Math.sin(x * 1.3 + 1) * Math.cos(z * 1.1) + 0.05 * Math.sin(x * 3.1 + z * 2.2), land = new THREE.Mesh(new THREE.PlaneGeometry(15, 12, 150, 120).rotateX(-Math.PI / 2), soil); { const p = land.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, hill(p.getX(i), p.getZ(i))); land.geometry.computeVertexNormals(); } land.receiveShadow = true; scene.add(land);
+  const R = random(8), litter = crowd(new THREE.PlaneGeometry(1, 1, 4, 4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, side: THREE.DoubleSide }), 620), stones = crowd(new THREE.DodecahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), 60); { const p = litter.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), w = Math.sqrt(Math.max(0, 0.25 - y * y)) * 1.5; p.setXYZ(i, x * w * 1.35, y, 0.10 * Math.cos(x * 5) + 0.12 * y * y); } litter.geometry.computeVertexNormals(); } scene.add(litter, stones); const LI = Array.from({ length: 620 }, () => [(R() - 0.5) * 11, (R() - 0.5) * 8.6, R() * 6.283, R(), R()]);
+  function dress() { const k = +$("place").value, g = GROUND[k]; gu.a.value.setRGB(...g[1]); gu.b.value.setRGB(...g[2]); gu.kind.value = k; const n = [620, 0, 230, 0, 620][k], e = new THREE.Euler(), q = new THREE.Quaternion(), c = new THREE.Color(); for (let i = 0; i < n; i++) { const [x, z, a, r, s] = LI[i]; if (k === 0) { e.set(-0.5 - 0.9 * r, a, 0.4 * s); litter.put(i, x, hill(x, z) + 0.025, z, V(0.035 + 0.03 * s, 0.13 + 0.10 * r, 0.1), q.setFromEuler(e)); c.setRGB(0.11 + 0.12 * r, 0.22 + 0.16 * s, 0.04); } else { e.set(-1.57 + (r - 0.5) * 0.5, (s - 0.5) * 0.5, a); litter.put(i, x, hill(x, z) + 0.02 + 0.03 * r, z, 0.20 + 0.16 * s, q.setFromEuler(e)); if (k === 4) c.setRGB(0.34 + 0.24 * r, 0.05 + 0.12 * s, 0.03); else c.setRGB(0.09 + 0.06 * r, 0.055 + 0.03 * s, 0.035); } litter.tint(i, c); } litter.done(n); const m = [14, 40, 34, 10, 6][k]; for (let i = 0; i < m; i++) { const [x, z, a, r, s] = LI[619 - i]; e.set(a, r * 6, s * 6); const z0 = 0.03 + 0.09 * r * r; stones.put(i, x, hill(x, z) + z0 * 0.4, z, V(z0 * 1.3, z0 * 0.8, z0), q.setFromEuler(e)); const l = k === 3 ? 0.3 : 0.16 + 0.2 * s; c.setRGB(l * (k === 1 ? 1.5 : 1), l * (k === 1 ? 1.2 : 1), l * 0.9); stones.tint(i, c); } stones.done(m); }
+  // ---- Beetles
+  const N = 60, shellG = (() => { const g = new THREE.SphereGeometry(1, 28, 18), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), seam = Math.exp(-((x / 0.05) ** 2)) * (y > 0 ? 0.06 : 0) * (z < 0.45 ? 1 : 0), neck = Math.exp(-(((z - 0.48) / 0.05) ** 2)) * 0.07; p.setXYZ(i, x * 0.66 * (1 - neck), Math.max(-0.12, y * 0.52 * (1 - neck) - seam), z * (z > 0 ? 0.92 : 1.05)); } g.computeVertexNormals(); return g; })(), headG = new THREE.SphereGeometry(0.34, 18, 12).scale(1, 0.7, 0.8).translate(0, 0.02, 1.0), legG = (() => { const parts = []; [-1, 1].forEach(s => [0.55, 0.05, -0.5].forEach((z, i) => { const a = new THREE.CylinderGeometry(0.035, 0.05, 0.62, 5).rotateZ(s * 1.15).rotateY(s * (i - 1) * 0.45).translate(s * 0.72, 0.06, z), b = new THREE.CylinderGeometry(0.018, 0.035, 0.5, 5).rotateZ(-s * 0.45).rotateY(s * (i - 1) * 0.45).translate(s * 1.06, -0.12, z + (1 - i) * 0.22); parts.push(a, b); })); [-1, 1].forEach(s => parts.push(new THREE.CylinderGeometry(0.012, 0.02, 0.6, 5).rotateX(1.15).rotateY(s * 0.5).translate(s * 0.26, 0.16, 1.42))); const n = parts.reduce((a, g) => a + g.index.count, 0), P = [], NN = []; parts.forEach(g => { const h = g.toNonIndexed(); P.push(...h.attributes.position.array); NN.push(...h.attributes.normal.array); }); void n; const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(NN, 3)); return g; })(), shells = crowd(shellG, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12 }), N), heads = crowd(headG, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.35, clearcoat: 0.8 }), N), legs = crowd(legG, new THREE.MeshStandardMaterial({ color: 0x0d0b0a, roughness: 0.6 }), N); scene.add(shells, heads, legs);
+  let B = [], gen = 0, eaten = 0, plan = [], hist = [], mine = 0, grow = 0; const rnd = Math.random, clamp = x => Math.max(0.01, Math.min(0.95, x)), fresh = () => { const h = rnd(), s = 0.35 + 0.65 * rnd(), l = 0.10 + 0.75 * rnd() * rnd() + 0.08, c = new THREE.Color().setHSL(h, s, l).convertSRGBToLinear(); return [c.r, c.g, c.b]; }, born = (c, x, z) => ({ c, x: x === undefined ? (rnd() - 0.5) * 2 * AX : x, z: z === undefined ? (rnd() - 0.5) * 2 * AZ : z, a: rnd() * 6.283, v: 0.05 + 0.12 * rnd(), w: rnd() * 9, s: 0.135 + 0.03 * rnd(), g: 0, dead: 0 });
+  const eyeOf = x => Math.sqrt(Math.max(0, x)), seen = c => { const g = GROUND[+$("place").value], m = [0, 1, 2].map(i => (eyeOf(g[1][i]) + eyeOf(g[2][i])) / 2); return Math.hypot(...[0, 1, 2].map(i => eyeOf(c[i]) - m[i])); }, match = () => { const l = B.filter(b => !b.dead); return l.length ? l.reduce((a, b) => a + Math.max(0, 1 - seen(b.c) / 0.75), 0) / l.length : 0; };
+  const note = () => { hist.push(B.filter(b => !b.dead).map(b => b.c.slice())); if (hist.length > 40) hist.shift(); }, start = () => { B = []; for (let i = 0; i < N; i++) B.push(born(fresh(), ...free(B))); B.forEach(b => { b.g = 1; }); gen = 0; eaten = 0; mine = 0; hist = []; plan = []; note(); };
+  function eat(b, byMe) { if (b.dead) return; b.dead = 0.001; eaten++; if (byMe) mine++; if (eaten >= N / 2) plan.push({ t: 0.8, f: breed }); card(); }
+  const free = l => { let best = null, far = -1; for (let i = 0; i < 7; i++) { const x = (rnd() - 0.5) * 2 * AX, z = (rnd() - 0.5) * 2 * AZ, d = l.reduce((m, b) => Math.min(m, Math.hypot(b.x - x, b.z - z)), 9); if (d > far) { far = d; best = [x, z]; } } return best; }; // a place with some room
+  function breed() { const live = B.filter(b => !b.dead); if (!live.length) { start(); return; } const m = $("mut").value / 100 * 0.17, g = () => rnd() + rnd() + rnd() - 1.5, kids = []; while (live.length + kids.length < N) { const p = live[Math.floor(rnd() * live.length)], c = p.c.map(x => clamp(Math.pow(clamp(eyeOf(x) + g() * m * 1.3), 2))); kids.push(born(c, ...free(live.concat(kids)))); } B = live.concat(kids); gen++; eaten = 0; note(); card(); }
+  function catchList() { const sharp = $("eye").value / 100 * 9, l = B.filter(b => !b.dead).map(b => [b, Math.exp(seen(b.c) * sharp) * (0.4 + rnd())]), n = Math.max(0, N / 2 - eaten); l.sort((a, b) => b[1] - a[1]); return l.slice(0, n).map(q => q[0]); }
+  function hunt(quick) { plan = plan.filter(p => p.f === breed); const l = catchList(); if (quick || v.calm) { l.forEach(b => { b.dead = 1; }); B = B.filter(b => !b.dead); eaten = 0; breed(); } else l.forEach((b, i) => plan.push({ t: 0.07 * i, f: () => eat(b) })); }
+  const timers = []; act = (what, wait) => { timers.splice(0).forEach(clearTimeout); const go = () => { if (what === "again") start(); else if (what === "hunt") hunt(); else { if (v.calm) { for (let i = 0; i < 10; i++) hunt(true); } else for (let i = 0; i < 10; i++) plan.push({ t: 0.75 * i + 0.1, f: () => hunt(true) }); } card(); paint(0); }; if (wait && !v.calm) timers.push(setTimeout(go, wait)); else go(); };
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const m = match(), g = GROUND[+$("place").value]; $("mut-out").textContent = +$("mut").value === 0 ? "none" : +$("mut").value < 34 ? "small" : +$("mut").value < 67 ? "medium" : "large"; $("eye-out").textContent = +$("eye").value < 15 ? "nearly blind" : +$("eye").value < 60 ? "normal" : "sharp"; say("c-title", m > 0.86 ? "Perfectly hidden" : m > 0.72 ? "Hard to find" : gen ? "They are changing" : "A colourful crowd"); rows($("c-data"), [["Generation", gen], ["Eaten in this round", `${eaten} of ${N / 2}`], ["Caught by you", mine], ["How well they are hidden", `${num(m * 100, 0)}%`]]); say("c-note", eaten && eaten < N / 2 ? `Go on: ${N / 2 - eaten} more, then the others have children.` : !gen ? "Click the beetles that you see best." : m > 0.8 ? `Nearly all of them now have the colour of the ${g[0]}.` : "The ones that nobody saw have had children."); const w = 560, H = 170, n = Math.max(12, hist.length), cw = (w - 8) / n; pen.clearRect(0, 0, w, H); const css = c => `rgb(${c.map(x => Math.round(255 * Math.pow(Math.min(1, x), 1 / 2.2))).join(",")})`; hist.forEach((l, i) => { const s = l.slice().sort((a, b) => seen(a) - seen(b)); s.forEach((c, k) => { pen.fillStyle = css(c); pen.fillRect(4 + i * cw, (H - 30) * (1 - (k + 1) / s.length), Math.ceil(cw) - (cw > 9 ? 2 : 0), Math.ceil((H - 30) / s.length)); }); }); pen.fillStyle = css(g[1].map((x, i) => (x + g[2][i]) / 2)); pen.fillRect(4, H - 24, w - 8, 20); pen.fillStyle = +$("place").value === 3 || +$("place").value === 1 ? "#1a1a1a" : "#ffffff"; pen.font = "15px system-ui, sans-serif"; pen.fillText("colour of the ground", 12, H - 9);
+  }
+  const up = V(0, 1, 0), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), nrm = V(), col = new THREE.Color(); function paint(dt) { let k = 0; B.forEach(b => { if (!v.calm) { b.g = Math.min(1, b.g + dt * 1.3); b.w += dt * 14; b.a += Math.sin(b.w * 0.05 + b.s * 90) * dt * 0.8; b.x += Math.sin(b.a) * b.v * dt; b.z += Math.cos(b.a) * b.v * dt; if (Math.abs(b.x) > AX) { b.x = Math.sign(b.x) * AX; b.a = -b.a; } if (Math.abs(b.z) > AZ) { b.z = Math.sign(b.z) * AZ; b.a = Math.PI - b.a; } } else b.g = 1; if (b.dead) { b.dead += dt * 2.4; if (b.dead > 1 || v.calm) return; } const e = 0.12, h = hill(b.x, b.z); nrm.set(hill(b.x - e, b.z) - hill(b.x + e, b.z), 2 * e, hill(b.x, b.z - e) - hill(b.x, b.z + e)).normalize(); q.setFromUnitVectors(up, nrm); q2.setFromAxisAngle(up, b.a + 0.05 * Math.sin(b.w)); q.multiply(q2); const s = b.s * ease(b.g) * (b.dead ? 1 + 0.4 * Math.sin(b.dead * 3) - b.dead : 1), y = h + s * 0.2 + (b.dead ? b.dead * 1.4 : 0); [shells, heads, legs].forEach(m => m.put(k, b.x, y, b.z, Math.max(0.001, s), q)); shells.tint(k, col.setRGB(...b.c)); heads.tint(k, col.multiplyScalar(0.35)); k++; }); [shells, heads, legs].forEach(m => m.done(k)); }
+  { const ray = new THREE.Raycaster(), el = v.renderer.domElement, m = new THREE.Vector2(), pl = new THREE.Plane(V(0, 1, 0), 0), hit = V(); let down = null; const near = e => { const r = el.getBoundingClientRect(); m.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(m, v.camera); if (!ray.ray.intersectPlane(pl, hit)) return null; let best = null, bd = e.pointerType === "touch" ? 0.42 : 0.27; B.forEach(b => { if (b.dead) return; const d = Math.hypot(b.x - hit.x, b.z - hit.z); if (d < bd) { bd = d; best = b; } }); return best; }; el.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; }); el.addEventListener("pointerup", e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return; const b = near(e); if (b && eaten < N / 2) eat(b, true); }); el.addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !e.buttons) el.style.cursor = near(e) ? "pointer" : ""; }); }
+  on("place", () => { dress(); card(); }); on("mut eye", card); on("hunt", () => act("hunt")); on("ten", () => act("ten")); on("peck", () => { if (eaten >= N / 2) return; const l = B.filter(b => !b.dead); l.sort((a, b) => seen(b.c) - seen(a.c)); if (l[0]) eat(l[0], true); }); on("again", () => act("again")); dress(); start(); card(); paint(0); void grow;
+  v.run(dt => { for (let i = 0; i < plan.length; i++) if ((plan[i].t -= dt) <= 0) { const p = plan.splice(i, 1)[0]; i--; p.f(); } B = B.filter(b => b.dead <= 1); paint(dt); }, draw);
+})();
+</script>
+</body>
+</html>

@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software in teaching, research or writing, please cite it as below."
 type: software
-title: "Science: Interactive 3D Simulations for Physics, Chemistry and Math"
+title: "Science: Interactive 3D Simulations for Physics, Chemistry, Biology and Math"
 abstract: >-
   A free, open-source collection of interactive 3D science simulations
-  for physics, chemistry and mathematics that runs in a web browser.
+  for physics, chemistry, biology and mathematics that runs in a web browser.
   Each module pairs a three.js (WebGL) scene with a short article that
   cites its sources and states its simplifications. Includes a ray-traced
   black hole, rainbows, electric fields, the aurora, a double pendulum, Kepler orbits of the Solar
@@ -28,6 +28,7 @@ keywords:
   - 3D visualization
   - physics simulation
   - chemistry
+  - biology
   - mathematics
   - periodic table
   - molecular geometry

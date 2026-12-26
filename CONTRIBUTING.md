@@ -80,6 +80,7 @@ Science/
 │   ├── index.html              # Lists the Physics modules
 │   └── <module-name>/index.html
 ├── Chemistry/
+├── Biology/
 ├── Math/
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
@@ -99,6 +100,8 @@ Science/
 
 Changed a sample or an object in Elementum 3D (`samples.js` or `things.js`)? Run `node .github/scripts/draw_elements.js` to redraw the pictures on the cards. It needs Playwright.
 8. Serve the repository locally and check the module on a desktop and a phone-sized viewport.
+
+9. Add three missions and a few “What if” buttons to `assets/missions.js` (the format is explained at the top of `assets/play.js`). Check them with `node .github/scripts/try_missions.js http://localhost:8000/ Subject/module-name`. It needs Playwright and a local server.
 
 Keep a module and its article together in the same folder so the visual and the explanation stay in sync.
 

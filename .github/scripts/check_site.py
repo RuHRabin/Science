@@ -22,7 +22,7 @@ from urllib.parse import unquote, urlparse
 WRITE_OFFLINE = "--write-offline" in sys.argv
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 ROOT = os.path.abspath(ARGS[0] if ARGS else ".")
-SUBJECTS = ["Physics", "Chemistry", "Math", "Art"]
+SUBJECTS = ["Physics", "Chemistry", "Biology", "Math", "Art"]
 SKIP_DIRS = {".git", "node_modules", "templates"}
 # The site is served from ruhrbin.site/Science/, so "/Science/x" means "<repo>/x".
 SITE_PREFIX = "/" + os.environ.get("SITE_BASE", "Science").strip("/") + "/"
@@ -131,6 +131,8 @@ def check_listing():
             listing = f.read()
         for name in sorted(os.listdir(subject_dir)):
             module = os.path.join(subject_dir, name, "index.html")
+            if os.path.isfile(module) and 'http-equiv="refresh"' in read(subject, name, "index.html"):
+                continue  # a page that only sends visitors to its new address
             if os.path.isfile(module) and f'href="{name}/"' not in listing:
                 errors.append(f"{subject}/{name}/ is not listed on {subject}/index.html")
             if os.path.isfile(module) and has_catalog:
