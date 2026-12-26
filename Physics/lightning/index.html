@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lightning in 3D: How a Bolt Finds Its Way and How to Stay Safe | Science</title>
+<meta name="description" content="Watch a bolt feel its way down from the cloud, see why it likes towers and trees, count the seconds to the thunder and learn where you are safe.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/lightning/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Lightning in 3D: How a Bolt Finds Its Way and How to Stay Safe | Science">
+<meta property="og:description" content="Watch a bolt feel its way down from the cloud, see why it likes towers and trees, count the seconds to the thunder and learn where you are safe.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/lightning/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/lightning.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A branched lightning bolt strikes a tower in a dark landscape in the rain.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Lightning in 3D: How a Bolt Finds Its Way and How to Stay Safe | Science">
+<meta name="twitter:description" content="Watch a bolt feel its way down from the cloud, see why it likes towers and trees, count the seconds to the thunder and learn where you are safe.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/lightning.jpg">
+<meta name="twitter:image:alt" content="A branched lightning bolt strikes a tower in a dark landscape in the rain.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/lightning/#module","name":"Lightning in 3D: How a Bolt Finds Its Way and How to Stay Safe","description":"Watch a bolt feel its way down from the cloud, see why it likes towers and trees, count the seconds to the thunder and learn where you are safe.","url":"https://ruhrbin.site/Science/Physics/lightning/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/lightning.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Lightning","item":"https://ruhrbin.site/Science/Physics/lightning/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a thunderstorm at night with a tower, trees, a house and a car">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Lightning</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Strike</button><button type="button" aria-pressed="false">How far?</button><button type="button" aria-pressed="false">Safe?</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="amp">Strength of the bolt: <output id="amp-out"></output></label>
+      <input id="amp" type="range" min="5" max="200" step="5" value="30">
+      <label for="tower">Height of the tower: <output id="tower-out"></output></label>
+      <input id="tower" type="range" min="0" max="120" step="5" value="60">
+      <div class="row"><button type="button" id="many">Count 100 bolts</button></div>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="dist">Distance of the storm: <output id="dist-out"></output></label>
+      <input id="dist" type="range" min="0.3" max="12" step="0.1" value="2">
+    </div>
+    <div data-for="2" data-tabs="mode" hidden>
+      <label for="spot">Where are you?</label>
+      <select id="spot"><option value="0">In an open field</option><option value="1">Under the tall tree</option><option value="2">In a hut without walls</option><option value="3">In a car</option><option value="4">In a house</option></select>
+    </div>
+    <div class="row"><button type="button" id="strike">Strike</button></div>
+    <label class="check"><input type="checkbox" id="loud"> Sound</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>In a storm cloud, small ice crystals and soft hail bump into each other. The crystals become positive and rise with the wind. The heavier grains become negative and collect in the lower part. The cloud turns into a giant battery with a voltage of a hundred million volts. When the air can no longer hold it, it breaks down.</p>
+  <div class="takeaway"><h2>How to stay safe</h2><ul>
+    <li><strong>When thunder roars, go indoors.</strong> If you can hear it, you can be struck.</li>
+    <li><strong>Safe:</strong> a solid house or a car with a metal roof and closed windows. <strong>Not safe:</strong> under trees, in tents, in open huts, in or near water.</li>
+    <li><strong>Wait 30 minutes</strong> after the last thunder before you go out again.</li>
+    <li><strong>Somebody was struck?</strong> They carry no charge, and it is safe to touch them. Call for help and start chest compressions if they do not breathe.</li>
+  </ul></div>
+  <h2>A bolt goes down, and then up</h2>
+  <p>First a faint channel grows out of the cloud in jumps of about 50 metres, with many branches. This is the <strong>stepped leader</strong>. It does not know where it is going. Only when it is close to the ground do sparks grow up towards it from trees, towers and even people. The first contact wins. Now the channel is closed, and an enormous current flows: about 30,000 amperes. The bright light races <em>up</em>, at about a third of the speed of light.</p>
+  <h2>Why it likes tall things</h2>
+  <p>The leader jumps to the first object that comes within a certain distance. Engineers use this rule to protect buildings:</p>
+  <p class="formula">striking distance = 10 m &times; <em>I</em><sup>0.65</sup> &emsp; (<em>I</em> in thousands of amperes)</p>
+  <p>For a normal bolt of 30,000 amperes that is 91 metres. A weak bolt has to come closer before it &ldquo;sees&rdquo; the tower, so it can slip past it and hit the ground right next to it. That is why a lightning rod does not protect everything around it.</p>
+  <h2>Thunder is the bang of hot air</h2>
+  <p>The bolt is only a few centimetres thick, but it heats the air to almost 30,000&nbsp;&deg;C, five times as hot as the surface of the Sun. The air explodes, and that is thunder. You see the light at once, but sound travels only 343 metres per second. So count: <strong>three seconds are one kilometre</strong>.</p>
+  <h2>Why a car is safe</h2>
+  <p>Not because of the rubber tyres. A spark that has jumped through kilometres of air does not care about ten centimetres of rubber. The metal body leads the current around you to the ground. This is called a <a href="../electric-fields/">Faraday cage</a>.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The path of the bolt is a random walk with the striking distance above. The real process is still being studied.</li>
+    <li>Everything is about 100 times slower than in nature, and the cloud is much lower than in reality, so that you can see it all.</li>
+    <li>Real bolts often flicker three or four times. Here there are at most two soft flashes, to protect people who react to flashing light. With &ldquo;reduced motion&rdquo; switched on in your system, there is none.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>V. A. Rakov and M. A. Uman, <em>Lightning: Physics and Effects</em> (2003).</li>
+    <li>IEC 62305-1, <em>Protection against lightning</em>, for the striking distance.</li>
+    <li>National Weather Service, <a href="https://www.weather.gov/safety/lightning">Lightning safety</a>.</li>
+    <li>J. R. Dwyer and M. A. Uman, &ldquo;The physics of lightning&rdquo;, <em>Physics Reports</em> 534 (2014).</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, bolt = () => {};
+  Learn.story([
+    { title: "A battery in the sky", text: "Inside this cloud, ice crystals rub against each other. The lower side becomes negative, a hundred million volts against the ground. The air cannot hold that forever.", tab: ["mode", 0], set: { amp: 30, tower: 60 }, run: () => fly([9, 1.4, 13], 3) },
+    { title: "It feels its way down", text: "A faint channel grows in jumps, with many branches. It does not know where it will end. Then a spark rises to meet it, and the channel closes.", run: () => bolt(900) },
+    { title: "The tallest wins", text: "The bolt jumps to the first thing that comes close enough. Often that is the tower. But not always!", set: { amp: 60 }, run: () => { fly([5, 1.0, 8.5], 4); bolt(1500); } },
+    { title: "Weak bolts slip past", text: "A weak bolt has to come very close before it notices the tower. It can hit the ground right next to it.", set: { amp: 10 }, run: () => bolt(1200) },
+    { title: "Count the seconds", text: "Light is here at once. Sound needs three seconds for each kilometre. See the flash, count, divide by three. Now you know how far it is.", tab: ["mode", 1], set: { dist: 2 }, run: () => { fly([0, 0.35, 10], 3); bolt(1500); } },
+    { title: "Never under a tree", text: "The current jumps from the trunk to you, because you conduct better than wood. Many people who are struck stood under a tree.", tab: ["mode", 2], set: { spot: 1 }, run: () => { fly([-1.0, 0.45, 4.2], 3); bolt(2200); } },
+    { title: "Go inside", text: "A house or a car with a metal roof is safe. If you hear thunder, go there, and wait for half an hour after the last one.", set: { spot: 3 }, run: () => { fly([4.6, 0.7, 4.6], 3); bolt(2200); } },
+  ]);
+  Learn.intro({ title: "Hotter than the Sun", line: "A bolt of lightning is as thick as a thumb and kilometres long. See how it finds its way, and learn where it cannot reach you. This page shows a few soft flashes of light." });
+  Learn.quiz([
+    { q: "You see a flash and hear the thunder 6 seconds later. How far away is it?", a: ["600 metres", "2 kilometres", "6 kilometres"], right: 1, why: "Three seconds for each kilometre. And 2 km is much too close: go inside." },
+    { q: "Why are you safe in a car?", a: ["The tyres are made of rubber", "The metal body leads the current around you", "Lightning never hits cars"], right: 1, why: "It is a Faraday cage. The rubber does not matter to a spark that has crossed kilometres of air." },
+    { q: "Where should you never wait during a thunderstorm?", a: ["In a house", "In a car", "Under a tall tree"], right: 2, why: "Trees are struck often, and the current can jump over to you." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, solid, crowd, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [9, 1.4, 13], target: [0, 2.2, 0], fov: 46, tall: 70, min: 1.6, max: 26, near: 0.03, far: 400, lift: true, photo: "sky", power: 0.07, radius: 8, key: 0, rim: 0, exposure: 0.95 });
+  const { scene } = v, sky = Cinema.sky(scene, { sun: [0.5, -0.30, -0.8], clouds: 1, cover: 0.8, stars: 0.4, ground: 0x05070a }), draw = Cinema.film(v, { glow: 0.9, from: 1.0, vignette: 0.45 }), noisy = Cinema.sound(); let mode = 0; v.controls.maxPolarAngle = 1.56;
+  fly = (p, s) => v.fly(p, [[0, 2.2, 0], [0, 1.9, 0], [p[0] * 0.55, 0.75, 0]][mode], s);
+  const UNIT = 25; // metres in one unit of the picture
+  const TOP = 9.6, R = random(17), moon = new THREE.DirectionalLight(0x8fa4d0, 0.85); moon.position.set(6, 9, -4); const flash = new THREE.PointLight(0xcfdcff, 0, 60, 1.4); flash.castShadow = true; flash.shadow.mapSize.set(1024, 1024); flash.shadow.bias = -0.003; flash.shadow.camera.near = 0.3; v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap; scene.add(moon, flash);
+  // ---- Land: grass, a wet road, hills far away
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90, 150, 150).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92 })); const hill = (x, z) => { const r = Math.hypot(x, z); return Math.max(0, r - 11) * 0.055 * (1 + Math.sin(x * 0.31) * Math.cos(z * 0.27)) + 0.05 * Math.sin(x * 0.7) * Math.sin(z * 0.6) * Math.min(1, r / 3); }; { const p = ground.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, hill(p.getX(i), p.getZ(i))); ground.geometry.computeVertexNormals(); }
+  ground.material.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 wp; void main() { wp = position;"); s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 wp; float road; void main() {").replace("#include <color_fragment>", "road = smoothstep(0.30, 0.26, abs(wp.z - 1.75 - 0.25 * sin(wp.x * 0.35))); float gn = fbm(wp * vec3(1.4, 1.0, 1.4)), gf = fbm(wp * vec3(9.0, 2.0, 22.0)); diffuseColor.rgb = mix(mix(vec3(0.035, 0.06, 0.02), vec3(0.09, 0.10, 0.035), gn) * (0.4 + 1.1 * gf), vec3(0.045), road); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.4), road * step(abs(wp.z - 1.75 - 0.25 * sin(wp.x * 0.35)), 0.012) * step(0.5, fract(wp.x * 1.3)));").replace("#include <roughnessmap_fragment>", "float roughnessFactor = mix(0.9, 0.12 + 0.3 * smoothstep(0.4, 0.6, noise(wp * 3.0)), road);"); }; ground.receiveShadow = true; scene.add(ground);
+  const M = (c, r) => new THREE.MeshStandardMaterial({ color: SceneKit.color(c), roughness: r === undefined ? 0.85 : r }), box = (w, h, d) => new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), group = (x, z) => { const g = new THREE.Group(); g.position.set(x, hill(x, z), z); scene.add(g); return g; };
+  function tree(x, z, h, seed) { const g = group(x, z), q = random(seed), bark = M(0x4a3a2c, 1), leaf = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x2f4a22), roughness: 0.95 }); g.add(solid(new THREE.CylinderGeometry(h * 0.02, h * 0.045, h * 0.55, 10).translate(0, h * 0.275, 0), bark)); const n = 70, c = crowd(new THREE.IcosahedronGeometry(1, 1), leaf, n), e = new THREE.Euler(), k = new THREE.Quaternion(); for (let i = 0; i < n; i++) { const a = q() * 6.283, r = Math.sqrt(q()) * h * 0.27, y = h * (0.42 + 0.5 * q()), m = 1 - Math.pow(Math.abs(y / h - 0.62) / 0.42, 2) * 0.75; e.set(q() * 6, q() * 6, 0); c.put(i, Math.cos(a) * r * m, y, Math.sin(a) * r * m, V(h * (0.07 + 0.05 * q()), h * (0.05 + 0.04 * q()), h * (0.07 + 0.05 * q())), k.setFromEuler(e)); } c.done(n); g.add(c); return g; }
+  tree(-2.6, 0.2, 1.05, 3); [[-6, -4, 0.7], [-7.4, -2.4, 0.8], [6.6, -5, 0.75], [8.2, -3.4, 0.6], [-9, 3.4, 0.7], [3.6, -7, 0.65], [9.6, 4.2, 0.7], [-4.4, -8, 0.8]].forEach(([x, z, h], i) => tree(x, z, h, i + 11));
+  const mast = group(0, -1.2), steel = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x9aa2ab), metalness: 0.7, roughness: 0.4 }), lampR = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 0.25, 0.15) }), beacon = new THREE.Mesh(new THREE.SphereGeometry(0.025, 14, 10), lampR), lattice = crowd(new THREE.CylinderGeometry(1, 1, 1, 6), steel, 400); mast.add(lattice, beacon);
+  function buildMast(h) { const d = V(), q = new THREE.Quaternion(), up = V(0, 1, 0); let n = 0; const beam = (a, b, r) => { d.subVectors(b, a); const l = d.length(); if (l < 1e-4 || n >= 400) return; q.setFromUnitVectors(up, d.divideScalar(l)); lattice.put(n++, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, V(r, l, r), q); }; if (h > 0) { const w = y => 0.03 + 0.2 * (1 - y / h) * h / 2.4, seg = Math.max(3, Math.round(h * 7)); for (let i = 0; i < seg; i++) { const y0 = h * 0.94 * i / seg, y1 = h * 0.94 * (i + 1) / seg, A = w(y0), B = w(y1), c = [[-1, -1], [1, -1], [1, 1], [-1, 1]]; c.forEach(([x, z], k) => { const [X, Z] = c[(k + 1) % 4]; beam(V(x * A, y0, z * A), V(x * B, y1, z * B), 0.011); beam(V(x * A, y0, z * A), V(X * B, y1, Z * B), 0.005); beam(V(x * B, y1, z * B), V(X * B, y1, Z * B), 0.005); }); } beam(V(0, h * 0.92, 0), V(0, h, 0), 0.007); } lattice.done(n); beacon.position.y = h * 0.94; beacon.visible = h > 0; }
+  const windowM = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 0.85, 0.32) }), house = group(5.2, -0.9); house.add(solid(box(0.62, 0.3, 0.46), M(0xc9bfae))); { const roof = new THREE.BufferGeometry(); const a = [-0.36, 0.29, 0.28], b = [0.36, 0.29, 0.28], c = [0.36, 0.29, -0.28], d = [-0.36, 0.29, -0.28], e = [-0.36, 0.53, 0], f = [0.36, 0.53, 0]; roof.setAttribute("position", new THREE.Float32BufferAttribute([a, b, f, a, f, e, c, d, e, c, e, f, d, a, e, b, c, f].flat(), 3)); roof.computeVertexNormals(); house.add(solid(roof, new THREE.MeshStandardMaterial({ color: SceneKit.color(0x6a3528), roughness: 0.7, side: THREE.DoubleSide }))); house.add(solid(box(0.05, 0.2, 0.05), M(0x7a5a4c), [0.2, 0.36, -0.1])); [[-0.18, 0.13], [0.0, 0.13], [0.18, 0.13]].forEach(([x, y], i) => { const w = new THREE.Mesh(new THREE.PlaneGeometry(i === 1 ? 0.085 : 0.09, i === 1 ? 0.18 : 0.09), i === 1 ? M(0x3a2a20) : windowM); w.position.set(x, i === 1 ? 0.09 : y + 0.02, 0.2315); house.add(w); }); }
+  const car = group(3.2, 1.78); { const paint = gloss(0x8a1f22), glass = new THREE.MeshPhysicalMaterial({ color: 0x0c1118, roughness: 0.06, clearcoat: 1 }), body = new THREE.Shape(); body.moveTo(-0.09, 0.012); [[-0.092, 0.035], [-0.085, 0.043], [-0.05, 0.046], [0.05, 0.046], [0.088, 0.038], [0.094, 0.026], [0.092, 0.012]].forEach(p => body.lineTo(p[0], p[1])); const e = { depth: 0.074, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003, bevelSegments: 2 }; car.add(solid(new THREE.ExtrudeGeometry(body, e).translate(0, 0, -0.037), paint)); const top = new THREE.Shape(); top.moveTo(-0.066, 0.045); [[-0.05, 0.068], [-0.006, 0.07], [0.036, 0.045]].forEach(p => top.lineTo(p[0], p[1])); car.add(solid(new THREE.ExtrudeGeometry(top, Object.assign({}, e, { depth: 0.062 })).translate(0, 0, -0.031), glass)); const roof = solid(new THREE.BoxGeometry(0.05, 0.004, 0.066), paint, [-0.028, 0.073, 0]); car.add(roof); [[-0.055, 0.037], [0.056, 0.037], [-0.055, -0.037], [0.056, -0.037]].forEach(([x, z]) => car.add(solid(new THREE.CylinderGeometry(0.0145, 0.0145, 0.014, 22).rotateX(Math.PI / 2), M(0x111111, 0.7), [x, 0.0145, z]))); [-0.025, 0.025].forEach(z => { const l = new THREE.Mesh(new THREE.SphereGeometry(0.006, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 5.4, 4) })); l.position.set(0.0945, 0.031, z); car.add(l); }); car.scale.setScalar(1.9); }
+  const hut = group(-5.4, 1.0); [[-0.17, -0.12], [0.17, -0.12], [0.17, 0.12], [-0.17, 0.12]].forEach(([x, z]) => hut.add(solid(box(0.016, 0.17, 0.016), M(0x6b4a30), [x, 0, z]))); hut.add(solid(new THREE.ConeGeometry(0.33, 0.13, 4, 1).rotateY(Math.PI / 4).scale(1, 1, 0.75), M(0x5a4030), [0, 0.235, 0]));
+  const you = new THREE.Group(); { const coat = M(0xe0b02a, 0.55), skin = M(0xb07a55), leg = M(0x26303c); you.add(solid(new THREE.CylinderGeometry(0.012, 0.0165, 0.036, 16), coat, [0, 0.05, 0]), solid(new THREE.SphereGeometry(0.0088, 18, 14), skin, [0, 0.0785, 0]), solid(new THREE.SphereGeometry(0.0098, 18, 12, 0, 6.283, 0, 1.6), coat, [0, 0.0795, -0.001])); [-0.006, 0.006].forEach(x => you.add(solid(new THREE.CylinderGeometry(0.0048, 0.004, 0.034, 10), leg, [x, 0.017, 0]))); [-1, 1].forEach(s => { const a = solid(new THREE.CylinderGeometry(0.0038, 0.0035, 0.032, 8), coat, [s * 0.0155, 0.052, 0]); a.rotation.z = s * 0.18; you.add(a); }); you.scale.setScalar(2.6); } scene.add(you);
+  const SPOTS = [[-0.6, 2.6], [-2.45, 0.42], [-5.4, 1.0], [3.2, 1.78], [5.2, -0.9]], VIEW = [[0.7, 0.45, 5.0], [-1.0, 0.45, 4.2], [-5.6, 0.45, 4.6], [4.6, 0.7, 4.6], [6.6, 0.75, 3.2]];
+  // ---- Rain
+  const RN = 2200, rain = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, k: { value: 0 } }, vertexShader: "attribute float end; uniform float t; varying float a; void main(){ vec3 p = position; p.y = mod(p.y - t * 9.0, 11.0); p.y += end * 0.16; p.x += end * 0.012; vec4 e = modelViewMatrix * vec4(p, 1.0); a = (0.4 + 0.6 * end) * smoothstep(0.3, 1.5, -e.z); gl_Position = projectionMatrix * e; }", fragmentShader: "varying float a; uniform float k; void main(){ gl_FragColor = vec4(vec3(0.5, 0.6, 0.75) * a * (0.045 + k * 0.26), 1.0);" + Cinema.END + "}" })); { const p = [], e = []; for (let i = 0; i < RN; i++) { const x = (R() - 0.5) * 26, y = R() * 11, z = (R() - 0.5) * 26; p.push(x, y, z, x, y, z); e.push(0, 1); } rain.geometry.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); rain.geometry.setAttribute("end", new THREE.Float32BufferAttribute(e, 1)); rain.frustumCulled = false; scene.add(rain); }
+  // ---- The bolt: a random walk that jumps to the first thing within reach
+  const boltM = new THREE.MeshBasicMaterial({ color: 0xffffff }), twigM = new THREE.MeshBasicMaterial({ color: 0xffffff }), main = crowd(new THREE.CylinderGeometry(1, 1, 1, 6), boltM, 700), twigs = crowd(new THREE.CylinderGeometry(1, 1, 1, 5), twigM, 1600); main.castShadow = twigs.castShadow = main.receiveShadow = twigs.receiveShadow = false; scene.add(main, twigs);
+  const reach = () => 10 * Math.pow(+$("amp").value, 0.65) / UNIT, tips = () => { const l = [], h = $("tower").value / UNIT; if (h > 0) l.push([V(0, hill(0, -1.2) + h, -1.2), "tower"]); l.push([V(-2.6, 1.02, 0.2), "tree"], [V(5.2, 0.55, -0.9), "house"], [V(3.2, 0.14, 1.78), "car"], [V(-5.4, 0.3, 1.0), "hut"]); if (mode === 2 && +$("spot").value === 0) l.push([V(-0.6, 0.22, 2.6), "you"]); return l; };
+  function path(rnd, x0, z0, aim) { const p = V(x0, TOP, z0), list = [p.clone()], ends = tips(), r = reach(); for (let i = 0; i < 200; i++) { let best = null, bd = 1e9; if (aim) { if (p.distanceTo(aim[0]) < 1.6) best = aim; } else { for (const e of ends) { const d = p.distanceTo(e[0]); if (d < r && d < bd) { bd = d; best = e; } } if (!best && p.y - hill(p.x, p.z) < r) best = [V(p.x + (rnd() - 0.5) * r * 0.3, 0, p.z + (rnd() - 0.5) * r * 0.3), "ground"]; if (best && best[1] === "ground") best[0].y = hill(best[0].x, best[0].z); } if (best) { list.push(best); return list; } let dx = (rnd() - 0.5) * 0.62, dz = (rnd() - 0.5) * 0.62; if (aim) { const k = 0.36 / Math.max(0.5, p.y - aim[0].y); dx += (aim[0].x - p.x) * k * 0.8; dz += (aim[0].z - p.z) * k * 0.8; } p.x += dx; p.z += dz; p.y -= 0.14 + 0.3 * rnd(); list.push(p.clone()); } return list; }
+  const rough = (a, b, amount, out) => { if (a.distanceTo(b) < 0.09) { out.push(b.clone()); return; } const m = a.clone().lerp(b, 0.5), k = a.distanceTo(b) * amount; m.x += (R() - 0.5) * k; m.y += (R() - 0.5) * k * 0.5; m.z += (R() - 0.5) * k; rough(a, m, amount, out); rough(m, b, amount, out); };
+  let B = null; const d0 = V(), qq = new THREE.Quaternion(), up = V(0, 1, 0); const rodAt = (c, i, a, b, r) => { d0.subVectors(b, a); const l = d0.length() || 1e-4; qq.setFromUnitVectors(up, d0.divideScalar(l)); c.put(i, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, V(r, l * 1.04, r), qq); };
+  function make() {
+    let aim = null, x0 = (R() - 0.5) * 7, z0 = (R() - 0.5) * 4 - 1; if (mode === 2) { const s = +$("spot").value; aim = [[V(-0.6, 0.22, 2.6), "you"], [V(-2.6, 1.02, 0.2), "tree"], [V(-5.4, 0.3, 1.0), "hut"], [V(3.2, 0.14, 1.78), "car"], [V(5.2, 0.55, -0.9), "house"]][s]; x0 = aim[0].x + (R() - 0.5) * 3; z0 = aim[0].z + (R() - 0.5) * 2 - 1; } if (mode === 1) { x0 = (R() - 0.5) * 3; z0 = -4; }
+    const l = path(R, x0, z0, aim), hit = l.pop(), end = hit[0], pts = [l[0]]; l.push(end); for (let i = 0; i < l.length - 1; i++) rough(l[i], l[i + 1], 0.42, pts); if (hit[1] === "tree") for (let y = 0.95; y > 0; y -= 0.1) pts.push(V(-2.6 + (R() - 0.5) * 0.05, y, 0.2 + 0.06)); if (hit[1] === "tree" && mode === 2) pts.push(V(-2.52, 0.2, 0.32), V(-2.46, 0.19, 0.41)); if (hit[1] === "car") pts.push(V(3.32, 0.12, 1.88), V(3.34, 0.04, 1.89), V(3.35, 0, 1.92)); if (hit[1] === "house") pts.push(V(5.52, 0.29, -0.66), V(5.53, 0.0, -0.64));
+    const tw = []; const side = (p, dir, n, r, when) => { let q = p.clone(); for (let i = 0; i < n; i++) { const m = V(q.x + dir.x * 0.3 + (R() - 0.5) * 0.34, q.y - 0.10 - 0.2 * R(), q.z + dir.z * 0.3 + (R() - 0.5) * 0.34); if (m.y < 0.6) return; const o = [q]; rough(q, m, 0.4, o); for (let k = 0; k < o.length - 1; k++) tw.push([o[k], o[k + 1], r * (1 - i / n) + 0.0035, when + (i + k / o.length) * 0.018]); if (R() < 0.22 && n > 4) side(m, V(R() - 0.5, 0, R() - 0.5).multiplyScalar(1.8), Math.floor(n / 2), r * 0.6, when + i * 0.018); q = m; } }; for (let i = 1; i < l.length - 2; i++) if (R() < 0.42) side(l[i], V(R() - 0.5, 0, R() - 0.5).multiplyScalar(2), 3 + Math.floor(R() * 9), 0.011, i / l.length);
+    B = { pts, tw: tw.slice(0, 1600), hit: hit[1], end, t: 0 }; const n = Math.min(699, pts.length - 1); for (let i = 0; i < n; i++) rodAt(main, i, pts[i], pts[i + 1], 0.02); B.n = n; B.tw.sort((a, b) => a[3] - b[3]); B.tw.forEach((q, i) => rodAt(twigs, i, q[0], q[1], q[2])); main.done(0); twigs.done(0); flash.position.set(end.x * 0.6 + l[Math.floor(l.length / 2)].x * 0.4, Math.max(2.6, TOP * 0.45), end.z * 0.6 + l[Math.floor(l.length / 2)].z * 0.4 + 0.4); if (v.calm) B.t = 1.4; count = mode === 1 ? 0 : count; tally = null; card();
+  }
+  const NAMES = { tower: "the tower", tree: "the tree", house: "the house", car: "the car", hut: "the hut", you: "you", ground: "the ground" }, SAFE = [[0, "In danger", "You are the tallest thing around. Go to a house or a car as fast as you can. Nowhere outside is safe."], [0, "In great danger", "The current jumps from the trunk to you. Never wait under a tree."], [0, "In danger", "A roof alone does not help. Without walls, wires and pipes to lead the current away, it can jump to you."], [1, "Safe", "The metal body leads the current around you. Keep the windows closed and do not touch metal parts."], [1, "Safe", "The current runs down outside or through wires and pipes. Keep away from plugs, showers and taps until it is over."]]; let tally = null, count = 0, heard = false;
+  function card() {
+    const I = +$("amp").value, D = +$("dist").value, struck = B && B.t > 1.05; $("amp-out").textContent = `${num(I * 1000, 0)} amperes`; $("tower-out").textContent = +$("tower").value ? `${$("tower").value} m` : "no tower"; $("dist-out").textContent = `${num(D, 1)} km`; you.visible = mode === 2; const s = +$("spot").value; if (mode === 2) you.position.set(SPOTS[s][0], hill(SPOTS[s][0], SPOTS[s][1]), SPOTS[s][1]); if (s > 2) you.visible = false; $("c-title").style.color = "";
+    if (mode === 0) { say("c-title", tally ? "100 bolts" : !B ? "The air is charged" : struck ? `It hit ${NAMES[B.hit]}` : "Feeling its way down"); rows($("c-data"), tally ? Object.keys(tally).sort((a, b) => tally[b] - tally[a]).map(k => [NAMES[k][0].toUpperCase() + NAMES[k].slice(1), `${tally[k]} times`]) : [["Current", `${num(I * 1000, 0)} A`], ["It jumps from", `${num(reach() * UNIT, 0)} m away`], ["Temperature", struck ? "about 30,000 °C" : "–"], ["Size of the picture", "about 500 m"]]); say("c-note", tally ? "They all started at random places in the cloud. Try another height or another strength." : "The first thing within this distance is hit. Tall things reach it first."); }
+    else if (mode === 1) { say("c-title", !B || !struck ? "Wait for the flash" : heard ? "Thunder!" : "Count the seconds…"); rows($("c-data"), [["Seconds since the flash", struck ? num(Math.min(count, D * 1000 / 343), 1) : "–"], ["Thunder arrives after", heard || v.calm ? `${num(D * 1000 / 343, 1)} s` : "?"], ["So the distance is", heard || v.calm ? `${num(D, 1)} km` : "?"]]); say("c-note", heard || v.calm ? `${num(D * 1000 / 343, 1)} divided by 3 is about ${num(D * 1000 / 343 / 3, 1)}. ${D < 10 ? "That is close enough to be struck. Go inside." : "Still, bolts can reach 10 km and more ahead of the rain."}` : "Light needs almost no time. Sound travels 343 metres in a second."); }
+    else { const r = SAFE[s]; say("c-title", r[1]); $("c-title").style.color = r[0] ? "#7fe0a8" : "#ff9a86"; rows($("c-data"), [["You are", ["in an open field", "under a tall tree", "in a hut without walls", "in a car", "in a house"][s]], ["Is it safe?", r[0] ? "yes" : "no"]]); say("c-note", r[2]); }
+  }
+  let timer = 0; bolt = wait => { clearTimeout(timer); if (v.calm || !wait) { count = 0; heard = false; make(); } else timer = setTimeout(() => { count = 0; heard = false; make(); }, wait); };
+  tabs("mode", i => { mode = i; B = null; tally = null; main.done(0); twigs.done(0); mast.visible = i !== 1; card(); if (!stage.classList.contains("telling")) { fly(i === 2 ? VIEW[+$("spot").value] : [[9, 1.4, 13], [0, 0.35, 10]][i], 1.4); bolt(1300); } });
+  on("amp", card); on("tower", () => { buildMast($("tower").value / UNIT); card(); }); on("dist", () => { B = null; main.done(0); twigs.done(0); count = 0; heard = false; card(); }); on("spot", () => { B = null; main.done(0); twigs.done(0); card(); if (!stage.classList.contains("telling")) { fly(VIEW[+$("spot").value], 1.6); bolt(1700); } }); on("strike", () => bolt(0)); on("loud", () => { if ($("loud").checked) noisy.on(); else noisy.off(); });
+  on("many", () => { const q = random(Math.floor(performance.now()) % 9973 + 1); tally = {}; for (let i = 0; i < 100; i++) { const l = path(q, (q() - 0.5) * 16, (q() - 0.5) * 12, null), h = l[l.length - 1][1]; tally[h] = (tally[h] || 0) + 1; } card(); }); buildMast(60 / UNIT); card(); if (v.calm) bolt(0); else bolt(1600);
+  let shine = 0, beat = 0; const clearT = 0.95; void ease;
+  v.run((dt, time) => {
+    if (!v.calm) { rain.material.uniforms.t.value = time; sky.uniforms.t.value = time; } lampR.color.setRGB(3.5, 0.2, 0.12).multiplyScalar(v.calm ? 1 : 0.35 + 0.65 * Math.max(0, Math.sin(time * 2)));
+    if (B) {
+      const was = B.t; if (!v.calm) B.t += Math.min(dt, 0.06); const g = Math.min(1, B.t / clearT), f = B.t - clearT; let light = 0; if (f > 0) light = (1 - Math.exp(-f * 30)) * Math.exp(-f * 3.1) + 0.45 * Math.exp(-(((f - 0.55) / 0.09) ** 2)); if (v.calm) light = 0.55; shine = light; const far = mode === 1 ? Math.max(0.05, Math.min(1, 1.2 / Math.pow(+$("dist").value, 0.9))) : 1;
+      const lead = f < 0 ? 0.55 : light; boltM.color.setRGB(9 * lead, 10.5 * lead, 15 * lead); const tk = f < 0 ? 0.8 : light * 0.5; twigM.color.setRGB(2.4 * tk, 2.7 * tk, 4.6 * tk); const show = v.calm || f < 1.6; main.done(show ? Math.floor(B.n * Math.min(1, g * 1.0)) : 0); let k = 0; while (k < B.tw.length && B.tw[k][3] <= g * 1.05) k++; twigs.done(show ? k : 0); main.visible = twigs.visible = f < 0 || light > 0.012;
+      if (mode === 1) { const s = 1.6 / Math.pow(Math.max(0.5, +$("dist").value), 0.75); [main, twigs].forEach(m => { m.scale.set(Math.min(1.3, s), 0.62, Math.min(1.3, s)); m.position.set(0, 0, -14); }); } else [main, twigs].forEach(m => { m.scale.set(1, 1, 1); m.position.set(0, 0, 0); });
+      if (f > 0) { count += v.calm ? 0 : dt; const wait = mode === 1 ? $("dist").value * 1000 / 343 : 0.1; if (was < clearT && mode !== 1) { noisy.crack(0.05, 0.5); noisy.rumble(0.12, 0.8, 5); } if (mode === 1 && !heard && count >= wait) { heard = true; noisy.rumble(0, 0.75 / Math.sqrt(wait / 3 + 1), 4 + wait * 0.3); } if (v.calm) heard = true; if (was < clearT) card(); }
+      flash.intensity = light * 8.5 * far; if (mode === 1) flash.position.set(0, 4, -9); sky.uniforms.flash.value.set(B.pts[0].x, 7, mode === 1 ? -22 : B.pts[0].z - 0.1, 0).normalize(); sky.uniforms.flash.value.w = light * 1.5 * far; rain.material.uniforms.k.value = light * far;
+    } else { flash.intensity = 0; sky.uniforms.flash.value.w = 0; rain.material.uniforms.k.value = 0; }
+    if ((beat += dt) > 0.1) { beat = 0; if (mode === 1) card(); }
+  }, draw); void shine;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Earthquakes in 3D: Why Some Buildings Fall and Others Stand | Science</title>
+<meta name="description" content="Shake a city block and see which house suffers most. Then cut the Earth open and follow the waves through the mantle and the liquid core.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/earthquakes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Earthquakes in 3D: Why Some Buildings Fall and Others Stand | Science">
+<meta property="og:description" content="Shake a city block and see which house suffers most. Then cut the Earth open and follow the waves through the mantle and the liquid core.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/earthquakes/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/earthquakes.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three buildings of different height sway on shaking ground.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Earthquakes in 3D: Why Some Buildings Fall and Others Stand | Science">
+<meta name="twitter:description" content="Shake a city block and see which house suffers most. Then cut the Earth open and follow the waves through the mantle and the liquid core.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/earthquakes.jpg">
+<meta name="twitter:image:alt" content="Three buildings of different height sway on shaking ground.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/earthquakes/#module","name":"Earthquakes in 3D: Why Some Buildings Fall and Others Stand","description":"Shake a city block and see which house suffers most. Then cut the Earth open and follow the waves through the mantle and the liquid core.","url":"https://ruhrbin.site/Science/Physics/earthquakes/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/earthquakes.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Earthquakes","item":"https://ruhrbin.site/Science/Physics/earthquakes/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of buildings on shaking ground or of earthquake waves inside a cut-open Earth">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Earthquakes</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">City</button><button type="button" aria-pressed="false">Inside Earth</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="mag">Magnitude: <output id="mag-out"></output></label>
+      <input id="mag" type="range" min="4" max="9" step="0.1" value="7">
+      <label for="dist">Distance: <output id="dist-out"></output></label>
+      <input id="dist" type="range" min="10" max="250" step="5" value="50">
+      <label for="soil">Ground</label>
+      <select id="soil"><option value="0">Solid rock</option><option value="1">Soft, wet soil</option></select>
+      <label class="check"><input type="checkbox" id="iso"> Put the houses on rubber bearings</label>
+      <div class="row"><button type="button" id="quake">Start the earthquake</button></div>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="when">Time since the earthquake: <output id="when-out"></output></label>
+      <input id="when" type="range" min="0" max="28" step="0.05" value="0">
+      <label class="check"><input type="checkbox" id="pw" checked> P waves (push)</label>
+      <label class="check"><input type="checkbox" id="sw" checked> S waves (shake)</label>
+      <div class="row"><button type="button" id="run">Start again</button></div>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="150" role="img" aria-label="Movement of the ground over time"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>The plates of the Earth's crust move as fast as your fingernails grow, but they get stuck at their edges. The rock bends for decades, until it suddenly slips. The stored energy runs out in all directions as waves. That is an earthquake.</p>
+  <div class="takeaway"><h2>When the ground shakes</h2><ul>
+    <li><strong>Drop, cover, hold on.</strong> Get down on your hands and knees, crawl under a strong table, and hold on to it until the shaking stops. In bed, stay there and protect your head with a pillow.</li>
+    <li><strong>Do not run outside.</strong> Most injuries come from falling objects, glass and bricks near the walls.</li>
+    <li><strong>At the coast,</strong> go to high ground as soon as the shaking stops. A <a href="../tsunami/">tsunami</a> can follow.</li>
+  </ul></div>
+  <h2>Two waves</h2>
+  <p>First comes the <strong>P wave</strong>. It pushes and pulls the rock like a spring and runs at about 6&nbsp;km per second near the surface. It is often only a jolt. Then comes the <strong>S wave</strong>. It shakes the ground sideways, runs at about 3.5&nbsp;km per second, and does most of the damage. The further away you are, the longer the gap:</p>
+  <p class="formula">warning time in seconds &asymp; distance in km / 8</p>
+  <p>Early warning systems use this gap. They feel the P wave close to the source and send a message by radio, which is much faster than any wave in rock. A few seconds are enough to stop trains, close gas pipes and get under a table.</p>
+  <h2>Every building has its own rhythm</h2>
+  <p>Push a swing at the right moment, and small pushes add up. Buildings are the same. A rule of thumb says: one tenth of a second per floor. A house with 2 floors swings five times a second, a tower with 25 floors takes two and a half seconds. If the ground shakes in just this rhythm, the building swings more and more. This is called <strong>resonance</strong>. In Mexico City in 1985, soft ground shook with a period of two seconds. Many buildings with 6 to 15 floors fell, while small houses and very tall towers next to them stood.</p>
+  <h2>How to build for it</h2>
+  <p>Good buildings are not stiff but tough: they bend and do not break. Some stand on thick bearings of rubber and steel. The ground moves below, and the house follows only slowly. That helps low and medium buildings most.</p>
+  <h2>X-rays of a planet</h2>
+  <p>Nobody has ever drilled deeper than 12&nbsp;km. Everything we know about the inside of the Earth comes from these waves. They bend because the rock gets denser and stiffer with depth. And S waves never arrive on the far side: a liquid cannot be sheared, so the outer core must be liquid. In 1936 Inge Lehmann found weak waves where there should be none, and concluded that there is a solid inner core.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The movement of the buildings is drawn 15 times larger than it is.</li>
+    <li>The strength of the shaking follows an old and simple formula for average ground. Real shaking varies a lot from place to place. The ground motion itself is made from random waves with a typical rhythm for that magnitude.</li>
+    <li>Each building is a chain of floors on springs with 5% damping. Colours show how much the floors are shifted against each other. It is not a safety check for any real building.</li>
+    <li>In the second scene, the waves follow the average Earth model PREM. Waves that are reflected inside the Earth are left out.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>A. M. Dziewonski and D. L. Anderson, &ldquo;Preliminary reference Earth model&rdquo;, <em>Physics of the Earth and Planetary Interiors</em> 25 (1981).</li>
+    <li>P. M. Shearer, <em>Introduction to Seismology</em>, 3rd ed. (2019).</li>
+    <li>A. K. Chopra, <em>Dynamics of Structures</em>, 5th ed. (2017).</li>
+    <li>C. A. Cornell, H. Banon and A. F. Shakal, &ldquo;Seismic motion and response prediction alternatives&rdquo;, <em>Earthquake Engineering &amp; Structural Dynamics</em> 7 (1979), for the strength of the shaking.</li>
+    <li>U.S. Geological Survey, <a href="https://www.usgs.gov/programs/earthquake-hazards">Earthquake hazards</a>, and <a href="https://www.ready.gov/earthquakes">Ready.gov</a>, for the advice.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, quake = () => {}, glide = () => {}, slow = () => {};
+  Learn.story([
+    { title: "A normal day", text: "Three buildings: two floors, eight floors and twenty-five. Fifty kilometres away, the rock has been under tension for a hundred years. Now it slips.", tab: ["mode", 0], set: { mag: 7, dist: 50, soil: 0, iso: 0 }, run: () => { quake(false); fly([9, 3.6, 15], 3); } },
+    { title: "First a jolt", text: "The P wave is fast and mostly harmless. It is the last warning. Six seconds later the S wave comes, and it shakes everything sideways.", run: () => { quake(true); fly([7, 3.0, 13], 3); } },
+    { title: "Each has its own rhythm", text: "Now a very strong quake far away, on soft ground. It shakes slowly, and that is the rhythm of the tall ones. The small house hardly notices.", set: { mag: 8.2, dist: 150, soil: 1 }, run: () => quake(true) },
+    { title: "Shoes for a house", text: "A strong quake, very close. But now the houses stand on rubber. The ground races back and forth, and they follow only slowly. The strain is up to ten times smaller.", set: { mag: 7.5, dist: 15, soil: 0, iso: 1 }, run: () => quake(true) },
+    { title: "Cut the Earth open", text: "The waves also run down, right through the planet. Blue: P waves. Orange: S waves. They bend, because the rock is stiffer deep down.", tab: ["mode", 1], set: { pw: 1, sw: 1 }, run: () => { fly([5.2, 2.2, 7.6], 3); slow(); } },
+    { title: "The shadow", text: "The S waves stop at the core. Only a liquid does that. This is how we know that there is an ocean of liquid iron below our feet.", run: () => glide("when", 8, 24, 11) },
+    { title: "Drop, cover, hold on", text: "Remember this. When the ground shakes, get down, crawl under a strong table and hold on. Do not run outside. Falling glass and bricks are the real danger.", tab: ["mode", 0], set: { mag: 6.5, dist: 30, iso: 0 }, run: () => { quake(true); fly([9, 3.6, 15], 3); } },
+  ]);
+  Learn.intro({ title: "When the ground moves", line: "Shake a city, see which house suffers, and learn what to do in the first ten seconds." });
+  Learn.quiz([
+    { q: "The ground begins to shake while you are indoors. What do you do?", a: ["Run outside", "Drop, cover and hold on", "Stand at the window"], right: 1, why: "Most injuries come from falling objects and glass. A strong table protects you." },
+    { q: "Why do S waves not arrive on the far side of the Earth?", a: ["They are too slow", "They cannot pass through the liquid outer core", "The oceans stop them"], right: 1, why: "S waves shake sideways, and a liquid has nothing to hold on to sideways." },
+    { q: "Which building suffers most in a quake that shakes slowly, once in 2.5 seconds?", a: ["One with 2 floors", "One with 25 floors", "All the same"], right: 1, why: "About one tenth of a second per floor: 25 floors swing in this very rhythm." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, solid, crowd, random, words, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [9, 3.6, 15], target: [0, 1.7, 0], fov: 42, tall: 64, min: 4, max: 34, far: 600, lift: true, photo: "sky", power: 1.0, radius: 8, key: 0, rim: 0, exposure: 0.82 });
+  const { scene } = v, sky = Cinema.sky(scene, { sun: [-0.62, 0.36, 0.5], clouds: 1, cover: 0.42, stars: 0, ground: 0x2b3a46, soft: 0.7 }), draw = Cinema.film(v, { glow: 0.4, from: 1.4, vignette: 0.3 }); let mode = 0;
+  fly = (p, s) => v.fly(p, [0, mode ? 0 : 1.7, 0], s); const town = new THREE.Group(), globe = new THREE.Group(); scene.add(town, globe);
+  const sunL = new THREE.DirectionalLight(0xffeed6, 2.1); sunL.position.set(-8, 7.5, 7); sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048); Object.assign(sunL.shadow.camera, { left: -9, right: 9, top: 9, bottom: -7, near: 1, far: 34 }); sunL.shadow.bias = -0.0005; sunL.shadow.normalBias = 0.02; v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap; scene.add(sunL);
+  // ---- City block. One unit is 10 m. The block of ground moves, everything stands on it.
+  const block = new THREE.Group(); town.add(block); const tex = (w, h, fn) => { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }, R = random(6);
+  const street = tex(1024, 1024, (x, w, h) => { x.fillStyle = "#7d8a58"; x.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${40 + R() * 60},${70 + R() * 50},${20 + R() * 30},.25)`; x.fillRect(R() * w, R() * h, 3, 3); } x.fillStyle = "#b9b5ab"; x.fillRect(0, 560, w, 200); x.fillStyle = "#43464b"; x.fillRect(0, 588, w, 144); x.fillStyle = "#e9e4d2"; for (let i = 0; i < 16; i++) x.fillRect(i * 64 + 10, 657, 34, 5); x.fillStyle = "#c3beb3"; [[60, 250, 230, 230], [400, 230, 230, 260], [720, 200, 260, 300]].forEach(r => x.fillRect(...r)); });
+  const earth = tex(1024, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#5a4430"); g.addColorStop(0.25, "#8a6b48"); g.addColorStop(0.5, "#77706a"); g.addColorStop(1, "#5a5652"); x.fillStyle = g; x.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${R() < 0.5 ? "20,14,8" : "210,190,160"},${0.05 + R() * 0.1})`; x.fillRect(R() * w, R() * h, 2 + R() * 14, 1 + R() * 3); } });
+  const sideM = new THREE.MeshStandardMaterial({ map: earth, roughness: 1 }), slab = new THREE.Mesh(new THREE.BoxGeometry(13, 1.5, 7), [sideM, sideM, new THREE.MeshStandardMaterial({ map: street, roughness: 0.95 }), sideM, sideM, sideM]); slab.position.y = -0.75; slab.receiveShadow = true; block.add(slab);
+  const facade = (base, glass, cols) => tex(cols * 64, 128, (x, w, h) => { x.fillStyle = base; x.fillRect(0, 0, w, h); for (let i = 0; i < cols; i++) { const g = x.createLinearGradient(0, 24, 0, 100); g.addColorStop(0, glass[0]); g.addColorStop(1, glass[1]); x.fillStyle = g; x.fillRect(i * 64 + 10, 26, 44, 74); x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(i * 64 + 10, 26, 44, 5); x.fillStyle = base; x.fillRect(i * 64 + 30, 26, 4, 74); if (R() < 0.3) { x.fillStyle = "rgba(255,226,170,.5)"; x.fillRect(i * 64 + 34, 32, 20, 66); } } x.fillStyle = "rgba(0,0,0,.16)"; x.fillRect(0, h - 8, w, 8); for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(60,50,40,${R() * 0.06})`; x.fillRect(R() * w, R() * h, 2, 10 + R() * 30); } });
+  const B = [[-4.5, 0.4, 2, 1.7, 1.3, facade("#d9c3a2", ["#33495a", "#7e97a6"], 4)], [-0.7, 0.3, 8, 1.7, 1.5, facade("#c98f6d", ["#22323f", "#5f7e90"], 4)], [3.6, 0.2, 25, 1.9, 1.9, facade("#9fb0bd", ["#16324a", "#6fa0bd"], 6)]].map(([x, z, n, w, d, map], k) => {
+    const h = 0.32, g = new THREE.Group(); g.position.set(x, 0, z); block.add(g); const floors = [], m = new THREE.MeshStandardMaterial({ map, roughness: 0.55, metalness: 0.05 }), cap = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x9a958c), roughness: 0.9 }); m.envMapIntensity = 1.2; for (let i = 0; i < n; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(w, h, d, 1, 1, 1), [m, m, cap, cap, m, m]); f.castShadow = f.receiveShadow = true; const p = f.geometry.attributes.position; f.low = []; f.up = []; for (let j = 0; j < p.count; j++) (p.getY(j) < 0 ? f.low : f.up).push([j, p.getX(j)]); f.position.y = h * (i + 0.5); g.add(f); floors.push(f); }
+    const roof = new THREE.Group(); g.add(roof); if (k === 0) { const s = new THREE.BufferGeometry(), a = w / 2 + 0.1, b = d / 2 + 0.1, t = 0.55; s.setAttribute("position", new THREE.Float32BufferAttribute([-a, 0, b, a, 0, b, a, t, 0, -a, 0, b, a, t, 0, -a, t, 0, a, 0, -b, -a, 0, -b, -a, t, 0, a, 0, -b, -a, t, 0, a, t, 0, -a, 0, -b, -a, 0, b, -a, t, 0, a, 0, b, a, 0, -b, a, t, 0], 3)); s.computeVertexNormals(); roof.add(solid(s, new THREE.MeshStandardMaterial({ color: SceneKit.color(0x8f3f2c), roughness: 0.8, side: THREE.DoubleSide }))); roof.add(solid(new THREE.BoxGeometry(0.16, 0.5, 0.16), cap, [0.5, 0.45, -0.2])); } else { roof.add(solid(new THREE.BoxGeometry(w * 1.02, 0.07, d * 1.02), cap, [0, 0.03, 0]), solid(new THREE.BoxGeometry(w * 0.4, 0.26, d * 0.4), cap, [0.1, 0.18, -0.1])); if (k === 2) roof.add(solid(new THREE.CylinderGeometry(0.012, 0.02, 1.4, 8), new THREE.MeshStandardMaterial({ color: 0xcccccc, metalness: 0.7, roughness: 0.4 }), [0, 0.9, 0])); }
+    const pads = new THREE.Group(); [-1, 1].forEach(a => [-1, 1].forEach(b => { const o = solid(new THREE.CylinderGeometry(0.13, 0.13, 0.14, 24), gloss(0x17181b, { roughness: 0.7 }), [a * w * 0.36, -0.03, b * d * 0.34]); pads.add(o); })); g.add(pads); const T = 0.1 * n, tag = words("", 0.3); tag.position.set(0, h * n + (k === 0 ? 1.05 : k === 2 ? 1.95 : 0.75), 0); return { g, floors, roof, pads, n, h, T, u: new Float64Array(n + 1), w: new Float64Array(n + 1), worst: 0, top: 0, tag: null, x };
+  });
+  { const trunk = crowd(new THREE.CylinderGeometry(0.035, 0.05, 0.5, 8).translate(0, 0.25, 0), new THREE.MeshStandardMaterial({ color: SceneKit.color(0x5f4630), roughness: 1 }), 26), leaf = crowd(new THREE.IcosahedronGeometry(0.3, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, flatShading: true }), 78), c = new THREE.Color(); for (let i = 0; i < 26; i++) { const row = i < 13, x = row ? -6 + i : -6.1 + (i - 13) * 1.0, z = row ? 2.95 : -2.7 - 0.4 * R(), s = row ? 0.4 + 0.16 * R() : 0.8 + 0.6 * R(); trunk.put(i, x, 0, z, s); for (let j = 0; j < 3; j++) { leaf.put(3 * i + j, x + (R() - 0.5) * 0.25, s * (0.62 + 0.13 * j), z + (R() - 0.5) * 0.25, s * (1 - 0.18 * j)); leaf.tint(3 * i + j, c.setHSL(0.25 + 0.05 * R(), 0.42, 0.22 + 0.08 * R()).convertSRGBToLinear()); } } trunk.done(26); leaf.done(78); block.add(trunk, leaf); [[-3.2, 1.35, 0xb03028], [0.9, 1.35, 0xe8e8e4], [4.6, 1.78, 0x2d4f86], [-5.4, 1.78, 0x35383d]].forEach(([x, z, col]) => { const g = new THREE.Group(), p = gloss(col), k = new THREE.MeshPhysicalMaterial({ color: 0x0c1118, roughness: 0.08 }); g.add(solid(new THREE.BoxGeometry(0.44, 0.09, 0.18), p, [0, 0.085, 0]), solid(new THREE.BoxGeometry(0.24, 0.07, 0.16), k, [-0.02, 0.16, 0]), solid(new THREE.BoxGeometry(0.2, 0.012, 0.155), p, [-0.02, 0.2, 0])); [[-0.14, 0.09], [0.14, 0.09], [-0.14, -0.09], [0.14, -0.09]].forEach(([a, b]) => g.add(solid(new THREE.CylinderGeometry(0.036, 0.036, 0.03, 16).rotateX(Math.PI / 2), k, [a, 0.036, b]))); g.position.set(x, 0, z + 0.05); block.add(g); }); }
+  const dust = Cinema.puffs(160), pots = []; town.add(dust); const tan = new THREE.Color(0.55, 0.5, 0.43);
+  // ---- Shaking: random waves with a typical rhythm, P first, then S. Speeds 6 and 3.5 km/s.
+  let wavesP = [], wavesS = [], clock = 0, live = false, trace = [], gu = 0, gw = 0, PGA = 0, tp = 0, ts = 0, len = 0, f0 = 2; const DRAWN = 15;
+  function prepare() { const M = +$("mag").value, D = +$("dist").value, soft = $("soil").value === "1"; PGA = Math.exp(6.74 + 0.859 * M - 1.8 * Math.log(D + 25)) / 981 * (soft ? 1.5 : 1); f0 = 2.2 * Math.pow(10, -0.27 * (M - 6.5)) * Math.pow(50 / (D + 20), 0.3); if (soft) f0 = Math.min(f0 * 0.6, 0.6); tp = 1.5; ts = tp + D / 3.5 - D / 6; len = Math.min(50, 5 * Math.pow(10, 0.3 * (M - 6))) + 4; const q = random(Math.round(M * 10) * 131 + D * 7 + (soft ? 3 : 0) + 1) /* the same settings give the same earthquake */, make = (a, f, n) => { const l = []; let s = 0; for (let i = 0; i < n; i++) { const fr = f * Math.exp((q() - 0.5) * (soft ? 0.9 : 1.7)), k = Math.exp(-((Math.log(fr / f)) ** 2) * 1.2); l.push([fr * 6.2832, k, q() * 6.2832]); s += k * k / 2; } const z = a / (3 * Math.sqrt(s)); return l.map(w => [w[0], w[1] * z, w[2]]); }; wavesP = make(PGA * 9.81 * 0.22, f0 * 2.2, 14); wavesS = make(PGA * 9.81, f0, 26); clock = 0; gu = gw = 0; trace = []; B.forEach(b => { b.u.fill(0); b.w.fill(0); b.worst = b.top = 0; }); pots.length = 0; }
+  const env = (t, l) => t < 0 ? 0 : Math.min(1, t / 1.2) * Math.exp(-Math.max(0, t - l * 0.4) / (l * 0.35)), accel = t => { let a = 0; const p = env(t - tp, 5) * (t < ts ? 1 : 0.4), s = env(t - ts, len); if (p > 0.002) for (const w of wavesP) a += p * w[1] * Math.sin(w[0] * t + w[2]); if (s > 0.002) for (const w of wavesS) a += s * w[1] * Math.sin(w[0] * t + w[2]); return a; };
+  function shake(T) { // chains of floors on springs, in metres relative to the ground
+    const h = 0.004, iso = $("iso").checked; for (let n = Math.round(T / h); n > 0; n--) { const a = accel(clock); clock += h; gw += a * h; gw *= 1 - 0.9 * h; gu += gw * h; gu *= 1 - 0.5 * h; for (const b of B) { const N = b.n, u = b.u, w = b.w, k0 = 2 * Math.PI / b.T, K = (k0 * (2 * N + 1) / Math.PI) ** 2, c = 0.1 / k0, ki = (2 * Math.PI / 2.8) ** 2 * (N + 1), ci = 2 * 0.18 * (2 * Math.PI / 2.8) * (N + 1); let below = 0, F = iso ? ki * u[0] + ci * w[0] : 0; if (!iso) { u[0] = w[0] = 0; } for (let i = 0; i <= N; i++) { const up = i < N ? K * (u[i + 1] - u[i]) + c * K * (w[i + 1] - w[i]) : 0; if (i > 0 || iso) { const acc = up - F - a; w[i] += acc * h; } F = up; } for (let i = iso ? 0 : 1; i <= N; i++) { u[i] += w[i] * h; if (i > 0) { const d = Math.abs(u[i] - u[i - 1]) / 3.2; if (d > below) below = d; } } b.worst = Math.max(b.worst, below); b.top = Math.max(b.top, Math.abs(u[N])); } if (n % 5 === 0) trace.push([clock, a]); } }
+  const pose = () => { const s = DRAWN / 10; block.position.x = Math.max(-0.7, Math.min(0.7, gu * s)); B.forEach(b => { const iso = $("iso").checked, lift = iso ? 0.1 : 0; b.pads.visible = iso; b.pads.position.y = lift - 0.03; for (let i = 0; i < b.n; i++) { const f = b.floors[i], p = f.geometry.attributes.position, a = b.u[i] * s, c = b.u[i + 1] * s; f.low.forEach(([j, x]) => p.setX(j, x + a)); f.up.forEach(([j, x]) => p.setX(j, x + c)); p.needsUpdate = true; f.position.y = lift + b.h * (i + 0.5); } b.roof.position.set(b.u[b.n] * s, lift + b.h * b.n, 0); b.roof.rotation.z = -(b.u[b.n] - b.u[b.n - 1]) * s / b.h * 0.6; }); };
+  const STATE = d => d < 0.004 ? ["fine", "#7fe0a8"] : d < 0.012 ? ["cracks", "#ffd34f"] : d < 0.025 ? ["badly damaged", "#ff9f5a"] : ["may collapse", "#ff6a5a"]; let shown = "";
+  function labels() { const key = B.map(b => STATE(b.worst)[0]).join(); if (key === shown) return; shown = key; B.forEach((b, k) => { if (b.tag) { b.g.remove(b.tag); b.tag.material.map.dispose(); b.tag.material.dispose(); } const [t, c] = STATE(b.worst); b.tag = words(`${b.n} floors: ${t}`, 0.46, c); b.tag.position.set(0, b.h * b.n + [1.0, 0.75, 1.95][k], 0); b.g.add(b.tag); }); }
+  quake = go => { prepare(); live = go && !v.calm; if (go && v.calm) shake(ts + 5); pose(); labels(); card(); };
+  // ---- Inside Earth: PREM speeds in km/s, radius in km
+  const RE = 6371, LAY = [[0, 1221.5, x => 11.2622 - 6.364 * x * x, null], [1221.5, 3480, x => 11.0487 - 4.0362 * x + 4.8023 * x * x - 13.5732 * x ** 3, null], [3480, 3630, x => 15.3891 - 5.3181 * x + 5.5242 * x * x - 2.5514 * x ** 3, x => 6.9254 + 1.4672 * x - 2.0834 * x * x + 0.9783 * x ** 3], [3630, 5600, x => 24.952 - 40.4673 * x + 51.4832 * x * x - 26.6419 * x ** 3, x => 11.1671 - 13.7818 * x + 17.4575 * x * x - 9.2777 * x ** 3], [5600, 5701, x => 29.2766 - 23.6027 * x + 5.5242 * x * x - 2.5514 * x ** 3, x => 22.3459 - 17.2473 * x - 2.0834 * x * x + 0.9783 * x ** 3], [5701, 5771, x => 19.0957 - 9.8672 * x, x => 9.9839 - 4.9324 * x], [5771, 5971, x => 39.7027 - 32.6166 * x, x => 22.3512 - 18.5856 * x], [5971, 6151, x => 20.3926 - 12.2569 * x, x => 8.9496 - 4.4597 * x], [6151, 6346.6, x => 4.1875 + 3.9382 * x, x => 2.1519 + 2.3481 * x], [6346.6, 6356, () => 6.8, () => 3.9], [6356, 6371, () => 5.8, () => 3.2]];
+  const speed = (r, s) => { const l = LAY.find(q => r < q[1]) || LAY[10], f = s ? l[3] : l[2]; return f ? f(r / RE) : 0; };
+  function ray(angle, s) { // a path [distance angle, radius, time in s] from the surface down and up again
+    const v0 = speed(RE - 0.01, s), p = RE * Math.sin(angle) / v0, down = [[0, RE, 0]]; let r = RE, d = 0, t = 0, ended = false; while (r > 2) { const h = r > 6340 ? 1.5 : r > 1300 ? 6 : 4, m = r - h / 2, sp = speed(m, s); if (!sp) { ended = true; break; } const q = p * sp / m; if (q >= 1) break; const c = Math.sqrt(1 - q * q); d += h * q / (m * c); t += h / (sp * c); r -= h; down.push([d, r, t]); } if (ended) return down; if (r <= 2) { const T = down[down.length - 1]; return down.concat(down.slice().reverse().map(k => [Math.PI, k[1], 2 * T[2] - k[2]])); } const D = d, T = t; return down.concat(down.slice().reverse().map(k => [2 * D - k[0], k[1], 2 * T - k[2]])); }
+  const S = 2.6 / RE, rays = []; [[0, 0x0a4cc0, 0x2f9aff], [1, 0xa03400, 0xff7a10]].forEach(([s, a, b]) => { for (let i = 0; i <= 34; i++) { const an = s ? 0.02 + i * 0.045 : i === 0 ? 0.0001 : 0.012 * i + 0.0011 * i * i; if (an > 1.56) continue; const path = ray(an, s).filter((_, k, l) => k % 5 === 0 || k === l.length - 1); [0, 1].forEach(face => { if (path.length < 4) return; const tr = SceneKit.trail({ points: path.length + 1, width: 0.012, min: 1, from: a, to: b, opacity: 0.75, fade: false }); tr.material.uniforms.from.value.convertSRGBToLinear(); tr.material.uniforms.to.value.convertSRGBToLinear(); globe.add(tr.mesh); rays.push({ path, face, s, tr, n: -1 }); }); } });
+  const onFace = (d, r, f, o) => { const x = r * Math.sin(d) * S, y = r * Math.cos(d) * S; return f ? o.set(0.006, y, x) : o.set(x, y, 0.006); }; const load = (n, then) => new THREE.TextureLoader().load("../../assets/" + n, t => { t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; then(t); }), skin = new THREE.MeshPhysicalMaterial({ color: 0x3a6a9a, roughness: 0.7, clearcoat: 0.15 }); load("scale/earth-day.jpg", t => { skin.map = t; skin.color.set(0xffffff); skin.needsUpdate = true; });
+  { const ball = new THREE.Mesh(new THREE.SphereGeometry(2.6, 128, 64, Math.PI, Math.PI * 1.5), skin); ball.rotation.y = 0; globe.add(ball); const faceM = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: "varying vec2 w; void main(){ w = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec2 w; void main(){ float r = length(w) / 2.6 * 6371.0, n = fbm(vec3(w * 3.0, 1.0)), f = noise(vec3(w * 26.0, 3.0)); vec3 c; if (r > 6336.0) c = vec3(0.10, 0.07, 0.05); else if (r > 5700.0) c = mix(vec3(0.30, 0.075, 0.03), vec3(0.40, 0.12, 0.04), n); else if (r > 3480.0) c = mix(vec3(0.62, 0.16, 0.03), vec3(0.34, 0.075, 0.025), smoothstep(3480.0, 5700.0, r) + (n - 0.5) * 0.5); else if (r > 1221.0) c = mix(vec3(1.7, 0.95, 0.24), vec3(1.25, 0.46, 0.07), smoothstep(1221.0, 3480.0, r) + (n - 0.5) * 0.7); else c = mix(vec3(2.1, 1.8, 1.15), vec3(1.8, 1.4, 0.7), r / 1221.0); c *= 0.42 * (0.9 + 0.2 * f); float e = min(min(abs(r - 3480.0), abs(r - 1221.0)), abs(r - 5700.0)); c *= 0.75 + 0.25 * smoothstep(8.0, 30.0, e); gl_FragColor = vec4(c, 1.0);" + Cinema.END + "}" }); const half = new THREE.CircleGeometry(2.6, 96, -Math.PI / 2, Math.PI), a = new THREE.Mesh(half, faceM), b = new THREE.Mesh(half, faceM); b.rotation.y = -Math.PI / 2; globe.add(a, b); [["mantle", 1.55, 0.9], ["liquid outer core", 0.92, 0.1], ["solid inner core", 0.2, -0.75]].forEach(([t, x, y]) => { const w = words(t, 0.15); w.position.set(x + 0.02, y, 0.12); globe.add(w); }); const q = Cinema.sparks(2); q.put(0, 0.03, 2.62, 0.03, 0.22, new THREE.Color(6, 1.6, 0.5)); q.done(1); globe.add(q); }
+  const front = Cinema.sparks(170), tmp = V(), cP = new THREE.Color(0.25, 0.9, 3.2), cS = new THREE.Color(3.4, 0.95, 0.12); globe.add(front); globe.position.y = 0;
+  function waves() { const t = $("when").value * 60, P1 = $("pw").checked, S1 = $("sw").checked; let k = 0; rays.forEach(q => { const on1 = q.s ? S1 : P1, p = q.path; q.tr.mesh.visible = on1; if (!on1) return; let n = 0; while (n < p.length && p[n][2] <= t) n++; if (n !== q.n) { q.n = n; q.tr.clear(); for (let i = 0; i < n; i++) { onFace(p[i][0], p[i][1], q.face, tmp); q.tr.push(tmp.x, tmp.y, tmp.z, i / p.length); } } if (n > 0 && n < p.length) { const a = p[n - 1], b = p[n], f = (t - a[2]) / Math.max(1e-6, b[2] - a[2]); onFace(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, q.face, tmp); if (n === q.n) q.tr.push(tmp.x, tmp.y, tmp.z, n / p.length); front.put(k++, tmp.x, tmp.y, tmp.z, 0.06, q.s ? cS : cP); q.n = -1; } q.tr.commit(); }); front.done(k); }
+  const pen = $("graph").getContext("2d");
+  function card() {
+    $("mag-out").textContent = num(+$("mag").value, 1); $("dist-out").textContent = `${$("dist").value} km`; $("when-out").textContent = `${num(+$("when").value, 1)} min`; $("graph").hidden = mode === 1;
+    if (!mode) {
+      const w = clock < tp ? 0 : clock < ts ? 1 : clock < ts + len * 1.6 ? 2 : 3; say("c-title", ["Quiet", "The P wave is here", "The S wave shakes the city", "It is over"][clock > 0 ? w : 0]); const bad = B.reduce((a, b) => b.worst > a.worst ? b : a); rows($("c-data"), [["Strongest shaking", `${num(PGA, 2)} g`], ["Rhythm of the ground", `about ${num(1 / f0, 1)} s`], ["Rhythm of the houses", "0.2 s, 0.8 s, 2.5 s"], ["From P to S", `${num(ts - tp, 0)} s of warning`]]); say("c-note", clock < ts ? "The P wave is the warning. Use these seconds: drop, cover, hold on." : bad.worst < 0.004 ? "All three buildings can take this." : `The house with ${bad.n} floors suffers most. Its rhythm is closest to that of the ground, or its floors have to carry the most.`);
+      const W = 560, H = 150; pen.clearRect(0, 0, W, H); const T = Math.max(30, ts + len * 1.2), top = Math.max(0.02, PGA * 9.81 * 1.05); pen.fillStyle = "rgba(90,180,255,.16)"; pen.fillRect(tp / T * W, 0, (ts - tp) / T * W, H); pen.fillStyle = "#93a1b3"; pen.font = "18px system-ui, sans-serif"; pen.fillText("P", tp / T * W + 5, 18); pen.fillText("S", ts / T * W + 5, 18); pen.strokeStyle = "#ffb27a"; pen.lineWidth = 2; pen.beginPath(); trace.forEach(([t, a], i) => { const x = t / T * W, y = H / 2 - a / top * H * 0.44; if (i) pen.lineTo(x, y); else pen.moveTo(x, y); }); pen.stroke();
+    } else { const t = +$("when").value; say("c-title", t < 13 ? "Waves run into the Earth" : t < 20.2 ? "The S waves are stopped" : "The far side has felt it"); const deep = Math.min(6371, t * 60 * 10.6); rows($("c-data"), [["P waves", "through everything"], ["S waves", "only through solid rock"], ["P wave to the far side", "20 minutes"], ["Depth of the liquid core", "2,891 to 5,150 km"]]); say("c-note", t < 4 ? "Blue P waves are almost twice as fast as orange S waves." : t < 13 ? "The paths bend upwards again, because waves are faster deep down." : "The orange lines end at the core. A liquid cannot carry waves that shake sideways."); void deep; }
+  }
+  let auto = false; slow = () => { auto = !v.calm; $("when").value = v.calm ? 10 : 0; waves(); }; tabs("mode", i => { mode = i; town.visible = !i; globe.visible = !!i; sky.mesh.visible = !i; sunL.intensity = i ? 3.4 : 2.1; live = live && !i; auto = !!i && !v.calm; if (i) { $("when").value = v.calm ? 12 : 0; waves(); } if (!stage.classList.contains("telling")) fly(i ? [5.2, 2.2, 7.6] : [9, 3.6, 15], 1.3); card(); }); globe.visible = false; scene.background = new THREE.Color(0.004, 0.005, 0.009);
+  on("mag dist soil iso", () => quake(true)); on("quake", () => quake(true)); on("when pw sw", e => { if (e.isTrusted && e.target.id === "when") auto = false; waves(); card(); }); on("run", () => { auto = true; $("when").value = 0; }); glide = Workshop.glide(v); const glide0 = glide; glide = (...a) => { auto = false; glide0(...a); }; quake(true);
+  let beat = 0; void ease; v.run((dt, time) => {
+    glide0.step(dt); sky.uniforms.t.value = v.calm ? 0 : time; if (!mode) { if (live) { shake(Math.min(dt, 0.05)); pose(); if (clock > ts + len * 2.2) live = false; if (clock > ts) B.forEach(b => { if (b.worst > 0.012 && pots.length < 160 && R() < dt * 5 * Math.min(4, b.worst / 0.012) * env(clock - ts, len)) { const f = Math.floor(R() * b.n), s = R() < 0.5 ? -1 : 1; pots.push({ x: b.x + block.position.x + s * 0.95, y: b.h * f, z: 0.5 + R(), t: 0, s: 0.12, w: R() * 20 }); } }); } for (let i = pots.length - 1; i >= 0; i--) { const p = pots[i]; p.t += dt; p.y = Math.max(0.05, p.y - 0.8 * dt); p.s += 0.35 * dt; if (p.t > 3) pots.splice(i, 1); } pots.forEach((p, i) => dust.put(i, p.x, p.y, p.z, p.s, tan, 0.4 * (1 - p.t / 3) * Math.min(1, p.t * 5), p.w)); dust.done(pots.length); }
+    else if (auto) { const t = +$("when").value + dt * 1.1; if (t >= 28) auto = false; $("when").value = Math.min(28, t); waves(); }
+    if ((beat += dt) > 0.15) { beat = 0; labels(); card(); }
+  }, draw);
+})();
+</script>
+</body>
+</html>

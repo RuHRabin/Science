@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Snowflakes in 3D: Grow Your Own Crystal, Arm by Arm | Science</title>
+<meta name="description" content="Grow a snow crystal from a speck of ice. Change the temperature and moisture of the cloud while it falls, and get stars, plates, needles or columns.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/snowflakes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Snowflakes in 3D: Grow Your Own Crystal, Arm by Arm | Science">
+<meta property="og:description" content="Grow a snow crystal from a speck of ice. Change the temperature and moisture of the cloud while it falls, and get stars, plates, needles or columns.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/snowflakes/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/snowflakes.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A six-armed snow crystal like cut glass, lit blue and violet in the dark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Snowflakes in 3D: Grow Your Own Crystal, Arm by Arm | Science">
+<meta name="twitter:description" content="Grow a snow crystal from a speck of ice. Change the temperature and moisture of the cloud while it falls, and get stars, plates, needles or columns.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/snowflakes.jpg">
+<meta name="twitter:image:alt" content="A six-armed snow crystal like cut glass, lit blue and violet in the dark.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/snowflakes/#module","name":"Snowflakes in 3D: Grow Your Own Crystal, Arm by Arm","description":"Grow a snow crystal from a speck of ice. Change the temperature and moisture of the cloud while it falls, and get stars, plates, needles or columns.","url":"https://ruhrbin.site/Science/Chemistry/snowflakes/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/snowflakes.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Snowflakes","item":"https://ruhrbin.site/Science/Chemistry/snowflakes/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of a growing snow crystal">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Snowflakes</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="temp">Temperature of the cloud: <output id="temp-out"></output></label>
+    <input id="temp" type="range" min="-30" max="-1" step="0.5" value="-15">
+    <label for="wet">Moisture: <output id="wet-out"></output></label>
+    <input id="wet" type="range" min="0" max="100" step="1" value="80">
+    <label for="fast">Speed: <output id="fast-out"></output></label>
+    <input id="fast" type="range" min="0" max="20" step="1" value="6">
+    <div class="row"><button type="button" id="again">New crystal</button><button type="button" id="fall">Fall through a cloud</button></div>
+    <label class="check"><input type="checkbox" id="turn" checked> Turn slowly</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="230" role="img" aria-label="Diagram: which shapes grow at which temperature and moisture"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A snowflake is not a frozen raindrop. It starts as a speck of dust with a little ice on it, high up in a cloud. Water <strong>vapour</strong> from the air freezes onto it, molecule by molecule, without ever becoming liquid. While it falls, it grows for about half an hour.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Always six:</strong> water molecules lock together in six-sided rings, so the crystal has six sides from the start.</li>
+    <li><strong>Around &minus;15&nbsp;&deg;C and very moist:</strong> the famous stars with side branches grow. At &minus;5&nbsp;&deg;C you get needles instead.</li>
+    <li><strong>Change the weather while it grows:</strong> each change leaves a mark on all six arms at the same time.</li>
+  </ul></div>
+  <h2>Why it grows arms</h2>
+  <p>At first the crystal is a tiny six-sided plate. Its corners stick out a little further into the moist air than its flat sides, so they catch more vapour. They grow faster, stick out even more, and catch even more. This is how arms begin, and side branches start in the same way. The effect is called <strong>branching instability</strong>.</p>
+  <h2>Why all arms are alike</h2>
+  <p>The arms do not know anything about each other. But the whole crystal is only a few millimetres wide, and it falls through the same air. When the air gets drier, it gets drier for all six at once. So every arm writes the same diary of the journey. And because no two flakes take exactly the same path, large snow stars are practically never identical.</p>
+  <h2>The diagram</h2>
+  <p>In the 1930s the Japanese physicist Ukichiro Nakaya grew snow crystals on rabbit hair in his cold laboratory in Hokkaido. He found that the temperature decides between flat and long, and the moisture between simple and rich. &ldquo;Snow crystals,&rdquo; he wrote, &ldquo;are letters sent from heaven.&rdquo; Why the shape changes back and forth from plates to columns to plates is still not fully understood.</p>
+  <h2>Is it white?</h2>
+  <p>No. A single crystal is as clear as glass. A heap of snow looks white because light bounces from thousands of small surfaces in all directions, just as crushed glass looks white. Photographers light single crystals with coloured lamps to make them visible, as in this picture.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The stars grow by a simple rule on a six-sided grid, found by Clifford Reiter: vapour spreads, and it freezes where it touches ice. It has the look of the real process, but it does not calculate with real molecules.</li>
+    <li>Temperature and moisture choose the numbers of this rule so that the shapes agree with Nakaya's diagram. Columns and needles are drawn as simple shapes.</li>
+    <li>Most real snowflakes are not perfect. Many are broken, lopsided or stuck together.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>U. Nakaya, <em>Snow Crystals: Natural and Artificial</em> (1954).</li>
+    <li>K. G. Libbrecht, <em>Snow Crystals: A Case Study in Spontaneous Structure Formation</em> (2021), and his site <a href="http://www.snowcrystals.com/">snowcrystals.com</a>.</li>
+    <li>C. A. Reiter, &ldquo;A local cellular model for snow crystal growth&rdquo;, <em>Chaos, Solitons &amp; Fractals</em> 23 (2005).</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, again = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A speck of ice", text: "High in a cloud, water vapour freezes onto a grain of dust. The first crystal is a tiny plate with six sides. Water molecules cannot do it any other way.", set: { temp: -15, wet: 15, fast: 4 }, run: () => { glide(); again(); fly([0, 1.6, 4.6], 3); } },
+    { title: "Corners win", text: "Now more moisture. The corners reach further into the damp air than the sides. They catch more, grow faster, and become arms.", set: { wet: 85, fast: 7 }, run: () => { again(); fly([0.3, 2.6, 3.6], 4); } },
+    { title: "A diary in ice", text: "Moist, dry, moist again. Each change of the weather leaves its mark, and on all six arms at the same moment.", run: () => { again(); glide("wet", 95, 25, 7); } },
+    { title: "Needles", text: "Only ten degrees warmer, and everything is different. At minus five, ice grows into long, thin needles.", set: { temp: -5, wet: 80 }, run: () => { glide(); again(); fly([1.4, 1.2, 4.6], 3); } },
+    { title: "Plates", text: "At minus eleven and in dry air, a simple, clear plate forms. It glitters in the sunlight like a tiny mirror.", set: { temp: -11, wet: 20 }, run: () => { again(); fly([0.4, 2.2, 3.9], 3); } },
+    { title: "Your turn", text: "Fall through the cloud, or play with the weather yourself. You will hardly ever get the same crystal twice.", set: { temp: -14, wet: 70 }, run: () => { again(); fly([0.2, 2.2, 4.0], 3); } },
+  ]);
+  Learn.intro({ title: "Letters from the sky", line: "Every arm tells the same story of the journey through the cloud. Grow your own, one molecule at a time." });
+  Learn.quiz([
+    { q: "Why do snow crystals have six arms?", a: ["Water molecules join in rings of six", "Because there are six winds", "It is only by chance"], right: 0, why: "Each molecule holds on to its neighbours at fixed angles. This gives six-sided rings, and the crystal shows them in large." },
+    { q: "What does a snow crystal grow from?", a: ["Frozen raindrops", "Water vapour in the air", "Melted snow"], right: 1, why: "The vapour turns into ice directly. Frozen raindrops exist, too, but they are called sleet." },
+    { q: "Why are the six arms so much alike?", a: ["They send signals to each other", "They all pass through the same air at the same time", "Somebody cuts them"], right: 1, why: "The crystal is only millimetres wide, so all arms meet the same weather." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, solid, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.2, 2.2, 4.0], target: [0, 0, 0], fov: 42, tall: 58, min: 1.2, max: 10, lift: true, radius: 3, key: 0.5, rim: 1.2, power: 0.9, exposure: 0.9 });
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.75, from: 0.85, vignette: 0.5 }); fly = (p, s) => v.fly(p, [0, 0, 0], s); scene.background = new THREE.Color(0.004, 0.006, 0.016);
+  // A dark sky that is out of focus
+  const dim = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, vertexShader: "varying vec2 q; void main(){ q = position.xy; gl_Position = vec4(q, 1.0, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec2 q; void main(){ float r = length(q - vec2(-0.25, 0.35)); vec3 c = mix(vec3(0.030, 0.052, 0.125), vec3(0.003, 0.004, 0.012), smoothstep(0.0, 1.5, r)); c += vec3(0.05, 0.02, 0.09) * exp(-3.0 * length(q - vec2(0.9, -0.5))); gl_FragColor = vec4(c, 1.0);" + Cinema.END + "}" })); dim.frustumCulled = false; dim.renderOrder = -1000; scene.add(dim);
+  // ---- Growth on a six-sided grid (Reiter's rule). Axial coordinates q, r; stored in a square array.
+  const N = 88, W = 2 * N + 1, id = (q, r) => (r + N) * W + q + N, inside = []; for (let r = -N + 1; r < N; r++) for (let q = -N + 1; q < N; q++) if (Math.abs(q + r) < N) inside.push(id(q, r)); const IN = Int32Array.from(inside), NB = [1, -1, W, -W, 1 - W, W - 1];
+  let s = new Float32Array(W * W), u = new Float32Array(W * W), n = new Float32Array(W * W), rec = new Uint8Array(W * W), steps = 0, reach = 0, full = false, long = 0, wide = 0, needle = 0; const data = new Uint8Array(W * W), map = new THREE.DataTexture(data, W, W, THREE.LuminanceFormat); map.magFilter = map.minFilter = THREE.LinearFilter; map.unpackAlignment = 1;
+  const habit = () => { const T = +$("temp").value, w = $("wet").value / 100, star = ease((w - 0.35) / 0.45) * Math.exp(-(((T + 15) / 3.6) ** 2)); return { T, w, star, column: (T > -9 && T < -3.5) || T < -23, beta: 0.32 + 0.20 * star * w, gamma: 0.016 * Math.pow(1 - star, 2) + 0.0007 + 0.003 * (1 - w) * star }; };
+  function step() { const h = habit(), beta = h.beta, gamma = h.gamma; for (let k = 0; k < IN.length; k++) { const i = IN[k]; let x = s[i] >= 1 ? 1 : 0; if (!x) for (let d = 0; d < 6; d++) if (s[i + NB[d]] >= 1) { x = 1; break; } rec[i] = x; } for (let i = 0; i < u.length; i++) u[i] = rec[i] ? 0 : s[i]; n.fill(beta); for (let k = 0; k < IN.length; k++) { const i = IN[k], c = u[i]; n[i] = c + 0.5 * ((u[i + 1] + u[i - 1] + u[i + W] + u[i - W] + u[i + 1 - W] + u[i + W - 1]) / 6 - c) + (rec[i] ? s[i] + gamma : 0); } const t = s; s = n; n = t; steps++; while (reach < N - 1 && s[id(reach + 1, 0)] >= 1) reach++; full = reach > N - 7; }
+  function paint() { for (let i = 0; i < data.length; i++) { const x = s[i]; data[i] = x >= 1 ? 118 + Math.min(137, (x - 1) * 95) : x > 0.9 ? (x - 0.9) * 900 : 0; } map.needsUpdate = true; }
+  // ---- The flake: a clear plate. Its relief bends the light of coloured lamps.
+  const flake = new THREE.Group(); scene.add(flake); const S = 1.75 / N, U = { map: { value: map }, cell: { value: 1 / W }, t: { value: 0 }, k: { value: 1 } }, sheet = new THREE.PlaneGeometry(4.2, 4.2).rotateX(-Math.PI / 2), layers = [-1, 0, 1].map(j => { const m = new THREE.Mesh(sheet, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: Object.assign({ part: { value: j } }, U), vertexShader: "varying vec3 p, at; varying mat3 M; void main(){ p = position; vec4 w = modelMatrix * vec4(position, 1.0); at = w.xyz; M = mat3(modelMatrix); gl_Position = projectionMatrix * viewMatrix * w; }",
+    fragmentShader: Cinema.NOISE + `varying vec3 p, at; varying mat3 M; uniform sampler2D map; uniform float cell, k, part; const float S = ${S.toFixed(7)}, N = ${N}.0;
+      float h(vec2 x){ float r = x.y / (0.8660254 * S), q = x.x / S - r * 0.5; vec2 g = (vec2(q, r) + N + 0.5) * cell; float a = texture2D(map, g).r * 2.0; a += texture2D(map, g + vec2(cell * 0.6, 0.0)).r + texture2D(map, g - vec2(cell * 0.6, 0.0)).r + texture2D(map, g + vec2(0.0, cell * 0.6)).r + texture2D(map, g - vec2(0.0, cell * 0.6)).r; return a / 6.0; }
+      vec3 lamps(vec3 d){ vec3 c = vec3(0.012, 0.022, 0.055) + vec3(0.03, 0.07, 0.19) * (d.y * 0.5 + 0.5); c += vec3(0.25, 0.75, 1.7) * pow(max(0.0, dot(d, normalize(vec3(-0.8, 0.35, 0.45)))), 5.0); c += vec3(1.25, 0.35, 1.35) * pow(max(0.0, dot(d, normalize(vec3(0.85, 0.15, -0.35)))), 6.0); c += vec3(2.8, 2.9, 3.1) * pow(max(0.0, dot(d, normalize(vec3(0.15, 0.9, -0.55)))), 18.0); c += vec3(1.5, 0.9, 0.45) * pow(max(0.0, dot(d, normalize(vec3(0.3, -0.35, 0.9)))), 9.0) * 0.7; return c; }
+      void main(){ vec2 x = p.xz; float a = h(x); float edge = smoothstep(0.17, 0.27, a); if (edge < 0.01) discard; float e = S * 0.9; vec2 g = vec2(h(x + vec2(e, 0.0)) - h(x - vec2(e, 0.0)), h(x + vec2(0.0, e)) - h(x - vec2(0.0, e))); float e2 = S * 2.6; g += 0.6 * vec2(h(x + vec2(e2, 0.0)) - h(x - vec2(e2, 0.0)), h(x + vec2(0.0, e2)) - h(x - vec2(0.0, e2)));
+        vec3 n = normalize(M * normalize(vec3(-g.x * 2.6, 1.0, -g.y * 2.6) + 0.05 * (vec3(noise(p * 40.0), 0.0, noise(p * 40.0 + 9.0)) - 0.5))), v = normalize(cameraPosition - at); if (dot(n, v) < 0.0) n = -n; float c = max(0.0, dot(n, v)), f = 0.03 + 0.97 * pow(1.0 - c, 5.0); vec3 through = refract(-v, n, 1.0 / 1.31); vec3 col = lamps(reflect(-v, n)) * (f * 1.6 + 0.12) + lamps(through) * 0.42; float rim = clamp(length(g) * 2.2, 0.0, 1.0); col += vec3(0.45, 0.72, 1.15) * rim * 0.36; float al = edge * mix(0.30, 0.86, rim) * (part == 0.0 ? 1.0 : 0.55); gl_FragColor = vec4(col * (part == 0.0 ? 1.0 : 0.75), 1.0);${Cinema.END} gl_FragColor.a = al * k; }` })); m.position.y = j * 0.018; m.renderOrder = 3 + j; flake.add(m); return m; });
+  // Columns and needles: six-sided prisms of clear ice, hollow at the ends
+  const ice = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xcfe6ff), roughness: 0.04, clearcoat: 1, transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 0.8, emissive: SceneKit.color(0x1a3f80), emissiveIntensity: 0.15, flatShading: true }), prisms = new THREE.Group(); scene.add(prisms); const prism = () => { const g = new THREE.Group(), side = solid(new THREE.CylinderGeometry(1, 1, 1, 6, 1, true), ice), a = solid(new THREE.CylinderGeometry(0.98, 0.04, 0.36, 6, 1, true).translate(0, 0.32, 0), ice), b = solid(new THREE.CylinderGeometry(0.04, 0.98, 0.36, 6, 1, true).translate(0, -0.32, 0), ice); g.add(side, a, b); const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(1, 1, 1, 6)), new THREE.LineBasicMaterial({ color: new THREE.Color(0.7, 1.1, 1.9), transparent: true, opacity: 0.45 })); g.add(e); return g; }; const PR = [[0, 0, 0, 0], [0.5, 0.35, 0.2, 0.5], [-0.55, -0.2, -0.3, -0.4]].map(([x, y, z, a]) => { const g = prism(); g.position.set(x, y, z); g.rotation.set(0.3 + a, 0.4 * a, 1.15 + a); prisms.add(g); return g; }); [[2, 2, 2.5, 0x9fd0ff], [-2.5, 1, -1.5, 0xd08aff]].forEach(([x, y, z, c]) => { const l = new THREE.PointLight(c, 0.7); l.position.set(x, y, z); scene.add(l); });
+  // Snow far out of focus, and a little glitter
+  const drift = Cinema.sparks(150), R = random(3), DR = Array.from({ length: 150 }, () => [(R() - 0.5) * 16, (R() - 0.5) * 11, -2 - 7 * R(), 0.10 + 0.26 * R(), 0.25 + 0.5 * R(), R() * 6]), pale = new THREE.Color(); drift.material.fragmentShader = drift.material.fragmentShader.replace("float k = pow(1.0 - r, 2.2);", "float k = smoothstep(1.0, 0.82, r) * (0.62 + 0.38 * r);"); scene.add(drift);
+  const pen = $("graph").getContext("2d"), kind = h => h.column ? h.T < -23 ? "Columns" : h.w > 0.6 && h.T > -7 ? "Needles" : "Hollow columns" : h.star > 0.75 ? h.w > 0.88 ? "Fern stars" : "Star with side branches" : h.star > 0.3 ? "Star made of plates" : "Six-sided plate";
+  function card() {
+    const h = habit(), size = h.column ? long * 1.1 : reach / N * 4.2; $("temp-out").textContent = `${num(h.T, 1)} °C`; $("wet-out").textContent = h.w > 0.75 ? "very moist" : h.w > 0.45 ? "moist" : h.w > 0.2 ? "rather dry" : "dry"; $("fast-out").textContent = $("fast").value === "0" ? "stopped" : `${$("fast").value}`; say("c-title", kind(h)); rows($("c-data"), [["Size", size < 0.06 ? "a speck" : `${num(size, 1)} mm`], ["Grows as", h.column ? "a long shape" : "a flat shape"], ["Real time", `about ${num(Math.max(1, (h.column ? long * 14 : reach / N * 32)), 0)} minutes`]]); say("c-note", h.column ? "Here the ends grow faster than the sides. Very common, but rarely noticed." : h.star > 0.75 ? "The corners catch the most vapour. That is why it branches again and again." : h.star > 0.3 ? "Broad arms with flat ends, like little plates." : "Little vapour, or the wrong temperature: the sides keep up with the corners.");
+    const w = 560, H = 230, X = T => 40 + (-T) / 30 * (w - 50), Y = q => H - 34 - q * (H - 50); pen.clearRect(0, 0, w, H); [[-3.5, 0, "#24405c"], [-9, -3.5, "#4a3a5c"], [-23, -9, "#24405c"], [-30, -23, "#4a3a5c"]].forEach(([a, b, c]) => { pen.fillStyle = c; pen.fillRect(X(b), Y(1), X(a) - X(b), Y(0) - Y(1)); }); pen.fillStyle = "rgba(110,190,255,.33)"; pen.beginPath(); pen.moveTo(X(-10.6), Y(1)); pen.quadraticCurveTo(X(-13), Y(0.62), X(-15), Y(0.55)); pen.quadraticCurveTo(X(-17), Y(0.62), X(-19.4), Y(1)); pen.fill(); pen.font = "19px system-ui, sans-serif"; pen.textAlign = "center"; pen.fillStyle = "#cfe0f2"; [["plates", -1.9, 0.12], ["needles", -6.2, 0.8], ["columns", -6.2, 0.12], ["stars", -15, 0.82], ["plates", -15.5, 0.12], ["columns", -26.5, 0.45]].forEach(([t, a, q]) => pen.fillText(t, X(a), Y(q))); pen.fillStyle = "#93a1b3"; [0, -10, -20, -30].forEach(T => pen.fillText(`${num(T, 0)}°`, Math.min(w - 20, X(T)), H - 10)); pen.save(); pen.translate(20, H / 2 - 8); pen.rotate(-Math.PI / 2); pen.fillText("moisture", 0, 0); pen.restore(); pen.fillStyle = "#ffd34f"; pen.beginPath(); pen.arc(X(h.T), Y(h.w), 9, 0, 7); pen.fill();
+  }
+  let trip = 0; again = () => { s.fill(habit().beta); s[id(0, 0)] = 1; steps = reach = 0; full = false; long = 0.12; wide = 0.1; trip = 0; if (v.calm) { const c = habit().column; if (c) long = 1; else while (!full && steps < 5000) step(); } paint(); shape(); card(); };
+  function shape() { const h = habit(); needle += ((h.w > 0.6 && h.T > -7 && h.T < -3.5 ? 1 : 0) - needle) * (v.calm ? 1 : 0.1); flake.visible = !h.column; prisms.visible = h.column; const L = 0.25 + 2.3 * long, r = 0.07 + (0.34 - 0.26 * needle) * Math.pow(long, 0.6); PR.forEach((g, i) => { g.visible = i === 0 || needle > 0.4; const k = i ? 0.75 : 1; g.scale.set(r * k, L * k, r * k); }); void wide; }
+  let was = false; on("temp wet", () => { trip = 0; const c = habit().column; if (c !== was || v.calm) again(); was = c; shape(); card(); }); on("fast", card); on("again", () => again()); on("fall", () => { again(); trip = 0.001; }); glide = Workshop.glide(v); was = habit().column; again();
+  let beat = 0, turn = 0; v.run((dt, time) => {
+    glide.step(dt); if (trip && !v.calm) { trip += dt; const T = -12.4 - 5.2 * (0.5 - 0.5 * Math.cos(trip * 0.55)), w = 62 + 34 * Math.sin(trip * 1.35) * Math.sin(trip * 0.47 + 1); $("temp").value = T; $("wet").value = w; if (full) trip = 0; }
+    const f = +$("fast").value; if (!v.calm && f) { const h = habit(); if (h.column) long = Math.min(1, long + dt * f * 0.022); else if (!full) { for (let k = 0; k < f && !full; k++) step(); paint(); } shape(); }
+    if ($("turn").checked && !v.calm) turn += dt * 0.12; flake.rotation.set(0.16 * Math.sin(time * 0.31), turn, 0.14 * Math.sin(time * 0.23)); prisms.rotation.y = turn * 1.6;
+    DR.forEach((d, i) => { const y = ((d[1] - (v.calm ? 0 : time * d[4]) + 5.5) % 11 + 11) % 11 - 5.5, l = 0.05 + 0.05 * Math.sin(d[5] + time); pale.setRGB(0.55 * l, 0.75 * l, 1.3 * l); drift.put(i, d[0] + 0.3 * Math.sin(time * 0.4 + d[5]), y, d[2], d[3], pale); }); drift.done(150); if ((beat += dt) > 0.2) { beat = 0; card(); }
+  }, draw); void V;
+})();
+</script>
+</body>
+</html>

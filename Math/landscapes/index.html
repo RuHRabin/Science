@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fractal Landscapes in 3D: How Games and Films Build Mountains | Science</title>
+<meta name="description" content="Stack a few layers of random waves and a mountain range appears. Change its roughness, flood it, let the Sun set and ask how long a coastline really is.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/landscapes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Fractal Landscapes in 3D: How Games and Films Build Mountains | Science">
+<meta property="og:description" content="Stack a few layers of random waves and a mountain range appears. Change its roughness, flood it, let the Sun set and ask how long a coastline really is.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/landscapes/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/landscapes.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Snowy mountains made by a formula stand at a calm sea in evening light.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Fractal Landscapes in 3D: How Games and Films Build Mountains | Science">
+<meta name="twitter:description" content="Stack a few layers of random waves and a mountain range appears. Change its roughness, flood it, let the Sun set and ask how long a coastline really is.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/landscapes.jpg">
+<meta name="twitter:image:alt" content="Snowy mountains made by a formula stand at a calm sea in evening light.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/landscapes/#module","name":"Fractal Landscapes in 3D: How Games and Films Build Mountains","description":"Stack a few layers of random waves and a mountain range appears. Change its roughness, flood it, let the Sun set and ask how long a coastline really is.","url":"https://ruhrbin.site/Science/Math/landscapes/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/landscapes.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Mountains from Numbers","item":"https://ruhrbin.site/Science/Math/landscapes/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a landscape that is made from random numbers">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Mountains from Numbers</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Build it</button><button type="button" aria-pressed="false">Coastline</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="layers">Layers: <output id="layers-out"></output></label>
+      <input id="layers" type="range" min="1" max="9" step="1" value="8">
+      <label for="style">Kind of land</label>
+      <select id="style"><option value="0">Rolling hills</option><option value="1" selected>Sharp ridges</option><option value="2">Mesas and canyons</option></select>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="ruler">Length of your ruler: <output id="ruler-out"></output></label>
+      <input id="ruler" type="range" min="-1" max="1" step="0.02" value="0.7">
+    </div>
+    <label for="rough">Each layer is <output id="rough-out"></output> as high as the one before</label>
+    <input id="rough" type="range" min="0.2" max="0.75" step="0.01" value="0.46">
+    <label for="sea">Sea level: <output id="sea-out"></output></label>
+    <input id="sea" type="range" min="0" max="100" step="1" value="36">
+    <label for="sun">Time of day: <output id="sun-out"></output></label>
+    <input id="sun" type="range" min="5" max="21" step="0.05" value="18.3">
+    <div class="row"><button type="button" id="again">New land</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Nobody has drawn these mountains, and no place on Earth looks like this. They come from a short formula and random numbers. Films, computer games and flight simulators build their worlds in this way.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Start with one layer:</strong> soft, boring hills. Every further layer has waves half as wide and less high. After eight of them, you see rocks.</li>
+    <li><strong>Change the roughness:</strong> a small number gives old, worn hills. A large one gives wild rocks.</li>
+    <li><strong>Measure the coast:</strong> the shorter your ruler, the longer the coast becomes.</li>
+  </ul></div>
+  <h2>Random, but smooth</h2>
+  <p>Pure random numbers look like the noise on an old television. So the computer throws dice only for the corners of a wide grid and connects them smoothly. Ken Perlin invented this <strong>gradient noise</strong> in 1983, after he had worked on the film <em>Tron</em>, and received an Academy Award for it.</p>
+  <p class="formula">height = noise(<em>x</em>) + <em>g</em> noise(2<em>x</em>) + <em>g</em>&sup2; noise(4<em>x</em>) + <em>g</em>&sup3; noise(8<em>x</em>) + &hellip;</p>
+  <p>For sharp ridges, everything below the middle is folded up. For mesas, the heights are pressed into steps.</p>
+  <h2>Why does it look real?</h2>
+  <p>A stone looks like a rock, a rock looks like a cliff, and a cliff looks like a mountain. On a photograph of bare rock you need a hammer or a person to tell its size. Things whose parts look like the whole are called <strong>fractals</strong>. Beno&icirc;t Mandelbrot wrote in 1982: &ldquo;Clouds are not spheres, mountains are not cones, coastlines are not circles.&rdquo;</p>
+  <h2>How long is the coast of Britain?</h2>
+  <p>It depends on your ruler. With a ruler of 200&nbsp;km you skip all the bays. With one of 50&nbsp;km you follow some of them, and the coast becomes longer. With each finer ruler it grows again. Lewis Fry Richardson noticed this when he compared the lengths of borders in different books. The growth follows a simple rule, and its power tells how rough the coast is:</p>
+  <p class="formula">length &prop; ruler<sup>1 &minus; <em>D</em></sup></p>
+  <p><em>D</em> is the <strong>fractal dimension</strong>. A straight line has <em>D</em> = 1. The west coast of Britain has about 1.25.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Real mountains are lifted by the movement of the Earth's crust and carved by rivers and ice. Here there are no rivers, and the valleys do not all lead to the sea.</li>
+    <li>Snow, grass and rock are chosen from height and slope only.</li>
+    <li>The coast is measured on a grid, so it cannot get longer without end. Below a ruler of about 150 metres the growth stops.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>K. Perlin, &ldquo;An Image Synthesizer&rdquo;, <em>SIGGRAPH Computer Graphics</em> 19 (1985), and &ldquo;Improving Noise&rdquo; (2002).</li>
+    <li>B. B. Mandelbrot, <em>The Fractal Geometry of Nature</em> (1982), and &ldquo;How Long Is the Coast of Britain?&rdquo;, <em>Science</em> 156 (1967).</li>
+    <li>D. S. Ebert et al., <em>Texturing and Modeling: A Procedural Approach</em>, 3rd ed. (2003).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "One wave", text: "We start with something simple: soft hills, made from a few random numbers and smooth curves between them. It does not look like much.", tab: ["mode", 0], set: { layers: 1, style: 0, rough: 0.46, sea: 30, sun: 16 }, run: () => { glide(); fly("wide", 3); } },
+    { title: "Add half of it, and half again", text: "Now a second layer with waves half as wide and less high. Then a third, a fourth. Each one adds finer detail.", run: () => glide("layers", 1, 9, 9) },
+    { title: "Fold it", text: "One little trick: fold up everything that lies below the middle. Out of round hills come sharp ridges.", set: { layers: 9, style: 1 }, run: () => fly("near", 6) },
+    { title: "Rough or old", text: "One number decides how wild it is. Small: old hills that wind and rain have worn down. Large: a chaos of rocks.", run: () => glide("rough", 0.25, 0.62, 9) },
+    { title: "How long is this coast?", text: "Measure it with a long ruler, then with a short one. It gets longer and longer, because you follow more and more little bays. A coast has no fixed length.", tab: ["mode", 1], set: { rough: 0.62, sea: 42 }, run: () => { fly("map", 4); glide("ruler", 1, -1, 10); } },
+    { title: "Let the Sun go down", text: "No artist has painted this evening. A formula, some dice, and a low Sun. Press New land and you will be the first person to see it.", tab: ["mode", 0], set: { rough: 0.46, sea: 36 }, run: () => { fly("low", 5); glide("sun", 16.5, 18.7, 9); } },
+  ]);
+  Learn.intro({ title: "A mountain range out of dice", line: "No photo, no painter. Just one formula, repeated eight times. This is how films and games build their worlds." });
+  Learn.quiz([
+    { q: "What does each further layer add?", a: ["Larger mountains", "Finer and lower waves", "Colour"], right: 1, why: "Each layer has waves half as wide and less high than the one before." },
+    { q: "You measure a coast with a shorter ruler. The result is…", a: ["shorter", "the same", "longer"], right: 2, why: "The short ruler follows bays and rocks that the long one skips." },
+    { q: "What is a fractal?", a: ["Something whose parts look like the whole", "A broken stone", "A kind of map"], right: 0, why: "Zoom in on a rough coast or a mountain, and you find similar shapes again." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [6.8, 3.2, 10], target: [0, 0.3, 0], fov: 44, tall: 66, min: 2.5, max: 26, far: 500, lift: true, photo: "sky", power: 0.75, radius: 8, key: 0, rim: 0, exposure: 0.85 }); v.controls.maxPolarAngle = 1.54;
+  const { scene } = v, sky = Cinema.sky(scene, { clouds: 1, cover: 0.42, stars: 0.8, ground: 0x24384a, soft: 0.4 }), draw = Cinema.film(v, { glow: 0.5, from: 1.3, vignette: 0.32 }); let mode = 0; const SPOT = { wide: [[6.8, 3.2, 10], [0, 0.3, 0]], near: [[4.0, 1.7, 6.6], [-0.4, 0.45, -0.6]], map: [[-2.5, 13, 9.5], [0, 0, 0.6]], low: [[5.6, 0.95, 8.4], [-0.5, 0.65, 0]] }; fly = (k, s) => v.fly(SPOT[k][0], SPOT[k][1], s);
+  // ---- Gradient noise with a shuffled table; a new table is a new land
+  let perm = new Uint8Array(512), seed = 7; const shuffle = () => { const R = random(seed), p = Array.from({ length: 256 }, (_, i) => i); for (let i = 255; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) perm[i] = p[i & 255]; };
+  const GX = Array.from({ length: 16 }, (_, i) => Math.cos(i / 16 * 6.2832)), GY = Array.from({ length: 16 }, (_, i) => Math.sin(i / 16 * 6.2832)), noise = (x, y) => { const X = Math.floor(x), Y = Math.floor(y), a = x - X, b = y - Y, u = a * a * a * (a * (a * 6 - 15) + 10), w = b * b * b * (b * (b * 6 - 15) + 10), i = X & 255, j = Y & 255, g = (I, J, p, q) => { const k = perm[perm[(i + I) & 255] + ((j + J) & 255)] & 15; return GX[k] * p + GY[k] * q; }; const n0 = g(0, 0, a, b), n1 = g(1, 0, a - 1, b), m0 = g(0, 1, a, b - 1), m1 = g(1, 1, a - 1, b - 1), r = n0 + (n1 - n0) * u, s = m0 + (m1 - m0) * u; return 1.5 * (r + (s - r) * w); };
+  const N = 300, SIZE = 16, H = new Float32Array((N + 1) * (N + 1)), at = (i, j) => H[j * (N + 1) + i]; // 16 units are 16 km
+  function height(x, y) { const L = +$("layers").value, g = +$("rough").value, st = +$("style").value; let f = 0.21, a = 1, s = 0, w = 0, carry = 1; const full = Math.floor(L), part = L - full; for (let k = 0; k < Math.ceil(L); k++) { const amp = k < full ? a : a * part; let n = noise(x * f + 3.7 * k + 11, y * f - 5.1 * k + 7); if (st === 1) { n = 1 - Math.abs(n) * 1.9; n = n * n * Math.max(0, Math.min(1, carry)); carry = 0.35 + n * 0.9; n = n * 1.35 - 0.62; } s += n * amp; w += a; a *= g; f *= 2.03; } let h = s / (1 / (1 - g) * 0.62); if (st === 1) h = h * 1.25 + 0.1; if (st === 2) { const q = (h + 1) * 2.6, b = Math.floor(q), e = q - b; h = (b + ease((e - 0.32) / 0.36) + 0.06 * noise(x * 3, y * 3)) / 2.6 - 1; } const d = Math.max(Math.abs(x), Math.abs(y)) / (SIZE / 2); return h - 3.4 * Math.max(0, d - 0.55) ** 1.6; }
+  const geo = new THREE.PlaneGeometry(SIZE, SIZE, N, N).rotateX(-Math.PI / 2), mat = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0 }), U = { level: { value: 0 }, dry: { value: 0 }, fogC: { value: new THREE.Color() } };
+  mat.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 wp, wn; void main() { wp = position; wn = normal;"); s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 wp, wn; uniform float level, dry; uniform vec3 fogC; void main() {").replace("#include <color_fragment>", `vec3 gn = normalize(wn); float n1 = fbm(wp * 2.3), n2 = fbm(wp * 11.0), n3 = noise(wp * 55.0), slope = 1.0 - gn.y, up = wp.y - level; vec3 rock = mix(vec3(0.115, 0.105, 0.098), vec3(0.27, 0.245, 0.22), n2) * (0.72 + 0.5 * fbm(vec3(wp.x * 2.0, wp.y * 26.0, wp.z * 2.0))); vec3 grass = mix(vec3(0.042, 0.085, 0.020), vec3(0.13, 0.145, 0.045), n1) * (0.55 + 0.8 * n2), wood = vec3(0.016, 0.042, 0.016) * (0.45 + 1.2 * n3), sand = vec3(0.50, 0.42, 0.29) * (0.8 + 0.3 * n3);
+      vec3 c = mix(grass, wood, smoothstep(0.42, 0.56, fbm(wp * 1.7 + 4.0)) * smoothstep(0.75, 0.4, up)); c = mix(c, vec3(0.145, 0.125, 0.085) * (0.6 + 0.8 * n2), smoothstep(0.55, 0.95, up + 0.25 * n1)); c = mix(c, rock, smoothstep(0.32, 0.52, slope + 0.12 * (n2 - 0.5))); vec3 red = mix(vec3(0.42, 0.17, 0.075), vec3(0.60, 0.32, 0.16), fbm(vec3(wp.x * 0.7, wp.y * 15.0, wp.z * 0.7))) * (0.7 + 0.5 * n2); c = mix(c, mix(red, sand * 0.95, smoothstep(0.12, 0.03, slope) * 0.6), dry); c = mix(c, sand, smoothstep(0.055, 0.015, up + 0.04 * n1) * (1.0 - smoothstep(0.25, 0.4, slope))); float snow = smoothstep(0.80, 1.02, up + 0.38 * (n1 - 0.5) + 0.16 * (n2 - 0.5)) * smoothstep(0.52, 0.34, slope) * (1.0 - dry); c = mix(c, vec3(0.86, 0.90, 0.96), snow); c *= mix(1.0, 0.35, smoothstep(0.0, -0.5, up)); diffuseColor.rgb = c;`).replace("#include <normal_fragment_maps>", "vec3 bump = vec3(noise(wp * 24.0) + 0.5 * noise(wp * 60.0), 0.0, noise(wp * 24.0 + 7.0) + 0.5 * noise(wp * 60.0 + 7.0)) - vec3(0.75, 0.0, 0.75); normal = normalize(normal + (viewMatrix * vec4(bump, 0.0)).xyz * 0.42);").replace("#include <tonemapping_fragment>", "float haze = 1.0 - exp(-pow(length(vViewPosition) * 0.030, 1.6)); gl_FragColor.rgb = mix(gl_FragColor.rgb, fogC, haze);\n#include <tonemapping_fragment>"); };
+  const land = new THREE.Mesh(geo, mat); land.castShadow = land.receiveShadow = true; scene.add(land); const sea = Cinema.water(sky, { size: 140, parts: 60, waves: 0.004, rough: 0.55, clear: 0.9, fade: 46, deep: 0x05283c, shallow: 0x2f8f96 }); scene.add(sea);
+  const sunL = new THREE.DirectionalLight(0xffffff, 2.4); sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048); Object.assign(sunL.shadow.camera, { left: -11, right: 11, top: 9, bottom: -9, near: 1, far: 60 }); sunL.shadow.bias = -0.0008; sunL.shadow.normalBias = 0.05; v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap; scene.add(sunL); const fillL = new THREE.HemisphereLight(0x8fb4e8, 0x4a4238, 0.4); scene.add(fillL);
+  const UP = 0.95; let top = 0; function build() { const p = geo.attributes.position; top = -9; for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const k = j * (N + 1) + i, h = height((i / N - 0.5) * SIZE, (j / N - 0.5) * SIZE); H[k] = h; if (h > top) top = h; p.setY(k, h * UP); } p.needsUpdate = true; geo.computeVertexNormals(); }
+  const level = () => -0.75 + 1.35 * $("sea").value / 100;
+  // ---- The coast: lines where land and water meet, joined to loops; then walked with a ruler
+  let coast = [], walk = [], chart = []; const line = SceneKit.trail({ points: 4000, width: 0.035, min: 2, from: 0xff9a30, to: 0xffd060, fade: false }), posts = Cinema.sparks(1200), gold = new THREE.Color(3.2, 1.7, 0.4); scene.add(line.mesh, posts);
+  function trace() { const L = level(), seg = new Map(), key = (a, b) => a < b ? a + "," + b : b + "," + a, pt = (a, b) => { const ha = H[a] - L, hb = H[b] - L, t = ha / (ha - hb), A = [a % (N + 1), Math.floor(a / (N + 1))], B = [b % (N + 1), Math.floor(b / (N + 1))]; return [((A[0] + (B[0] - A[0]) * t) / N - 0.5) * SIZE, ((A[1] + (B[1] - A[1]) * t) / N - 0.5) * SIZE]; }, P = new Map(); const add = (e, f) => { [[e, f], [f, e]].forEach(([x, y]) => { if (!seg.has(x)) seg.set(x, []); seg.get(x).push(y); }); }; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, tri = [[a, a + 1, a + N + 1], [a + 1, a + N + 2, a + N + 1]]; tri.forEach(t => { const e = []; for (let k = 0; k < 3; k++) { const x = t[k], y = t[(k + 1) % 3]; if ((H[x] > L) !== (H[y] > L)) { const q = key(x, y); if (!P.has(q)) P.set(q, pt(x, y)); e.push(q); } } if (e.length === 2) add(e[0], e[1]); }); } let best = []; const seen = new Set(); for (const s of seg.keys()) { if (seen.has(s)) continue; const loop = [s]; seen.add(s); let c = s; for (;;) { const n = seg.get(c).find(q => !seen.has(q)); if (!n) break; seen.add(n); loop.push(n); c = n; } if (loop.length > best.length) best = loop; } coast = best.map(q => P.get(q)); if (coast.length > 3) coast.push(coast[0]); chart = []; for (let r = -1; r <= 1.001; r += 0.1) chart.push([Math.pow(10, r), measure(Math.pow(10, r)).length]); }
+  function measure(r) { if (coast.length < 4) return { length: 0, pts: [] }; const pts = [coast[0]]; let [x, y] = coast[0], i = 1, total = 0; while (i < coast.length) { const [a, b] = coast[i]; if (Math.hypot(a - x, b - y) >= r) { const [c, d] = coast[i - 1], far = t => Math.hypot(c + (a - c) * t - x, d + (b - d) * t - y); let lo = 0, hi = 1; if (far(0) < r) for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (far(m) < r) lo = m; else hi = m; } else hi = 0; x = c + (a - c) * hi; y = d + (b - d) * hi; pts.push([x, y]); total += r; if (hi === 0) i++; } else i++; } total += Math.hypot(coast[0][0] - x, coast[0][1] - y); pts.push(coast[0]); return { length: total, pts }; }
+  function ruler() { const r = Math.pow(10, +$("ruler").value); walk = measure(r); line.clear(); const y = level() * UP + 0.05; walk.pts.forEach(([a, b], i) => { const q = walk.pts[i + 1]; line.push(a, y, b, 0.5); if (q) for (let k = 1; k < 6 && r > 0.4; k++) line.push(a + (q[0] - a) * k / 6, y, b + (q[1] - b) * k / 6, 0.5); }); line.commit(); const n = Math.min(1200, walk.pts.length); for (let i = 0; i < n; i++) posts.put(i, walk.pts[i][0], y + 0.02, walk.pts[i][1], 0.05 + 0.05 * Math.min(1, r), gold); posts.done(n); }
+  function light() { const h = +$("sun").value, a = (h - 13) / 24 * 6.2832, e = Math.cos(a) * 0.80 + 0.06, x = -Math.sin(a) * 0.95; sky.sun(-x * 0.9 - 0.25, e, -0.55 - 0.2 * Math.abs(x)); const s = sky.uniforms.sun.value, day = ease((s.y + 0.06) / 0.44), dusk = ease((s.y + 0.3) / 0.32) * (1 - ease((s.y - 0.06) / 0.36)); sunL.position.copy(s).multiplyScalar(28); sunL.color.setRGB(1, 0.42 + 0.5 * day, 0.16 + 0.68 * day); sunL.intensity = s.y > -0.01 ? 3.0 * (0.42 + 0.58 * day) * Math.min(1, (s.y + 0.01) * 14) : 0; fillL.intensity = 0.03 + 0.42 * day + 0.10 * dusk; fillL.color.setRGB(0.42 + 0.2 * dusk, 0.55, 0.9); U.fogC.value.setRGB(0.012, 0.018, 0.036).lerp(new THREE.Color(0.40, 0.55, 0.76), day).lerp(new THREE.Color(0.62, 0.30, 0.20), dusk * 0.62); mat.envMapIntensity = 0.04 + 0.7 * day; }
+  function card() {
+    const L = Math.round(+$("layers").value), g = +$("rough").value, h = +$("sun").value, r = Math.pow(10, +$("ruler").value); $("layers-out").textContent = L; $("rough-out").textContent = `${num(g * 100, 0)}%`; $("sea-out").textContent = `${$("sea").value}%`; $("sun-out").textContent = `${Math.floor(h)}:${String(Math.floor(h % 1 * 60)).padStart(2, "0")}`; $("ruler-out").textContent = r < 1 ? `${num(r * 1000, 0)} m` : `${num(r, 1)} km`;
+    if (!mode) { say("c-title", L === 1 ? "One soft wave" : L < 4 ? "Hills" : g > 0.6 ? "Wild rocks" : g < 0.33 ? "Old, worn hills" : "A landscape"); rows($("c-data"), [["Widest waves", "about 5 km"], ["Finest waves", `about ${L > 7 ? num(Math.round(4.8e3 / 2.03 ** (L - 1) / 5) * 5, 0) : num(Math.round(4.8e3 / 2.03 ** (L - 1) / 10) * 10, 0)} m`], ["Height of layer 1", "100%"], [`Height of layer ${L}`, `${num(100 * g ** (L - 1), L > 5 ? 2 : 1)}%`], ["Points calculated", num((N + 1) ** 2, 0)]]); say("c-note", L === 1 ? "Add more layers and watch the detail grow." : "The same simple recipe on every scale. That is why it looks natural."); }
+    else { const q = chart.filter(k => k[0] >= 0.18 && k[0] <= 3 && k[1] > 0), X = q.map(k => Math.log(k[0])), Y = q.map(k => Math.log(k[1])), mx = X.reduce((a, b) => a + b, 0) / X.length, my = Y.reduce((a, b) => a + b, 0) / Y.length, sl = X.reduce((a, x, i) => a + (x - mx) * (Y[i] - my), 0) / X.reduce((a, x) => a + (x - mx) ** 2, 0), long = chart.length ? chart[chart.length - 1][1] : 0; say("c-title", walk.length ? `The coast is ${num(walk.length, 0)} km long` : "There is no coast"); rows($("c-data"), [["Your ruler", r < 1 ? `${num(r * 1000, 0)} m` : `${num(r, 1)} km`], ["You put it down", `${num(Math.max(0, walk.pts.length - 1), 0)} times`], ["With a 10 km ruler", `${num(long, 0)} km`], ["Fractal dimension", walk.length ? `about ${num(Math.max(1, 1 - sl), 2)}` : "–"]]); say("c-note", sl > -0.06 ? "This land is so smooth that the ruler hardly matters. Make it rougher." : "Take a shorter ruler, and the coast gets longer. It has no true length."); }
+  }
+  let late = 0; const redo = () => { build(); after(); }, after = () => { sea.position.y = level() * UP; U.level.value = level() * UP; U.dry.value = +$("style").value === 2 ? 1 : 0; line.mesh.visible = posts.visible = mode === 1; if (mode === 1) { trace(); ruler(); } card(); };
+  tabs("mode", i => { mode = i; if (i && +$("rough").value < 0.55 && !stage.classList.contains("telling")) { $("rough").value = 0.62; build(); } after(); if (!stage.classList.contains("telling")) fly(i ? "map" : "wide", 1.6); }); on("layers rough style", () => { late = 1; card(); }); on("sea", after); on("ruler", () => { ruler(); card(); }); on("sun", () => { light(); card(); }); on("again", () => { seed = seed * 7 % 9973 + 1; shuffle(); redo(); }); glide = Workshop.glide(v); shuffle(); light(); redo();
+  v.run((dt, time) => { glide.step(dt); if (late) { late = 0; redo(); } sea.uniforms.t.value = v.calm ? 0 : time; sky.uniforms.t.value = v.calm ? 0 : time; }, draw); void V;
+})();
+</script>
+</body>
+</html>

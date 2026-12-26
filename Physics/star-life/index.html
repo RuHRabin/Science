@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Life of a Star in 3D: From a Cloud of Gas to a Black Hole | Science</title>
+<meta name="description" content="Choose the mass of a star and watch its whole life: birth in a cloud, billions of quiet years, a red giant, and a white dwarf, a supernova or a black hole.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/star-life/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Life of a Star in 3D: From a Cloud of Gas to a Black Hole | Science">
+<meta property="og:description" content="Choose the mass of a star and watch its whole life: birth in a cloud, billions of quiet years, a red giant, and a white dwarf, a supernova or a black hole.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/star-life/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/star-life.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A huge glowing star with a boiling surface in front of a starry sky.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Life of a Star in 3D: From a Cloud of Gas to a Black Hole | Science">
+<meta name="twitter:description" content="Choose the mass of a star and watch its whole life: birth in a cloud, billions of quiet years, a red giant, and a white dwarf, a supernova or a black hole.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/star-life.jpg">
+<meta name="twitter:image:alt" content="A huge glowing star with a boiling surface in front of a starry sky.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/star-life/#module","name":"Life of a Star in 3D: From a Cloud of Gas to a Black Hole","description":"Choose the mass of a star and watch its whole life: birth in a cloud, billions of quiet years, a red giant, and a white dwarf, a supernova or a black hole.","url":"https://ruhrbin.site/Science/Physics/star-life/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/star-life.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Life of a Star","item":"https://ruhrbin.site/Science/Physics/star-life/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a star at any moment of its life">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Life of a Star</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="mass">Mass: <output id="mass-out"></output></label>
+    <input id="mass" type="range" min="-1" max="1.6" step="0.01" value="0">
+    <label for="age">Moment of its life: <output id="age-out"></output></label>
+    <input id="age" type="range" min="0" max="100" step="0.1" value="35">
+    <div class="row"><button type="button" id="live">Live its life</button></div>
+    <label for="star">Real stars</label>
+    <select id="star"><option value="">Choose…</option><option value="-0.914,35">Proxima Centauri</option><option value="0,35">The Sun</option><option value="0.314,30">Sirius</option><option value="1.22,68">Betelgeuse</option><option value="1.26,96">The Crab pulsar</option></select>
+    <label class="check"><input type="checkbox" id="sun" checked> Show the Sun next to it</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="260" role="img" aria-label="Brightness of the star against its temperature"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Stars live, too. They are born in clouds of cold gas, shine for a very long time, grow old and die. How long this takes and how it ends depends almost only on one number: the <strong>mass</strong> with which the star is born.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Big stars die young.</strong> A star with ten times the mass of the Sun has ten times the fuel, but burns it thousands of times faster.</li>
+    <li><strong>Colour is temperature.</strong> Red stars are the cool ones, at about 3,000 degrees. Blue ones are ten times as hot.</li>
+    <li><strong>You are made of this.</strong> The oxygen you breathe and the calcium in your bones were made inside stars and thrown out when they died.</li>
+  </ul></div>
+  <h2>A fight that lasts for billions of years</h2>
+  <p>Gravity wants to crush the star. The heat inside pushes back. In the centre it is so hot, 15 million degrees in the Sun, that hydrogen nuclei fuse to helium. Every second the Sun turns 600 million tonnes of hydrogen into helium, and about 4 million tonnes of that become pure energy:</p>
+  <p class="formula"><em>E</em> = <em>m c</em>&sup2;</p>
+  <p>As long as there is hydrogen in the centre, the two forces balance. The Sun is in the middle of this calm time. It is 4.6 billion years old and has about 5 billion more.</p>
+  <h2>The end of a small star</h2>
+  <p>When the hydrogen in the centre is used up, the core shrinks and gets hotter, and the outside swells up. The star becomes a <strong>red giant</strong>. The Sun will swallow Mercury and Venus, and perhaps Earth. Later it blows its outer layers into space, and they glow as a colourful shell, called a planetary nebula. In the middle stays a <strong>white dwarf</strong>: half the mass of the Sun in a ball as large as Earth. One teaspoon of it weighs tonnes.</p>
+  <h2>The end of a large star</h2>
+  <p>Stars with more than about eight times the mass of the Sun go on. They fuse helium to carbon, carbon to neon, and so on up to iron. Iron gives no energy. Within less than a second the core falls in, and the star explodes as a <strong>supernova</strong>. For weeks it can outshine a whole galaxy. What remains is a <strong>neutron star</strong>, only 20&nbsp;km wide, or, if the star was very heavy, a <a href="../black-hole/">black hole</a>.</p>
+  <h2>The diagram</h2>
+  <p>In the card you see the most famous picture of astronomy, made by Ejnar Hertzsprung and Henry Norris Russell. Hot stars are on the left, bright ones at the top. Most stars sit on one line, because they spend most of their life there.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Sizes are drawn on a bent scale. In true scale, the Sun next to a supergiant would be smaller than one pixel.</li>
+    <li>The slider does not run evenly. The long, calm part of the life is squeezed together, and the short, dramatic parts are stretched.</li>
+    <li>Brightness, temperature and life time come from tables of star models for a star like the Sun in its mixture, and are rounded. The borders between white dwarf, neutron star and black hole are not sharp.</li>
+    <li>Nebula and explosion are drawn from random patterns, with the colours of glowing hydrogen and oxygen. The colours of cool stars are shown a little stronger than your eye would see them.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>B. W. Carroll and D. A. Ostlie, <em>An Introduction to Modern Astrophysics</em>, 2nd ed. (2017).</li>
+    <li>S. Ekstr&ouml;m et al., &ldquo;Grids of stellar models with rotation&rdquo;, <em>Astronomy &amp; Astrophysics</em> 537 (2012), for life times.</li>
+    <li>M. J. Pecaut and E. E. Mamajek, &ldquo;Intrinsic colors, temperatures, and bolometric corrections of pre-main-sequence stars&rdquo;, <em>Astrophysical Journal Supplement</em> 208 (2013), with the current table online.</li>
+    <li>K.-P. Schr&ouml;der and R. C. Smith, &ldquo;Distant future of the Sun and Earth revisited&rdquo;, <em>Monthly Notices of the RAS</em> 386 (2008).</li>
+    <li>NASA, <a href="https://science.nasa.gov/universe/stars/">Stars</a>.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "Born in the dark", text: "A cloud of cold gas pulls itself together. In the middle it gets hot. A disc forms around it. One day, planets may grow here.", set: { mass: 0, age: 2, sun: 0 }, run: () => { glide(); fly([3.2, 2.0, 7.0], 3); } },
+    { title: "Ten billion quiet years", text: "Now hydrogen turns into helium in its centre, and the star shines. This one is like our Sun. It is half way through its life.", set: { age: 35, sun: 0 }, run: () => { glide(); fly([0.6, 0.5, 5.4], 3); } },
+    { title: "The red giant", text: "The fuel in the centre runs out. The star swells up, two hundred times as wide. Mercury and Venus are gone. Perhaps Earth, too.", set: { sun: 1 }, run: () => { fly([1.5, 0.8, 9.5], 5); glide("age", 45, 76, 9); } },
+    { title: "A last breath", text: "It blows its shell into space. For a few thousand years it glows in the light of the naked core: a white dwarf, as large as Earth and as heavy as a star.", set: { sun: 0 }, run: () => { fly([1.0, 0.8, 7.5], 4); glide("age", 80, 92, 7); } },
+    { title: "Live fast, die young", text: "This one is eighteen times as heavy as the Sun. Blue, hot, and tens of thousands of times brighter. It has only ten million years.", set: { mass: 1.26, age: 30, sun: 1 }, run: () => { glide(); fly([1.2, 0.8, 8.5], 3); } },
+    { title: "Supernova", text: "The iron core falls in, faster than you can blink. The star explodes. The gold in a ring, the iron in your blood: they come from the death of stars.", set: { sun: 0 }, run: () => { fly([1.5, 1.2, 9.5], 4); glide("age", 78, 90, 9); } },
+    { title: "What remains", text: "A neutron star, twenty kilometres wide, turning many times a second. If the star is even heavier, a black hole stays. Try it!", set: { mass: 1.26, age: 97 }, run: () => { glide(); fly([1.6, 1.2, 5.2], 4); } },
+  ]);
+  Learn.intro({ title: "You are made of stars", line: "Choose how heavy it is. Then watch ten billion years go by in a minute." });
+  Learn.quiz([
+    { q: "Which star lives longer?", a: ["A heavy one, it has more fuel", "A light one, it burns slowly", "All the same"], right: 1, why: "A star with ten times the mass burns its fuel thousands of times faster." },
+    { q: "What colour do the hottest stars have?", a: ["Red", "Yellow", "Blue"], right: 2, why: "Hotter things glow bluer. A blue star is about ten times as hot as a red one." },
+    { q: "How will the Sun end?", a: ["As a black hole", "As a white dwarf", "It will burn forever"], right: 1, why: "It is too light for a supernova. After its time as a red giant, a white dwarf will remain." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, random, ease, words } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.8, 0.6, 7.0], target: [0, 0, 0], fov: 42, tall: 62, min: 2.2, max: 26, far: 900, lift: true, lights: false, drift: 0.02 }); v.renderer.toneMapping = THREE.ACESFilmicToneMapping; v.renderer.toneMappingExposure = 0.85;
+  const { scene } = v, draw = Cinema.film(v, { glow: 1.1, from: 0.9, vignette: 0.4, exposure: 0.85 }); scene.background = new THREE.Color(0.0012, 0.0016, 0.0035); SceneKit.sky(scene, { bright: 0.45 });
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  // ---- Tables: mass, brightness, temperature, years of calm life in billions (all in units of the Sun except temperature)
+  const TAB = [[0.1, 0.0009, 2850, 9000], [0.2, 0.0055, 3250, 1000], [0.5, 0.038, 3750, 110], [0.8, 0.29, 5200, 24], [1, 1, 5772, 10], [1.5, 5, 7050, 2.8], [2, 16, 8900, 1.15], [3, 82, 12000, 0.36], [5, 550, 17000, 0.097], [8, 2900, 22500, 0.036], [10, 5800, 25000, 0.023], [15, 20000, 31000, 0.0125], [20, 45000, 35000, 0.0085], [25, 80000, 38000, 0.0068], [40, 240000, 44000, 0.0045]];
+  const look = (m, k) => { let i = 0; while (i < TAB.length - 2 && m > TAB[i + 1][0]) i++; const a = TAB[i], b = TAB[i + 1], f = Math.log(m / a[0]) / Math.log(b[0] / a[0]); return Math.exp(Math.log(a[k]) + (Math.log(b[k]) - Math.log(a[k])) * f); }, mix = (a, b, f) => a * Math.pow(b / a, f);
+  function state(m, f) { // f: 0 to 100
+    const L0 = look(m, 1), T0 = look(m, 2), life = look(m, 3), end = m < 0.5 ? "dwarf" : m < 8 ? "white" : m < 22 ? "neutron" : "hole", R0 = Math.sqrt(L0) * (5772 / T0) ** 2; const s = { m, end, life, L: L0, T: T0, R: R0, stage: "", dust: 0, disc: 0, neb: 0, blast: 0, rest: 0, giant: 0, years: "" };
+    if (f < 10) { const k = f / 10; s.stage = "birth"; s.dust = 1 - ease((k - 0.45) / 0.55); s.disc = ease(k / 0.35) * (1 - ease((k - 0.75) / 0.25)); s.T = mix(1700, T0, ease(k)); s.R = R0 * (0.25 + 1.5 * ease(k / 0.6) - 0.75 * ease((k - 0.5) / 0.5)); s.L = s.R * s.R * (s.T / 5772) ** 4; return s; }
+    if (f < 60 || m < 0.5) { const k = Math.min(1, (f - 10) / (m < 0.5 ? 85 : 50)); s.stage = "calm"; s.L = L0 * (0.72 + (m < 0.5 ? 0.4 : 0.95) * k * k + 0.1 * k); s.T = T0 * (0.98 + 0.03 * Math.sin(k * 3.1)); s.R = Math.sqrt(s.L) * (5772 / s.T) ** 2; s.k = k; if (m < 0.5 && f > 95) { s.stage = "faded"; s.T = 6500; s.R = 0.018; s.L = s.R ** 2 * (s.T / 5772) ** 4; s.rest = 1; } return s; }
+    const big = m >= 8, RG = big ? mix(500, 1100, Math.min(1, Math.log(m / 8) / Math.log(5))) : mix(110, 420, Math.min(1, Math.log(Math.max(1, m)) / Math.log(8))) * (m < 1 ? 0.8 : m < 1.3 ? 1.75 : 1), TG = big ? 3500 : 3000; if (f < 80) { const k = ease((f - 60) / 14); s.stage = big ? "supergiant" : "giant"; s.giant = k; s.R = mix(R0 * 1.4, RG, k); s.T = mix(T0, TG, Math.min(1, k * 1.6)); s.L = s.R * s.R * (s.T / 5772) ** 4; return s; }
+    const k = (f - 80) / 20; if (!big) { s.stage = k < 0.55 ? "shell" : "white"; s.neb = k; s.rest = 1; s.giant = 1 - ease(k / 0.16); s.R = mix(RG, 0.013, ease(k / 0.2)); s.T = k < 0.35 ? mix(TG, 110000, ease(k / 0.3)) : mix(110000, 12000, ease((k - 0.35) / 0.65)); s.L = s.R * s.R * (s.T / 5772) ** 4; return s; }
+    s.blast = k; s.giant = k < 0.02 ? 1 : 0; s.rest = 1; s.stage = k < 0.5 ? "nova" : end; s.R = k < 0.02 ? RG : 1.7e-5; s.T = k < 0.02 ? TG : 900000; s.L = k < 0.02 ? RG * RG * (TG / 5772) ** 4 : 1e9 * Math.exp(-k * 9); return s;
+  }
+  const glowOf = T => { const p = l => 1 / (l ** 5 * (Math.exp(14387.77 / (l * T)) - 1)), c = [p(0.61), p(0.55), p(0.465)], top = Math.max(...c); return new THREE.Color(c[0] / top, c[1] / top, c[2] / top); }, size = R => R > 0.1 ? 0.62 * Math.pow(R, 0.24) : 0.62 * Math.pow(0.1, 0.24) * Math.pow(R / 0.1, 0.13);
+  // ---- The boiling surface
+  const starU = { t: { value: 0 }, c: { value: new THREE.Color() }, cells: { value: 9 }, bright: { value: 2.2 }, spots: { value: 0.5 }, wob: { value: 0 } }, surface = u => new THREE.ShaderMaterial({ uniforms: u, vertexShader: Cinema.NOISE + "varying vec3 p, n, e; uniform float t, wob; void main(){ p = normalize(position); vec3 q = position * (1.0 + wob * (noise(p * 2.2 + t * 0.12) - 0.5)); vec4 w = modelViewMatrix * vec4(q, 1.0); e = -w.xyz; n = normalMatrix * p; gl_Position = projectionMatrix * w; }",
+    fragmentShader: Cinema.NOISE + "varying vec3 p, n, e; uniform float t, cells, bright, spots; uniform vec3 c; float cell(vec3 x){ vec3 i = floor(x), f = fract(x); float a = 9.0, b = 9.0; for (int X = -1; X <= 1; X++) for (int Y = -1; Y <= 1; Y++) for (int Z = -1; Z <= 1; Z++) { vec3 g = vec3(float(X), float(Y), float(Z)), h = vec3(hash(i + g), hash(i + g + 7.3), hash(i + g + 13.1)); vec3 d = g + 0.5 + 0.42 * sin(t * 0.55 + 6.2831 * h) - f; float q = dot(d, d); if (q < a) { b = a; a = q; } else if (q < b) b = q; } return sqrt(b) - sqrt(a); }" +
+      "void main(){ float mu = max(0.0, dot(normalize(n), normalize(e))), g = cell(p * cells + 0.4 * noise(p * 5.0 + t * 0.1)), big = fbm(p * 2.6 + vec3(t * 0.02, 0.0, 0.0)), fine = noise(p * cells * 5.0 + t * 0.4); float s = 0.5 + 0.62 * smoothstep(-0.05, 0.6, g) * (0.6 + 0.8 * noise(p * cells * 0.45 + 3.0)) + 0.07 * fine; s *= 0.5 + 0.95 * big; float spot = smoothstep(0.66, 0.74, fbm(p * 3.1 + 7.0)) * spots; s *= 1.0 - 0.8 * spot; float fac = smoothstep(0.55, 0.75, fbm(p * 4.0 + 3.0 + t * 0.02)) * 0.35; vec3 k = pow(c, vec3(1.9 + 0.9 * (1.0 - s) + 0.8 * (1.0 - mu))); float limb = 0.36 + 0.64 * pow(mu, 0.55); gl_FragColor = vec4(k * (s + fac) * limb * bright, 1.0);" + Cinema.END + "}" });
+  const star = new THREE.Mesh(new THREE.SphereGeometry(1, 160, 100), surface(starU)); scene.add(star); const halo = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, uniforms: { t: starU.t, c: starU.c, r: { value: 1 }, k: { value: 1 }, wide: { value: 3 } }, vertexShader: "varying vec2 q; uniform float r, wide; void main(){ q = position.xy * wide; vec4 e = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0); float d = length(e.xyz), a = r * d / sqrt(max(1e-4, d * d - r * r)); e.xy += position.xy * a * wide; gl_Position = projectionMatrix * e; }", fragmentShader: Cinema.NOISE + "varying vec2 q; uniform float t, k, wide; uniform vec3 c; void main(){ float r = length(q); if (r < 0.985) discard; vec2 d = q / r; float ray = fbm(vec3(d * 3.4, t * 0.06)) * 0.7 + 0.5 * fbm(vec3(d * 9.0, r * 0.6 - t * 0.12)); float a = exp(-(r - 1.0) * 3.1) * (0.35 + 0.85 * ray) + 0.10 / (r * r * r); a *= smoothstep(wide, wide * 0.55, r); gl_FragColor = vec4(mix(c, vec3(1.0), 0.12) * a * k * 0.34, 1.0);" + Cinema.END + "}" })); halo.frustumCulled = false; halo.renderOrder = 3; scene.add(halo);
+  const sunU = { t: starU.t, c: { value: glowOf(5772 * 0.68) }, cells: { value: 16 }, bright: { value: 0.9 }, spots: { value: 0.6 }, wob: { value: 0 } }, sunBall = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 40), surface(sunU)), sunTag = words("the Sun", 0.2); scene.add(sunBall, sunTag);
+  // ---- Birth: a cloud and a disc
+  const R = random(9), cloud = Cinema.puffs(230), CL = Array.from({ length: 230 }, () => { const a = R() * 6.283, u = 2 * R() - 1, r = 1.5 + 4.8 * Math.pow(R(), 0.7), s = Math.sqrt(1 - u * u); return [r * s * Math.cos(a), r * u * 0.6, r * s * Math.sin(a), 0.7 + 1.3 * R(), R() * 20]; }); scene.add(cloud); const disc = new THREE.Mesh(new THREE.RingGeometry(0.7, 3.4, 128, 12).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { t: starU.t, k: { value: 0 } }, vertexShader: "varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec3 p; uniform float t, k; void main(){ float r = length(p.xz), a = atan(p.z, p.x) + t * 0.5 / pow(r, 1.5); vec2 q = vec2(cos(a), sin(a)); float n = fbm(vec3(q * r * 1.6, r * 4.0)), gap = smoothstep(0.05, 0.12, abs(r - 1.9)) * smoothstep(0.04, 0.1, abs(r - 2.65)); vec3 c = mix(vec3(2.4, 1.15, 0.42), vec3(0.30, 0.10, 0.05), smoothstep(0.7, 2.6, r)) * (0.35 + n) * gap; float al = smoothstep(3.4, 2.5, r) * smoothstep(0.7, 0.85, r); gl_FragColor = vec4(c, 1.0);" + Cinema.END + " gl_FragColor.a = al * k * (0.55 + 0.45 * n); }" })); disc.rotation.x = 0.28; disc.renderOrder = 2; scene.add(disc);
+  // ---- Shells: nested spheres of glowing gas for the nebula and the supernova
+  const shells = Array.from({ length: 7 }, (_, i) => { const u = { k: { value: 0 }, a: { value: new THREE.Color() }, b: { value: new THREE.Color() }, seed: { value: i * 7.7 }, sharp: { value: 1 }, t: starU.t }, m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 40), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, uniforms: u, vertexShader: Cinema.NOISE + "varying vec3 p, n, e; uniform float seed, sharp; void main(){ p = position; vec3 q = p * (1.0 + 0.32 * (fbm(p * 1.7 + seed) - 0.5) + 0.12 * sharp * (noise(p * 7.0 + seed) - 0.5)); vec4 w = modelViewMatrix * vec4(q, 1.0); e = -w.xyz; n = normalMatrix * p; gl_Position = projectionMatrix * w; }", fragmentShader: Cinema.NOISE + "varying vec3 p, n, e; uniform float k, seed, sharp, t; uniform vec3 a, b; void main(){ float mu = abs(dot(normalize(n), normalize(e))), rim = pow(1.0 - mu, 1.7); float f = fbm(p * 3.2 + seed), g = 1.0 - abs(2.0 * fbm(p * 5.5 + seed + 3.0 * f) - 1.0); g = pow(g, mix(3.0, 9.0, sharp)); float d = rim * rim * (0.1 + 2.0 * f * f) * (1.0 - 0.55 * sharp) + g * (0.25 + 0.75 * rim) * (0.5 + sharp); gl_FragColor = vec4(mix(a, b, smoothstep(0.35, 0.65, f)) * d * k, 1.0);" + Cinema.END + "}" })); m.renderOrder = 4; m.visible = false; scene.add(m); return m; });
+  const bits = Cinema.sparks(700), BD = Array.from({ length: 700 }, () => { const u = 2 * R() - 1, a = R() * 6.283, s = Math.sqrt(1 - u * u); return [s * Math.cos(a), u, s * Math.sin(a), 0.55 + 0.6 * R(), R()]; }); scene.add(bits);
+  // ---- What remains
+  const pulsar = new THREE.Group(), beam = (() => { const g = new THREE.ConeGeometry(0.5, 7, 40, 1, true).translate(0, -3.5, 0), m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, vertexShader: "varying float y; varying vec3 n, e; void main(){ y = -position.y / 7.0; n = normalMatrix * normal; vec4 w = modelViewMatrix * vec4(position, 1.0); e = -w.xyz; gl_Position = projectionMatrix * w; }", fragmentShader: "varying float y; varying vec3 n, e; void main(){ float c = abs(dot(normalize(n), normalize(e))); gl_FragColor = vec4(vec3(0.45, 0.65, 1.6) * pow(c, 2.0) * exp(-y * 3.6) * 0.9, 1.0);" + Cinema.END + "}" }); return [0, 1].map(i => { const o = new THREE.Mesh(g, m); o.rotation.x = i ? Math.PI : 0; o.renderOrder = 4; return o; }); })(), tiltP = new THREE.Group(); tiltP.add(...beam); tiltP.rotation.z = 0.7; pulsar.add(tiltP); scene.add(pulsar); const hole = new THREE.Group(); hole.add(new THREE.Mesh(new THREE.SphereGeometry(0.42, 64, 40), new THREE.MeshBasicMaterial({ color: 0x000000 }))); { const ring = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, uniforms: { t: starU.t }, vertexShader: "varying vec2 q; void main(){ q = position.xy; vec4 e = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0); e.xy += position.xy; gl_Position = projectionMatrix * e; }", fragmentShader: Cinema.NOISE + "varying vec2 q; uniform float t; void main(){ float r = length(q); float ring = exp(-pow((r - 0.47) / 0.022, 2.0)) * 2.4; vec2 d = vec2(q.x, q.y * 4.2); float s = length(d), a = atan(d.y, d.x) + t * 1.4 / pow(max(s, 0.4), 1.5), n = fbm(vec3(cos(a) * s * 2.2, sin(a) * s * 2.2, s * 3.0)); float disc = smoothstep(0.62, 0.75, s) * smoothstep(1.7, 0.95, s) * (0.4 + 1.2 * n) * (q.y < 0.0 || r > 0.43 ? 1.0 : 0.0); float arc = exp(-pow((r - 0.62) / 0.09, 2.0)) * smoothstep(-0.1, 0.3, q.y) * (0.5 + n); float side = 1.0 - 0.55 * q.x / max(r, 0.2); gl_FragColor = vec4((vec3(1.0, 0.72, 0.42) * ring + vec3(1.0, 0.46, 0.16) * (disc * 1.7 + arc)) * side, 1.0);" + Cinema.END + "}" })); ring.renderOrder = 4; hole.add(ring); } scene.add(hole);
+  const flashC = new THREE.Color(), HA = new THREE.Color(1.0, 0.13, 0.12), O3 = new THREE.Color(0.10, 0.75, 0.62), BL = new THREE.Color(0.22, 0.38, 1.0), OR = new THREE.Color(1.0, 0.42, 0.10), GREY = new THREE.Color(), pen = $("graph").getContext("2d"); let S = null;
+  const years = x => x >= 1000 ? `${num(x / 1000, 1)} trillion years` : x >= 1 ? `${num(x, x < 10 ? 1 : 0)} billion years` : `${num(x * 1000, x < 0.02 ? 1 : 0)} million years`, wide = R1 => { const km = R1 * 2 * 695700; return R1 > 0.05 ? `${num(R1, R1 < 10 ? 1 : 0)} times the Sun` : km > 1000 ? `${num(Math.round(km / 1000) * 1000, 0)} km, like Earth` : "about 20 km"; };
+  function show() {
+    const m = Math.pow(10, +$("mass").value), f = +$("age").value; S = state(m, f); const r = size(S.R), hidden = S.stage === "hole" || (S.blast > 0.02 && S.blast < 0.5); star.visible = halo.visible = !hidden; star.scale.setScalar(S.stage === "neutron" ? 0.13 : r); starU.c.value.copy(glowOf(S.T * (S.T < 9000 ? 0.68 + 0.32 * Math.max(0, (S.T - 6500) / 2500) : 1))); starU.cells.value = S.giant > 0.5 ? 4.6 : S.giant > 0 ? 9 - 4.4 * S.giant : S.rest ? 26 : 10 - 3 * Math.min(1, Math.max(0, Math.log10(m))); starU.bright.value = S.rest ? 7 : mix(1.0, 1.6, Math.min(1, Math.max(0, (S.T - 2800) / 20000))); starU.spots.value = S.T < 6500 && !S.rest && S.giant < 0.5 ? 0.7 : 0; starU.wob.value = 0.055 * S.giant; halo.material.uniforms.r.value = star.scale.x * (1.002 - 0.03 * S.giant); halo.material.uniforms.k.value = S.rest ? 2.4 : 1; halo.material.uniforms.wide.value = S.rest ? 7 : 2.8;
+    const sun = $("sun").checked && S.blast < 0.02 && f > 10 && !S.neb && !S.rest; sunBall.visible = sunTag.visible = sun; const rs = S.giant > 0.02 ? Math.max(0.045, size(1) * Math.pow(1 - S.giant, 1.5) + 0.045 * S.giant) : size(1); sunBall.scale.setScalar(rs); const x = -(star.scale.x + rs + 0.55); sunBall.position.set(x, -0.1, 0.2); sunTag.position.set(x, -0.1 - rs - 0.22, 0.2);
+    disc.visible = S.disc > 0.01; disc.material.uniforms.k.value = S.disc; cloud.visible = S.dust > 0.01; const pull = 0.35 + 0.65 * (1 - ease(f / 9)); CL.forEach((c, i) => { const d = Math.hypot(c[0], c[1], c[2]) * pull, l = 0.10 + 2.6 / (1 + d * d * 0.7) * (0.3 + 0.7 * S.disc); GREY.setRGB(0.62 * l * l + 0.05, 0.25 * l * l + 0.03, 0.17 * l * l + 0.035); cloud.put(i, c[0] * pull, c[1] * pull * (1 - 0.6 * S.disc), c[2] * pull, c[3], GREY, 0.2 * S.dust, c[4]); }); cloud.done(CL.length);
+    const k = S.neb, b = S.blast; shells.forEach((s, i) => { s.visible = k > 0.02 || b > 0.015; const u = s.material.uniforms; if (k > 0.02) { const g = (0.5 + 3.4 * ease(k * 1.05)) * (0.5 + 0.13 * i); s.scale.set(g * 0.88, g * (1.06 + 0.02 * i), g * 0.88); u.sharp.value = 0.15; u.a.value.copy(i < 2 ? BL : i < 4 ? O3 : HA); u.b.value.copy(i < 3 ? O3 : i < 5 ? HA : OR); u.k.value = 0.2 * Math.min(1, k * 9) * (1 - 0.72 * ease((k - 0.5) / 0.5)) * (i > 4 ? 0.6 : 1); } else { const g = (0.5 + 4.9 * Math.pow(b, 0.55)) * (0.42 + 0.1 * i); s.scale.setScalar(g); u.sharp.value = 1; u.a.value.copy(i < 2 ? BL : i % 2 ? OR : HA); u.b.value.copy(i % 3 === 0 ? O3 : i % 3 === 1 ? HA : OR); u.k.value = (4.5 * Math.exp(-b * 18) + 0.26 * Math.min(1, b * 12) * (1 - 0.6 * b)); } });
+    bits.visible = b > 0.015; if (b > 0.015) BD.forEach((d, i) => { const q = 6.3 * Math.pow(b, 0.6) * d[3], h = 7 * Math.exp(-b * 9) + 0.5 * (1 - b); flashC.setRGB(1, 0.55 + 0.3 * d[4], 0.3 + 0.6 * d[4]).multiplyScalar(h); bits.put(i, d[0] * q, d[1] * q, d[2] * q, 0.05, flashC); }); bits.done(700); pulsar.visible = S.stage === "neutron"; hole.visible = S.stage === "hole"; card();
+  }
+  function card() {
+    const s = S, m = s.m; $("mass-out").textContent = `${num(m, m < 10 ? 2 : 0)} times the Sun`; $("age-out").textContent = { birth: "birth", calm: "the long, calm time", giant: "old age", supergiant: "old age", shell: "the end", white: "what remains", nova: "the end", neutron: "what remains", hole: "what remains", faded: "far future" }[s.stage];
+    say("c-title", { birth: "A star is born", calm: m < 0.5 ? "A red dwarf" : m > 8 ? "A blue giant in its prime" : "It shines and shines", giant: "A red giant", supergiant: "A red supergiant", shell: "A planetary nebula", white: "A white dwarf", nova: "Supernova!", neutron: "A neutron star", hole: "A black hole", faded: "A faded star" }[s.stage]);
+    rows($("c-data"), [["Surface", s.stage === "hole" ? "none" : s.stage === "nova" ? "blown apart" : s.stage === "neutron" ? "about 1,000,000 °C" : `${num(Math.round((s.T - 273) / 100) * 100, 0)} °C`], ["Width", s.stage === "hole" ? "about 60 km or more" : s.stage === "nova" ? "–" : wide(s.R)], ["Brightness", s.stage === "nova" ? "billions of Suns" : s.stage === "hole" ? "0" : s.stage === "neutron" ? "tiny, but sharp beams" : `${s.L < 0.01 ? num(s.L, 4) : num(s.L > 100 ? Math.round(s.L / 10 ** Math.floor(Math.log10(s.L) - 1)) * 10 ** Math.floor(Math.log10(s.L) - 1) : s.L, s.L < 10 ? 2 : 0)} Suns`], ["Its calm time lasts", years(s.life)]]);
+    say("c-note", { birth: "Gas falls in and gets hot. When the centre reaches about 10 million degrees, hydrogen begins to fuse.", calm: m < 0.5 ? "It burns so slowly that not one of its kind has died since the universe began." : m > 8 ? "Hot, blue and wasteful. It will not get old." : "Hydrogen turns into helium. The heat inside holds gravity in balance.", giant: "The core shrinks, the outside swells and cools.", supergiant: "Inside, one element after the other is fused, up to iron. Then it is over.", shell: "The outer layers drift away and glow. It has nothing to do with planets, only the name.", white: "No more fuel. It cools down for billions of years.", nova: "In one second the core falls in. Most of the star is thrown into space, with all the elements it has made.", neutron: "More mass than the Sun in a ball as wide as a city. Its beams sweep around like a lighthouse.", hole: "Its gravity is so strong that not even light gets out. You only see the hot gas that falls in.", faded: "This lies far in the future. The universe is still too young for it." }[s.stage]);
+    const W = 560, H = 260, X = T => 46 + (Math.log10(60000) - Math.log10(Math.max(2400, Math.min(6e4, T)))) / (Math.log10(60000) - Math.log10(2400)) * (W - 60), Y = L => H - 30 - (Math.log10(Math.max(1e-4, Math.min(2e6, L))) + 4) / 10.3 * (H - 42); pen.clearRect(0, 0, W, H); const g = pen.createLinearGradient(46, 0, W, 0); ["#9db8ff", "#cfdcff", "#fff4e2", "#ffd08a", "#ff7a4a"].forEach((c, i) => g.addColorStop(i / 4, c)); pen.strokeStyle = g; pen.lineWidth = 9; pen.globalAlpha = 0.5; pen.beginPath(); TAB.forEach((q, i) => i ? pen.lineTo(X(q[2]), Y(q[1])) : pen.moveTo(X(q[2]), Y(q[1]))); pen.stroke(); pen.globalAlpha = 1; pen.lineWidth = 2; pen.strokeStyle = "#8492a6"; pen.beginPath(); for (let a = 10; a <= 99; a += 0.5) { const q = state(m, a); if (q.blast > 0.01 || a > 99) break; if (a === 10) pen.moveTo(X(q.T), Y(q.L)); else pen.lineTo(X(q.T), Y(q.L)); } pen.stroke(); if (s.stage !== "hole" && s.stage !== "nova" && s.stage !== "neutron") { pen.fillStyle = "#fff"; pen.beginPath(); pen.arc(X(s.T), Y(s.L), 9, 0, 7); pen.fill(); pen.fillStyle = "#ffd34f"; pen.beginPath(); pen.arc(X(s.T), Y(s.L), 6, 0, 7); pen.fill(); } pen.fillStyle = "#93a1b3"; pen.font = "18px system-ui, sans-serif"; pen.fillText("hot", 46, H - 6); pen.textAlign = "right"; pen.fillText("cool", W - 6, H - 6); pen.textAlign = "left"; pen.save(); pen.translate(20, H - 34); pen.rotate(-Math.PI / 2); pen.fillText("faint", 0, 0); pen.fillText("bright", H - 95, 0); pen.restore();
+  }
+  let auto = false; on("mass age sun", e => { if (e.isTrusted) auto = false; show(); }); on("live", () => { glide(); auto = true; $("age").value = 0; if (v.calm) { $("age").value = 100; auto = false; } show(); }); on("star", () => { const q = $("star").value.split(","); if (q.length < 2) return; auto = false; $("mass").value = q[0]; $("age").value = q[1]; show(); }); glide = Workshop.glide(v); show();
+  v.run((dt, time) => { glide.step(dt); if (!v.calm) starU.t.value = time; if (auto) { const a = +$("age").value, sp = a < 10 ? 1.6 : a < 60 ? 6 : a < 80 ? 2.6 : 1.5; $("age").value = a + dt * sp; if (a + dt * sp >= 100) auto = false; show(); } if (pulsar.visible && !v.calm) pulsar.rotation.y = time * 1.7; star.rotation.y = v.calm ? 0 : time * 0.03; }, draw);
+})();
+</script>
+</body>
+</html>

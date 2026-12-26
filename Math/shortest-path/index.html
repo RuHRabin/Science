@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shortest Path in 3D: How Your Map Finds the Way Home | Science</title>
+<meta name="description" content="A city at night, thousands of streets, one best route. Watch two famous algorithms search for it, add a traffic jam and see how maps save so much time.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/shortest-path/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Shortest Path in 3D: How Your Map Finds the Way Home | Science">
+<meta property="og:description" content="A city at night, thousands of streets, one best route. Watch two famous algorithms search for it, add a traffic jam and see how maps save so much time.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/shortest-path/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/shortest-path.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A golden route glows through the streets of a city at night.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Shortest Path in 3D: How Your Map Finds the Way Home | Science">
+<meta name="twitter:description" content="A city at night, thousands of streets, one best route. Watch two famous algorithms search for it, add a traffic jam and see how maps save so much time.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/shortest-path.jpg">
+<meta name="twitter:image:alt" content="A golden route glows through the streets of a city at night.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/shortest-path/#module","name":"Shortest Path in 3D: How Your Map Finds the Way Home","description":"A city at night, thousands of streets, one best route. Watch two famous algorithms search for it, add a traffic jam and see how maps save so much time.","url":"https://ruhrbin.site/Science/Math/shortest-path/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/shortest-path.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Finding the Way","item":"https://ruhrbin.site/Science/Math/shortest-path/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a city at night in which a computer searches for the best route">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Finding the Way</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="algo">Method</label>
+    <select id="algo"><option value="0">Dijkstra: look in all directions</option><option value="1">A*: look towards the goal first</option><option value="2">Greedy: only run towards the goal</option></select>
+    <label for="speed">Crossings per second: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="5" max="300" step="5" value="90">
+    <label class="check"><input type="checkbox" id="jam"> Rush hour in the centre</label>
+    <label class="check"><input type="checkbox" id="fast" checked> Use the motorway</label>
+    <div class="row"><button type="button" id="go">Search</button><button type="button" id="trip">Another trip</button><button type="button" id="city">New city</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="150" role="img" aria-label="Crossings that each method has to look at"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Click two crossings to choose start and goal &middot; drag to rotate &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>You type an address, and a second later your phone knows the best way. How? There are far too many possible routes to try them all. Even in this small city, there are more of them than atoms in the universe. The answer is an idea that Edsger Dijkstra had in 1956 in an Amsterdam caf&eacute;, in twenty minutes and without pencil and paper.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Dijkstra</strong> spreads like water in all directions. The first time it reaches the goal, it has the best route.</li>
+    <li><strong>A*</strong> (say &ldquo;A star&rdquo;) also knows where the goal lies. It finds the same best route but looks at far fewer crossings.</li>
+    <li><strong>The greedy method</strong> is the fastest, but it is often fooled by the river.</li>
+  </ul></div>
+  <h2>A map is a graph</h2>
+  <p>For the computer, a city is only dots and lines. Each crossing is a dot, each street a line with a number: the time you need for it. Mathematicians call this a <strong>graph</strong>. The shortest line on the map is often not the fastest way, because on a motorway you travel four times as fast.</p>
+  <h2>Dijkstra's idea</h2>
+  <ol>
+    <li>Write 0 at the start and &ldquo;unknown&rdquo; at all other crossings.</li>
+    <li>Take the crossing with the smallest time that you have not finished yet.</li>
+    <li>Look at its neighbours. Is the way through this crossing faster than what is written there? Then write down the better time.</li>
+    <li>Repeat until you take the goal. Its time can no longer get better, because every other way is already longer.</li>
+  </ol>
+  <h2>A little hint saves a lot of work</h2>
+  <p>A* was developed in 1968 for Shakey, the first robot that could plan its own way. For each crossing it adds a guess: how long would it take at least from here to the goal, in a straight line and at full speed?</p>
+  <p class="formula">order = time so far + smallest possible time still to go</p>
+  <p>As long as the guess is never too high, the result is guaranteed to be the best route.</p>
+  <h2>More than streets</h2>
+  <p>The same method sends your messages through the internet, moves figures in computer games, plans the way of robots in a warehouse and finds the cheapest flights. For a whole continent with tens of millions of crossings, map services calculate many shortcuts in advance. Then a route takes less than a thousandth of a second.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Streets are straight, there are no traffic lights and no one-way streets.</li>
+    <li>Speeds are 50&nbsp;km/h in the streets, 25 on small ones and 110 on the motorway. In rush hour the centre is five times slower.</li>
+    <li>Blocks are 200 metres long. The houses are only there for the view.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>E. W. Dijkstra, &ldquo;A note on two problems in connexion with graphs&rdquo;, <em>Numerische Mathematik</em> 1 (1959).</li>
+    <li>P. E. Hart, N. J. Nilsson and B. Raphael, &ldquo;A Formal Basis for the Heuristic Determination of Minimum Cost Paths&rdquo;, <em>IEEE Transactions on Systems Science and Cybernetics</em> 4 (1968).</li>
+    <li>T. H. Cormen et al., <em>Introduction to Algorithms</em>, 4th ed. (2022), chapter 22.</li>
+    <li>H. Bast et al., &ldquo;Route Planning in Transportation Networks&rdquo;, <em>Algorithm Engineering</em> (2016).</li>
+    <li>P. Frana, &ldquo;An Interview with Edsger W. Dijkstra&rdquo;, <em>Communications of the ACM</em> 53 (2010), for the caf&eacute;.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, search = () => {};
+  Learn.story([
+    { title: "Which way home?", text: "You are at the blue light and want to go to the red one. There are more possible routes than atoms in the universe. Your phone needs a second. How?", set: { algo: 0, jam: 0, fast: 1, speed: 90 }, run: () => { search(false); fly([6, 8, 12], 3); } },
+    { title: "Like water", text: "Dijkstra's idea: spread out from the start like water, always continuing where you can be soonest. When the water reaches the goal, you have the best way.", run: () => { search(true); fly([3, 11, 11], 5); } },
+    { title: "Follow the arrows back", text: "Each crossing remembers where it was reached from. So the computer simply walks back from the goal to the start. This is the golden line.", set: { speed: 300 }, run: () => fly([5, 7, 10], 5) },
+    { title: "Look where you are going", text: "Dijkstra also searches behind you. That is a waste. A* knows the direction of the goal and looks there first. The same route, with much less work.", set: { algo: 1, speed: 90 }, run: () => search(true) },
+    { title: "Too greedy", text: "This one only runs towards the goal. Fast, but then it meets the river. Its route is often longer.", set: { algo: 2 }, run: () => search(true) },
+    { title: "Rush hour", text: "Now the centre is full of cars. The numbers on the streets change, and so does the best route. That is why your map sends you around the city.", set: { algo: 1, jam: 1, speed: 120 }, run: () => { search(true); fly([6, 9, 12], 4); } },
+  ]);
+  Learn.intro({ title: "The best way through the night", line: "Billions of routes, one answer, less than a second. See what your phone does when it says “turn left”." });
+  Learn.quiz([
+    { q: "How does Dijkstra's method search?", a: ["It tries every route", "It spreads out, always from the crossing it can reach soonest", "It goes in a straight line"], right: 1, why: "So the first time it finishes the goal, no other way can be faster." },
+    { q: "Why does A* need less work?", a: ["It uses a guess of the remaining way and looks towards the goal first", "It has a faster computer", "It ignores small streets"], right: 0, why: "The guess is never too high, so the result is still the best route." },
+    { q: "Is the shortest way always the fastest?", a: ["Yes", "No, a longer way on a fast road can take less time"], right: 1, why: "The numbers on the lines are times, not distances." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, crowd, solid, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [6, 8, 12], target: [0, 0, 0], fov: 42, tall: 64, min: 3, max: 26, far: 300, lift: true, photo: "sky", power: 0.02, radius: 9, key: 0, rim: 0, exposure: 0.95 }); v.controls.maxPolarAngle = 1.45; fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  const { scene } = v, sky = Cinema.sky(scene, { sun: [-0.7, -0.27, -0.6], clouds: 0.6, cover: 0.35, stars: 0.8, ground: 0x05070b, soft: 0.4 }), draw = Cinema.film(v, { glow: 0.85, from: 0.85, vignette: 0.42 }); const moon = new THREE.DirectionalLight(0x8fb0ff, 0.3); moon.position.set(-6, 9, 5); scene.add(moon, new THREE.HemisphereLight(0x2c4a80, 0x201008, 0.25));
+  // ---- The city: crossings on a bent grid, a river with bridges, a motorway ring
+  const N = 27, S = 0.5, id = (i, j) => j * N + i; let seed = 4, X = [], E = [], G = [], roads = null, start = 0, goal = 0, river = 0; const town = new THREE.Group(); scene.add(town);
+  const riverAt = z => 1.1 * Math.sin(z * 0.42 + river) + 0.5 * Math.sin(z * 0.9 + river * 2) + 0.4, jamAt = (x, z) => Math.hypot(x, z) < 2.6;
+  const winT = (() => { const c = document.createElement("canvas"); c.width = 128; c.height = 256; const x = c.getContext("2d"), R = random(2); x.fillStyle = "#000"; x.fillRect(0, 0, 128, 256); for (let r = 0; r < 24; r++) for (let i = 0; i < 10; i++) { if (R() < 0.42) { const w = R(); x.fillStyle = w < 0.75 ? `rgba(255,${170 + R() * 50},${90 + R() * 60},${0.35 + 0.65 * R()})` : `rgba(180,215,255,${0.4 + 0.5 * R()})`; x.fillRect(4 + i * 12, 5 + r * 10.4, 7, 5.5); } } const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })();
+  const flow = new THREE.Mesh(new THREE.PlaneGeometry(19, 19, 1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ uniforms: { t: { value: 0 }, k: { value: 0 } }, vertexShader: "varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: Cinema.NOISE + "varying vec3 p; uniform float t, k; void main(){ float c = 1.1 * sin(p.z * 0.42 + k) + 0.5 * sin(p.z * 0.9 + k * 2.0) + 0.4, d = abs(p.x - c), r = smoothstep(0.40, 0.36, d); vec3 land = vec3(0.010, 0.012, 0.016) * (0.7 + 0.8 * fbm(p * 3.0)); vec3 w = vec3(0.006, 0.018, 0.040) + vec3(0.42, 0.24, 0.09) * pow(noise(vec3(p.x * 5.0, p.z * 34.0, t * 0.7)), 5.0) * smoothstep(0.02, 0.36, d) * 0.55; vec3 col = mix(land, w, r); col += vec3(0.5, 0.32, 0.14) * exp(-abs(d - 0.40) * 60.0) * 0.25; float e = max(abs(p.x), abs(p.z)); gl_FragColor = vec4(mix(col, vec3(0.004, 0.006, 0.010), smoothstep(7.0, 9.4, e)), 1.0);" + Cinema.END + "}" })); flow.position.y = -0.005; scene.add(flow);
+  const roadM = c => new THREE.MeshBasicMaterial({ color: c }), box = new THREE.BoxGeometry(1, 1, 1), qq = new THREE.Quaternion(), UP = V(0, 1, 0), sc = V(), tint = new THREE.Color();
+  function build() {
+    town.children.slice().forEach(o => { town.remove(o); o.dispose && o.dispose(); }); const R = random(seed); river = R() * 6; flow.material.uniforms.k.value = river; X = []; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) X.push([(i - (N - 1) / 2) * S + (R() - 0.5) * 0.17, (j - (N - 1) / 2) * S + (R() - 0.5) * 0.17]); G = X.map(() => []); E = []; const mid = (N - 1) / 2, ring = 7, bridges = new Set([4, 13, 22].map(j => j + Math.floor(R() * 3) - 1));
+    const link = (a, b, i, j) => { const [ax, az] = X[a], [bx, bz] = X[b], wet = (ax - riverAt(az)) * (bx - riverAt(bz)) < 0, ri = Math.max(Math.abs(i - mid), Math.abs(j - mid)), [ci, cj] = [b % N, Math.floor(b / N)], rb = Math.max(Math.abs(ci - mid), Math.abs(cj - mid)), fast = ri === ring && rb === ring; if (wet && !fast && !bridges.has(j)) return; if (!wet && !fast && R() < 0.13) return; const small = !fast && !wet && R() < 0.35, l = Math.hypot(ax - bx, az - bz) * 400; const e = { a, b, l, fast, small, wet, x: (ax + bx) / 2, z: (az + bz) / 2 }; E.push(e); G[a].push([b, e]); G[b].push([a, e]); }; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { if (i < N - 1) link(id(i, j), id(i + 1, j), i, j); if (j < N - 1) link(id(i, j), id(i, j + 1), i, j); }
+    roads = crowd(box, roadM(0xffffff), E.length); roads.castShadow = false; town.add(roads); E.forEach((e, i) => { const [ax, az] = X[e.a], [bx, bz] = X[e.b], l = Math.hypot(ax - bx, az - bz); qq.setFromAxisAngle(UP, -Math.atan2(bz - az, bx - ax)); roads.put(i, e.x, e.fast ? 0.034 : e.wet ? 0.02 : 0.004, e.z, sc.set(l + 0.02, 0.01, e.fast ? 0.07 : e.small ? 0.024 : 0.04), qq); e.i = i; }); roads.done(E.length);
+    const B = []; for (let j = 0; j < N - 1; j++) for (let i = 0; i < N - 1; i++) { const c = [0, 1, N, N + 1].map(k => X[id(i, j) + k]), x = c.reduce((a, q) => a + q[0], 0) / 4, z = c.reduce((a, q) => a + q[1], 0) / 4; for (let k = 0; k < 4; k++) { const px = x + (k % 2 - 0.5) * 0.2, pz = z + (Math.floor(k / 2) - 0.5) * 0.2, d = Math.hypot(px, pz); if (Math.abs(px - riverAt(pz)) < 0.54 || R() < 0.12) continue; const h = 0.07 + 0.12 * R() + Math.pow(Math.max(0, 1 - d / 4.4), 2) * 1.5 * Math.pow(R(), 1.6) + (R() < 0.02 ? 0.4 : 0); B.push([px, pz, h, 0.13 + 0.045 * R(), 0.13 + 0.045 * R()]); } } const wallM = new THREE.MeshStandardMaterial({ color: 0x0b0d12, roughness: 0.7, emissive: 0xffffff, emissiveMap: winT, emissiveIntensity: 3.4 }); wallM.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("#include <uv_vertex>", "vUv = vec2(uv.x * 0.5 + floor(instanceMatrix[3][0] * 47.0) * 0.1, uv.y * floor(max(2.0, instanceMatrix[1][1] * 22.0)) / 24.0 + floor(instanceMatrix[3][2] * 31.0) / 24.0);"); }; const top = new THREE.MeshStandardMaterial({ color: 0x0d1016, roughness: 0.9 }), houses = new THREE.InstancedMesh(box, [wallM, wallM, top, top, wallM, wallM], B.length); houses.frustumCulled = false; B.forEach(([x, z, h, w, d], i) => { houses.setMatrixAt(i, new THREE.Matrix4().compose(V(x, h / 2, z), qq.setFromAxisAngle(UP, 0), sc.set(w, h, d))); }); town.add(houses);
+    trip(R);
+  }
+  function trip(R) { const pick = side => { for (let k = 0; k < 500; k++) { const n = Math.floor(R() * N * N), [x, z] = X[n]; if (G[n].length > 1 && Math.abs(z) < 5.2 && (side < 0 ? x < riverAt(z) - 2.2 : x > riverAt(z) + 2.2)) return n; } return side < 0 ? 0 : N * N - 1; }; start = pick(-1); goal = pick(1); }
+  // ---- The search. Times in seconds
+  const speedOf = e => (e.fast ? $("fast").checked ? 110 : 0 : e.small ? 25 : 50) / ($("jam").checked && jamAt(e.x, e.z) ? 5 : 1), cost = e => { const s = speedOf(e); return s ? e.l / (s / 3.6) : Infinity; };
+  function solve(kind) { const n = X.length, g = new Float64Array(n).fill(Infinity), from = new Int32Array(n).fill(-1), via = new Array(n).fill(null), done = new Uint8Array(n), order = [], best = ($("fast").checked ? 110 : 50) / 3.6, h = i => kind === 0 ? 0 : Math.hypot(X[i][0] - X[goal][0], X[i][1] - X[goal][1]) * 400 / best, heap = [[h(start), start]]; g[start] = 0; const push = q => { heap.push(q); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } }, pop = () => { const t = heap[0], l = heap.pop(); if (heap.length) { heap[0] = l; let i = 0; for (;;) { let c = 2 * i + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[i][0] <= heap[c][0]) break; [heap[c], heap[i]] = [heap[i], heap[c]]; i = c; } } return t; }; while (heap.length) { const [, i] = pop(); if (done[i]) continue; done[i] = 1; order.push(i); if (i === goal) break; for (const [j, e] of G[i]) { const c = g[i] + cost(e); if (c === Infinity || done[j]) continue; if (kind === 2 ? g[j] === Infinity : c < g[j] - 1e-9) { g[j] = c; from[j] = i; via[j] = e; push([kind === 2 ? h(j) : c + h(j), j]); } } } const path = []; if (done[goal]) { let k = goal; while (k !== start) { path.push(k); k = from[k]; } path.push(start); path.reverse(); } let len = 0; for (let k = 1; k < path.length; k++) len += via[path[k]].l; return { order, g, from, via, path, len, time: g[goal], ok: !!done[goal] }; }
+  let run = null, all = [], shown = 0, golden = 0, playing = false; const way = SceneKit.trail({ points: 1200, width: 0.075, min: 3, from: 0xffffff, fade: false }); way.material.uniforms.from.value.setRGB(3.2, 1.9, 0.5); way.material.uniforms.to.value.setRGB(3.6, 2.4, 0.8); way.material.depthTest = false; scene.add(way.mesh); const dots = Cinema.sparks(900), ends = Cinema.sparks(8), cars = Cinema.sparks(500); scene.add(dots, ends, cars);
+  const beam = [0x4fa0ff, 0xff4a3a].map(c => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 3, 20, 1, true).translate(0, 1.5, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: SceneKit.color(c) } }, vertexShader: "varying float y; void main(){ y = position.y / 3.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: "varying float y; uniform vec3 c; void main(){ gl_FragColor = vec4(c * 3.4 * pow(1.0 - y, 2.0), 1.0);" + Cinema.END + "}" })); scene.add(m); return m; });
+  const CAR = Array.from({ length: 500 }, () => ({ e: 0, f: Math.random(), d: Math.random() < 0.5 ? 1 : -1 }));
+  function colours() { const far = run ? Math.max(1, run.g[run.order[run.order.length - 1]] || 1) : 1; E.forEach(e => { const j = $("jam").checked && jamAt(e.x, e.z); if (e.fast) tint.setRGB(0.32, 0.20, 0.08); else if (e.small) tint.setRGB(0.045, 0.04, 0.045); else tint.setRGB(0.10, 0.075, 0.055); if (j) tint.setRGB(0.42, 0.035, 0.02); if (e.fast && !$("fast").checked) tint.multiplyScalar(0.3); roads.tint(e.i, tint); }); if (run) for (let k = 1; k < shown; k++) { const i = run.order[k], e = run.via[i]; if (!e) continue; const f = Math.min(1, run.g[i] / far); tint.setRGB(0.10 + 0.75 * f * f, 0.95 - 0.70 * f, 1.5 - 0.35 * f).multiplyScalar(0.85); roads.tint(e.i, tint); } }
+  function dotsNow() { let n = 0; if (run && shown < run.order.length) for (let k = Math.max(1, shown - 60); k < shown; k++) { const [x, z] = X[run.order[k]], f = (k - shown + 60) / 60; tint.setRGB(0.8, 2.4, 3.6).multiplyScalar(f * f); dots.put(n++, x, 0.05, z, 0.09, tint); } dots.done(n); way.clear(); if (run && golden > 0 && run.path.length) { const p = run.path, m = golden * (p.length - 1); for (let k = 0; k <= Math.floor(m); k++) way.push(X[p[k]][0], 0.06, X[p[k]][1], 0.5); const k = Math.floor(m), f = m - k; if (f > 0.01 && k < p.length - 1) way.push(X[p[k]][0] + (X[p[k + 1]][0] - X[p[k]][0]) * f, 0.06, X[p[k]][1] + (X[p[k + 1]][1] - X[p[k]][1]) * f, 0.5); } way.commit(); [start, goal].forEach((q, i) => { beam[i].position.set(X[q][0], 0, X[q][1]); tint.copy(beam[i].material.uniforms.c.value).multiplyScalar(5); ends.put(i, X[q][0], 0.06, X[q][1], 0.26, tint); }); ends.done(2); }
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const k = +$("algo").value, r = all[k], done = run && shown >= run.order.length; $("speed-out").textContent = $("speed").value; say("c-title", !run || !shown ? "Ready to search" : !r.ok ? "There is no way" : done ? k === 2 && r.time > all[0].time * 1.001 ? "A way, but not the best one" : "The best way" : "Searching…"); const mm = s => s < 60 ? `${num(s, 0)} s` : `${Math.floor(s / 60)} min ${num(s % 60, 0)} s`; rows($("c-data"), [["Crossings looked at", `${num(Math.min(shown, run ? run.order.length : 0), 0)} of ${num(X.length, 0)}`], ["Time for the trip", done && r.ok ? mm(r.time) : "?"], ["Length", done && r.ok ? `${num(r.len / 1000, 1)} km` : "?"], ["Best possible time", done && all[0].ok ? mm(all[0].time) : "?"]]); say("c-note", !done ? ["It continues wherever it can be soonest. Blue: near the start. Pink: further away.", "It prefers crossings that lie towards the goal.", "It always runs to the crossing closest to the goal."][k] : k === 0 ? "Certain to be the best way, but it also searched in the wrong direction." : k === 1 ? `The same best way as Dijkstra, with ${num(100 - 100 * all[1].order.length / all[0].order.length, 0)}% less work.` : r.time > all[0].time * 1.001 ? `Little work, but the trip takes ${num(100 * r.time / all[0].time - 100, 0)}% longer than necessary.` : "Lucky this time. Try another trip.");
+    const w = 560, H = 150; pen.clearRect(0, 0, w, H); pen.font = "19px system-ui, sans-serif"; const top = Math.max(...all.map(q => q.order.length)); ["Dijkstra", "A*", "Greedy"].forEach((t, i) => { const y = 14 + i * 46, l = (w - 190) * all[i].order.length / top; pen.fillStyle = "#cfd8e4"; pen.fillText(t, 4, y + 21); pen.fillStyle = i === k ? "#5fc4ff" : "#39495c"; pen.fillRect(100, y, i === k && !done ? l * Math.min(1, shown / all[i].order.length) : l, 28); pen.fillStyle = "#93a1b3"; pen.fillText(num(all[i].order.length, 0), 108 + l, y + 21); });
+  }
+  const plan = () => { all = [0, 1, 2].map(solve); run = all[+$("algo").value]; }; search = go => { plan(); shown = go ? 1 : 0; golden = 0; playing = go; if (v.calm && go) { shown = run.order.length; golden = 1; playing = false; } colours(); dotsNow(); card(); };
+  build(); search(true); on("algo jam fast", () => search(true)); on("speed", card); on("go", () => search(true)); on("trip", () => { trip(random(Math.floor(performance.now()) % 9973 + 1)); search(true); }); on("city", () => { seed = seed * 11 % 9973 + 1; build(); search(true); });
+  { const ray = new THREE.Raycaster(), pl = new THREE.Plane(V(0, 1, 0), 0), hit = V(), el = v.renderer.domElement; let down = null, second = false; el.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; }); el.addEventListener("pointerup", e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const r = el.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), v.camera); if (!ray.ray.intersectPlane(pl, hit)) return; let b = -1, bd = 0.25; X.forEach((p, i) => { const d = (p[0] - hit.x) ** 2 + (p[1] - hit.z) ** 2; if (d < bd && G[i].length) { bd = d; b = i; } }); if (b < 0) return; if (second) { if (b === start) return; goal = b; } else { start = b; if (goal === start) return; } second = !second; search(!second); }); }
+  let beat = 0; v.run((dt, time) => { if (!v.calm) { flow.material.uniforms.t.value = time; sky.uniforms.t.value = time; } if (playing) { const was = Math.floor(shown); shown = Math.min(run.order.length, shown + dt * $("speed").value); if (Math.floor(shown) !== was) colours(); if (shown >= run.order.length) golden = Math.min(1, golden + dt * 0.7); dotsNow(); if (golden >= 1 || (shown >= run.order.length && !run.ok)) { playing = false; card(); } }
+    let n = 0; if (!v.calm) CAR.forEach(c => { let e = E[c.e]; if (!e) { c.e = Math.floor(Math.random() * E.length); return; } c.f += dt * (speedOf(e) || 20) / 50 * 0.55 / Math.max(0.2, e.l / 200); if (c.f > 1) { const at = c.d > 0 ? e.b : e.a, o = G[at], nx = o[Math.floor(Math.random() * o.length)]; c.e = E.indexOf(nx[1]); c.d = nx[1].a === at ? 1 : -1; c.f = 0; e = nx[1]; } const [ax, az] = X[c.d > 0 ? e.a : e.b], [bx, bz] = X[c.d > 0 ? e.b : e.a], l = Math.hypot(bx - ax, bz - az), ox = -(bz - az) / l * 0.012, oz = (bx - ax) / l * 0.012, to = (v.camera.position.x - e.x) * (bx - ax) + (v.camera.position.z - e.z) * (bz - az) > 0; tint.setRGB(...(to ? [1.6, 1.4, 1.05] : [1.5, 0.12, 0.05])); cars.put(n++, ax + (bx - ax) * c.f + ox, e.fast ? 0.055 : 0.025, az + (bz - az) * c.f + oz, 0.022, tint); }); cars.done(n); if ((beat += dt) > 0.12) { beat = 0; if (playing) card(); } }, draw); void ease; void solid;
+})();
+</script>
+</body>
+</html>

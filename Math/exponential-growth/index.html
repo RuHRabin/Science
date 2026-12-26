@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Exponential Growth in 3D: Rice on a Chessboard, Savings and Debt | Science</title>
+<meta name="description" content="One grain of rice on the first square, two on the next, then four. By the last square it is a mountain. The same rule makes savings grow, and debts.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/exponential-growth/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Exponential Growth in 3D: Rice on a Chessboard, Savings and Debt | Science">
+<meta property="og:description" content="One grain of rice on the first square, two on the next, then four. By the last square it is a mountain. The same rule makes savings grow, and debts.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/exponential-growth/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/exponential-growth.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A chessboard with small heaps of rice that double from square to square.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Exponential Growth in 3D: Rice on a Chessboard, Savings and Debt | Science">
+<meta name="twitter:description" content="One grain of rice on the first square, two on the next, then four. By the last square it is a mountain. The same rule makes savings grow, and debts.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/exponential-growth.jpg">
+<meta name="twitter:image:alt" content="A chessboard with small heaps of rice that double from square to square.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/exponential-growth/#module","name":"Exponential Growth in 3D: Rice on a Chessboard, Savings and Debt","description":"One grain of rice on the first square, two on the next, then four. By the last square it is a mountain. The same rule makes savings grow, and debts.","url":"https://ruhrbin.site/Science/Math/exponential-growth/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/exponential-growth.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"The Power of Doubling","item":"https://ruhrbin.site/Science/Math/exponential-growth/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a chessboard with rice or of growing stacks of coins">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>The Power of Doubling</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Rice</button><button type="button" aria-pressed="false">Money</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="sq">Square: <output id="sq-out"></output></label>
+      <input id="sq" type="range" min="1" max="64" step="1" value="10">
+      <div class="row"><button type="button" id="fill">Fill the board</button></div>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="what">What is it?</label>
+      <select id="what"><option value="0">Savings</option><option value="1">Debt that nobody pays back</option></select>
+      <label for="sum">Amount at the start: <output id="sum-out"></output></label>
+      <input id="sum" type="range" min="100" max="5000" step="100" value="1000">
+      <label for="rate">Interest per year: <output id="rate-out"></output></label>
+      <input id="rate" type="range" min="0" max="30" step="0.5" value="7">
+      <label for="years">Years: <output id="years-out"></output></label>
+      <input id="years" type="range" min="1" max="50" step="1" value="40">
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="170" role="img" aria-label="Curve of growth"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>An old story from India: the inventor of chess may ask the king for a reward. He wants only rice. One grain for the first square, two for the second, four for the third, always twice as many as before. The king laughs at such a small wish. Then his treasurers begin to count.</p>
+  <div class="takeaway"><h2>What to remember</h2><ul>
+    <li><strong>Doubling starts slowly and then explodes.</strong> The last square holds more than all the others together.</li>
+    <li><strong>Rule of 72:</strong> divide 72 by the interest rate, and you get the years until your money doubles. At 6% that is 12 years.</li>
+    <li><strong>It works in both directions.</strong> It is your friend when you save and your enemy when you owe money. Pay back expensive debts first, such as credit cards.</li>
+  </ul></div>
+  <h2>The mountain of rice</h2>
+  <p class="formula">grains on square <em>n</em> = 2<sup><em>n</em> &minus; 1</sup> &emsp; on the whole board: 2<sup>64</sup> &minus; 1 = 18,446,744,073,709,551,615</p>
+  <p>At 25 milligrams per grain, that is about 460 billion tonnes. All farmers of the world together would need more than 800 years to grow it. As a heap it would be over 5 kilometres high.</p>
+  <h2>Interest on interest</h2>
+  <p>You put 1,000 into a savings account at 7% a year. After one year you get 70. In the second year you also get interest on these 70. That sounds like nothing. But after 40 years you do not have 3,800, as with simple interest, but almost 15,000:</p>
+  <p class="formula">amount = start &times; (1 + interest)<sup>years</sup></p>
+  <p>The same formula works against you. Credit cards often cost 20% a year or more. A debt that nobody pays back then doubles in less than four years. And prices grow in this way too: with 3% inflation, money loses half of its value in about 23 years.</p>
+  <h2>Why it always surprises us</h2>
+  <p>We tend to think in straight lines. Fold a sheet of paper, one tenth of a millimetre thick, 42 times, and it would reach the Moon. Nobody guesses that. It is the same reason why we underestimate <a href="../epidemic/">epidemics</a>: when you see that something doubles, you have less time than it feels like.</p>
+  <h2>Nothing doubles forever</h2>
+  <p>Bacteria run out of food, an epidemic runs out of people, a market runs out of customers. In the real world, growth slows down sooner or later. The question is only when.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>From square 13 on, grains are too many to draw. A heap stands for them, next to something you know. Heap and object have the same scale.</li>
+    <li>A grain has 25 milligrams, and a cubic metre of loose rice 800 kilograms. The heap is a cone with a slope of 30 degrees.</li>
+    <li>The interest is the same every year, without taxes, fees or inflation. No real investment is so steady. This is mathematics, not financial advice.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>Ibn Khallikan, <em>Biographical Dictionary</em> (1256), with one of the oldest written versions of the story.</li>
+    <li>FAO, <a href="https://www.fao.org/worldfoodsituation/csdb/en/">Cereal Supply and Demand Brief</a>, for the world's rice harvest of about 560 million tonnes (milled).</li>
+    <li>J. Bernoulli, &ldquo;Quaestiones nonnullae de usuris&rdquo;, <em>Acta Eruditorum</em> (1690), on interest on interest and the number e.</li>
+    <li>A. A. Bartlett, &ldquo;Forgotten fundamentals of the energy crisis&rdquo;, <em>American Journal of Physics</em> 46 (1978), on why we do not understand doubling.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, glide = () => {};
+  Learn.story([
+    { title: "A small wish", text: "One grain of rice on the first square, two on the second, four on the third. The king laughs. What a modest man!", tab: ["mode", 0], set: { sq: 1 }, run: () => { fly("board", 3); glide("sq", 1, 5, 5); } },
+    { title: "Still harmless", text: "Eight, sixteen, thirty-two. After eight squares, there are 128 grains. That is not even a spoonful.", run: () => glide("sq", 5, 12, 8) },
+    { title: "The heap grows", text: "Square 21: a sack of 26 kilograms. Square 30: thirteen tonnes. The king has stopped laughing.", run: () => { glide("sq", 13, 31, 12); } },
+    { title: "The mountain", text: "Square 64: a heap over four kilometres high. All the farmers in the world would need more than four hundred years for this single square.", run: () => glide("sq", 32, 64, 12) },
+    { title: "It works for you", text: "Now with money. 1,000 at 7 percent. Silver is what you put in and simple interest. Gold is interest on interest. For years you hardly see it, and then it is most of it.", tab: ["mode", 1], set: { what: 0, sum: 1000, rate: 7, years: 40 }, run: () => { fly("coins", 3); glide("years", 1, 40, 11); } },
+    { title: "And against you", text: "The same formula, but now you owe the money. 20 percent on a credit card: after ten years, 1,000 have become more than 6,000.", set: { what: 1, rate: 20 }, run: () => glide("years", 1, 14, 8) },
+  ]);
+  Learn.intro({ title: "Only one grain of rice", line: "It begins with something you can hold between two fingers. It ends with a mountain. And it could change how you think about money." });
+  Learn.quiz([
+    { q: "A pond lily doubles every day. On day 30 it covers the whole pond. When did it cover half?", a: ["On day 15", "On day 29", "On day 20"], right: 1, why: "One day before the end. That is what makes doubling so dangerous: there seems to be plenty of time." },
+    { q: "Your savings grow by 6% a year. After how many years have they doubled, roughly?", a: ["6", "12", "50"], right: 1, why: "Rule of 72: 72 divided by 6 is 12." },
+    { q: "You have some savings and a credit card debt at 20%. What is usually wise?", a: ["Pay back the debt first", "Ignore the debt", "Take a second card"], right: 0, why: "Hardly any investment grows by 20% a year, but this debt does." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, solid, crowd, random, words, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [3.4, 4.2, 6.4], target: [0, 0.1, 0], fov: 40, tall: 60, min: 1.2, max: 18, lift: true, radius: 4.6, shadows: true, key: 1.5, rim: 0.7, power: 0.75, exposure: 0.85, inner: 0x2a1c14, outer: 0x060403, contact: 0.12 }); const { scene } = v; let mode = 0;
+  const SPOT = { board: [[2.2, 3.4, 5.6], [0, 0, 0]], coins: [[2.4, 2.3, 7.2], [0, 0.65, 0]], heap: [[2.0, 1.8, 6.8], [0.1, 0.55, 0]] }; fly = (k, s) => { v.fly(SPOT[k][0], SPOT[k][1], s); }; const board = new THREE.Group(), pile = new THREE.Group(), bank = new THREE.Group(); scene.add(board, pile, bank);
+  const wood = (a, b, sc) => { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d"), R = random(a.length + sc * 7); x.fillStyle = a; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 160; i++) { x.strokeStyle = b; x.globalAlpha = 0.05 + 0.16 * R(); x.lineWidth = 0.6 + 2.2 * R(); let y = R() * 512; x.beginPath(); x.moveTo(0, y); for (let q = 0; q <= 512; q += 32) { y += (R() - 0.5) * 6 * sc; x.lineTo(q, y); } x.stroke(); } const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
+  const table = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 0.3, 120), new THREE.MeshPhysicalMaterial({ map: wood("#4a2c1a", "#1c0d05", 2), roughness: 0.6, clearcoat: 0.12, clearcoatRoughness: 0.5 })); table.material.map.repeat.set(3, 3); table.position.y = -0.36; table.receiveShadow = true; scene.add(table);
+  // ---- The board and its grains
+  const Q = 0.5, light = new THREE.MeshPhysicalMaterial({ map: wood("#d9b684", "#8a5a2c", 1), roughness: 0.35, clearcoat: 0.6 }), dark = new THREE.MeshPhysicalMaterial({ map: wood("#5a3018", "#240f05", 1), roughness: 0.35, clearcoat: 0.6 }), rim = new THREE.MeshPhysicalMaterial({ map: wood("#6b3c1e", "#2a1206", 1), roughness: 0.35, clearcoat: 0.6 }); board.add(solid(new THREE.BoxGeometry(8 * Q + 0.5, 0.16, 8 * Q + 0.5), rim, [0, -0.11, 0])); [0, 1].forEach(c => { const m = crowd(new THREE.BoxGeometry(Q, 0.05, Q), c ? dark : light, 32); let k = 0; for (let i = 0; i < 64; i++) if ((Math.floor(i / 8) + i) % 2 === c) m.put(k++, (i % 8 - 3.5) * Q, -0.025, (3.5 - Math.floor(i / 8)) * Q); m.done(32); m.castShadow = false; board.add(m); });
+  const place = i => [(i % 8 - 3.5) * Q, (3.5 - Math.floor(i / 8)) * Q], grainG = new THREE.SphereGeometry(1, 10, 7); grainG.scale(0.0072, 0.0062, 0.0205); const riceM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xf4ecd8), roughness: 0.4, clearcoat: 0.5 }), grains = crowd(grainG, riceM, 8200), R = random(4), GR = []; board.add(grains); { const e = new THREE.Euler(); for (let i = 0; i < 13; i++) { const n = 2 ** i, [x, z] = place(i), r = Math.min(0.2, 0.011 * Math.sqrt(n) * 1.15), H = n > 200 ? r * 0.55 : 0; for (let k = 0; k < n; k++) { const a = k * 2.39996 + R() * 0.8, q = r * Math.sqrt((k + 0.35) / n) * (n < 3 ? 0.9 : 1), h = 0.006 + (H ? Math.max(0, H * (1 - q / r)) * (0.55 + 0.45 * R()) : n > 24 ? 0.007 * Math.floor(R() * 2.4) * (1 - q / r) : 0); GR.push([x + q * Math.cos(a), h, z + q * Math.sin(a), new THREE.Quaternion().setFromEuler(e.set((R() - 0.5) * (H ? 1 : 0.2), R() * 6.283, 0))]); } } GR.forEach((g, i) => grains.put(i, g[0], g[1], g[2], 1, g[3])); } const cursor = new THREE.Mesh(new THREE.RingGeometry(0.315, 0.345, 4).rotateZ(Math.PI / 4).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffc14a })); cursor.position.y = 0.004; board.add(cursor);
+  // ---- From square 14 on: a heap and something you know, at the same scale (metres)
+  const rice = (() => { const c = document.createElement("canvas"); c.width = c.height = 1024; const x = c.getContext("2d"), q = random(8); x.fillStyle = "#c9b993"; x.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 26000; i++) { x.save(); x.translate(q() * 1024, q() * 1024); x.rotate(q() * 3.14); const l = 74 + q() * 22; x.fillStyle = `hsl(${40 + q() * 6},${30 + q() * 22}%,${l}%)`; x.beginPath(); x.ellipse(0, 0, 8, 2.7, 0, 0, 7); x.fill(); x.strokeStyle = "rgba(90,70,35,.22)"; x.lineWidth = 0.7; x.stroke(); x.restore(); } const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; })();
+  const cone = (() => { const g = new THREE.CylinderGeometry(0.0, 1.732, 1, 200, 60, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); let y = p.getY(i) + 0.5; const r = Math.hypot(x, z), a = Math.atan2(z, x), w = 0.03 * Math.sin(a * 5 + 1) + 0.022 * Math.sin(a * 11 + y * 5) + 0.012 * Math.sin(a * 23 + y * 13); y = 1 - Math.sqrt((r / 1.732) ** 2 + 0.0035) + 0.059; const k = 1 + w * (r / 1.732); p.setXYZ(i, x * k, Math.max(0, y * (1 + w * 0.6)), z * k); } g.computeVertexNormals(); return g; })(), heapM = new THREE.MeshPhysicalMaterial({ map: rice, bumpMap: rice, bumpScale: 0.012, roughness: 0.75 }), heap = new THREE.Mesh(cone, heapM); heap.castShadow = heap.receiveShadow = true; heap.position.set(-0.55, -0.21, 0); pile.add(heap);
+  const M = (c, r) => new THREE.MeshStandardMaterial({ color: SceneKit.color(c), roughness: r === undefined ? 0.6 : r }), THINGS = [ // name, height in metres, how to draw it with height 1
+    ["a tablespoon", 0.18, g => { const s = metal(0xd8dce2, 0.18), b = solid(new THREE.SphereGeometry(0.11, 32, 20), s, [0, 0.89, 0]); b.scale.set(1, 1.35, 0.4); g.add(b, solid(new THREE.CylinderGeometry(0.018, 0.034, 0.76, 14), s, [0, 0.38, 0])); }], ["a cup", 0.1, g => { const c = gloss(0x3f7fae); g.add(solid(new THREE.LatheGeometry([[0, 0], [0.3, 0], [0.36, 0.05], [0.42, 1], [0.38, 1], [0.32, 0.08], [0, 0.06]].map(p => new THREE.Vector2(p[0], p[1])), 56), c)); const h = solid(new THREE.TorusGeometry(0.24, 0.055, 16, 40), c, [0.44, 0.52, 0]); g.add(h); }], ["a chair", 0.9, g => { const w = M(0x9a6a3a); g.add(solid(new THREE.BoxGeometry(0.48, 0.04, 0.46), w, [0, 0.5, 0]), solid(new THREE.BoxGeometry(0.46, 0.2, 0.035), w, [0, 0.88, -0.21])); [[-0.2, -0.2, 1], [0.2, -0.2, 1], [-0.2, 0.2, 0.5], [0.2, 0.2, 0.5]].forEach(([x, z, h]) => g.add(solid(new THREE.BoxGeometry(0.045, h, 0.045), w, [x, h / 2, z]))); }], ["a person", 1.75, g => { g.add(solid(new THREE.LatheGeometry([[0, 0], [0.1, 0], [0.105, 0.05], [0.095, 0.45], [0.12, 0.62], [0.13, 0.78], [0.08, 0.845], [0.035, 0.86], [0, 0.86]].map(p => new THREE.Vector2(p[0], p[1])), 36), gloss(0x2f5f9a, { roughness: 0.5 })), solid(new THREE.SphereGeometry(0.068, 32, 24), M(0xc98f68), [0, 0.932, 0])); }], ["a house", 8, g => { g.add(solid(new THREE.BoxGeometry(1.15, 0.62, 0.9), M(0xe2d2b4), [0, 0.31, 0])); const r = solid(new THREE.CylinderGeometry(0.01, 0.76, 0.4, 4).rotateY(Math.PI / 4), M(0xa8452e), [0, 0.81, 0]); r.scale.set(1.12, 1, 0.92); g.add(r); [[-0.35, 0.4], [0, 0.4], [0.35, 0.4], [-0.35, 0.16], [0.35, 0.16], [0, 0.12]].forEach(([x, y], i) => g.add(solid(new THREE.BoxGeometry(0.15, i === 5 ? 0.24 : 0.14, 0.02), M(0x27343f, 0.2), [x, y, 0.451]))); }], ["the Eiffel Tower", 330, g => { const s = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x7a5a3c), metalness: 0.5, roughness: 0.55 }), w = y => 0.19 * Math.pow(1 - y, 2.3) + 0.012; for (let i = 0; i < 26; i++) { const a = i / 26, b = (i + 1) / 26; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([x, z], k, l) => { const n = l[(k + 1) % 4]; g.add(SceneKit.rod(V(x * w(a), a, z * w(a)), V(x * w(b), b, z * w(b)), 0.009 * (1 - a * 0.6), s), SceneKit.rod(V(x * w(a), a, z * w(a)), V(n[0] * w(b), b, n[1] * w(b)), 0.004, s)); }); } [0.17, 0.35, 0.85].forEach(y => g.add(solid(new THREE.BoxGeometry(w(y) * 2.3, 0.018, w(y) * 2.3), s, [0, y, 0]))); g.children.forEach(o => { o.castShadow = true; }); }], ["Mount Everest", 8849, g => { const geo = new THREE.CylinderGeometry(0, 1.25, 1, 90, 40, true), p = geo.attributes.position, c = [], q = random(9), ph = Array.from({ length: 8 }, () => q() * 6.283), rock = SceneKit.color(0x55504e), snow = SceneKit.color(0xf2f6fb), t = new THREE.Color(); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i) + 0.5, z = p.getZ(i), a = Math.atan2(z, x); let w = 0; for (let k = 0; k < 8; k++) w += Math.abs(Math.sin(a * (1.5 + k * 1.3) + ph[k] + y * (k + 1) * 1.3)) * 0.17 / (1 + k * 0.55); const r = 0.62 + w; p.setXYZ(i, x * r, y, z * r); t.copy(rock).lerp(snow, ease((y - 0.45 + 0.5 * (w - 0.3)) / 0.3)); c.push(t.r, t.g, t.b); } geo.setAttribute("color", new THREE.Float32BufferAttribute(c, 3)); const f = geo.toNonIndexed(); f.computeVertexNormals(); g.add(solid(f, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, flatShading: true }))); }]];
+  THINGS.forEach(t => { const g = new THREE.Group(); t[2](g); pile.add(g); t.push(g); }); let tagA = null, tagB = null; const tag = (old, t, x, y, h) => { if (old && old.t === t) { old.position.set(x, y, 0.6); return old; } if (old) { pile.remove(old); old.material.map.dispose(); old.material.dispose(); } const w = words(t, h); w.t = t; w.position.set(x, y, 0.6); pile.add(w); return w; };
+  const heapOf = n => { const m = 2 ** (n - 1) * 25e-6, V3 = m / 800, h = Math.cbrt(V3 / Math.PI); return { kg: m, h }; }, long = m => m < 0.01 ? `${num(m * 1000, 0)} mm` : m < 1 ? `${num(m * 100, m < 0.1 ? 1 : 0)} cm` : m < 1000 ? `${num(m, m < 10 ? 1 : 0)} m` : `${num(m / 1000, 1)} km`, mass = k => k < 0.001 ? `${num(k * 1e6, 0)} mg` : k < 1 ? `${num(k * 1000, k < 0.01 ? 1 : 0)} g` : k < 1000 ? `${num(k, k < 10 ? 1 : 0)} kg` : k < 1e9 ? `${num(k / 1000, k < 1e4 ? 1 : 0)} tonnes` : k < 1e12 ? `${num(k / 1e9, 1)} million tonnes` : `${num(k / 1e12, 1)} billion tonnes`;
+  // ---- Coins: one stack per year. Silver: start and simple interest. Gold: interest on interest
+  const coinG = new THREE.CylinderGeometry(0.5, 0.5, 0.1, 36), silver = crowd(coinG, new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xc4ccd6), metalness: 1, roughness: 0.24 }), 2600), gold = crowd(coinG, new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.2 }), 2600), GOLD = SceneKit.color(0xf2b632), REDC = SceneKit.color(0xe0452e); bank.add(silver, gold); let marks = []; const J = Array.from({ length: 400 }, () => [(R() - 0.5) * 0.10, (R() - 0.5) * 0.10, R() * 6]);
+  function coins() { const s = +$("sum").value, r = $("rate").value / 100, Y = +$("years").value, end = s * (1 + r) ** Y, H = 2.3, W = 6.6, n = Y + 1, w = Math.min(0.42, W / n * 0.96), th = Math.max(0.018, Math.min(0.05, w * 0.13)), per = end / (H / th), sv = V(w, th / 0.1 * 0.94, w), c = $("what").value === "1" ? REDC : GOLD; let a = 0, b = 0; const q = new THREE.Quaternion(), up = V(0, 1, 0); for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * Math.min(0.46, W / n), simple = s * (1 + r * i), full = s * (1 + r) ** i, k1 = Math.max(1, Math.round(Math.min(simple, full) / per)), k2 = Math.max(k1, Math.round(full / per)); for (let k = 0; k < k2; k++) { const j = J[(i * 31 + k) % 400]; q.setFromAxisAngle(up, j[2]); const X = x + j[0] * w, Z = j[1] * w, h = -0.21 + th * (k + 0.5); if (k < k1) { if (a < 2600) silver.put(a++, X, h, Z, sv, q); } else if (b < 2600) { gold.put(b, X, h, Z, sv, q); gold.tint(b++, c); } } } silver.done(a); gold.done(b); marks.forEach(m => { bank.remove(m); m.material.map.dispose(); m.material.dispose(); }); marks = [[0, "start"], [Y, `${Y} year${Y > 1 ? "s" : ""}`]].map(([i, t]) => { const m = words(t, 0.22); m.position.set((i - (n - 1) / 2) * Math.min(0.46, W / n), -0.14, w / 2 + 0.35); bank.add(m); return m; }); return { end, simple: s * (1 + r * Y) }; }
+  const pen = $("graph").getContext("2d");
+  function show() {
+    const n = +$("sq").value; board.visible = !mode && n <= 13; pile.visible = !mode && n > 13; bank.visible = !!mode; const w = 560, H = 170; pen.clearRect(0, 0, w, H); pen.lineWidth = 4; pen.font = "18px system-ui, sans-serif";
+    if (!mode) {
+      $("sq-out").textContent = n; const k = heapOf(n), g = 2 ** (n - 1); if (n <= 13) { grains.done(2 ** n - 1); const [x, z] = place(n - 1); cursor.position.set(x, 0.004, z); } else { const view = 1.45, sc = view / k.h; let best = THINGS[0]; THINGS.forEach(t => { if (Math.abs(Math.log(t[1] / k.h / 0.9)) < Math.abs(Math.log(best[1] / k.h / 0.9))) best = t; }); const s = best[1] * sc, big = Math.max(1, s / 1.9), a = view / big, b = s / big; heap.scale.setScalar(a); heap.position.x = -0.9 - 0.2 * a; heapM.map.repeat.setScalar(Math.min(14, 1.5 + k.h * 0.5 + (k.h > 0.4 ? 6 : 0))); THINGS.forEach(t => { t[3].visible = t === best; }); best[3].scale.setScalar(b); const X = heap.position.x + 1.76 * a + 0.35 + b * (best[0] === "Mount Everest" ? 0.9 : best[0] === "a house" ? 0.6 : 0.3); best[3].position.set(X, -0.21, 0); best[3].rotation.y = -0.35; tagA = tag(tagA, long(k.h), heap.position.x, a - 0.21 + 0.28, 0.26); tagB = tag(tagB, `${best[0]}, ${long(best[1])}`, X, b - 0.21 + 0.28, 0.24); }
+      say("c-title", n === 64 ? "The last square" : `Square ${n}`); rows($("c-data"), [["Grains on this square", g < 1e15 ? num(g, 0) : `${num(g / 1e18, 2)} × 10¹⁸`], ["They weigh", mass(k.kg)], ["All squares up to here", mass(k.kg * 2 - 25e-6)], ["World harvests", k.kg > 5.6e8 ? `${num(k.kg / 5.6e11, k.kg > 5e12 ? 0 : 2)} years of all farmers` : "almost nothing"]]); say("c-note", n < 9 ? "You could still count them." : n < 14 ? "A few handfuls. The board looks harmless." : n < 25 ? "Now it goes fast. Ten squares more means 1,024 times as much." : n < 40 ? "More than any king can store." : "Each square holds one grain more than all squares before it together.");
+      pen.strokeStyle = "#ffcf7a"; pen.beginPath(); for (let i = 0; i <= 100; i++) { const q = 1 + (n - 1) * i / 100; pen.lineTo(8 + i / 100 * (w - 20), H - 26 - (2 ** (q - n)) * (H - 44)); } pen.stroke(); pen.fillStyle = "#93a1b3"; pen.fillText("square 1", 6, H - 6); pen.textAlign = "right"; pen.fillText(`square ${n}`, w - 6, H - 6); pen.textAlign = "left";
+    } else {
+      const c = coins(), s = +$("sum").value, r = +$("rate").value, Y = +$("years").value, debt = $("what").value === "1"; $("sum-out").textContent = num(s, 0); $("rate-out").textContent = `${num(r, 1)}%`; $("years-out").textContent = Y; say("c-title", debt ? "It grows against you" : "It grows for you"); rows($("c-data"), [[debt ? "You owe after this time" : "You have after this time", num(c.end, 0)], ["With simple interest", num(c.simple, 0)], ["Interest on interest", num(c.end - c.simple, 0)], ["Doubles every", r ? `${num(Math.log(2) / Math.log(1 + r / 100), 1)} years` : "never"], ["Rule of 72", r ? `72 / ${num(r, 1)} = ${num(72 / r, 1)}` : "–"]]); say("c-note", debt ? "Red is interest on interest. The sooner a debt is paid back, the less of it there is." : "Silver: your money and simple interest. Gold: interest on interest. Time matters more than anything else."); const top = c.end * 1.04; [[t => s * (1 + r / 100 * t), "#aeb8c6"], [t => s * (1 + r / 100) ** t, debt ? "#ff7a5a" : "#ffcf4a"]].forEach(([f, col]) => { pen.strokeStyle = col; pen.beginPath(); for (let i = 0; i <= 80; i++) pen.lineTo(8 + i / 80 * (w - 20), H - 26 - f(Y * i / 80) / top * (H - 44)); pen.stroke(); }); pen.fillStyle = "#93a1b3"; pen.fillText("start", 6, H - 6); pen.textAlign = "right"; pen.fillText(`${Y} years`, w - 6, H - 6); pen.textAlign = "left";
+    }
+  }
+  let far = false; const look = () => { const n = +$("sq").value, f = n > 13; if (!mode && f !== far) { far = f; fly(f ? "heap" : "board", 1.6); } }; tabs("mode", i => { mode = i; show(); far = false; if (i) fly("coins", 1.4); else { fly("board", 1.4); look(); } }); on("sq", () => { show(); look(); }); on("what sum rate years", show); on("fill", () => glide("sq", 1, 64, 26)); glide = Workshop.glide(v); SPOT.board[0] = [2.2, 3.4, 5.6]; show(); fly("board", 0.01); v.run(dt => glide.step(dt));
+})();
+</script>
+</body>
+</html>

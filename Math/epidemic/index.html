@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How Epidemics Spread, in 3D: R Number, Vaccines and the Curve | Science</title>
+<meta name="description" content="One person in a crowd of 800 is ill. Watch how a disease spreads, flatten the curve, and find out why a vaccine protects even those who did not get it.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/epidemic/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="How Epidemics Spread, in 3D: R Number, Vaccines and the Curve | Science">
+<meta property="og:description" content="One person in a crowd of 800 is ill. Watch how a disease spreads, flatten the curve, and find out why a vaccine protects even those who did not get it.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/epidemic/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/epidemic.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A crowd of small figures on a square in evening light, some of them glowing red.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="How Epidemics Spread, in 3D: R Number, Vaccines and the Curve | Science">
+<meta name="twitter:description" content="One person in a crowd of 800 is ill. Watch how a disease spreads, flatten the curve, and find out why a vaccine protects even those who did not get it.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/epidemic.jpg">
+<meta name="twitter:image:alt" content="A crowd of small figures on a square in evening light, some of them glowing red.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/epidemic/#module","name":"How Epidemics Spread, in 3D: R Number, Vaccines and the Curve","description":"One person in a crowd of 800 is ill. Watch how a disease spreads, flatten the curve, and find out why a vaccine protects even those who did not get it.","url":"https://ruhrbin.site/Science/Math/epidemic/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/epidemic.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Epidemics","item":"https://ruhrbin.site/Science/Math/epidemic/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a crowd in which an illness spreads">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Epidemics</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="ill">Illness</label>
+    <select id="ill"><option value="1.3">Flu</option><option value="3" selected>Covid-19, first version</option><option value="15">Measles</option><option value="own">My own</option></select>
+    <label for="r0">One ill person infects: <output id="r0-out"></output></label>
+    <input id="r0" type="range" min="0.5" max="16" step="0.1" value="3">
+    <label for="vac">Protected by a vaccine: <output id="vac-out"></output></label>
+    <input id="vac" type="range" min="0" max="98" step="1" value="0">
+    <label for="cut">Fewer contacts: <output id="cut-out"></output></label>
+    <input id="cut" type="range" min="0" max="80" step="1" value="0">
+    <label for="speed">Days per second: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="0" max="12" step="0.5" value="3">
+    <div class="row"><button type="button" id="again">Start again</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="200" role="img" aria-label="Number of ill people over time"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>There are 800 people on this square. One of them is ill, but does not know it. In your picture, ill people glow red. Each day they meet others, and sometimes the illness jumps over. After about a week they are healthy again and, in this simple world, immune. They turn green. People in white were vaccinated.</p>
+  <div class="takeaway"><h2>What helps</h2><ul>
+    <li><strong>Vaccination</strong> protects you, and also those around you who cannot be vaccinated, such as babies and very ill people.</li>
+    <li><strong>Stay at home when you are ill.</strong> That is the easiest way to lower the number of contacts that matter.</li>
+    <li><strong>Fresh air, clean hands, and a mask</strong> when many people are ill: each makes one jump a little less likely, and small steps multiply.</li>
+  </ul></div>
+  <h2>The most important number</h2>
+  <p>How many people does one ill person infect, if nobody is protected yet? This is the <strong>basic reproduction number</strong> <em>R</em><sub>0</sub>. For the flu it is about 1.3, for the first version of Covid-19 it was about 3, for measles it is 12 to 18. If it is above 1, the number of ill people grows. If it is below 1, the outbreak dies out.</p>
+  <h2>Slow, slow, fast</h2>
+  <p>One person infects 3, these infect 9, then 27, 81, 243. For a while you hardly notice anything. Then everything seems to happen at once. This is <a href="../exponential-growth/">exponential growth</a>, and it is why waiting is so expensive.</p>
+  <h2>Why it stops</h2>
+  <p>It does not stop because everybody has been ill, but because an ill person finds nobody new to infect. If a share <em>p</em> of the people is protected, one ill person infects only <em>R</em><sub>0</sub>(1 &minus; <em>p</em>) others. The outbreak cannot grow when this is less than 1:</p>
+  <p class="formula">protected share needed = 1 &minus; 1 / <em>R</em><sub>0</sub></p>
+  <p>For <em>R</em><sub>0</sub> = 3 that is 67%, for measles about 93 to 95%. This is called <strong>herd immunity</strong>. It is why measles comes back as soon as a few percent stop vaccinating.</p>
+  <h2>Flatten the curve</h2>
+  <p>Fewer contacts lower the peak and move it to a later time. Even if as many people were to fall ill in the end, it would make a great difference: hospitals have a limited number of beds, and time allows doctors to find treatments and vaccines. The dashed line in the graph stands for such a limit.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Everybody can meet everybody, all are equally at risk, and nobody dies. In reality, age, health, families, schools and travel matter a lot.</li>
+    <li>An ill person is infectious for 7 days on average. After that they stay immune. For flu and Covid-19, this protection fades.</li>
+    <li>The vaccine protects completely here. Real vaccines protect most people, and mainly against severe illness.</li>
+    <li>The thin line in the graph is the classic SIR model by Kermack and McKendrick. The crowd follows it, but chance makes each run different.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>W. O. Kermack and A. G. McKendrick, &ldquo;A Contribution to the Mathematical Theory of Epidemics&rdquo;, <em>Proceedings of the Royal Society A</em> 115 (1927).</li>
+    <li>R. M. Anderson and R. M. May, <em>Infectious Diseases of Humans</em> (1991).</li>
+    <li>M. Biggerstaff et al., &ldquo;Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza&rdquo;, <em>BMC Infectious Diseases</em> 14 (2014).</li>
+    <li>F. M. Guerra et al., &ldquo;The basic reproduction number (R<sub>0</sub>) of measles: a systematic review&rdquo;, <em>The Lancet Infectious Diseases</em> 17 (2017).</li>
+    <li>World Health Organization, <a href="https://www.who.int/news-room/questions-and-answers/item/herd-immunity-lockdowns-and-covid-19">Herd immunity</a>.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, again = () => {};
+  Learn.story([
+    { title: "One of eight hundred", text: "A square on a summer evening. One person carries an illness and does not know it. Can you find the red glow?", set: { ill: "own", r0: 3, vac: 0, cut: 0, speed: 0 }, run: () => { again(); fly([7, 5.5, 11], 3); } },
+    { title: "Nothing happens", text: "For days you notice almost nothing. Three people, then nine. It is easy to say: it is not so bad.", set: { speed: 2 }, run: () => fly([4, 3.4, 7.5], 5) },
+    { title: "And then everything", text: "Twenty-seven, eighty-one, two hundred and forty-three. The same speed all the time, but now you see it. This is exponential growth.", set: { speed: 4 }, run: () => fly([8, 7.5, 13], 5) },
+    { title: "Flatten the curve", text: "The same illness, but everybody has 45 percent fewer contacts. The peak is lower and comes later. The hospitals can cope.", set: { cut: 45, speed: 6 }, run: () => again() },
+    { title: "The shield", text: "Now 70 percent are vaccinated, the white figures. The illness finds no way through the crowd. Even those without a vaccine are safe.", set: { cut: 0, vac: 70, speed: 4 }, run: () => { again(); fly([6, 4.5, 9.5], 4); } },
+    { title: "Measles", text: "Measles is the champion: one person infects fifteen. Here 70 percent are not enough. It takes 95. Try to stop it.", set: { r0: 15, vac: 70, speed: 3 }, run: () => { again(); fly([8, 7, 12.5], 4); } },
+  ]);
+  Learn.intro({ title: "It starts with one", line: "One person, one evening, one crowd. See how an illness grows, and how a crowd can protect itself." });
+  Learn.quiz([
+    { q: "Each ill person infects 2 others. When does the outbreak die out?", a: ["When 10% are protected", "When more than 50% are protected", "Only when 100% are protected"], right: 1, why: "1 − 1/2 = 50%. Then each ill person infects less than one other person on average." },
+    { q: "Why is “flattening the curve” useful?", a: ["Hospitals are not overrun at the same time", "The illness becomes weaker", "The graph looks nicer"], right: 0, why: "Fewer people are ill at the same time, and there is more time for treatments and vaccines." },
+    { q: "Why does measles come back when only a few percent stop vaccinating?", a: ["The vaccine is weak", "It spreads so easily that about 95% must be protected", "Measles is new"], right: 1, why: "One ill person infects 12 to 18 others, so even small gaps are enough." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, crowd, solid, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [7, 5.5, 11], target: [0, 0.2, 0], fov: 42, tall: 64, min: 2.4, max: 26, far: 400, lift: true, photo: "sky", power: 0.35, radius: 8, key: 0, rim: 0, exposure: 0.9 }); v.controls.maxPolarAngle = 1.5; fly = (p, s) => v.fly(p, [0, 0.2, 0], s);
+  const { scene } = v, sky = Cinema.sky(scene, { sun: [-0.8, 0.17, -0.45], clouds: 0.8, cover: 0.4, stars: 0, ground: 0x2a2420, soft: 0.5 }), draw = Cinema.film(v, { glow: 0.65, from: 1.0, vignette: 0.35 });
+  const sunL = new THREE.DirectionalLight(0xffb070, 2.5); sunL.position.set(-13, 5.2, -7); sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048); Object.assign(sunL.shadow.camera, { left: -10, right: 10, top: 8, bottom: -8, near: 1, far: 36 }); sunL.shadow.bias = -0.0006; sunL.shadow.normalBias = 0.015; v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap; scene.add(sunL, new THREE.HemisphereLight(0x8fa8d8, 0x7a5a44, 0.55));
+  // ---- The square: paving stones, trees, lamps, houses around it
+  const R = random(12), tile = (() => { const c = document.createElement("canvas"); c.width = c.height = 1024; const x = c.getContext("2d"); x.fillStyle = "#6e6558"; x.fillRect(0, 0, 1024, 1024); for (let r = 0; r < 32; r++) for (let i = -1; i < 17; i++) { const a = i * 64 + (r % 2) * 32; x.fillStyle = `hsl(${30 + R() * 10},${10 + R() * 9}%,${46 + R() * 13}%)`; x.fillRect(a + 1, r * 32 + 1, 61, 29); x.fillStyle = `rgba(0,0,0,${R() * 0.1})`; x.fillRect(a + 1 + R() * 40, r * 32 + 1, 16, 29); } const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 7); t.anisotropy = 8; return t; })();
+  const AX = 7.4, AZ = 5.2, ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 32).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: tile, roughness: 0.8 })); ground.receiveShadow = true; scene.add(ground); { const std = (c, r) => new THREE.MeshStandardMaterial({ color: SceneKit.color(c), roughness: r || 0.85 }), pal = [0xc9a27c, 0xb8806a, 0xd8c6a4, 0xa89c94, 0xc6b08c], glassM = new THREE.MeshPhysicalMaterial({ color: 0x1a222c, roughness: 0.1, clearcoat: 1 }), lit = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 1.15, 0.5) }), win = [], litw = []; const house = (x, z, w, h, d, face) => { scene.add(solid(new THREE.BoxGeometry(w, h, d), std(pal[Math.floor(R() * 5)]), [x, h / 2, z])); const roof = solid(new THREE.CylinderGeometry(0.01, 0.72, 1, 4, 1).rotateY(Math.PI / 4), std(0x7a3f30), [x, h + 0.35, z]); roof.scale.set(w * 1.04, 0.7, d * 1.04); scene.add(roof); const along = face ? d : w, n = Math.floor(along / 0.62); for (let f = 0; f < Math.floor(h / 0.72); f++) for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 0.62, p = face ? [x - Math.sign(x) * (w / 2 + 0.01), 0.5 + f * 0.72, z + o, 1] : [x + o, 0.5 + f * 0.72, z - Math.sign(z) * (d / 2 + 0.01), 0]; (R() < 0.3 ? litw : win).push(p); } }; let x = -11.5; while (x < 11) { const w = 1.8 + 1.6 * R(); house(x + w / 2, -8.6, w * 0.98, 2.4 + 2.2 * R(), 2.6, 0); x += w; } let z = -6.6; while (z < 6) { const w = 1.8 + 1.4 * R(); house(-11.8, z + w / 2, 2.6, 2.2 + 1.8 * R(), w * 0.98, 1); house(11.8, z + w / 2, 2.6, 2.2 + 1.6 * R(), w * 0.98, 1); z += w; } [[win, glassM], [litw, lit]].forEach(([l, m]) => { const c = crowd(new THREE.BoxGeometry(0.28, 0.42, 0.03), m, l.length), q = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), Math.PI / 2); l.forEach((p, i) => c.put(i, p[0], p[1], p[2], 1, p[3] ? q : undefined)); c.done(l.length); c.castShadow = false; scene.add(c); }); }
+  { const T = [[-8.6, -5.9], [-4.3, -6.2], [0, -6.3], [4.3, -6.2], [8.6, -5.9], [-9.2, 0], [9.2, 0.4], [-9, 5.6], [9, 5.8]], trunk = crowd(new THREE.CylinderGeometry(0.05, 0.08, 1.0, 10).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: SceneKit.color(0x54402e), roughness: 1 }), T.length), leaf = crowd(new THREE.IcosahedronGeometry(0.34, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }), T.length * 14), c = new THREE.Color(); T.forEach(([x, z], i) => { trunk.put(i, x, 0, z, 1); for (let j = 0; j < 14; j++) { const a = R() * 6.283, r = 0.5 * Math.sqrt(R()); leaf.put(i * 14 + j, x + Math.cos(a) * r, 1.15 + 0.7 * R(), z + Math.sin(a) * r, 0.7 + 0.5 * R()); leaf.tint(i * 14 + j, c.setHSL(0.22 + 0.06 * R(), 0.42, 0.2 + 0.1 * R()).convertSRGBToLinear()); } }); trunk.done(T.length); leaf.done(T.length * 14); scene.add(trunk, leaf); const post = new THREE.MeshStandardMaterial({ color: 0x1b1d20, metalness: 0.6, roughness: 0.4 }); [[-6.4, -5.6], [6.4, -5.6], [-7.9, 2.8], [7.9, 2.8]].forEach(([x, z]) => { scene.add(solid(new THREE.CylinderGeometry(0.02, 0.035, 1.5, 10), post, [x, 0.75, z])); const l = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 14), new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 2.7, 1.3) })); l.position.set(x, 1.56, z); scene.add(l); }); }
+  // ---- 800 people
+  const N = 800, body = crowd(new THREE.LatheGeometry([[0, 0], [0.052, 0], [0.056, 0.02], [0.05, 0.13], [0.062, 0.2], [0.064, 0.235], [0.045, 0.265], [0.02, 0.278], [0, 0.28]].map(p => new THREE.Vector2(p[0], p[1])), 16), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.55, clearcoat: 0.25 }), N), head = crowd(new THREE.SphereGeometry(0.036, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), N), glow = Cinema.sparks(N), jump = SceneKit.trail({ points: 10, width: 0.01, from: 0xff5030 }); scene.add(body, head, glow); void jump; const arcs = Cinema.sparks(400), A = []; scene.add(arcs);
+  const P = Array.from({ length: N }, (_, i) => ({ x: (R() - 0.5) * 2 * AX, z: (R() - 0.5) * 2 * AZ, a: R() * 6.283, v: 0.12 + 0.18 * R(), s: 0, t: 0, h: 0.86 + 0.26 * R(), w: R() * 6.283, skin: i % 5, i })), SKIN = [0xf0cba8, 0xd9a57c, 0xb57d55, 0x8a5a3a, 0x5a3a28].map(SceneKit.color), COAT = [new THREE.Color(0.075, 0.12, 0.22), new THREE.Color(1.0, 0.05, 0.03), new THREE.Color(0.05, 0.30, 0.13), new THREE.Color(0.75, 0.77, 0.78)], RED = new THREE.Color(1.6, 0.16, 0.06), tint = new THREE.Color(); // 0 healthy, 1 ill, 2 recovered, 3 vaccinated
+  P.forEach((p, i) => head.tint(i, SKIN[p.skin])); const DAYS = 7, BEDS = 0.15; let day = 0, hist = [], model = [], ever = 1, chance = random(9), seed = 9, over = false, peak = 0;
+  const reff = () => $("r0").value * (1 - $("cut").value / 100);
+  function sir() { model = []; const vac = Math.round(N * $("vac").value / 100), b = reff() / DAYS, g = 1 / DAYS; let S = (N - vac - 3) / N, I = 3 / N; for (let t = 0; t <= 160; t += 0.1) { if (Math.abs(t - Math.round(t)) < 0.05) model.push(I); const n = b * S * I * 0.1, r = g * I * 0.1; S -= n; I += n - r; } }
+  again = () => { chance = random(++seed); day = 0; hist = []; over = false; peak = 0; P.forEach(p => { p.s = 0; p.t = 0; }); const vac = Math.round(N * $("vac").value / 100), o = P.map((_, i) => i); for (let i = N - 1; i > 0; i--) { const j = Math.floor(chance() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } for (let i = 0; i < vac; i++) P[o[i]].s = 3; const free = o.slice(vac).sort((a, b) => Math.hypot(P[a].x - 0.8, P[a].z - 1.5) - Math.hypot(P[b].x - 0.8, P[b].z - 1.5)); for (let i = 0; i < Math.min(3, free.length); i++) { P[free[i]].s = 1; } ever = Math.min(3, free.length); A.length = 0; sir(); if (v.calm) for (let i = 0; i < 28; i++) { live(1); } paint(); card(); };
+  function live(d) { const ill = P.filter(p => p.s === 1), rate = reff() / DAYS * d; for (const p of ill) { let k = rate; while (k > 0) { if (chance() < Math.min(1, k)) { const q = P[Math.floor(chance() * N)]; if (q.s === 0) { q.s = 1; q.t = 0; ever++; if (A.length < 90) A.push({ p, q, t: 0 }); } else if (q.s === 3 && A.length < 40 && chance() < 0.4) A.push({ p, q, t: 0, stop: 1 }); } k -= 1; } if (chance() < 1 - Math.exp(-d / DAYS)) p.s = 2; } const was = Math.floor(day); day += d; if (Math.floor(day) !== was || !hist.length) { const n = P.filter(p => p.s === 1).length / N; hist.push(n); peak = Math.max(peak, n); if (!n) over = true; } }
+  function paint() { let g = 0; P.forEach((p, i) => { const bob = Math.abs(Math.sin(p.w)) * 0.008; body.put(i, p.x, bob, p.z, p.h); head.put(i, p.x, bob + 0.312 * p.h, p.z, p.h); body.tint(i, tint.copy(COAT[p.s]).multiplyScalar(p.s === 0 ? 0.75 + (i % 7) * 0.12 : 1)); if (p.s === 1) glow.put(g++, p.x, 0.2, p.z, 0.34, RED); }); body.done(N); head.done(N); glow.done(g); let k = 0; for (let i = A.length - 1; i >= 0; i--) if (A[i].t > 1) A.splice(i, 1); A.forEach(a => { for (let j = 0; j < 4; j++) { const f = a.t - j * 0.035; if (f < 0 || f > 1 || (a.stop && f > 0.93)) continue; const d = Math.hypot(a.q.x - a.p.x, a.q.z - a.p.z); tint.setRGB(3.4, 0.9, 0.35).multiplyScalar((1 - j * 0.22) * (a.stop ? 0.35 : 1)); arcs.put(k++, a.p.x + (a.q.x - a.p.x) * f, 0.3 + Math.min(1.6, d * 0.28) * 4 * f * (1 - f), a.p.z + (a.q.z - a.p.z) * f, 0.05, tint); } }); arcs.done(k); }
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const r0 = +$("r0").value, vac = +$("vac").value / 100, eff = reff(), now = eff * (1 - vac), need = Math.max(0, 1 - 1 / r0), n = P.filter(p => p.s === 1).length; $("r0-out").textContent = `${num(r0, 1)} others`; $("vac-out").textContent = `${$("vac").value}%`; $("cut-out").textContent = `${$("cut").value}%`; $("speed-out").textContent = +$("speed").value ? num(+$("speed").value, 1) : "stopped"; say("c-title", over ? ever < N * 0.06 ? "The outbreak has died out" : "It is over" : now < 1 ? "It cannot spread" : n > N * BEDS ? "The hospitals are full" : n < 10 ? "It has just begun" : "It is growing"); rows($("c-data"), [["Day", num(day, 0)], ["Ill now", `${n} of ${N}`], ["Have been ill", `${num(ever / N * 100, 0)}%`], ["Each ill person now infects", num(eff * P.filter(p => p.s === 0).length / N, 1)], ["Protected share needed", r0 > 1 ? `${num(need * 100, 0)}%` : "none"]]); say("c-note", over ? ever < N * 0.06 ? "It found too few people to jump to." : `${P.filter(p => p.s === 0).length} people were never ill, because nobody was left to infect them.` : now < 1 ? "On average, each ill person infects less than one other. So it dies out." : vac > 0 && vac < need ? "Not enough people are protected to stop it, but it is slower." : "Red: ill. Green: immune. White: vaccinated. Blue: can still be infected.");
+    const w = 560, H = 200, T = Math.max(60, Math.min(160, Math.max(hist.length + 5, (model.findIndex((q, i) => i > 15 && q < 0.002) + 5) || 60))), top = Math.max(0.2, ...model, peak) * 1.08, X = t => 8 + t / T * (w - 14), Y = q => H - 26 - q / top * (H - 40); pen.clearRect(0, 0, w, H); pen.font = "18px system-ui, sans-serif"; pen.strokeStyle = "#c9a24a"; pen.setLineDash([8, 7]); pen.lineWidth = 2; pen.beginPath(); pen.moveTo(8, Y(BEDS)); pen.lineTo(w, Y(BEDS)); pen.stroke(); pen.setLineDash([]); pen.fillStyle = "#c9a24a"; pen.fillText("hospital beds", 12, Y(BEDS) - 6); pen.strokeStyle = "#8492a6"; pen.beginPath(); model.forEach((q, i) => { if (i <= T) pen.lineTo(X(i), Y(q)); }); pen.stroke(); pen.fillStyle = "rgba(255,80,50,.35)"; pen.beginPath(); pen.moveTo(X(0), Y(0)); hist.forEach((q, i) => { if (i <= T) pen.lineTo(X(i), Y(q)); }); pen.lineTo(X(Math.min(T, Math.max(0, hist.length - 1))), Y(0)); pen.fill(); pen.strokeStyle = "#ff6a4a"; pen.lineWidth = 4; pen.beginPath(); hist.forEach((q, i) => { if (i <= T) pen.lineTo(X(i), Y(q)); }); pen.stroke(); pen.fillStyle = "#93a1b3"; pen.fillText("days", 8, H - 6); pen.textAlign = "right"; pen.fillText(num(T, 0), w - 6, H - 6); pen.textAlign = "left";
+  }
+  on("ill", () => { if ($("ill").value !== "own") $("r0").value = $("ill").value; again(); }); on("r0", () => { $("ill").value = "own"; again(); }); on("vac cut", () => again()); on("speed", card); on("again", () => again()); again(); let beat = 0;
+  v.run((dt, time) => { sky.uniforms.t.value = v.calm ? 0 : time; if (v.calm) return; const sp = +$("speed").value, w = 1 - 0.6 * $("cut").value / 100; P.forEach(p => { p.w += dt * 9 * p.v / 0.2 * w; p.a += (Math.sin(p.w * 0.13 + p.i) * 0.8) * dt; p.x += Math.cos(p.a) * p.v * dt * w; p.z += Math.sin(p.a) * p.v * dt * w; if (Math.abs(p.x) > AX) { p.x = Math.sign(p.x) * AX; p.a = Math.PI - p.a; } if (Math.abs(p.z) > AZ) { p.z = Math.sign(p.z) * AZ; p.a = -p.a; } }); if (sp && !over) live(Math.min(dt, 0.06) * sp); A.forEach(a => { a.t += dt * 1.8; }); paint(); if ((beat += dt) > 0.15) { beat = 0; card(); } }, draw); void ease;
+})();
+</script>
+</body>
+</html>
