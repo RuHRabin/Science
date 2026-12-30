@@ -117,7 +117,9 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
 <script src="../../assets/learn.js"></script>
@@ -185,10 +187,11 @@
   // ---- Prism: equilateral, standing on its base
   const S = 1.15, TRI = [[-S, -S / Math.sqrt(3)], [S, -S / Math.sqrt(3)], [0, 2 * S / Math.sqrt(3)]];
   const shape = new THREE.Shape(TRI.map(p => new THREE.Vector2(...p))), body = new THREE.ExtrudeGeometry(shape, { depth: 1.3, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 3 }); body.translate(0, 0, -0.65);
-  const clearMat = more => new THREE.MeshPhysicalMaterial({ color: 0xdfeaff, transparent: true, opacity: 0.16, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6, side: THREE.DoubleSide, depthWrite: false, ...more });
+  const clearMat = more => new THREE.MeshPhysicalMaterial({ color: 0xdfeaff, transparent: true, opacity: 0.3, roughness: 0.02, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 2.6, ...more });
   const prism = new THREE.Group(); prism.add(new THREE.Mesh(body, clearMat()));
   const rim = new THREE.MeshPhysicalMaterial({ color: 0xcfe0ff, roughness: 0.1, clearcoat: 1, transparent: true, opacity: 0.55, envMapIntensity: 1.5 });
   TRI.forEach((p, i) => { const q = TRI[(i + 1) % 3]; [-0.65, 0.65].forEach(z => prism.add(SceneKit.rod(new THREE.Vector3(...p, z), new THREE.Vector3(...q, z), 0.011, rim))); prism.add(SceneKit.rod(new THREE.Vector3(...p, -0.65), new THREE.Vector3(...p, 0.65), 0.011, rim)); });
+  prism.add(Workshop.table(2.3, -S / Math.sqrt(3) - 0.015));
   scene.add(prism);
   const FACE = TRI.map((p, i) => { const q = TRI[(i + 1) % 3], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy); return { p, n: [dy / l, -dx / l] }; }); // normals point outwards
   // Follows one colour through the prism. Returns the points and the final direction, or null if it is trapped at the far side.

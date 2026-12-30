@@ -119,6 +119,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
@@ -215,7 +216,7 @@
   let clock = 0, wander = 0;
 
   // ---- Drawing
-  const atoms = new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 32, 24), new THREE.MeshPhysicalMaterial({ roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.5 }), N);
+  const atoms = new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 22, 16), new THREE.MeshPhysicalMaterial({ roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.5 }), N);
   atoms.castShadow = atoms.receiveShadow = true;
   atoms.frustumCulled = false;
   scene.add(atoms);

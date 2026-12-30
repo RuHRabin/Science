@@ -92,6 +92,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
@@ -124,7 +125,7 @@
   if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
 
   const { V, num, rows, say, on, tabs, gloss, metal, lamp, solid, bag, words, arrow, drag } = Workshop;
-  const v = SceneKit.view(stage, { camera: [4.4, 3.2, 6.6], target: [0, 0.3, 0], fov: 42, tall: 64, min: 3, max: 18, lift: true, inner: 0x2a1b33, outer: 0x07050b, radius: 4, shadows: true, key: 1.2, rim: 0.9 });
+  const v = SceneKit.view(stage, { camera: [4.4, 3.2, 6.6], target: [0, 0.3, 0], fov: 42, tall: 64, min: 3, max: 18, lift: true, inner: 0x2a1b33, outer: 0x07050b, radius: 4, shadows: true, key: 1.2, rim: 0.9, blur: 0, dim: 0.2 });
   const { scene } = v;
   fly = (p, s) => v.fly(p, [0, 0.3, 0], s);
   const grid = new THREE.MeshBasicMaterial({ color: 0x4c4060 }), steel = metal(0x9d94ad, 0.35), M = { a: gloss(0xff8a4a, { emissive: SceneKit.color(0xff6a2a), emissiveIntensity: 0.25 }), b: gloss(0x4fb4ff, { emissive: SceneKit.color(0x2f8fe8), emissiveIntensity: 0.25 }), s: gloss(0xffffff, { emissive: new THREE.Color(0.25, 0.25, 0.25) }), c: gloss(0xf07fd0, { emissive: SceneKit.color(0xe04fb0), emissiveIntensity: 0.3 }), pale: new THREE.MeshBasicMaterial({ color: 0x9c93ad, transparent: true, opacity: 0.5 }) };

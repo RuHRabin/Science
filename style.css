@@ -55,7 +55,11 @@ footer { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--rule);
 .band-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin: 0 0 1.6rem; }
 .band-head p { margin: .3rem 0 0; color: var(--mute); }
 .home-body { padding-top: clamp(2.5rem, 7vw, 4.5rem); }
-.finder { display: flex; flex-wrap: wrap; gap: .5rem; }
+.finder { position: sticky; z-index: 8; top: .6rem; width: fit-content; max-width: 100%; margin-bottom: 1.3rem; display: flex; flex-wrap: wrap; gap: .4rem; padding: .4rem; background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--rule); border-radius: 999px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.finder .btn { border-color: transparent; background: none; }
+.finder .btn:hover { background: var(--rule); }
+.finder .btn[aria-pressed="true"] { background: var(--ink); }
+.finder small { margin-left: .4rem; font: 600 .74rem/1 system-ui, sans-serif; opacity: .65; }
 .finder input {
   width: 15rem; max-width: 100%; min-height: 2.3rem; padding: .2rem 1rem; font: inherit; font-size: .98rem; color: var(--ink);
   background: var(--card); border: 1px solid var(--rule); border-radius: 999px;
@@ -92,6 +96,9 @@ footer { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--rule);
 @media (max-width: 760px) {
   .duo { grid-template-columns: 1fr; }
   .now-showing { flex-basis: 100%; margin: .6rem 0 0; }
+  .finder { flex-wrap: nowrap; max-width: calc(100vw - 2rem); overflow-x: auto; border-radius: 18px; scrollbar-width: none; }
+  .finder > * { flex: none; }
+  .finder input { width: 9.5rem; }
 }
 
 /* ---------- Teachers, offline, glossary ---------- */

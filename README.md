@@ -9,7 +9,7 @@
 
 [**Explore the site**](https://ruhrbin.site/Science/) · [**Modules**](#the-3d-modules) · [**Number Art**](#number-art-gallery) · [**For teachers**](#for-teachers-and-students) · [**FAQ**](#faq) · [**Contribute**](CONTRIBUTING.md)
 
-<a href="https://ruhrbin.site/Science/"><img src="assets/preview/banner.webp" width="900" alt="Four views from the Science project: a black hole with its glowing disk, a DNA double helix being unzipped, the aurora around the night side of Earth, and the shadow of a four-dimensional 120-cell"></a>
+<a href="https://ruhrbin.site/Science/"><img src="assets/preview/banner.webp" width="900" alt="Four views from the Science project: a black hole with its glowing disk, steel balls of a Newton\'s cradle above a wooden table, a beating heart, and rice on a chessboard"></a>
 
 </div>
 
@@ -458,12 +458,14 @@ The digits of π, e, φ and √2 are computed exactly in the browser with BigInt
 ## Features
 
 - **Guided stories.** Nineteen modules can tell their own story: press *Story* and the page moves its own controls, step by step, with an optional voice (only voices installed on your device are used). The Scale of the Universe has its own cinematic journey.
+- **Looks like a photograph.** Real wood, stone and brick, rooms photographed all around, glass that bends light, scanned lab equipment on the table. Slow devices switch extras off by themselves, and the menu offers *Picture quality*: automatic, best or fast.
+- **Four clear ways to use a page.** Explore, Story, Missions and Read stand at the top, or at the thumb on phones. The title opens all other modules of the subject.
 - **Missions with stars.** Seventy modules have two or three small tasks each, such as “save a life: 10 pushes in the right rhythm”. There are hints, a “Show me” button, “What if…?” buttons and a little confetti. The stars stay on your device.
 - **Simple first.** Each page starts with its most important controls. The rest is one click away.
 - **Cinema mode.** Press C, and the scene fills the screen while the camera circles slowly.
 - **Quizzes that explain.** Seventy-one modules end with three questions, and every answer says why. Elementum 3D has its own element quiz.
 - **Learning paths.** Five routes on the home page lead from atoms to life, out into space, through fields and light, through order and chaos, and into the fourth dimension.
-- **Works offline.** Every page you open keeps working without internet. *Save everything* on the home page stores the whole site (about 11 MB), and it can be installed like an app.
+- **Works offline.** Every page you open keeps working without internet. *Save everything* on the home page stores the whole site (about 19 MB), and it can be installed like an app.
 - **Search from anywhere.** Press `/` on any page to find modules, words and activities.
 - **Words that explain themselves.** Tap a dotted word in an article, or open the [glossary](https://ruhrbin.site/Science/Glossary/).
 - **Save a picture, start again, share the view.** All in the menu with the three dots.
@@ -602,7 +604,8 @@ Any static file server works (for example `npx serve`). Nothing is loaded from o
 | **The Fourth Dimension** | Edges are rotated, projected and thickened in 4D by the vertex shader; slices cut every cell into a polygon |
 | **Solar System** | Kepler's equation solved with Newton's method every frame, using J2000 orbital elements. The planets' axes follow the IAU pole directions, and their faces are painted by noise shaders (Earth is a NASA map) |
 | **Wave Interference** | The sum of two circular waves, with its slopes, evaluated on the graphics card for every vertex and pixel |
-| **Shared look** | `assets/scene-kit.js`: light and reflections from a photographed room, soft shadows, contact shading, backdrop and labels, used by nineteen of the 3D modules |
+| **Photographed look** | `assets/real.js` improves every scene: soft shadows that spread with distance, worn surfaces, glass and water that bend the picture behind them, mirroring tables, depth of field and film grain. The materials (`assets/surface`), rooms (`assets/light`) and lab things (`assets/props`) are photographs and 3D scans of real places and objects, free under CC0 |
+| **Shared look** | `assets/scene-kit.js`: renderer, camera, light from the photographed room, backdrop, labels and glowing trails |
 | **Stories and quizzes** | `assets/learn.js`: a story is a list of steps that set the page's own controls, so it always shows the real simulation |
 | **Scale of the Universe** | One logarithmic zoom value; each object is scaled by its size divided by the view width and fades out when it outgrows the screen. Earth and the Moon use NASA maps (Blue Marble, Black Marble, LRO) in custom shaders, the person is NASA's astronaut model (GLTFLoader), and the Sun is a granulation shader with limb darkening |
 | **Crystal Lattices** | `InstancedMesh`, one draw call per species, for up to hundreds of atoms |
@@ -765,9 +768,13 @@ Science/
 │   ├── play.js                 # Missions, stars, "What if" buttons, simple panels, cinema mode
 │   ├── missions.js             # The missions of every module
 │   ├── workshop.js             # Toolbox of the newer modules: materials, arrows, labels, tabs, dragging
+│   ├── real.js                 # The photographed look: shadows, wear, glass, mirrors, camera, scans
+│   ├── comfort.js              # Sliders, folding facts, module switcher, first hint
 │   ├── scene-kit.js            # Shared 3D look: lighting, reflections, backdrop, trails, sky
 │   ├── number-art.js           # Generative art engine (home page and Art/)
 │   ├── light/                  # 360° photographs of light for the 3D modules (see CREDITS.md)
+│   ├── surface/                # Photographed materials: wood, stone, moss, brick and more (see CREDITS.md)
+│   ├── props/                  # 3D scans of lab glass, tools, plants and pictures of trees (see CREDITS.md)
 │   ├── solar/                  # Planet maps, clouds, stars and the Milky Way for the Solar System (see CREDITS.md)
 │   ├── scale/                  # NASA Earth and Moon maps and the NASA astronaut for Scale of the Universe (see CREDITS.md)
 │   ├── preview/                # README preview images (.webp)

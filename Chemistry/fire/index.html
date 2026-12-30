@@ -106,6 +106,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/cinema.js"></script>
@@ -144,10 +145,10 @@
   const { scene } = v, draw = Cinema.film(v, { glow: 0.85, from: 0.9, vignette: 0.55 }); scene.background = new THREE.Color(0.004, 0.0035, 0.004);
   let mode = 0; fly = (p, s) => v.fly(p, [0, mode ? 0.15 : 0.35, 0], s);
   // The room: a wooden table and a wall far behind it, lit only by the fire
-  const grain = (() => { const c = document.createElement("canvas"); c.width = c.height = 1024; const x = c.getContext("2d"), R = random(4); x.fillStyle = "#7a4e2c"; x.fillRect(0, 0, 1024, 1024); for (let b = 0; b < 6; b++) { const y0 = b * 171; x.fillStyle = `hsl(${24 + R() * 6},${42 + R() * 10}%,${26 + R() * 9}%)`; x.fillRect(0, y0, 1024, 170); for (let i = 0; i < 90; i++) { x.strokeStyle = `rgba(${R() < 0.5 ? "30,14,4" : "190,130,80"},${0.05 + R() * 0.13})`; x.lineWidth = 0.6 + R() * 2; x.beginPath(); let y = y0 + R() * 170; x.moveTo(0, y); for (let q = 0; q <= 1024; q += 64) { y += (R() - 0.5) * 5; x.lineTo(q, Math.max(y0, Math.min(y0 + 170, y))); } x.stroke(); } x.fillStyle = "rgba(10,4,0,.7)"; x.fillRect(0, y0 + 168, 1024, 3); } const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.6, 1.6); t.anisotropy = 8; return t; })();
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.6, 0.16, 96), new THREE.MeshPhysicalMaterial({ map: grain, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35 })); top.position.y = -1.08; top.receiveShadow = true; scene.add(top);
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 22), new THREE.MeshStandardMaterial({ color: SceneKit.color(0x8a7f74), roughness: 0.95 })); wall.position.set(0, 4, -9); scene.add(wall);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.6, 0.16, 96), Workshop.skin("desk", 2.6, { gloss: 0.75, bump: 1.2 })); top.position.y = -1.08; top.receiveShadow = true; scene.add(top);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 22), Workshop.skin("plaster", 9, { gloss: 1 })); wall.position.set(0, 4, -9); scene.add(wall);
   const glow = new THREE.PointLight(0xff9a48, 1, 13, 2); glow.castShadow = true; glow.shadow.mapSize.set(1024, 1024); glow.shadow.bias = -0.002; glow.shadow.radius = 4; v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap; scene.add(glow);
+  scene.add(Real.prop("candlestick", { scale: 1.9, at: [-1.75, -1.0, -1.5], turn: 0.5 }));
   const smoke = Cinema.puffs(260), embers = Cinema.sparks(260); scene.add(smoke, embers); const GREY = new THREE.Color(), HOT = new THREE.Color();
   // ---- Candle
   const candle = new THREE.Group(); scene.add(candle); const waxM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xf3e6cf), roughness: 0.38, clearcoat: 0.3 }); waxM.onBeforeCompile = s => { s.uniforms.lit = lit; s.vertexShader = s.vertexShader.replace("void main() {", "varying float hy; void main() { hy = position.y;"); s.fragmentShader = s.fragmentShader.replace("void main() {", "varying float hy; uniform float lit; void main() {").replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += vec3(1.0, 0.36, 0.09) * lit * exp((hy + 0.02) * 4.6) * 0.42;"); }; const lit = { value: 1 }; // light that shines through the wax

@@ -125,6 +125,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
@@ -180,7 +181,7 @@
 
   const gloss = (color, more) => new THREE.MeshPhysicalMaterial({ color: SceneKit.color(color), roughness: 0.38, clearcoat: 0.9, clearcoatRoughness: 0.12, envMapIntensity: 0.5, ...more });
   const mesh = (geo, mat, n) => { const m = new THREE.InstancedMesh(geo, mat, n); m.setColorAt(0, new THREE.Color(1, 1, 1)); m.count = 0; m.frustumCulled = false; scene.add(m); return m; };
-  const ball = new THREE.SphereGeometry(1, 28, 20);
+  const ball = new THREE.SphereGeometry(1, 18, 13);
   const parts = {
     A: mesh(purine, gloss(COLOR.A), MAX * 2), G: mesh(purine, gloss(COLOR.G), MAX * 2), T: mesh(pyrimidine, gloss(COLOR.T), MAX * 2), C: mesh(pyrimidine, gloss(COLOR.C), MAX * 2),
     rail1: mesh(SceneKit.rodGeo, gloss(0xe9edf4, { metalness: 0.1 }), MAX * 5), rail2: mesh(SceneKit.rodGeo, gloss(0x8fa3c4, { metalness: 0.1 }), MAX * 5),

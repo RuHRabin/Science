@@ -66,10 +66,10 @@
 <section class="band" id="modules" aria-labelledby="h-modules">
 <div class="band-head">
 <div><h2 id="h-modules">Choose a world</h2><p>Follow the story, solve the missions and collect the stars. Every page ends with its sources.</p></div>
+</div>
 <div class="finder" role="search">
 <input id="find" type="search" placeholder="Search: gravity, atoms, chaos&hellip;" aria-label="Search the modules" autocomplete="off">
 <button class="btn" type="button" data-show="" aria-pressed="true">All</button><button class="btn" type="button" data-show="Physics" aria-pressed="false">Physics</button><button class="btn" type="button" data-show="Chemistry" aria-pressed="false">Chemistry</button><button class="btn" type="button" data-show="Biology" aria-pressed="false">Biology</button><button class="btn" type="button" data-show="Math" aria-pressed="false">Math</button><button class="btn" type="button" data-show="new" aria-pressed="false">New</button>
-</div>
 </div>
 <p class="stars-sum" id="my-stars" hidden></p>
 <ul class="cards" id="cards">
@@ -195,7 +195,7 @@
 
 <section class="band tools-band" aria-label="More">
 <div><h2>For teachers</h2><p>Seventy-three short activities with a ready link, questions and checked answers. Print them or send them to your class.</p><a class="btn" href="Teach/">Open the activities</a></div>
-<div><h2>No internet? No problem</h2><p id="save-text">Every page you open keeps working offline. You can also save the whole site on this device, about 11&nbsp;MB.</p><button class="btn" id="save" type="button">Save everything</button></div>
+<div><h2>No internet? No problem</h2><p id="save-text">Every page you open keeps working offline. You can also save the whole site on this device, about 19&nbsp;MB.</p><button class="btn" id="save" type="button">Save everything</button></div>
 <div><h2>Words in plain language</h2><p>Dotted words in the articles explain themselves when you tap them. The glossary has all of them in one place.</p><a class="btn" href="Glossary/">Open the glossary</a></div>
 </section>
 
@@ -271,6 +271,8 @@
   });
   find.addEventListener("input", filter);
   chips.forEach(function (b) {
+    var n = cards.filter(function (c) { return !b.dataset.show || c.dataset.subject === b.dataset.show || (b.dataset.show === "new" && c.querySelector(".badge:not(.done)")); }).length;
+    if (n) { var count = document.createElement("small"); count.textContent = n; b.appendChild(count); }
     b.addEventListener("click", function () {
       subject = b.dataset.show;
       all = false;

@@ -48,6 +48,7 @@
       " gl_FragColor = vec4(c + (fract(sin(dot(gl_FragCoord.xy + t, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 110.0, 1.0); }");
     function run(m, target) { quad.material = m; r.setRenderTarget(target); r.render(pass, eye); }
     function draw() {
+      if (window.Real) Real.look(view.scene); // glass and water that bend the picture
       r.getDrawingBufferSize(size);
       if (!main || !size.equals(was)) {
         was.copy(size);

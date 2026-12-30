@@ -7,7 +7,7 @@
        opts.start / opts.end: called when the story opens and closes
    Learn.quiz([{ q, a: [...], right: 0, why }])       short quiz at the end of the article
 
-   It also adds the toolbar (story, hide panels, full screen, and a menu with start again, copy link, save picture and
+   It also adds the bar with Explore, Story, Missions and Read, the toolbar (hide panels, full screen, and a menu with start again, copy link, save picture and
    embed), a "Details" button for the facts card on phones, explanations for words from glossary.js, the theme menu and "Up next".
    Progress is kept in this browser only (localStorage) and is never sent anywhere. */
 (function () {
@@ -50,6 +50,7 @@
     eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/>',
     full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', pause: '<path d="M8 5v14M16 5v14"/>',
     star: '<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/>', film: '<path d="M4 6h16v12H4zM8 6v12M16 6v12M4 10h4M4 14h4M16 10h4M16 14h4"/>',
+    plus: '<path d="M12 6v12M6 12h12"/>', minus: '<path d="M6 12h12"/>', down: '<path d="M6.5 9.500l5.500 5.500 5.500-5.500"/>', hand: '<path d="M9.500 12V6a1.500 1.500 0 0 1 3 0v5m0-1.500a1.500 1.500 0 0 1 3 0V12m0-1a1.500 1.500 0 0 1 3 0v4c0 3.500-2 5.500-5.500 5.500-2.500 0-4-1-5.300-3.200L5.500 13.500a1.500 1.500 0 0 1 2.600-1.500l1.400 2"/>', book: '<path d="M12 6.500C10 5 7 4.500 4 4.800v13c3-.3 6 .2 8 1.700 2-1.500 5-2 8-1.700v-13c-3-.3-6 .2-8 1.700zM12 6.500v13"/>',
     find: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>', more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>', reset: '<path d="M5 5v5h5M5.6 10A7.5 7.5 0 1 1 4.5 14"/>', photo: '<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/>',
     back: '<path d="M14.5 5.5L8 12l6.5 6.5"/>', next: '<path d="M9.5 5.5L16 12l-6.5 6.5"/>', voice: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'
   };
@@ -63,6 +64,9 @@
     b.addEventListener("click", onClick);
     return b;
   }
+
+  // When the page's own script has run. (The load event would wait for all the photographs of the scene.)
+  function ready(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else setTimeout(fn, 0); }
 
   /* ---------- Links that remember the controls ---------- */
   function inputs() { return Array.prototype.slice.call(stage.querySelectorAll(".panel select[id], .panel input[id][type=range], .panel input[id][type=checkbox], .panel input[id][type=text]")); }
@@ -90,7 +94,7 @@
     if (window.SceneKit && SceneKit.home) SceneKit.home();
     toast("Back to the start");
   }
-  if (stage) window.addEventListener("load", function () {
+  if (stage) ready(function () {
     var start = inputs();
     start.sort(function (a, b) { return (b.tagName === "SELECT") - (a.tagName === "SELECT"); });
     first = { tabs: groups().map(function (g) { return [g, pressed(g)]; }), inputs: start.map(function (i) { return [i, read(i)]; }) };
@@ -108,7 +112,7 @@
   }
 
   /* ---------- Toolbar ---------- */
-  var tools = null, begin = null, item = function () {};
+  var tools = null, modes = null, stopStory = null, begin = null, item = function () {};
   if (stage && stage.querySelector(".bar")) {
     tools = el("div", "tools");
     var hide = button("eye", "Hide or show the panels (H)", function () { hide.setAttribute("aria-pressed", String(stage.classList.toggle("clean"))); }, "icon show");
@@ -120,6 +124,18 @@
     if (document.fullscreenEnabled) tools.appendChild(button("full", "Full screen", function () {
       if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(function () {});
     }));
+    // The four ways to use a page. On phones they form a bar at the bottom, where the thumb is.
+    modes = el("nav", "modes");
+    modes.setAttribute("aria-label", "What do you want to do?");
+    var roam = button("hand", "Explore on your own", function () { if (stopStory) stopStory(); if (window.Play && Play.stop) Play.stop(); stage.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); }, "mode explore-tool");
+    roam.appendChild(document.createTextNode("Explore"));
+    modes.appendChild(roam);
+    if (article) {
+      var read_ = button("book", "Read the article", function () { if (stopStory) stopStory(); article.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); }, "mode read-tool");
+      read_.appendChild(document.createTextNode("Read"));
+      modes.appendChild(read_);
+    }
+    stage.appendChild(modes);
     // Everything else sits in one menu, with words next to the icons.
     var wrap = el("div", "more"), menu = el("div", "more-menu"), more = button("more", "More", function () { openMenu(menu.hidden); });
     more.setAttribute("aria-expanded", "false");
@@ -153,6 +169,13 @@
         toast("Picture saved");
       });
     });
+    if (window.Real) (function () { // three qualities; the page opens again with the same settings
+      var NAMES = { auto: "automatic", best: "best", fast: "fast" }, ORDER = ["auto", "best", "fast"];
+      item("full", "Picture quality: " + NAMES[Real.quality], function () {
+        try { localStorage.setItem("science-quality", ORDER[(ORDER.indexOf(Real.quality) + 1) % 3]); } catch (e) { return toast("This browser does not remember settings here"); }
+        location.href = location.pathname + link().replace(/^[^?]*/, "");
+      });
+    })();
     var slot = el("span");
     slot.setAttribute("data-embed", "tool item embed-btn");
     slot.addEventListener("click", function () { openMenu(false); });
@@ -206,9 +229,10 @@
     if (!stage || !tools) return;
     var box = null, k = 0, playing = false, talk = false, spent = 0, last = 0, timer = 0, bars = [], ui = {}, from = null;
 
-    var start = button("play", "Play the guided story", function () { box ? end() : begin(); }, "main story-tool");
+    var start = button("play", "Play the guided story", function () { box ? end() : begin(); }, "mode story-tool");
     start.appendChild(document.createTextNode("Story"));
-    tools.insertBefore(start, tools.firstChild);
+    modes.insertBefore(start, modes.children[1] || null);
+    stopStory = function () { end(); };
 
     function seconds(s) { return Math.max(7, (s.title + " " + s.text).split(/\s+/).length * 0.38 + 2.5); }
     function show(n) {
@@ -478,9 +502,9 @@
   }
 
   // What play.js needs. It is loaded after the module's own script, so that all controls are ready.
-  var parts = { here: here, stage: stage, get tools() { return tools; }, calm: calm, el: el, icon: icon, button: button, item: function (a, b, c) { item(a, b, c); }, toast: toast, load: load, save: save, write: write, press: press, pressed: pressed };
-  if (stage && tools) addEventListener("load", function () {
-    var list = ["missions.js", "play.js"];
+  var parts = { here: here, stage: stage, get tools() { return tools; }, get modes() { return modes; }, calm: calm, el: el, icon: icon, button: button, item: function (a, b, c) { item(a, b, c); }, toast: toast, load: load, save: save, write: write, press: press, pressed: pressed };
+  if (stage && tools) ready(function () {
+    var list = ["comfort.js", "missions.js", "play.js"];
     (function more() { var n = list.shift(); if (!n) return; var s = el("script"); s.src = root + "assets/" + n; s.onload = more; document.head.appendChild(s); })();
   });
 

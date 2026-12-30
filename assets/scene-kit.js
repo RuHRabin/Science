@@ -4,8 +4,8 @@
    It only adds window.SceneKit; every module still owns its scene, camera and loop. */
 (function () {
   "use strict";
-  var THREE = window.THREE;
-  if (!THREE) return; // the module shows its own "needs WebGL" message
+  var THREE = window.THREE, Real = window.Real;
+  if (!THREE || !Real) return; // the module shows its own "needs WebGL" message
 
   var here = (document.currentScript && document.currentScript.src || "assets/scene-kit.js").replace(/[^\/]*$/, "");
   var UP = new THREE.Vector3(0, 1, 0);
@@ -16,7 +16,8 @@
 
   function createRenderer(stage, opts) {
     var r = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    r.setPixelRatio(Real.quality === "fast" ? Math.min(window.devicePixelRatio || 1, 2) * 0.6 : Math.min(window.devicePixelRatio || 1, 2));
+    if (Real.quality === "fast") r.simple = true;
     r.outputEncoding = THREE.sRGBEncoding;
     if (opts && opts.shadows) {
       r.shadowMap.enabled = true;
@@ -27,7 +28,7 @@
     return r;
   }
 
-  // Slow devices get a simpler picture: if frames keep taking longer than 40 ms, drop contact shading,
+  // Slow devices get a simpler picture: if frames keep taking longer than 40 ms, drop the effects of the camera,
   // then lower the resolution step by step. Set SceneKit.adaptive = false to switch this off.
   function keepPace(r) {
     var start = r.setAnimationLoop.bind(r), last = 0, sum = 0, n = 0, settling = 1500; // the first frames are spent loading
@@ -41,7 +42,7 @@
         }
         if (sum > 1500 && n > 3) {
           if (sum / n > 40 && window.SceneKit.adaptive) {
-            if (r.shaded && !r.simple) r.simple = true;
+            if (r.shaded && !r.simple) { r.level = (r.level || 0) + 1; r.simple = r.level > 1; } // first without mirror and depth of field, then without all extras
             else if (r.getPixelRatio() > (r.floor || 0.75)) r.setPixelRatio(Math.max(r.floor || 0.75, r.getPixelRatio() * 0.75));
             settling = 300;
           }
@@ -64,7 +65,7 @@
   var PHOTO = "vec3 photo(sampler2D map, vec3 d, float blur) {" +
     " vec2 q = vec2(atan(d.z, d.x) / 6.2831853 + 0.5, asin(clamp(d.y, -1.0, 1.0)) / 3.14159265 + 0.5);" +
     " return (exp2(texture2DLodEXT(map, q, blur).rgb * 11.9071) - 1.0) / 64.0; }\n";
-  var photos = {};
+  var photos = {}, ROOM = /\/Math\//.test(location.pathname) ? "atelier" : /\/Physics\//.test(location.pathname) ? "shop" : /\/(Chemistry|Biology)\//.test(location.pathname) ? "lab" : "warehouse"; // the room behind the model
   function photo(name) {
     return photos[name] || (photos[name] = new Promise(function (done, fail) {
       new THREE.TextureLoader().load(here + "light/" + name + ".webp", function (t) {
@@ -80,7 +81,7 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping; // rolls bright highlights off the way film does
     renderer.toneMappingExposure = opts.exposure || 0.8;
     drawnStudio(renderer, scene);
-    photo(opts.photo || "warehouse").then(function (map) {
+    photo(opts.photo || opts.room || ROOM).then(function (map) {
       var room = new THREE.Scene();
       var mat = new THREE.ShaderMaterial({
         side: THREE.BackSide, extensions: { shaderTextureLOD: true }, toneMapped: false,
@@ -94,21 +95,21 @@
       scene.environment = pmrem.fromScene(room).texture;
       pmrem.dispose(); shell.geometry.dispose(); mat.dispose();
       if (old) old.dispose();
-      if (scene.userData.backdrop) scene.userData.backdrop(blurred(renderer, map));
+      if (scene.userData.backdrop) scene.userData.backdrop(blurred(renderer, map, opts.soft));
     }).catch(function () {});
   }
 
   // The room far out of focus, painted once into a small map.
-  function blurred(renderer, map) {
-    var target = new THREE.WebGLRenderTarget(128, 64, { wrapS: THREE.RepeatWrapping, depthBuffer: false });
+  function blurred(renderer, map, soft) {
+    var target = new THREE.WebGLRenderTarget(512, 256, { wrapS: THREE.RepeatWrapping, depthBuffer: false });
     var mat = new THREE.ShaderMaterial({
-      extensions: { shaderTextureLOD: true }, toneMapped: false, uniforms: { map: { value: map } },
+      extensions: { shaderTextureLOD: true }, toneMapped: false, defines: { SOFT: (soft || 0.05).toFixed(4) }, uniforms: { map: { value: map } },
       vertexShader: "varying vec2 q; void main(){ q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
       fragmentShader: PHOTO + "varying vec2 q; uniform sampler2D map; void main() {" +
         "float u = (q.x - 0.5) * 6.2831853, v = (q.y - 0.5) * 3.14159265; vec3 d = vec3(cos(v) * cos(u), sin(v), cos(v) * sin(u));" +
         "vec3 s = normalize(cross(d, vec3(0.0, 1.0, 0.001))), t = cross(s, d), m = vec3(0.0);" +
-        "for (int i = 0; i < 48; i++) { float k = float(i), w = sqrt((k + 0.5) / 48.0) * 0.17, g = k * 2.399963; m += min(photo(map, normalize(d + w * (cos(g) * s + sin(g) * t)), 2.0), vec3(5.0)); }" +
-        "gl_FragColor = vec4(sqrt(m / 48.0 / 5.0), 1.0); }" // square root: more steps for dark tones
+        "for (int i = 0; i < 96; i++) { float k = float(i), w = sqrt((k + 0.5) / 96.0) * SOFT, g = k * 2.399963; m += min(photo(map, normalize(d + w * (cos(g) * s + sin(g) * t)), 1.0), vec3(9.0)); }" +
+        "gl_FragColor = vec4(sqrt(m / 96.0 / 5.0), 1.0); }" // square root: more steps for dark tones
     });
     var quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat), pass = new THREE.Scene(), old = renderer.getRenderTarget();
     quad.frustumCulled = false;
@@ -148,19 +149,20 @@
 
   // Full-screen gradient, with the photographed room far out of focus behind it.
   // A little noise keeps dark tones from showing bands.
-  function backdrop(scene, inner, outer) {
+  function backdrop(scene, inner, outer, dim) {
     var m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
       depthTest: false, depthWrite: false, defines: {},
-      uniforms: { map: { value: null }, unproject: { value: new THREE.Matrix4() }, a: { value: new THREE.Color(inner) }, b: { value: new THREE.Color(outer) } },
+      uniforms: { map: { value: null }, dim: { value: dim || (ROOM === "atelier" ? 0.55 : 0.5) }, unproject: { value: new THREE.Matrix4() }, a: { value: new THREE.Color(inner) }, b: { value: new THREE.Color(outer) } },
       vertexShader: "varying vec2 p; varying vec3 far; uniform mat4 unproject; void main(){ p = position.xy; vec4 q = unproject * vec4(p, 1.0, 1.0); far = q.xyz / q.w; gl_Position = vec4(p, 1.0, 1.0); }",
-      fragmentShader: "varying vec2 p; varying vec3 far; uniform vec3 a, b; uniform sampler2D map; void main(){ float r = length(p * vec2(0.85, 1.0) - vec2(0.0, 0.05));" +
+      fragmentShader: "varying vec2 p; varying vec3 far; uniform vec3 a, b; uniform float dim; uniform sampler2D map; void main(){ float r = length(p * vec2(0.85, 1.0) - vec2(0.0, 0.05));" +
         "float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;" +
         "vec3 c = mix(a, b, smoothstep(0.0, 1.25, r));\n#ifdef ROOM\n" +
         "vec3 d = normalize(far - cameraPosition), m = texture2D(map, vec2(atan(d.z, d.x) / 6.2831853 + 0.5, asin(clamp(d.y, -1.0, 1.0)) / 3.14159265 + 0.5)).rgb; m *= m * 5.0;" +
-        "c = c * 0.75 + (a * 1.6 + 0.10) * m * (1.0 - 0.55 * smoothstep(0.2, 1.4, r));\n#endif\n" +
+        "m *= dim * mix(vec3(1.0), a / max(max(a.r, a.g), max(a.b, 0.01)), 0.45) * (1.0 - 0.5 * smoothstep(0.35, 1.5, r)); m = m * 1.15 / (0.42 + m); m = mix(vec3(dot(m, vec3(0.3, 0.59, 0.11))), m, 1.25) * smoothstep(-0.35, 0.40, dot(m, vec3(0.333))); c = pow(max(m, 0.0), vec3(0.4545));\n#endif\n" +
         "gl_FragColor = vec4(c + n / 200.0, 1.0); }"
     }));
     m.frustumCulled = false;
+    m.isBackdrop = true;
     m.renderOrder = -1000;
     m.onBeforeRender = function (r, s, camera) { m.material.uniforms.unproject.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse); };
     scene.userData.backdrop = function (map) {
@@ -205,124 +207,11 @@
     };
   }
 
-  // Contact shading: creases and touching surfaces receive less light from the room, so they darken.
-  // Call render() in place of renderer.render(). `radius` is how far, in scene units, a surface can shade another.
+  // The finished photograph (assets/real.js): contact shade, depth of field, glow and grain. Call render() in place of renderer.render().
+  // `radius` is how far, in scene units, a surface can shade another. blur: strength of the depth of field, focus: function that returns the sharp distance.
   function contact(renderer, scene, camera, opts) {
     opts = opts || {};
-    var out = { radius: opts.radius || 0.5, render: function () { renderer.render(scene, camera); } };
-    if (!renderer.capabilities.isWebGL2) return out; // needs depth textures
-    renderer.shaded = true;
-    var size = new THREE.Vector2(), last = new THREE.Vector2(), hidden = [], tinted = [];
-    var depth = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
-    depth.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
-    var soft = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.LinearFilter, depthBuffer: false });
-    var plain = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
-    var U = { depth: { value: depth.depthTexture }, ao: { value: soft.texture }, px: { value: new THREE.Vector2() }, inv: { value: new THREE.Matrix4() }, proj: { value: 1 }, radius: { value: 1 }, power: { value: opts.power || 1 } };
-    var vert = "varying vec2 q; void main(){ q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
-    var head = "varying vec2 q; uniform sampler2D depth, ao; uniform vec2 px; uniform mat4 inv; uniform float proj, radius, power;" +
-      "vec3 at(vec2 u) { vec4 p = inv * vec4(vec3(u, texture2D(depth, u).r) * 2.0 - 1.0, 1.0); return p.xyz / p.w; }";
-    var measure = new THREE.ShaderMaterial({
-      uniforms: U, vertexShader: vert, depthTest: false, depthWrite: false, toneMapped: false,
-      fragmentShader: head + "void main() {" +
-        "if (texture2D(depth, q).r > 0.99999) { gl_FragColor = vec4(1.0); return; }" +
-        "vec3 p = at(q), l = p - at(q - vec2(px.x, 0.0)), r = at(q + vec2(px.x, 0.0)) - p, b = p - at(q - vec2(0.0, px.y)), t = at(q + vec2(0.0, px.y)) - p;" +
-        "vec3 n = normalize(cross(abs(l.z) < abs(r.z) ? l : r, abs(b.z) < abs(t.z) ? b : t));" +
-        "float reach = min(radius * proj / -p.z, 0.25), turn = 6.2831853 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))), sum = 0.0;" +
-        "for (int i = 0; i < 14; i++) { float k = (float(i) + 0.5) / 14.0, g = k * 6.2831853 * 5.0 + turn;" +
-        "vec2 u = q + reach * k * vec2(cos(g) * px.x / px.y, sin(g)); vec3 v = at(u) - p; float d2 = dot(v, v);" +
-        "sum += max(dot(v, n) / sqrt(d2 + 1e-6) - 0.08, 0.0) * max(1.0 - d2 / (radius * radius), 0.0); }" +
-        "gl_FragColor = vec4(vec3(clamp(1.0 - 2.1 * sum / 14.0, 0.0, 1.0)), 1.0); }"
-    });
-    var apply = new THREE.ShaderMaterial({
-      uniforms: U, vertexShader: vert, depthTest: false, depthWrite: false, toneMapped: false, transparent: true,
-      blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor,
-      fragmentShader: head + "void main() { float z = at(q).z, s = 0.0, w = 0.0;" +
-        "for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) { vec2 u = q + vec2(i, j) * px;" +
-        "float k = exp(-abs(at(u).z - z) / (0.12 * radius)) + 1e-4; s += k * texture2D(ao, u).r; w += k; }" +
-        "gl_FragColor = vec4(vec3(texture2D(depth, q).r > 0.99999 ? 1.0 : pow(s / w, power)), 1.0); }"
-    });
-    var quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), measure), pass = new THREE.Scene(), flat = new THREE.Camera();
-    quad.frustumCulled = false;
-    pass.add(quad);
-    out.render = function () {
-      renderer.render(scene, camera);
-      if (renderer.simple) return; // see keepPace
-      renderer.getDrawingBufferSize(size);
-      if (!size.equals(last)) {
-        last.copy(size);
-        depth.setSize(size.x, size.y);
-        soft.setSize(Math.ceil(size.x / 2), Math.ceil(size.y / 2));
-        U.px.value.set(2 / size.x, 2 / size.y);
-      }
-      U.inv.value.copy(camera.projectionMatrixInverse);
-      U.proj.value = camera.projectionMatrix.elements[5] / 2;
-      U.radius.value = out.radius;
-      // Depth of the solid objects only: see-through things and labels do not cast contact shade.
-      hidden.length = tinted.length = 0;
-      scene.traverseVisible(function (o) {
-        if (o.material && (o.material.transparent || !o.material.depthWrite)) hidden.push(o);
-        else if (o.isInstancedMesh && o.instanceColor) tinted.push([o, o.instanceColor]); // one plain material cannot serve objects with and without colours per copy
-      });
-      tinted.forEach(function (t) { t[0].instanceColor = null; });
-      hidden.forEach(function (o) { o.visible = false; });
-      var shadows = renderer.shadowMap.autoUpdate, clear = renderer.autoClear;
-      renderer.shadowMap.autoUpdate = false;
-      scene.overrideMaterial = plain;
-      renderer.setRenderTarget(depth);
-      renderer.render(scene, camera);
-      scene.overrideMaterial = null;
-      hidden.forEach(function (o) { o.visible = true; });
-      tinted.forEach(function (t) { t[0].instanceColor = t[1]; });
-      quad.material = measure;
-      renderer.setRenderTarget(soft);
-      renderer.render(pass, flat);
-      renderer.setRenderTarget(null);
-      renderer.autoClear = false;
-      quad.material = apply;
-      renderer.render(pass, flat);
-      renderer.autoClear = clear;
-      renderer.shadowMap.autoUpdate = shadows;
-    };
-    return out;
-  }
-
-  // A soft lens: bright spots glow a little and the corners darken, as in a film. It works on the finished picture,
-  // so it suits every scene. Call it after drawing. Scenes that use Cinema.film() do not need it.
-  function lens(renderer) {
-    if (!renderer.capabilities.isWebGL2) return function () {};
-    var size = new THREE.Vector2(), was = new THREE.Vector2(), at = new THREE.Vector2(), shot = null, a = null, b = null, options = { depthBuffer: false };
-    var vert = "varying vec2 q; void main(){ q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
-    function mat(uniforms, code, more) { return new THREE.ShaderMaterial(Object.assign({ uniforms: uniforms, vertexShader: vert, fragmentShader: "varying vec2 q; uniform sampler2D map; uniform vec2 px; void main(){" + code + "}", depthTest: false, depthWrite: false, toneMapped: false }, more || {})); }
-    var pick = mat({ map: { value: null }, px: { value: new THREE.Vector2() } }, "vec3 c = vec3(0.0); for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) c += texture2D(map, q + vec2(i, j) * px * 1.33).rgb; c /= 9.0; float b = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(0.62, 1.0, b), 1.0);");
-    var blur = mat({ map: { value: null }, px: { value: new THREE.Vector2() } }, "vec3 c = texture2D(map, q).rgb * 0.227; c += (texture2D(map, q + px * 1.385).rgb + texture2D(map, q - px * 1.385).rgb) * 0.316 + (texture2D(map, q + px * 3.231).rgb + texture2D(map, q - px * 3.231).rgb) * 0.0702; gl_FragColor = vec4(c, 1.0);");
-    var glow = mat({ map: { value: null }, px: { value: new THREE.Vector2() } }, "gl_FragColor = vec4(texture2D(map, q).rgb * 0.34, 1.0);", { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcColorFactor });
-    var dark = mat({ map: { value: null }, px: { value: new THREE.Vector2() } }, "vec2 v = q - 0.5; gl_FragColor = vec4(vec3(1.0 - 0.34 * smoothstep(0.12, 0.72, dot(v, v) * 1.7)), 1.0);", { blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor });
-    var quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), pick), pass = new THREE.Scene(), eye = new THREE.Camera();
-    quad.frustumCulled = false;
-    pass.add(quad);
-    function run(m, map, x, y, target) { m.uniforms.map.value = map; m.uniforms.px.value.set(x, y); quad.material = m; renderer.setRenderTarget(target); renderer.render(pass, eye); }
-    return function () {
-      if (renderer.simple) return; // see keepPace
-      renderer.getDrawingBufferSize(size);
-      if (!size.equals(was)) {
-        was.copy(size);
-        [shot, a, b].forEach(function (t) { if (t) t.dispose(); });
-        shot = new THREE.DataTexture(new Uint8Array(size.x * size.y * 3), size.x, size.y, THREE.RGBFormat);
-        shot.unpackAlignment = 1; shot.generateMipmaps = false; shot.minFilter = shot.magFilter = THREE.LinearFilter; shot.needsUpdate = true;
-        a = new THREE.WebGLRenderTarget(Math.max(2, size.x >> 2), Math.max(2, size.y >> 2), options);
-        b = a.clone();
-      }
-      renderer.copyFramebufferToTexture(at, shot);
-      var shadows = renderer.shadowMap.autoUpdate, clear = renderer.autoClear;
-      renderer.shadowMap.autoUpdate = false;
-      run(pick, shot, 1 / size.x, 1 / size.y, a);
-      for (var k = 1; k < 5; k += 1.6) { run(blur, a.texture, k / a.width, 0, b); run(blur, b.texture, 0, k / a.height, a); }
-      renderer.autoClear = false;
-      run(glow, a.texture, 0, 0, null);
-      run(dark, a.texture, 0, 0, null);
-      renderer.autoClear = clear;
-      renderer.shadowMap.autoUpdate = shadows;
-    };
+    return Real.camera(renderer, scene, camera, Object.assign({ contact: opts.radius === undefined ? 0.5 : opts.radius, blur: 0 }, opts));
   }
 
   // Everything a module needs before its own objects: renderer, scene, camera, controls, lights and loop.
@@ -331,7 +220,8 @@
   // Returns { renderer, scene, camera, controls, lights, calm, fly(position, target, seconds), run(step), pause(stop), drift }.
   function view(stage, opts) {
     var renderer = createRenderer(stage, opts), scene = new THREE.Scene();
-    if (opts.inner !== undefined) backdrop(scene, opts.inner, opts.outer);
+    Real.size(opts.radius || 2);
+    var wall = opts.inner !== undefined && backdrop(scene, opts.inner, opts.outer, opts.dim);
     var camera = new THREE.PerspectiveCamera(opts.fov || 45, 1, opts.near || 0.1, opts.far || 1000);
     camera.position.fromArray(opts.camera || [0, 2, 6]);
     var controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -342,9 +232,12 @@
     if (opts.target) controls.target.fromArray(opts.target);
     var rig = opts.lights === false ? null : lights(scene, camera, controls.target, opts);
     if (rig) { rig.setRadius(opts.radius || 2); studio(renderer, scene, opts); }
-    var shade = opts.contact ? contact(renderer, scene, camera, { radius: opts.contact }) : null;
+    var shade = Real.camera(renderer, scene, camera, { contact: opts.contact || 0, blur: opts.blur === undefined ? (rig ? 0.75 : 0) : opts.blur, glow: opts.lens === false ? 0 : undefined, dark: opts.lens === false ? 0 : undefined, focus: function () { return camera.position.distanceTo(controls.target); } });
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var out = { renderer: renderer, scene: scene, camera: camera, controls: controls, lights: rig, shade: shade, calm: calm, drift: calm ? 0 : opts.drift || 0 };
+    var out = { renderer: renderer, scene: scene, camera: camera, controls: controls, lights: rig, shade: shade, backdrop: wall, calm: calm, drift: calm ? 0 : opts.drift || 0 };
+    shade.calm = calm;
+    out.each = []; // functions that are called before every picture
+    window.SceneKit.now = out;
 
     // Opening shot: on a normal visit the camera glides in from the side. Links with settings show the scene at once.
     var seat = camera.position.clone(), aim = controls.target.clone(), opening = !calm && !location.search && opts.opening !== false;
@@ -381,7 +274,7 @@
       new ResizeObserver(resize).observe(stage);
       if (opts.lift) new MutationObserver(resize).observe(stage, { attributes: true, attributeFilter: ["class"] });
       resize();
-      var clock = new THREE.Clock(), time = 0, finish = draw || opts.lens === false ? null : lens(renderer);
+      var clock = new THREE.Clock(), time = 0;
       var loop = function () {
         var dt = Math.min(clock.getDelta(), 0.05);
         time += dt;
@@ -403,8 +296,8 @@
         camera.updateMatrixWorld();
         if (rig) rig.update();
         step(dt, time);
-        if (draw) draw(); else if (shade) shade.render(); else renderer.render(scene, camera);
-        if (finish) finish();
+        for (var i = 0; i < out.each.length; i++) out.each[i](dt, time);
+        if (draw) draw(); else shade.render();
       };
       renderer.setAnimationLoop(loop);
       out.pause = function (stop) { renderer.setAnimationLoop(stop ? null : loop); }; // for a stage that is not always on screen
@@ -538,12 +431,13 @@
     var h = opts.height || 0.3;
     s.scale.set(h * c.width / c.height, h, 1);
     s.renderOrder = 20;
+    s.isLabel = true; // drawn after everything else, so it stays sharp
     return s;
   }
 
   window.SceneKit = {
-    adaptive: true, root: here,
+    adaptive: Real.quality !== "best", root: here,
     color: color, createRenderer: createRenderer, studio: studio, backdrop: backdrop,
-    view: view, lights: lights, contact: contact, lens: lens, photo: photo, PHOTO: PHOTO, rod: rod, rodGeo: rodGeo, label: label, trail: trail, sky: sky
+    view: view, lights: lights, contact: contact, photo: photo, PHOTO: PHOTO, ROOM: ROOM, rod: rod, rodGeo: rodGeo, label: label, trail: trail, sky: sky
   };
 })();

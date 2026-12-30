@@ -3,9 +3,9 @@
 
    text      num(x, digits)  rows(dl, [[name, value], ...])  say(id, text)
    controls  tabs(groupId, fn)  on(ids, fn)  glide(view, draw)  drag(view, targets, { down, move, up })
-   materials gloss(hex, more)  metal(hex, roughness)  lamp(hex, power)  clear(hex, opacity)
+   materials skin(name, span, more)  gloss(hex, more)  metal(hex, roughness)  lamp(hex, power)  clear(hex, opacity)
    shapes    V(x, y, z)  solid(geometry, material, [x, y, z])  arrow(material, radius)  tube(points, radius, material, closed)
-             table(radius, y)  words(text, height, colour)  bag(scene)  crowd(geometry, material, count)
+             table(radius, y, props, surface, look)  words(text, height, colour)  bag(scene)  crowd(geometry, material, count)
    other     random(seed)  ease(t)  hue(t) */
 (function () {
   "use strict";
@@ -109,11 +109,36 @@
     return g;
   }
   function tube(points, r, m, closed, steps) { return solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, !!closed), steps || Math.max(32, points.length * 3), r, 12, !!closed), m); }
-  function table(r, y, hex) { // a dark, round table top that catches the shadows
-    var h = 0.02 * r, o = solid(new THREE.LatheGeometry([[0, -h * 4], [r * 0.98, -h * 4], [r, -h * 3], [r, -h], [r * 0.99, 0], [0, 0]].map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 128), new THREE.MeshStandardMaterial({ color: Kit.color(hex || 0x2a2f38), roughness: 0.62 }));
-    o.position.y = y || 0; o.castShadow = false;
+  // A large wooden table top that catches the shadows and mirrors what stands on it. A few real things stand at its back, out of focus.
+  // props: false for an empty table, or a list of [name, x, z, turn, parts] (x and z in units of r).
+  var THINGS = {
+    shop: [["vice", -1.02, -0.95, 0.6], ["toolbox", 1.12, -1.02, -0.45], ["meter", 0.62, -1.28, -0.2]],
+    lab: [["microscope", -1.05, -0.92, 0.7], ["glassware", 0.98, -1.12, -0.35], ["burner", -0.55, -1.25, 0.2]],
+    atelier: [["bust", -1.05, -0.95, 0.5], ["books", 1.0, -0.98, -0.5], ["pencils", 0.62, -1.12, 0.3, /cup|used/]]
+  };
+  function table(r, y, props, kind, look) {
+    var now = Kit.now, key = r + "|" + y; // pages may ask for the same table again and again: they get the same one
+    if (now && now.tables && now.tables[key]) { now.scene.userData.mirror = now.tables[key].mirror; return now.tables[key]; }
+    var Real = window.Real, room = Kit.ROOM, R = r * 2.3, h = 0.012 * R, span = r * 1.25;
+    var m = Real.surface(kind || (room === "shop" ? "desk" : room === "atelier" ? "oak" : "bench"), Object.assign({ span: span, gloss: room === "atelier" ? 0.8 : 0.62, bump: 0.8, tint: room === "atelier" ? 0xb09a88 : room === "shop" ? 0xc9d0c6 : 0xffffff }, look || {}));
+    var o = solid(new THREE.LatheGeometry([[0, -h * 4], [R * 0.98, -h * 4], [R, -h * 3], [R, -h], [R * 0.99, 0], [0, 0]].map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 128), m), list = [], dir = V();
+    o.position.y = y || 0; o.castShadow = false; o.geometry.shared = true;
+    if (now) (now.tables = now.tables || {})[key] = o;
+    if (now && now.renderer.capabilities.isWebGL2) now.scene.userData.mirror = o.mirror = Real.mirror(now.renderer, now.scene, o, y || 0);
+    if (now && props !== false && !Real.phone) {
+      (Array.isArray(props) ? props : THINGS[room] || []).forEach(function (p) { var g = Real.prop(p[0], { scale: r * 1.9, at: [p[1] * r * 1.35, 0, p[2] * r * 1.35], turn: p[3], parts: p[4] }); list.push(g); o.add(g); });
+      now.each.push(function () { // things that come between the viewer and the model step aside
+        list.forEach(function (g) {
+          dir.copy(now.camera.position).sub(now.controls.target).setY(0).normalize();
+          var k = (g.position.x * dir.x + g.position.z * dir.z) / Math.hypot(g.position.x, g.position.z), f = Math.max(0, Math.min(1, (0.1 - k) * 5));
+          g.fade.value = f; g.visible = f > 0.01;
+        });
+      });
+    }
     return o;
   }
+  // A photographed material: skin("oak", 2) covers 2 scene units with one picture. Names: see assets/real.js
+  function skin(name, span, more) { return window.Real.surface(name, Object.assign({ span: span || 2 }, more || {})); }
   function words(t, height, colour) { return Kit.label(t, { height: height || 0.22, color: colour || "#d5dde8", outline: "rgba(8,11,17,.85)" }); }
   // A group for things that are built again and again. clear() frees them; geometry marked shared is kept.
   function bag(scene) {
@@ -136,7 +161,7 @@
     m.castShadow = m.receiveShadow = !material.transparent;
     m.frustumCulled = false;
     m.put = function (i, x, y, z, s, q) { P.set(x, y, z); if (typeof s === "number") S.set(s, s, s); else if (s) S.copy(s); else S.set(1, 1, 1); m.setMatrixAt(i, M4.compose(P, q || Q, S)); };
-    m.tint = function (i, c) { if (!m.instanceColor) material.needsUpdate = true; m.setColorAt(i, c); if (m.instanceColor) m.instanceColor.needsUpdate = true; };
+    m.tint = function (i, c) { if (!m.instanceColor) { m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3); material.needsUpdate = true; } m.setColorAt(i, c); if (m.instanceColor) m.instanceColor.needsUpdate = true; };
     m.done = function (count) { if (count !== undefined) m.count = count; m.instanceMatrix.needsUpdate = true; };
     return m;
   }
@@ -145,5 +170,5 @@
   function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
   function hue(h, s, l) { return new THREE.Color().setHSL(((h % 1) + 1) % 1, s === undefined ? 0.7 : s, l === undefined ? 0.58 : l).convertSRGBToLinear(); }
 
-  window.Workshop = { V: V, num: num, rows: rows, say: say, tabs: tabs, on: on, glide: glide, drag: drag, gloss: gloss, metal: metal, lamp: lamp, clear: clear, solid: solid, arrow: arrow, tube: tube, table: table, words: words, bag: bag, crowd: crowd, random: random, ease: ease, hue: hue };
+  window.Workshop = { V: V, num: num, rows: rows, say: say, tabs: tabs, on: on, glide: glide, drag: drag, gloss: gloss, metal: metal, lamp: lamp, clear: clear, solid: solid, arrow: arrow, tube: tube, table: table, skin: skin, words: words, bag: bag, crowd: crowd, random: random, ease: ease, hue: hue };
 })();
