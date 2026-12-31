@@ -58,6 +58,8 @@
     <label class="check"><input type="checkbox" id="bend" checked> Gravity bends light</label>
     <label class="check"><input type="checkbox" id="shift" checked> Doppler and gravity shifts</label>
     <label class="check"><input type="checkbox" id="disk" checked> Show the disk</label>
+    <label class="check"><input type="checkbox" id="loud"> Sound of the orbiting gas</label>
+    <p class="note" id="hum" aria-live="polite"></p>
     <label for="aim">Aim a light ray, <em>b</em>: <output id="aim-out"></output></label>
     <input id="aim" type="range" min="0" max="7" step="0.01" value="2.7">
   </details>
@@ -109,7 +111,8 @@
     <li>The disk is thin and its colours are <strong>shifted into the range we can see</strong>. The inner disk of a hole like Cygnus X-1 is millions of degrees hot and shines mostly in X-rays. The gas around M87* and Sagittarius A* is thicker and more transparent than drawn here.</li>
     <li>The swirls in the gas are invented, but they turn at the correct speed for each distance. The brightness and temperature of the disk follow the standard thin-disk formula.</li>
     <li>The brightness of the shifted light is compressed so that both sides stay visible on a screen. The real contrast is stronger.</li>
-    <li>The sky behind is the real one, but the hole is not placed at its true position in it, and the extra blueshift of starlight for a hovering observer is not drawn.</li>
+    <li>Space is silent. The <strong>sound</strong> is made up from a real number: how many laps the innermost gas makes each second. For the hole in Cygnus X-1 that is about 104, a deep hum that you hear at its true pitch. For heavier holes it is moved up by whole octaves, for lighter ones down.</li>
+    <li>The sky behind is the real one (its faintest stars are random), but the hole is not placed at its true position in it, and the extra blueshift of starlight for a hovering observer is not drawn.</li>
     <li>For the crushed Sun and Earth, the disk is only there for comparison.</li>
   </ul>
 
@@ -128,7 +131,10 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/sound.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
 <script src="../../assets/learn.js"></script>
@@ -169,8 +175,10 @@
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 1 : 1.5));
   fly = (p, s) => v.fly(p, [0, 0, 0], s);
 
+  const LAYERS = window.Real && Real.phone ? 1 : 3; // layers of gas; phones draw one
+  const draw = window.Cinema ? Cinema.film(v, { glow: 0.55, from: 1.1, exposure: 0.62, vignette: 0.45 }) : undefined;
   const U = {
-    eye: { value: new THREE.Vector3() }, back: { value: new THREE.Matrix4() }, time: { value: 0 }, heat: { value: 5200 },
+    detail: { value: 1 }, eye: { value: new THREE.Vector3() }, back: { value: new THREE.Matrix4() }, time: { value: 0 }, heat: { value: 5200 },
     bend: { value: 1 }, shift: { value: 1 }, disk: { value: 1 }, sky: { value: null }, glow: { value: null }, hasSky: { value: 0 },
   };
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
@@ -179,7 +187,8 @@
     fragmentShader: `
       varying vec2 q;
       uniform vec3 eye; uniform mat4 back; uniform float time, heat, bend, shift, disk, hasSky; uniform sampler2D sky, glow;
-      const float IN = 3.0, OUT = 12.0, PI = 3.14159265;
+      const float IN = 3.0, OUT = 12.0, PI = 3.14159265, THICK = 0.035;
+      uniform float detail;
       float hash(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
       float noise(vec3 p) {
         vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -187,11 +196,16 @@
                    mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
       }
       // Streaks of gas. Inner gas laps outer gas and would wind the pattern up forever, so two copies take turns.
-      float gas(float r, float a, float seed) {
-        float sum = 0.0, amp = 0.55;
-        vec3 p = vec3(cos(a) * 2.2, sin(a) * 2.2, r * 2.6 + seed);
-        for (int i = 0; i < 4; i++) { sum += amp * noise(p); p = p * vec3(1.9, 1.9, 2.3) + 7.1; amp *= 0.5; }
-        return sum;
+      // Large clouds are bent by turbulence and carry fine threads. fine: how much detail the pixel can show.
+      float gas(float r, float a, float seed, float fine) {
+        vec3 p = vec3(cos(a) * 1.7, sin(a) * 1.7, r * 1.15 + seed);
+        float bend = noise(p * 1.7 + 11.0) - 0.5, big = noise(p + 0.7 * bend), amp = 0.5, sum = 0.0, all = 0.0;
+        p = vec3(cos(a) * 3.0, sin(a) * 3.0, r * 4.2 + 1.5 * bend + seed);
+        for (int i = 0; i < ${LAYERS > 1 ? 5 : 4}; i++) {
+          float x = noise(p); x = i > 1 ? 1.0 - abs(2.0 * x - 1.0) : x; // threads
+          sum += amp * mix(0.5, x, i < 2 ? 1.0 : fine); all += amp; p = p * vec3(1.75, 1.75, 2.35) + 7.1; amp *= 0.58;
+        }
+        return 0.42 * big + 0.62 * sum / all;
       }
       vec3 blackbody(float t) { // colour of a glowing body, 1000 to 40000 K, brightest channel near 1
         t = clamp(t, 1000.0, 40000.0) / 100.0;
@@ -204,7 +218,7 @@
         vec2 u = vec2(0.5 + atan(d.z, d.x) / (2.0 * PI), 0.5 + asin(clamp(d.y, -1.0, 1.0)) / PI);
         if (hasSky < 0.5) return vec3(0.0);
         vec3 s = texture2DLodEXT(sky, u, 0.0).rgb; float g = texture2DLodEXT(glow, u, 1.0).r;
-        return s * s * 2.2 + vec3(0.62, 0.68, 0.85) * g * g * 0.05;
+        return s * s * 2.6 + mix(vec3(0.66, 0.76, 1.0), vec3(1.0, 0.82, 0.60), g) * g * g * 0.22;
       }
       void main() {
         vec4 far = back * vec4(q, 1.0, 1.0);
@@ -227,18 +241,26 @@
           vec3 half_ = vel + 0.5 * dt * a, next = p + dt * half_;
           if (bend > 0.5) { r2 = dot(next, next); vec3 p0 = p; p = next; ${BENDS}; p = p0; }
           vel = half_ + 0.5 * dt * a;
-          if (disk > 0.5 && p.y * next.y < 0.0) {
-            vec3 x = mix(p, next, p.y / (p.y - next.y)); float d = length(x.xz);
+          // The disk is a flat cloud, thicker toward the outside. Its layers are cones above and below the middle.
+          if (disk > 0.5) for (int L = 0; L < ${LAYERS}; L++) {
+            float high = ${LAYERS > 1 ? `(float(p.y > next.y ? ${LAYERS - 1} - L : L) / ${(LAYERS - 1).toFixed(1)} - 0.5) * 2.0` : "0.0"}, y0 = p.y - high * THICK * max(length(p.xz) - 2.4, 0.0), y1 = next.y - high * THICK * max(length(next.xz) - 2.4, 0.0);
+            if (y0 * y1 >= 0.0) continue;
+            vec3 x = mix(p, next, y0 / (y0 - y1)); float d = length(x.xz);
             if (d > IN && d < OUT) {
+              float slant = max(abs(normalize(vel).y), 0.10), fine = clamp(2.2 - 0.0016 * length(x - eye) / slant * detail, 0.0, 1.0);
               float w = sqrt(0.5 / (d * d * d)), ang = atan(-x.z, x.x), T = 46.0; // w: Kepler's orbital rate, in time measured far away
               float t1 = mod(time, T), t2 = mod(time + 0.5 * T, T), k = abs(t1 / T * 2.0 - 1.0);
-              float s = mix(gas(d, ang - w * t1, 3.0 + floor(time / T) * 5.3), gas(d, ang - w * t2, 40.0 + floor(time / T + 0.5) * 5.3), k);
+              float s = mix(gas(d, ang - w * t1, 3.0 + floor(time / T) * 5.3 + high * 0.35, fine), gas(d, ang - w * t2, 40.0 + floor(time / T + 0.5) * 5.3 + high * 0.35, fine), k);
               float shape = pow(IN * 1.3611 / d, 0.75) * pow(max(1.0 - sqrt(IN / d), 0.0) / 0.14286, 0.25); // thin-disk temperature, 1 at its hottest
               float g = shift > 0.5 ? sqrt(1.0 - 1.5 / d) / (1.0 - w * turn) / sqrt(f0) : 1.0; // Doppler and gravity together
-              float dens = smoothstep(0.22, 0.75, s) * smoothstep(IN, IN + 0.25, d) * (1.0 - smoothstep(OUT * 0.55, OUT, d));
+              float edge = smoothstep(IN, IN + 0.22, d) * (1.0 - smoothstep(OUT * 0.45, OUT, d + 2.2 * (s - 0.5)));
+              float dens = smoothstep(0.34, 0.74, s) * edge * (1.0 - 0.45 * high * high);
               float power = pow(shape, 4.0) * pow(g, 3.0); // the true power is g^4; softened so both sides fit on a screen
-              col += left * blackbody(heat * shape * g) * power * (0.35 + 1.9 * dens * dens) * 1.9 * smoothstep(0.0, 0.35, dens + 0.12);
-              left *= 1.0 - 0.93 * smoothstep(0.02, 0.5, dens + 0.10);
+              // Thick clouds glow like a solid surface; seen flat, a ray crosses more gas.
+              float hides = 1.0 - exp(-dens * ${(LAYERS > 1 ? 1.5 : 3.2).toFixed(1)} * mix(1.0, 1.0 / slant, 0.25) - 0.10 * edge);
+              float hot = 0.86 + 0.30 * smoothstep(0.45, 0.8, s); // denser threads are a little hotter
+              col += left * hides * blackbody(heat * shape * g * hot) * power * pow(hot, 4.0) * (0.25 + 1.5 * dens) * 1.35;
+              left *= 1.0 - hides;
             }
           }
           p = next;
@@ -270,7 +292,7 @@
       const X = x, Y = -y * Math.sin(tilt) + z * Math.cos(tilt), Z = -(y * Math.cos(tilt) + z * Math.sin(tilt)); // to ecliptic, y up
       const px = (0.5 + Math.atan2(Z, X) / (2 * Math.PI)) * c.width, lat = Math.asin(Y), py = (0.5 - lat / Math.PI) * c.height;
       const T = 4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62)), warm = Math.max(0, Math.min(1, (T - 3500) / 7500)); // Ballesteros (2012)
-      const power = Math.pow(10, -0.13 * mag), size = 1.2 + 2.6 * Math.max(0, power - 0.35), wide = 1 / Math.max(0.12, Math.cos(lat));
+      const power = Math.pow(10, -0.13 * mag), size = 0.95 + 2.1 * Math.max(0, power - 0.35), wide = 1 / Math.max(0.12, Math.cos(lat));
       const col = `${255 - 70 * warm | 0},${205 + 15 * warm | 0},${165 + 90 * warm | 0}`;
       for (const at of [px, px - c.width, px + c.width]) {
         if (at < -30 || at > c.width + 30) continue;
@@ -280,6 +302,12 @@
         g.fillStyle = glow; g.fillRect(-size * 2, -size * 2, size * 4, size * 4);
         g.restore();
       }
+    }
+    const far = SceneKit.faintStars(milky.image, 26000);
+    for (let i = 0; i < far.length; i += 4) {
+      const lat = Math.asin(far[i + 1]), wide = 1 / Math.max(0.12, Math.cos(lat));
+      g.fillStyle = `rgba(255,240,225,${0.10 + 0.32 * far[i + 3]})`;
+      g.fillRect((0.5 + Math.atan2(far[i + 2], far[i]) / (2 * Math.PI)) * c.width - wide / 2, (0.5 - lat / Math.PI) * c.height, 1.1 * wide, 1.1);
     }
     const map = new THREE.CanvasTexture(c);
     map.wrapS = milky.wrapS = THREE.RepeatWrapping;
@@ -310,6 +338,17 @@
     clock = [$("c-far"), $("c-clock")];
     U.heat.value = +$("heat").value;
     U.bend.value = +$("bend").checked; U.shift.value = +$("shift").checked; U.disk.value = +$("disk").checked;
+  }
+  // Sound: the true rhythm of the innermost orbit. For heavy black holes it is far too deep to hear, so it is raised by whole octaves.
+  function hum() {
+    if (!window.Sound) return;
+    if ($("loud").checked !== Sound.live) { if ($("loud").checked) Sound.on(); else Sound.off(); }
+    const rs = 2 * HOLES[+$("mass").value].gm / (C * C), f = C / rs / (2 * Math.PI * Math.sqrt(27 / 0.5));
+    let up = 0; while (f * 2 ** up < 80) up++; while (f * 2 ** up > 4000) up--;
+    const pitch = f * 2 ** up, near = Math.min(1, 9 / camera.position.length()), on = +$("disk").checked && +$("speed").value > 0 ? 1 : 0, beat = 0.75 + 0.25 * Math.sin(U.time.value * 0.19);
+    Sound.tone("orbit", pitch, on * near * beat * Math.min(0.22, 30 / pitch), "triangle"); Sound.tone("orbit2", pitch * 1.004, on * near * Math.min(0.14, 20 / pitch), "sine"); Sound.bed("gas", 0.4 * near * near * on, 160 + 320 * near);
+    const say = !Sound.live ? "" : `You hear the innermost orbit: ${three(f)} laps per second${up ? `, moved ${Math.abs(up)} octave${Math.abs(up) === 1 ? "" : "s"} ${up > 0 ? "up" : "down"} so that ears can hear it` : ", at its true pitch"}. Space itself is silent.`;
+    if ($("hum").textContent !== say) $("hum").textContent = say;
   }
   ["mass", "heat", "speed", "bend", "shift", "disk"].forEach(id => $(id).addEventListener("input", facts));
   facts();
@@ -357,12 +396,13 @@
     U.time.value += dt * PACE * +$("speed").value * (v.calm ? 0 : 1);
     U.eye.value.copy(camera.position);
     U.back.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
+    if (ticks % 4 === 0) hum();
     if (ticks++ % 10 === 0 && clock) {
       const r = camera.position.length();
       clock[0].textContent = `${r.toFixed(1)} horizon radii`;
       clock[1].textContent = `${(100 * Math.sqrt(1 - 1 / r)).toFixed(1)}% of normal speed`;
     }
-  });
+  }, draw);
 })();
 </script>
 </body>

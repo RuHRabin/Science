@@ -107,6 +107,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
@@ -139,15 +140,15 @@
   if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
 
   const { V, num, rows, say, on, tabs, gloss, metal, lamp, solid, bag, words, crowd, hue, table, ease } = Workshop;
-  const v = SceneKit.view(stage, { camera: [0.4, 1.8, 7.8], target: [0, 0, 0], fov: 42, tall: 72, min: 2.4, max: 16, lift: true, inner: 0x2b1a30, outer: 0x07050b, radius: 4, shadows: true, contact: 0.2, key: 1.3, rim: 0.9 });
+  const { skin } = Workshop, v = SceneKit.view(stage, { camera: [0.4, 1.8, 7.8], target: [0, 0, 0], fov: 42, tall: 72, min: 2.4, max: 16, lift: true, inner: 0x2b1a30, outer: 0x07050b, radius: 4, shadows: true, contact: 0.2, key: 1.3, rim: 0.9 });
   const { scene } = v; let mode = 0;
   fly = (p, s) => v.fly(p, [0, 0, 0], s);
-  const made = bag(scene), red = gloss(0xff5a4a, { emissive: SceneKit.color(0xff3a2a), emissiveIntensity: 0.25 }), steel = metal(0xcdd5e0, 0.25), wood = gloss(0x3b2a48, { roughness: 0.55, clearcoat: 0.3 }), blue = gloss(0x5a9cff), gold = gloss(0xffc14a), add = o => { made.add(o); return o; }, note = (t, x, y, z, s, c) => { const l = words(t, s || 0.3, c); l.position.set(x, y, z); add(l); };
+  const made = bag(scene), red = gloss(0xff5a4a, { emissive: SceneKit.color(0xff3a2a), emissiveIntensity: 0.25 }), steel = metal(0xcdd5e0, 0.25), wood = skin("rosewood", 3, { gloss: 0.7, tint: 0xa58a7c, coat: 0.4 }), blue = gloss(0x5a9cff), gold = gloss(0xffc14a), add = o => { made.add(o); return o; }, note = (t, x, y, z, s, c) => { const l = words(t, s || 0.3, c); l.position.set(x, y, z); add(l); };
   // ---- Roll: diameter 1 is drawn as D
   const D = 1.9, FL = -1.2;
   function roll() {
     const t = +$("roll").value, X0 = -Math.PI * D / 2, x = X0 + Math.PI * D * t, r = D / 2, y = FL + r + 0.04; add(solid(new THREE.BoxGeometry(8.2, 0.12, 1.9), wood, [0, FL - 0.06, 0]));
-    const w = add(new THREE.Group()); w.position.set(x, y, 0); w.rotation.z = -t * 2 * Math.PI; w.add(solid(new THREE.CylinderGeometry(r, r, 0.42, 96).rotateX(Math.PI / 2), gloss(0x8f7bff)), solid(new THREE.CylinderGeometry(0.12, 0.12, 0.5, 32).rotateX(Math.PI / 2), steel)); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; w.add(solid(new THREE.CylinderGeometry(0.17, 0.17, 0.44, 32).rotateX(Math.PI / 2), wood, [Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, 0])); }
+    const w = add(new THREE.Group()); w.position.set(x, y, 0); w.rotation.z = -t * 2 * Math.PI; w.add(solid(new THREE.CylinderGeometry(r, r, 0.42, 96).rotateX(Math.PI / 2), skin("oak", 2.2, { gloss: 0.7, coat: 0.5 })), solid(new THREE.CylinderGeometry(0.12, 0.12, 0.5, 32).rotateX(Math.PI / 2), steel)); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; w.add(solid(new THREE.CylinderGeometry(0.17, 0.17, 0.44, 32).rotateX(Math.PI / 2), wood, [Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, 0])); }
     // the rest of the red band is still wound around the wheel; the band starts at the lowest point
     if (t < 0.995) { const g = new THREE.TorusGeometry(r + 0.02, 0.035, 10, 120, 2 * Math.PI * (1 - t)); const m = solid(g, red); m.position.set(x, y, 0.23); m.rotation.z = -Math.PI / 2; add(m); }
     if (t > 0.002) add(solid(new THREE.BoxGeometry(Math.PI * D * t, 0.05, 0.12), red, [X0 + Math.PI * D * t / 2, FL + 0.03, 0.62]));

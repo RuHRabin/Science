@@ -96,6 +96,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
@@ -143,9 +144,9 @@
   // Wire with a lamp
   const wireA = new THREE.CatmullRomCurve3([V(-X, 1.25, 0), V(-X, 1.9, 0), V(-1.0, 2.3, 0), V(-0.24, 2.2, 0)]), wireB = new THREE.CatmullRomCurve3([V(0.24, 2.2, 0), V(1.0, 2.3, 0), V(X, 1.9, 0), V(X, 1.25, 0)]), cord = [gloss(0x2b3340), gloss(0xc23a30)], wires = new THREE.Group();
   [wireA, wireB].forEach((c, i) => wires.add(solid(new THREE.TubeGeometry(c, 80, 0.035, 12), cord[i]))); [-X, X].forEach(x => wires.add(solid(new THREE.BoxGeometry(0.26, 0.22, 0.2), metal(0xb9c2cd, 0.3), [x, 1.28, 0]))); scene.add(wires);
-  const bulb = solid(new THREE.SphereGeometry(0.3, 48, 36), clear(0xfff2d0, 0.18), [0, 2.56, 0]), wireM = new THREE.MeshBasicMaterial({ toneMapped: false }), glowS = new THREE.PointLight(0xffc978, 0, 7, 2); bulb.renderOrder = 8; glowS.position.set(0, 2.56, 0.2); scene.add(bulb, solid(new THREE.CylinderGeometry(0.16, 0.13, 0.26, 32), metal(0xc9a24a, 0.3), [0, 2.2, 0]), glowS);
+  const bulb = Real.prop("bulb", { scale: 8.2, at: [0, 2.0, 0], shadow: false }), wireM = new THREE.MeshBasicMaterial({ toneMapped: false }), glowS = new THREE.PointLight(0xffc978, 0, 7, 2); glowS.position.set(0, 2.56, 0.2); scene.add(bulb, glowS);
   { const p = []; for (let i = 0; i <= 40; i++) p.push(V(-0.12 + 0.24 * i / 40, 2.56 + 0.03 * Math.sin(i * 1.6), 0.03 * Math.cos(i * 1.6))); const f = tube(p, 0.009, wireM, false, 200); f.castShadow = false; scene.add(f); }
-  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.62, 40, 28), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, uniforms: { a: { value: 0 } }, vertexShader: "varying vec3 n, v; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalMatrix * normal; v = -p.xyz; gl_Position = projectionMatrix * p; }", fragmentShader: "varying vec3 n, v; uniform float a; void main() { gl_FragColor = vec4(1.0, 0.75, 0.35, a * pow(abs(dot(normalize(n), normalize(v))), 3.0)); }" })); halo.position.copy(bulb.position); scene.add(halo);
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.62, 40, 28), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, uniforms: { a: { value: 0 } }, vertexShader: "varying vec3 n, v; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalMatrix * normal; v = -p.xyz; gl_Position = projectionMatrix * p; }", fragmentShader: "varying vec3 n, v; uniform float a; void main() { gl_FragColor = vec4(1.0, 0.75, 0.35, a * pow(abs(dot(normalize(n), normalize(v))), 3.0)); }" })); halo.position.set(0, 2.56, 0); scene.add(halo);
   const eM = crowd(new THREE.SphereGeometry(0.06, 20, 14), lamp(0xffd34f), 24), ionL = crowd(new THREE.SphereGeometry(0.1, 28, 20), gloss(0xffffff), 60), ionR = crowd(new THREE.SphereGeometry(0.1, 28, 20), gloss(0xffffff), 60), salt = crowd(new THREE.SphereGeometry(0.06, 20, 14), gloss(0xffffff), 20); scene.add(eM, ionL, ionR, salt);
   const signs = bag(scene); let time = 0, flow = 0, signText = "";
   const RND = Workshop.random(9), P = Array.from({ length: 60 }, () => { let x, z; do { x = RND() * 2 - 1; z = RND() * 2 - 1; } while (x * x + z * z > 0.9 || Math.abs(x) < 0.24); return [x, RND(), z, RND() * 6.283]; });

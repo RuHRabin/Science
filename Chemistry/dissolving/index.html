@@ -99,6 +99,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
@@ -137,7 +138,7 @@
   const micro = new THREE.Group(), glassG = new THREE.Group(); scene.add(micro, glassG); glassG.visible = false;
   // ---- Among the atoms: a 5 x 5 x 5 crystal; D is the distance between neighbours
   const N = 5, D = 0.46, R = Workshop.random(7), BOX = 3.0, WN = 210;
-  const na = crowd(new THREE.SphereGeometry(0.17, 36, 26), gloss(0xb58cf0), 63), cl = crowd(new THREE.SphereGeometry(0.27, 40, 30), gloss(0x55d66a), 63), ox = crowd(new THREE.SphereGeometry(0.115, 24, 18), gloss(0xff4d3d), WN), hy = crowd(new THREE.SphereGeometry(0.07, 18, 14), gloss(0xf4f6f9), WN * 2); micro.add(na, cl, ox, hy);
+  const na = crowd(new THREE.SphereGeometry(0.17, 22, 16), gloss(0xb58cf0), 63), cl = crowd(new THREE.SphereGeometry(0.27, 26, 18), gloss(0x55d66a), 63), ox = crowd(new THREE.SphereGeometry(0.115, 16, 11), gloss(0xff4d3d), WN), hy = crowd(new THREE.SphereGeometry(0.07, 11, 8), gloss(0xf4f6f9), WN * 2); micro.add(na, cl, ox, hy);
   let ions = [], drops = [], free = 0, time = 0;
   const rnd = () => R() * 2 - 1, any = () => V(rnd(), rnd(), rnd()).normalize();
   function seed() {
@@ -181,7 +182,7 @@
   const SOL = [["Table salt", [35.7, 35.9, 36.4, 37.1, 38.0, 39.2]], ["Sugar", [179, 204, 238, 287, 362, 487]], ["Potassium nitrate", [13.3, 31.6, 63.9, 110, 169, 246]], ["Baking soda", [6.9, 9.6, 12.7, 16.4, 20, 23.6]], ["Carbon dioxide", [0.335, 0.169, 0.097, 0.058, 0.032, 0]]];
   const limit = (k, T) => { const s = SOL[k][1], i = Math.min(4, Math.floor(T / 20)), f = T / 20 - i; return s[i] + (s[i + 1] - s[i]) * f; };
   const cup = solid(new THREE.LatheGeometry([[0, 0], [1.1, 0], [1.16, 0.06], [1.24, 2.6], [1.3, 2.64]].map(p => new THREE.Vector2(...p)), 88), clear(0xd5e8f2, 0.15), [0, -1.5, 0]), waterM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x7fc4e6), transparent: true, opacity: 0.32, roughness: 0.04, clearcoat: 1, depthWrite: false }), fill = solid(new THREE.CylinderGeometry(1.2, 1.12, 2.0, 80).translate(0, 1.06, 0), waterM, [0, -1.5, 0]); cup.renderOrder = 6; fill.renderOrder = 4; fill.castShadow = false; glassG.add(cup, fill, table(3.0, -1.52));
-  const GN = 900, grain = crowd(new THREE.BoxGeometry(0.07, 0.07, 0.07), gloss(0xffffff, { roughness: 0.2 }), GN), dots = crowd(new THREE.SphereGeometry(0.03, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 }), 500), bub = crowd(new THREE.SphereGeometry(0.05, 18, 14), clear(0xffffff, 0.4), 140); bub.renderOrder = 5; glassG.add(grain, dots, bub);
+  const GN = 900, grain = crowd(new THREE.BoxGeometry(0.07, 0.07, 0.07), gloss(0xffffff, { roughness: 0.2 }), GN), dots = crowd(new THREE.SphereGeometry(0.03, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 }), 500), bub = crowd(new THREE.SphereGeometry(0.05, 12, 9), clear(0xffffff, 0.4), 140); bub.renderOrder = 5; glassG.add(grain, dots, bub);
   const G = Array.from({ length: GN }, (_, i) => { const r = Math.sqrt(R()) * 1.0, a = R() * 6.283; return [r * Math.cos(a), r * Math.sin(a), i / GN, R() * 6.283, r]; }), S = Array.from({ length: 500 }, () => { const r = Math.sqrt(R()) * 1.05, a = R() * 6.283; return [r * Math.cos(a), R(), r * Math.sin(a), R() * 6.283]; }), qg = new THREE.Quaternion();
   let left = 0; const pen = $("graph").getContext("2d");
   function showGlass(dt) {

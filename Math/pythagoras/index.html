@@ -104,6 +104,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
@@ -136,10 +137,10 @@
   if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
 
   const { V, num, rows, say, on, tabs, gloss, metal, lamp, solid, bag, words, clear, ease } = Workshop;
-  const v = SceneKit.view(stage, { camera: [0.4, 1.4, 9.6], target: [0, 0, 0], fov: 42, tall: 66, min: 3, max: 20, lift: true, inner: 0x2a1c33, outer: 0x07050b, radius: 4.4, shadows: true, contact: 0.3, key: 1.25, rim: 0.9 });
+  const v = SceneKit.view(stage, { camera: [0.4, 1.4, 9.6], target: [0, 0, 0], fov: 42, tall: 66, min: 3, max: 20, lift: true, inner: 0x2a1c33, outer: 0x07050b, radius: 4.4, shadows: true, contact: 0.3, key: 1.25, rim: 0.9, blur: 0.35 });
   const { scene } = v;
   fly = (p, s) => v.fly(p, [0, 0, 0], s);
-  const made = bag(scene), A = 0xff8a5c, B = 0x5ad0a0, C = 0x5a9cff, steel = metal(0xcdd5e0, 0.25), glassM = [A, B, C].map(c => clear(c, 0.16)), waterM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x2f8fff), roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.82 }), tri = gloss(0xf2c14a), wood = gloss(0x3b2a48, { roughness: 0.55, clearcoat: 0.3 }), edgeM = [A, B, C].map(c => gloss(c));
+  const made = bag(scene), A = 0xff8a5c, B = 0x5ad0a0, C = 0x5a9cff, steel = metal(0xcdd5e0, 0.25), glassM = [A, B, C].map(c => clear(c, 0.16)), waterM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x2f8fff), roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.5 }), tri = Workshop.skin("oak", 2.5, { gloss: 0.6, coat: 0.6, tint: 0xffdf9a }), wood = Workshop.skin("rosewood", 3, { gloss: 0.7, tint: 0xa58a7c }), edgeM = [A, B, C].map(c => gloss(c));
   const add = o => { made.add(o); return o; }, prism = (pts, deep, m, z) => { const s = new THREE.Shape(pts.map(p => new THREE.Vector2(p.x, p.y))), o = solid(new THREE.ExtrudeGeometry(s, { depth: deep, bevelEnabled: false }), m); o.position.z = z === undefined ? -deep / 2 : z; return add(o); };
   const note = (t, p, c, s) => { const l = words(t, s || 0.36, c); l.position.copy(p); add(l); };
   let mode = 0;

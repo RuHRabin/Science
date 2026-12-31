@@ -15,8 +15,9 @@ const [base, ...only] = process.argv.slice(2), all = only.length ? only : Object
   let bad = 0;
   for (const key of all) {
     const page = await browser.newPage({ viewport: { width: 900, height: 600 }, reducedMotion: "reduce" }), errors = [], notes = [];
+    await page.addInitScript(() => { localStorage.setItem("science-quality", "fast"); localStorage.setItem("science-hint", "1"); }); // the tasks are the same, and the pictures are drawn faster
     page.on("pageerror", e => errors.push(e.message));
-    await page.goto(base + key + "/", { waitUntil: "load", timeout: 90000 });
+    await page.goto(base + key + "/", { waitUntil: "domcontentloaded", timeout: 90000 });
     await page.waitForFunction(() => window.Play && window.Play.check, null, { timeout: 30000 });
     await page.waitForTimeout(700);
     const m = window.MISSIONS[key], start = await page.evaluate(() => Play.check());

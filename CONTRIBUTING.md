@@ -70,8 +70,11 @@ Science/
 │   ├── activities.js           # Classroom activities
 │   ├── vendor/, fonts/         # Libraries and typeface, with licences
 │   ├── learn.js                # Guided story, quiz, toolbar, "Up next"
-│   ├── cinema.js               # Film effects: glow, sky, water, smoke, sparks, flames, sound
+│   ├── cinema.js               # Film effects: glow, sky, water, smoke, sparks, flames
+│   ├── sound.js                # All sounds, made on the device, with care for phones
 │   ├── workshop.js             # Toolbox: materials, arrows, labels, tabs, dragging, many objects at once
+│   ├── real.js                 # The photographed look: shadows, wear, glass, mirrors, camera, scans
+│   ├── comfort.js              # Sliders, folding facts, module switcher, first hint
 │   ├── scene-kit.js            # Shared 3D look: lighting, reflections, backdrop, trails, sky
 │   └── cover/                  # Pictures for cards and opening screens
 ├── templates/
@@ -121,9 +124,10 @@ Scientific changes are reviewed by the maintainers, including Arbin, who helps v
 ## Guidelines for 3D modules
 
 - **Self-contained.** A module should open and run with no build step. A single HTML file is preferred where practical.
+- **Photographed look.** `assets/real.js` works by itself: see-through `MeshPhysicalMaterial` becomes real glass, and all solid materials get soft shadows and slight wear. Use `Workshop.skin("oak", 2)` for photographed materials, `Workshop.table(radius, y)` for a table with reflections, `Real.prop(name)` for scanned things and `Real.trees(count)` for trees. New pictures must be free (CC0) and listed in the `CREDITS.md` of their folder.
 - **Shared look.** Use `assets/scene-kit.js` (already set up in the template) for lighting, reflections, contact shading, backdrop, labels, glowing trails and the star sky, so all modules look like one family.
 - **Shared tools.** `assets/workshop.js` has short helpers for things that most modules need: materials, arrows, labels, tabs, draggable objects and thousands of equal objects at once. Its first lines list them all. `Physics/collisions/` is a good example of a page that uses it.
-- **Big scenes.** `assets/cinema.js` has the effects of the most realistic modules: `film` (glow and tone curve), `sky`, `water`, `puffs` (smoke), `sparks`, `flame` and `sound`. They cost more time per picture, so use them only where they help to understand something. No light may flash more than three times per second, and nothing may flash when the visitor prefers reduced motion. `Chemistry/fire/` is a good example.
+- **Big scenes.** `assets/cinema.js` has the effects of the most realistic modules: `film` (glow and tone curve), `sky`, `water`, `puffs` (smoke), `sparks`, `flame` and `sound`. For sound, load `assets/sound.js` too: the speaker button appears by itself, and it agrees with a check box with the id `loud`. Never connect to the loudspeaker yourself. They cost more time per picture, so use them only where they help to understand something. No light may flash more than three times per second, and nothing may flash when the visitor prefers reduced motion. `Chemistry/fire/` is a good example.
 - **Mobile-friendly.** Support touch (drag to rotate, pinch to zoom, tap to select) and small screens. Avoid hover-only interactions.
 - **Performance.** Keep draw calls, texture sizes and geometry light enough for mid-range phones. Reuse geometries and materials, dispose of what you no longer need, and avoid creating new WebGL contexts repeatedly.
 - **Time-based animation.** Use elapsed time, not fixed per-frame steps, so speed is the same on 60 Hz and 120 Hz screens.

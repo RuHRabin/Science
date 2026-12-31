@@ -121,9 +121,11 @@
   /* ---------- Missions ---------- */
   var goals = me.goals, got = (L.load()[L.here] || {}).got || [], now = 0, touched = false, box = null, ui = {};
   function count() { return goals.filter(function (g, i) { return got[i]; }).length; }
-  var tool = L.button("star", "Missions", function () { box ? shut() : open(); }, "main star-tool");
-  var label = tool.appendChild(el("span", "", ""));
-  L.tools.insertBefore(tool, L.tools.children[1] || null);
+  var tool = L.button("star", "Missions", function () { box ? shut() : open(); }, "mode star-tool");
+  var label = el("span", "mode-count", "");
+  tool.appendChild(document.createTextNode("Missions"));
+  tool.appendChild(label);
+  L.modes.insertBefore(tool, L.modes.querySelector(".read-tool"));
   function mark() {
     label.textContent = count() + "/" + goals.length;
     tool.setAttribute("aria-label", "Missions: " + count() + " of " + goals.length + " stars");
@@ -210,5 +212,6 @@
   }, 400);
   mark();
   window.Play.start = open;
+  window.Play.stop = shut;
   document.dispatchEvent(new Event("play-ready"));
 })();

@@ -110,7 +110,9 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
 <script src="../../assets/learn.js"></script>
@@ -169,6 +171,7 @@
   const brass = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xf0bd62), metalness: 1, roughness: 0.2, envMapIntensity: 1.35 });
   const dark = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x1b222d), metalness: 0.4, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.15 });
   const add = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
+  const { table, solid } = Workshop; scene.add(table(2.7, -2.35)); add(new THREE.CylinderGeometry(0.055, 0.055, 2.35, 32).translate(0, -1.175, -0.42), dark); add(new THREE.LatheGeometry([[0, 0.12], [0.60, 0.12], [0.655, 0.105], [0.68, 0.07], [0.68, 0], [0, 0]].map(p => new THREE.Vector2(...p)), 72).translate(0, -2.35, -0.42), dark); void solid;
   const wall = add(new THREE.CylinderGeometry(0.34, 0.34, 0.12, 64), dark); wall.rotation.x = Math.PI / 2; wall.position.z = -0.26;
   const axle = add(new THREE.CylinderGeometry(0.045, 0.045, 0.42, 32), brass); axle.rotation.x = Math.PI / 2; axle.position.z = -0.08;
   const ball1 = add(new THREE.SphereGeometry(0.13, 64, 48), steel), ball2 = add(new THREE.SphereGeometry(0.13, 64, 48), brass);

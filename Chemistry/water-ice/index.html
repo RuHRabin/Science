@@ -93,6 +93,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
@@ -145,7 +146,7 @@
   // A molecule is described by its place and its turning; in its own frame the hydrogens lie at ±52.26° around +y
   const HALF = 52.26 * Math.PI / 180, own = [V(Math.sin(HALF), Math.cos(HALF), 0), V(-Math.sin(HALF), Math.cos(HALF), 0)], turnOf = ([a, b]) => { const y = a.clone().add(b).normalize(), x = a.clone().sub(b); x.addScaledVector(y, -x.dot(y)).normalize(); const z = V().crossVectors(x, y); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); };
   const home = O.map((p, a) => ({ p, q: turnOf(dirs[a]) })), mol = home.map(h => ({ p: h.p.clone(), q: h.q.clone(), v: V(), w: V() }));
-  const ox = crowd(new THREE.SphereGeometry(0.24, 32, 24), gloss(0xff4a3a), n), hy = crowd(new THREE.SphereGeometry(0.145, 24, 18), gloss(0xf5f7fa), 2 * n), rod = crowd(new THREE.CylinderGeometry(0.075, 0.075, 1, 14), gloss(0xe9d9d6), 2 * n), dash = crowd(new THREE.CylinderGeometry(0.022, 0.022, 1, 8), new THREE.MeshBasicMaterial({ color: 0x6fc7ff, transparent: true, opacity: 0.85, toneMapped: false }), 2400); scene.add(ox, hy, rod, dash);
+  const ox = crowd(new THREE.SphereGeometry(0.24, 24, 17), gloss(0xff4a3a), n), hy = crowd(new THREE.SphereGeometry(0.145, 17, 12), gloss(0xf5f7fa), 2 * n), rod = crowd(new THREE.CylinderGeometry(0.075, 0.075, 1, 14), gloss(0xe9d9d6), 2 * n), dash = crowd(new THREE.CylinderGeometry(0.022, 0.022, 1, 8), new THREE.MeshBasicMaterial({ color: 0x6fc7ff, transparent: true, opacity: 0.85, toneMapped: false }), 2400); scene.add(ox, hy, rod, dash);
   const ringsG = bag(scene); { const m = new THREE.MeshBasicMaterial({ color: 0xffc85a, transparent: true, opacity: 0.55, toneMapped: false, depthWrite: false }); const seen = new Set(); for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const x = (i + j / 2) * A, z = j * A * Math.sqrt(3) / 2; if (Math.hypot(x, z) > RAD - A * 0.62) continue; const k = `${x.toFixed(1)},${z.toFixed(1)}`; if (seen.has(k)) continue; seen.add(k); const g = new THREE.CylinderGeometry(A / Math.sqrt(3) * U * 0.72, A / Math.sqrt(3) * U * 0.72, 2 * HIGH * U * 0.8, 6, 1, true); const t = new THREE.Mesh(g, m); t.position.set(x * U, 0, z * U); t.rotation.y = Math.PI / 6; ringsG.add(t); } }
   // Densities: liquid by Kell (1975), ice from tables, in kg/m³
   const liquid = T => (999.83952 + 16.945176 * T - 7.9870401e-3 * T ** 2 - 46.170461e-6 * T ** 3 + 105.56302e-9 * T ** 4 - 280.54253e-12 * T ** 5) / (1 + 16.87985e-3 * T), ice = T => 916.7 - 0.18 * T;

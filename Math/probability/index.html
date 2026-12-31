@@ -113,6 +113,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
@@ -152,7 +153,7 @@
   const TOP = 3.0, FLOOR = -3.1, SHOW = 1500, FLY = 260;
   let rows = 10, p = 0.5, GAP = 0.56, DROP = 0.3, base = 0, counts = new Array(15).fill(0), total = 0;
   const x = (r, k) => (k - r / 2) * GAP, y = r => TOP - 0.55 - r * DROP;
-  const steel = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xcfd6e0), metalness: 1, roughness: 0.22, envMapIntensity: 1.2 }), wood = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x35283f), roughness: 0.45, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 0.5 });
+  const steel = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xcfd6e0), metalness: 1, roughness: 0.22, envMapIntensity: 1.2 }), wood = Real.surface("rosewood", { span: 5, gloss: 0.7, tint: 0x9a8074, coat: 0.5 });
   const board = new THREE.Mesh(new THREE.BoxGeometry(9.4, 7.0, 0.16), wood); board.position.set(0, -0.05, -0.36); board.receiveShadow = true; scene.add(board);
   const ledge = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.14, 0.9), wood); ledge.position.set(0, FLOOR - 0.07, 0); ledge.receiveShadow = true; scene.add(ledge);
   const pins = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 0.62, 20).rotateX(Math.PI / 2), steel, 130), walls = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), steel, 16);

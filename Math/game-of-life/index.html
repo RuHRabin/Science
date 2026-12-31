@@ -96,6 +96,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
@@ -128,11 +129,11 @@
   if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
 
   const { V, num, rows, say, on, gloss, solid, crowd, table } = Workshop;
-  const v = SceneKit.view(stage, { camera: [5.0, 4.4, 5.8], target: [0, 0.2, 0], fov: 42, tall: 60, min: 2.4, max: 18, lift: true, inner: 0x1d1a38, outer: 0x05040b, radius: 4, shadows: true, contact: 0.16, key: 1.3, rim: 0.9 });
+  const v = SceneKit.view(stage, { camera: [5.0, 4.4, 5.8], target: [0, 0.2, 0], fov: 42, tall: 60, min: 2.4, max: 18, lift: true, inner: 0x1d1a38, outer: 0x05040b, radius: 4, shadows: true, contact: 0.16, key: 1.3, rim: 0.9, blur: 0 });
   const { scene } = v, W = 56, H = 56, E = 14, NX = W + 2 * E, NY = H + 2 * E, G = 6 / W, LIFT = 0.95; // E: hidden border around the visible board
   fly = (p, s) => v.fly(p, [0, 0.2, 0], s);
   const cells = crowd(new THREE.BoxGeometry(G * 0.9, G * 0.9, G * 0.9), gloss(0xffffff, { roughness: 0.35 }), 26000); scene.add(cells);
-  const board = solid(new THREE.BoxGeometry(6.2, 0.05, 6.2), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x6a5aa8), transparent: true, opacity: 0.16, roughness: 0.2, clearcoat: 1, depthWrite: false })); board.castShadow = false; scene.add(board); { const p = []; for (let i = 0; i <= W; i += 4) { const x = (i / W - 0.5) * 6; p.push(V(x, 0, -3), V(x, 0, 3), V(-3, 0, x), V(3, 0, x)); } const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p), new THREE.LineBasicMaterial({ color: 0x8f7fd0, transparent: true, opacity: 0.35 })); l.position.y = 0.03; board.add(l); } scene.add(table(4.7, -2.4));
+  const board = solid(new THREE.BoxGeometry(6.2, 0.05, 6.2), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x6a5aa8), transparent: true, opacity: 0.16, roughness: 0.2, clearcoat: 1, depthWrite: false })); board.castShadow = false; board.material.userData.flat = true; scene.add(board); { const p = []; for (let i = 0; i <= W; i += 4) { const x = (i / W - 0.5) * 6; p.push(V(x, 0, -3), V(x, 0, 3), V(-3, 0, x), V(3, 0, x)); } const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p), new THREE.LineBasicMaterial({ color: 0x8f7fd0, transparent: true, opacity: 0.35 })); l.position.y = 0.03; board.add(l); } scene.add(table(4.7, -2.4));
   const SHAPE = {
     glider: [["010", "001", "111"], -14, -14], rpent: [["011", "110", "010"], -1, -1], pulsar: [["0011100011100", "0000000000000", "1000010100001", "1000010100001", "1000010100001", "0011100011100", "0000000000000", "0011100011100", "1000010100001", "1000010100001", "1000010100001", "0000000000000", "0011100011100"], -6, -6],
     lwss: [["10010", "00001", "10001", "01111"], -26, -14], acorn: [["0100000", "0001000", "1100111"], -3, 0],

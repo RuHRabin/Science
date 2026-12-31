@@ -123,6 +123,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
@@ -220,7 +221,7 @@
 
   // ---- Drawing
   const gloss = more => new THREE.MeshPhysicalMaterial({ roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 0.5, ...more });
-  const big = new THREE.InstancedMesh(new THREE.SphereGeometry(0.42, 28, 20), gloss(), MAX), small = new THREE.InstancedMesh(new THREE.SphereGeometry(0.19, 20, 14), gloss({ color: SceneKit.color(0xffc83d), emissive: SceneKit.color(0xffa800), emissiveIntensity: 0.25 }), MAX);
+  const big = new THREE.InstancedMesh(new THREE.SphereGeometry(0.42, 22, 15), gloss(), MAX), small = new THREE.InstancedMesh(new THREE.SphereGeometry(0.19, 14, 10), gloss({ color: SceneKit.color(0xffc83d), emissive: SceneKit.color(0xffa800), emissiveIntensity: 0.25 }), MAX);
   [big, small].forEach(m => { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); });
   const edge = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x9fb3c8), metalness: 1, roughness: 0.25 }), H = BOX / 2;
   for (const a of [-H, H]) for (const b of [-H, H]) for (const [p, q] of [[[a, b, -H], [a, b, H]], [[a, -H, b], [a, H, b]], [[-H, a, b], [H, a, b]]]) scene.add(SceneKit.rod(new THREE.Vector3(...p), new THREE.Vector3(...q), 0.03, edge));

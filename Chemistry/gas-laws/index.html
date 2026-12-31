@@ -102,6 +102,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
@@ -144,7 +145,7 @@
   const piston = new THREE.Group(); piston.add(solid(new THREE.CylinderGeometry(RAD, RAD, 0.2, 88).translate(0, 0.1, 0), steel), solid(new THREE.CylinderGeometry(0.09, 0.09, 1.6, 32).translate(0, 0.95, 0), steel)); scene.add(piston);
   const load = solid(new THREE.CylinderGeometry(0.62, 0.62, 1, 64).translate(0, 0.5, 0), metal(0xd9a441, 0.28)); load.position.y = 0.2; piston.add(load);
   const clampM = gloss(0xe0483a), clampG = new THREE.Group(); [-1, 1].forEach(s => clampG.add(solid(new THREE.BoxGeometry(0.3, 0.12, 0.3), clampM, [s * (RAD + 0.2), 0.1, 0]))); piston.add(clampG);
-  const MAX = 400, mol = crowd(new THREE.SphereGeometry(0.055, 24, 18), gloss(0xffffff), MAX), sparkM = new THREE.MeshBasicMaterial({ color: 0xffd890, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }), spark = crowd(new THREE.CircleGeometry(0.1, 20), sparkM, 90); scene.add(mol, spark);
+  const MAX = 400, mol = crowd(new THREE.SphereGeometry(0.055, 14, 10), gloss(0xffffff), MAX), sparkM = new THREE.MeshBasicMaterial({ color: 0xffd890, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }), spark = crowd(new THREE.CircleGeometry(0.1, 20), sparkM, 90); scene.add(mol, spark);
   const flame = new THREE.PointLight(0xff7a30, 0, 5, 2); flame.position.set(0, FLOOR - 0.3, 1.2); scene.add(flame);
   const R = Workshop.random(3), gauss = () => Math.sqrt(-2 * Math.log(R() + 1e-12)) * Math.cos(6.283185 * R());
   // x, z within the round wall, y from 0 to 1 of the height; velocities in units of the thermal speed

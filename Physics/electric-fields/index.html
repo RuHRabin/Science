@@ -118,6 +118,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
@@ -150,7 +151,7 @@
   if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
 
   // Lengths in metres, charges in nanocoulombs, so that potentials are a few volts. K in V·m/nC.
-  const K = 8.9875517923, v = SceneKit.view(stage, { camera: [1.5, 3.2, 6.5], fov: 42, tall: 60, min: 2, max: 16, inner: 0x141c33, outer: 0x05070d, radius: 3.2, key: 1.4, rim: 0.9, contact: 0.3 });
+  const K = 8.9875517923, v = SceneKit.view(stage, { camera: [1.5, 3.2, 6.5], fov: 42, tall: 60, min: 2, max: 16, inner: 0x141c33, outer: 0x05070d, radius: 3.2, key: 1.4, rim: 0.9, contact: 0.3, blur: 0 });
   const { renderer, scene, camera, controls } = v;
   fly = (p, s) => v.fly(p, [0, 0, 0], s);
 

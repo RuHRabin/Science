@@ -106,6 +106,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
@@ -138,7 +139,7 @@
   if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
 
   const { V, num, rows, say, on, tabs, gloss, lamp, solid, crowd, table, words, bag, ease } = Workshop;
-  const v = SceneKit.view(stage, { camera: [0, 5.6, 6.6], target: [0, -0.2, 0], fov: 42, tall: 70, min: 2.4, max: 16, lift: true, inner: 0x271d38, outer: 0x07050b, radius: 4.2, shadows: true, contact: 0.2, key: 1.25, rim: 0.8 });
+  const v = SceneKit.view(stage, { camera: [0, 5.6, 6.6], target: [0, -0.2, 0], fov: 42, tall: 70, min: 2.4, max: 16, lift: true, inner: 0x271d38, outer: 0x07050b, radius: 4.2, shadows: true, contact: 0.2, key: 1.25, rim: 0.8, blur: 0.35 });
   const { scene } = v, TOP = 1e6, sieve = new Uint8Array(TOP + 1).fill(1); sieve[0] = sieve[1] = 0; for (let i = 2; i * i <= TOP; i++) if (sieve[i]) for (let j = i * i; j <= TOP; j += i) sieve[j] = 0;
   const count = new Uint32Array(TOP + 1); for (let i = 1; i <= TOP; i++) count[i] = count[i - 1] + sieve[i];
   fly = (p, s) => v.fly(p, [0, mode === 2 ? 0.2 : -0.2, 0], s);
@@ -146,7 +147,7 @@
   const factor = n => { if (n % 2 === 0) return 2; for (let i = 3; i * i <= n; i += 2) if (n % i === 0) return i; return n; };
   const sets = [0, 1, 2].map(() => { const g = new THREE.Group(); scene.add(g); return g; }); let mode = 0;
   // ---- Sieve: 1 to 120 in rows of 12, with numbers on the blocks (one texture sheet)
-  const COLS = 12, ROWS = 10, G = 0.62, STEP = [2, 3, 5, 7], COL = [0xff7a5c, 0x5ab4ff, 0x5ad08a, 0xc98aff], block = new THREE.BoxGeometry(0.54, 0.3, 0.54), blocks = crowd(block, gloss(0xffffff), 120); sets[0].add(blocks, table(4.6, -1.0));
+  const COLS = 12, ROWS = 10, G = 0.62, STEP = [2, 3, 5, 7], COL = [0xff7a5c, 0x5ab4ff, 0x5ad08a, 0xc98aff], block = new THREE.BoxGeometry(0.54, 0.3, 0.54), blocks = crowd(block, Workshop.skin("oak", 1.1, { flatten: 0.85, boost: 2.3, gloss: 0.6, coat: 0.35 }), 120); sets[0].add(blocks, table(4.6, -1.0));
   const sheet = document.createElement("canvas"); sheet.width = 1536; sheet.height = 1280; { const x = sheet.getContext("2d"); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; for (let i = 0; i < 120; i++) { x.font = `700 ${i > 98 ? 56 : 66}px system-ui, sans-serif`; x.fillText(i + 1, (i % 12 + 0.5) * 128, (Math.floor(i / 12) + 0.5) * 128 + 4); } }
   const sheetT = new THREE.CanvasTexture(sheet); sheetT.anisotropy = 4; const tiles = []; for (let i = 0; i < 120; i++) { const g = new THREE.PlaneGeometry(0.5, 0.5).rotateX(-Math.PI / 2), u = g.attributes.uv; for (let k = 0; k < 4; k++) u.setXY(k, (i % 12 + u.getX(k)) / 12, 1 - (Math.floor(i / 12) + 1 - u.getY(k)) / 10); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: sheetT, transparent: true, depthWrite: false, color: 0x120d1c })); sets[0].add(m); tiles.push(m); }
   const tone = new THREE.Color(), GREY = SceneKit.color(0x8d86a0), GOLDC = SceneKit.color(0xffc14a), DARK = SceneKit.color(0x3a3350), qz = new THREE.Quaternion(), ax = V();

@@ -103,6 +103,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
@@ -144,7 +145,7 @@
   const Y = 1, D = 1 / 365.25, ISO = [["Carbon-14", 5700 * Y, "an electron (beta)", "nitrogen-14", 0x6fe08a], ["Iodine-131", 8.0252 * D, "an electron (beta)", "xenon-131", 0xb27bff], ["Technetium-99m", 6.0067 / 24 * D, "gamma rays", "technetium-99", 0x5ad0ff], ["Uranium-238", 4.468e9 * Y, "an alpha particle", "thorium-234", 0xffd34f], ["Polonium-214", 163.6e-6 / 31557600, "an alpha particle", "lead-210", 0xff8a5a]];
   const span = y => { const s = y * 31557600; const u = [[1e-6, "millionths of a second"], [1e-3, "thousandths of a second"], [1, "seconds"], [60, "minutes"], [3600, "hours"], [86400, "days"], [31557600, "years"], [31557600e6, "million years"], [31557600e9, "billion years"]]; let k = 0; while (k < u.length - 1 && s >= u[k + 1][0]) k++; const x = s / u[k][0]; return s === 0 ? "0" : `${num(x, x < 10 ? 2 : x < 100 ? 1 : 0)} ${u[k][1]}`; };
   // ---- A block of 1,000 atoms. Each gets its moment of decay at random, in half-lives
-  const NA = 1000, GAP = 0.34, atoms = crowd(new THREE.SphereGeometry(0.115, 24, 18), gloss(0xffffff, { roughness: 0.4 }), NA), rayM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), rays = crowd(new THREE.CylinderGeometry(0.02, 0.006, 1, 8).translate(0, 0.5, 0), rayM, 60); decay.add(atoms, rays);
+  const NA = 1000, GAP = 0.34, atoms = crowd(new THREE.SphereGeometry(0.115, 15, 11), gloss(0xffffff, { roughness: 0.4 }), NA), rayM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), rays = crowd(new THREE.CylinderGeometry(0.02, 0.006, 1, 8).translate(0, 0.5, 0), rayM, 60); decay.add(atoms, rays);
   let when = [], order = [], way = [], going = true, t = 0, R = Workshop.random(41), seed = 41;
   const seedAtoms = () => { when = Array.from({ length: NA }, () => -Math.log2(1 - R())); order = when.slice().sort((a, b) => a - b); way = when.map(() => { const u = R() * 2 - 1, a = R() * 6.283, s = Math.sqrt(1 - u * u); return V(Math.cos(a) * s, u, Math.sin(a) * s); }); };
   const live = new THREE.Color(), dead = SceneKit.color(0x39424e), hot = new THREE.Color(1.6, 1.5, 1.2), col = new THREE.Color(), q = new THREE.Quaternion(), UP = V(0, 1, 0), S = V();
@@ -160,7 +161,7 @@
   }
   begin = play => { going = play && !v.calm; $("play").textContent = going ? "Pause" : "Go on"; showDecay(); };
   // ---- Chain reaction: nuclei in a round lump; a neutron flies a random distance and then splits the closest nucleus
-  const NU = 420, RAD = 2.1, FREE = 1.15, nuc = crowd(new THREE.SphereGeometry(0.125, 26, 20), gloss(0xffffff, { roughness: 0.4 }), NU * 2), neu = crowd(new THREE.SphereGeometry(0.05, 18, 14), new THREE.MeshBasicMaterial({ color: 0xe9f6ff, toneMapped: false }), 1500), blast = crowd(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), 160); chain.add(nuc, neu, blast, table(3.4, -2.5));
+  const NU = 420, RAD = 2.1, FREE = 1.15, nuc = crowd(new THREE.SphereGeometry(0.125, 16, 12), gloss(0xffffff, { roughness: 0.4 }), NU * 2), neu = crowd(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicMaterial({ color: 0xe9f6ff, toneMapped: false }), 1500), blast = crowd(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), 160); chain.add(nuc, neu, blast, table(3.4, -2.5));
   const shell = solid(new THREE.SphereGeometry(1, 64, 48), clear(0x9fe0c0, 0.07)); shell.renderOrder = 6; chain.add(shell);
   const rodsG = new THREE.Group(); [[0.75, 0.3], [-0.6, 0.75], [-0.35, -0.8], [0.65, -0.75]].forEach(([x, z]) => rodsG.add(solid(new THREE.CylinderGeometry(0.1, 0.1, 4.6, 28), metal(0x38404c, 0.35), [x, 0, z]))); chain.add(rodsG);
   let N = [], fly1 = [], flashes = [], hist = [], born = 0, clock = 0, splits = 0, made = 0, lost = 0, eaten = 0, bin = 0; const amber = SceneKit.color(0xf2b632), ash = [SceneKit.color(0x5a86c8), SceneKit.color(0xc85a7a)];

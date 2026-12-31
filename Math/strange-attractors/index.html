@@ -98,6 +98,7 @@
 
 <script src="../../assets/vendor/three-r128/three.min.js"></script>
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/catalog.js"></script>
@@ -131,7 +132,7 @@
   if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
 
   const { V, num, rows, say, on, lamp, crowd, hue } = Workshop;
-  const v = SceneKit.view(stage, { camera: [3.8, 1.8, 7.0], target: [0, 0, 0], fov: 42, tall: 62, min: 1.5, max: 16, lift: true, inner: 0x1c1230, outer: 0x040309, radius: 4, drift: 0.05 });
+  const v = SceneKit.view(stage, { camera: [3.8, 1.8, 7.0], target: [0, 0, 0], fov: 42, tall: 62, min: 1.5, max: 16, lift: true, inner: 0x1c1230, outer: 0x040309, radius: 4, drift: 0.05, dim: 0.1 });
   const { scene } = v;
   fly = (p, s) => v.fly(p, [0, 0, 0], s);
   // name, formulas, parameter [name, lowest, highest, usual], step, scale, centre, start, steps for the whole shape, Lyapunov exponent at the usual value, colours
