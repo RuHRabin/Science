@@ -214,6 +214,19 @@
     return Real.camera(renderer, scene, camera, Object.assign({ contact: opts.radius === undefined ? 0.5 : opts.radius, blur: 0 }, opts));
   }
 
+  // Stars too faint for the catalogue: random places, but as crowded as the real Milky Way (its map decides). Returns [x, y, z, brightness 0 to 1] n times.
+  function faintStars(picture, n) {
+    var c = document.createElement("canvas"), w = c.width = 512, h = c.height = 256, g = c.getContext("2d"), out = new Float32Array(n * 4), seed = 11, k = 0;
+    g.drawImage(picture, 0, 0, w, h);
+    var d = g.getImageData(0, 0, w, h).data, R = function () { return (seed = (seed * 16807) % 2147483647) / 2147483647; };
+    for (var tries = 0; k < n && tries < n * 60; tries++) {
+      var y = 2 * R() - 1, a = 6.2831853 * R(), r = Math.sqrt(1 - y * y), u = Math.floor((0.5 + (a > Math.PI ? a - 6.2831853 : a) / 6.2831853) * (w - 1)), v = Math.floor((0.5 - Math.asin(y) / Math.PI) * (h - 1));
+      if (R() > 0.07 + 1.6 * d[(v * w + u) * 4] / 255) continue;
+      out.set([r * Math.cos(a), y, r * Math.sin(a), Math.pow(R(), 5)], k++ * 4);
+    }
+    return out.subarray(0, k * 4);
+  }
+
   // Everything a module needs before its own objects: renderer, scene, camera, controls, lights and loop.
   // opts: camera [x, y, z], target, fov, tall (fov on portrait screens), near, far, inner / outer (backdrop colours,
   // leave out for a black sky), radius (size of the model), shadows, contact (radius of contact shading), lift (true: re-centre the picture while a story is told), drift (slow orbit, rad/s).
@@ -287,7 +300,7 @@
           controls.target.lerpVectors(flight.from, flight.to, s);
           camera.position.setFromSpherical(ball).add(controls.target);
           if (flight.t >= 1) flight = null;
-        } else if ((idle -= dt) <= 0 && (out.drift || roam || (!calm && stage.classList.contains("telling")))) {
+        } else if (!(out.rest && !roam) && (idle -= dt) <= 0 && (out.drift || roam || (!calm && stage.classList.contains("telling")))) {
           ball.setFromVector3(offset.copy(camera.position).sub(controls.target));
           ball.theta += (roam || out.drift || 0.018) * dt; // during a story the camera is never quite still
           camera.position.setFromSpherical(ball).add(controls.target);
@@ -436,6 +449,7 @@
   }
 
   window.SceneKit = {
+    faintStars: faintStars,
     adaptive: Real.quality !== "best", root: here,
     color: color, createRenderer: createRenderer, studio: studio, backdrop: backdrop,
     view: view, lights: lights, contact: contact, photo: photo, PHOTO: PHOTO, ROOM: ROOM, rod: rod, rodGeo: rodGeo, label: label, trail: trail, sky: sky

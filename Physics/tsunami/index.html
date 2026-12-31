@@ -103,6 +103,7 @@
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/cinema.js"></script>
+<script src="../../assets/sound.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
 <script src="../../assets/learn.js"></script>
@@ -192,7 +193,7 @@
   const REACH = () => { let s = 0; for (let i = 0; i < N && xc[i] < SHORE - 1500; i++) if (xc[i] > FROM) s += dx[i] / Math.sqrt(g * Math.max(4, -zb[i])); return s; }; // travel time to the beach
   start = (go, share) => { calm(); moving = false; fo.fill(0); if (go) { wave(); if (share || v.calm) ADV((share || 1) * REACH()); } shapeLand(); shapeSea(); card(); };
   on("deep high lead", () => start(true)); on("speed", card); on("quake", () => { start(true); }); on("beach", () => fly("beach", 3)); on("far", () => fly("all", 3)); start(true);
-  let tick = 0; v.run((dt, time) => { sea.uniforms.t.value = front.material.uniforms.t.value = v.calm ? 0 : time; sky.uniforms.t.value = v.calm ? 0 : time; const s = +$("speed").value; if (!v.calm && s && moving) { ADV(Math.min(dt, 0.05) * s); shapeSea(); } const e = level(inv(boat.position.x)) || 0; boat.position.y = BIG(e) + 0.02 + 0.008 * Math.sin(time * 1.4); boat.rotation.z = 0.03 * Math.sin(time * 1.1); boat.rotation.x = 0.03 * Math.sin(time * 0.9); if ((tick += dt) > 0.15) { tick = 0; card(); } void ease; }, draw);
+  let tick = 0; v.run((dt, time) => { sea.uniforms.t.value = front.material.uniforms.t.value = v.calm ? 0 : time; sky.uniforms.t.value = v.calm ? 0 : time; const s = +$("speed").value; if (!v.calm && s && moving) { ADV(Math.min(dt, 0.05) * s); shapeSea(); } const e = level(inv(boat.position.x)) || 0; boat.position.y = BIG(e) + 0.02 + 0.008 * Math.sin(time * 1.4); boat.rotation.z = 0.03 * Math.sin(time * 1.1); boat.rotation.x = 0.03 * Math.sin(time * 0.9); if ((tick += dt) > 0.15) { tick = 0; card(); } if (window.Sound) { const swell = 0.5 + 0.5 * Math.sin(time * 0.7); Sound.bed("sea", 0.16 + 0.14 * swell, 420 + 380 * swell); Sound.bed("foam", 0.02 + 0.035 * swell * swell, 2200, "rain"); } void ease; }, draw);
 })();
 </script>
 </body>

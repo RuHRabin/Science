@@ -99,6 +99,7 @@
 <script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
+<script src="../../assets/sound.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
 <script src="../../assets/learn.js"></script>
@@ -165,12 +166,14 @@
     const tau = r2 / (Math.sqrt(D) - x * M); if (!(tau > 0)) return null;
     return Math.abs(1 / (1 - M * (x + M * tau) / tau));
   }
-  let audio = null;
+  let note = 440, boomed = false;
   function sound(f, loud) {
-    if (!$("listen").checked) { if (audio) audio.g.gain.setTargetAtTime(0, audio.c.currentTime, 0.05); return; }
-    if (!audio) { const X = window.AudioContext || window.webkitAudioContext; if (!X) return; const c = new X(), o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; g.gain.value = 0; o.connect(g); g.connect(c.destination); o.start(); audio = { c, o, g }; }
-    if (f) audio.o.frequency.setTargetAtTime(Math.min(4000, f), audio.c.currentTime, 0.03);
-    audio.g.gain.setTargetAtTime(f ? Math.min(0.12, loud) : 0, audio.c.currentTime, 0.04);
+    if (!window.Sound) return;
+    if ($("listen").checked !== Sound.live) { if ($("listen").checked) Sound.on(); else Sound.off(); }
+    const now = f > 4 * $("pitch").value; if (now && !boomed) Sound.boom(0, 0.7, 1.6); boomed = now; // the cone sweeps over the listener
+    if (f) note = Math.min(3000, f);
+    Sound.tone("jet", note, f ? Math.min(0.3, 2.5 * loud) : 0, "triangle");
+    Sound.bed("air", f ? Math.min(0.5, 4 * loud) : 0, Math.min(6000, 2.5 * note));
   }
   function show() {
     M = +$("speed").value; U.M.value = M; U.tops.value = $("rings").checked ? 1 : 0;
@@ -194,7 +197,6 @@
     if (!v.calm) { U.t.value += dt * C; L -= dt * C * M; if (L < -7.5) L = 7.5; if (M < 0.02) L += (2.4 - L) * dt; jet.rotation.x = 0.05 * Math.sin(time * 1.3); jet.position.y = 0.55 + 0.03 * Math.sin(time * 1.9); }
     show();
   });
-  document.addEventListener("visibilitychange", () => { if (document.hidden && audio) audio.g.gain.value = 0; });
 })();
 </script>
 </body>

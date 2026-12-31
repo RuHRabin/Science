@@ -465,7 +465,7 @@ The digits of π, e, φ and √2 are computed exactly in the browser with BigInt
 - **Cinema mode.** Press C, and the scene fills the screen while the camera circles slowly.
 - **Quizzes that explain.** Seventy-one modules end with three questions, and every answer says why. Elementum 3D has its own element quiz.
 - **Learning paths.** Five routes on the home page lead from atoms to life, out into space, through fields and light, through order and chaos, and into the fourth dimension.
-- **Works offline.** Every page you open keeps working without internet. *Save everything* on the home page stores the whole site (about 19 MB), and it can be installed like an app.
+- **Works offline.** Every page you open keeps working without internet. *Save everything* on the home page stores the whole site (about 20 MB), and it can be installed like an app.
 - **Search from anywhere.** Press `/` on any page to find modules, words and activities.
 - **Words that explain themselves.** Tap a dotted word in an article, or open the [glossary](https://ruhrbin.site/Science/Glossary/).
 - **Save a picture, start again, share the view.** All in the menu with the three dots.
@@ -764,7 +764,8 @@ Science/
 │   ├── progress.js             # Marks visited modules on the contents pages
 │   ├── cover/                  # Pictures for the cards (-s) and the opening screens
 │   ├── embed.js                # The Embed button on module pages
-│   ├── cinema.js               # Film effects: glow, sky, water, smoke, sparks, flames, sound
+│   ├── cinema.js               # Film effects: glow, sky, water, smoke, sparks, flames
+│   ├── sound.js                # All sounds, made on the device, with care for phones
 │   ├── play.js                 # Missions, stars, "What if" buttons, simple panels, cinema mode
 │   ├── missions.js             # The missions of every module
 │   ├── workshop.js             # Toolbox of the newer modules: materials, arrows, labels, tabs, dragging

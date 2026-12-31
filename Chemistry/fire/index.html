@@ -110,6 +110,7 @@
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/cinema.js"></script>
+<script src="../../assets/sound.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
 <script src="../../assets/learn.js"></script>
@@ -226,6 +227,7 @@
     pots.forEach((p, i) => { const f = p.t / p.life, w = Math.min(1, glow.intensity / 2) * Math.exp(-Math.max(0, p.y - 0.8) * 0.8); GREY.setRGB(p.c * (0.07 + 0.5 * w), p.c * (0.075 + 0.25 * w), p.c * (0.085 + 0.12 * w)); smoke.put(i, p.x, p.y, p.z, p.s, GREY, p.a * Math.min(1, f * 6) * (1 - f), p.w + p.t * 0.08); }); smoke.done(pots.length);
     for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.t += dt; if (p.t > p.life || p.y < -1) { bits.splice(i, 1); continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.k === 9) { p.vx += (R0() - 0.5) * 6 * dt; p.vy += 0.6 * dt; } else p.vy -= (p.k === -9 ? 5 : p.k < 0 ? 6 : 3) * dt; }
     bits.forEach((p, i) => { const f = 1 - p.t / p.life; if (p.k === -1) HOT.setRGB(0.25, 0.5, 0.75).multiplyScalar(0.9); else if (p.k === -9) HOT.setRGB(6, 9, 16).multiplyScalar(f); else HOT.setRGB(1, 0.36 * f + 0.05, 0.05 * f).multiplyScalar(p.k * f); embers.put(i, p.x, p.y, p.z, p.s, HOT, 1); }); embers.done(bits.length);
+    if (window.Sound) Sound.crackle(dt, mode ? Math.min(1.2, strength) : 0.10 * lit.value);
   }, draw);
 })();
 </script>

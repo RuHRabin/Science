@@ -6,7 +6,7 @@
    puffs(count)    soft clouds of smoke, dust or steam: put(i, x, y, z, size, colour, opacity, turn), done(n)
    sparks(count)   glowing points: put(i, x, y, z, size, colour), done(n)
    flame({ width, height, wild })   a flame that always faces the viewer; .power, .step(dt)
-   sound()         { on(), off(), boom, crack, rumble, fizz } (delay, volume, length), made from noise, only after a click
+   sound()         the sounds of sound.js: { on(), off(), boom, crack, rumble, fizz, beat, bed … }; silent without that file
    NOISE           shader text with hash, noise(vec3) and fbm(vec3)
 
    Shaders write linear light, so they look the same with and without film(). */
@@ -214,34 +214,10 @@
     return m;
   }
 
-  // ---------- sound: everything is filtered noise ----------
+  // ---------- sound: see sound.js. Without that file the page is simply silent ----------
   function sound() {
-    var ctx = null, live = false, white = null;
-    function burst(when, length, volume, from, to, sharp) {
-      if (!live) return;
-      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime + when;
-      s.buffer = white; s.loop = true;
-      f.type = "lowpass"; f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + length);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(volume, t + sharp); g.gain.exponentialRampToValueAtTime(0.0001, t + length);
-      s.connect(f); f.connect(g); g.connect(ctx.destination);
-      s.start(t, Math.random() * 2); s.stop(t + length + 0.1);
-    }
-    return {
-      on: function () {
-        var A = window.AudioContext || window.webkitAudioContext;
-        if (!A) return;
-        if (!ctx) {
-          ctx = new A(); white = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
-          for (var d = white.getChannelData(0), i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-        }
-        ctx.resume(); live = true;
-      },
-      off: function () { live = false; if (ctx) ctx.suspend(); },
-      boom: function (when, volume, length) { burst(when || 0, length || 2.2, volume || 0.5, 420, 45, 0.02); },
-      crack: function (when, volume) { burst(when || 0, 0.35, volume || 0.35, 7000, 500, 0.004); },
-      rumble: function (when, volume, length) { for (var i = 0; i < 5; i++) burst((when || 0) + i * (length || 4) * 0.16 * (0.6 + Math.random() * 0.8), (length || 4) * 0.5, (volume || 0.4) * (0.5 + Math.random() * 0.5), 260, 40, 0.12); },
-      fizz: function (when, volume, length) { burst(when || 0, length || 1.2, volume || 0.05, 9000, 3000, 0.1); }
-    };
+    var none = function () {};
+    return window.Sound || { on: none, off: none, boom: none, crack: none, rumble: none, fizz: none, beat: none, bell: none, wave: none, bed: none, tone: none };
   }
 
   window.Cinema = { film: film, sky: sky, water: water, puffs: puffs, sparks: sparks, flame: flame, sound: sound, NOISE: NOISE, SKY: SKY, END: END };

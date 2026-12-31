@@ -126,6 +126,7 @@
 
   <footer><a href="../">&larr; Back to Math</a> · <a href="../../">All of Science</a> · MIT license</footer>
 </main>
+<script src="../../assets/sound.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
 <script src="../../assets/learn.js"></script>
@@ -314,13 +315,15 @@
   }
 
   /* ---------- Sound ---------- */
-  let ac = null, nodes = [];
+  let nodes = [];
   const playBtn = document.getElementById('play');
   playBtn.onclick = () => {
-    if (nodes.length) { nodes.forEach(o => { try { o.stop(); } catch (e) {} }); nodes = []; playBtn.textContent = '▶ Hear it'; playBtn.classList.remove('on'); return; }
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (nodes.length) { nodes.forEach(o => { try { o.stop(); } catch (e) {} }); nodes = []; playBtn.textContent = '▶ Hear it'; playBtn.classList.remove('on'); Sound.off(); return; }
+    if (!window.Sound) return;
+    Sound.on();
+    const ac = Sound.context; if (!ac) return;
     const K = Math.min(+kIn.value, 30), base = 196, master = ac.createGain();
-    master.gain.value = 0.18; master.connect(ac.destination);
+    master.gain.value = 0.3; master.connect(Sound.input);
     for (let j = 0; j < K; j++) {
       const m = 2*j + 1, f = base * m; if (f > 12000) break;
       const o = ac.createOscillator(), g = ac.createGain();

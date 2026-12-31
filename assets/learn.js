@@ -52,7 +52,8 @@
     star: '<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/>', film: '<path d="M4 6h16v12H4zM8 6v12M16 6v12M4 10h4M4 14h4M16 10h4M16 14h4"/>',
     plus: '<path d="M12 6v12M6 12h12"/>', minus: '<path d="M6 12h12"/>', down: '<path d="M6.5 9.500l5.500 5.500 5.500-5.500"/>', hand: '<path d="M9.500 12V6a1.500 1.500 0 0 1 3 0v5m0-1.500a1.500 1.500 0 0 1 3 0V12m0-1a1.500 1.500 0 0 1 3 0v4c0 3.500-2 5.500-5.500 5.500-2.500 0-4-1-5.300-3.200L5.500 13.500a1.500 1.500 0 0 1 2.600-1.500l1.400 2"/>', book: '<path d="M12 6.500C10 5 7 4.500 4 4.800v13c3-.3 6 .2 8 1.700 2-1.500 5-2 8-1.700v-13c-3-.3-6 .2-8 1.700zM12 6.500v13"/>',
     find: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>', more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>', reset: '<path d="M5 5v5h5M5.6 10A7.5 7.5 0 1 1 4.5 14"/>', photo: '<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/>',
-    back: '<path d="M14.5 5.5L8 12l6.5 6.5"/>', next: '<path d="M9.5 5.5L16 12l-6.5 6.5"/>', voice: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'
+    back: '<path d="M14.5 5.5L8 12l6.5 6.5"/>', next: '<path d="M9.5 5.5L16 12l-6.5 6.5"/>', voice: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
+    mute: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9.500l5 5M20.500 9.500l-5 5"/>'
   };
   function icon(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[name] + "</svg>"; }
   function button(name, label, onClick, cls) {
@@ -121,6 +122,22 @@
     addEventListener("keydown", function (e) {
       if ((e.key === "h" || e.key === "H") && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input, select, textarea")) hide.click();
     });
+    // Sound: always in sight, because the panel with the check box is folded on phones. The two always agree.
+    if (window.Sound) {
+      var loud = document.querySelector("#loud, #listen"), ear = button("mute", "Turn the sound on", function () {
+        var yes = !Sound.live;
+        if (loud) write(loud, yes); else if (yes) Sound.on(); else Sound.off();
+        if (yes) { Sound.bell(660, 0.12); toast("Sound is on. Too quiet? Turn up the volume of your device."); }
+      }, "icon ear");
+      Sound.changed(function (yes) {
+        ear.innerHTML = icon(yes ? "voice" : "mute");
+        ear.title = yes ? "Turn the sound off" : "Turn the sound on";
+        ear.setAttribute("aria-pressed", String(yes));
+      });
+      ear.setAttribute("aria-pressed", "false");
+      ear.setAttribute("aria-label", "Sound");
+      tools.appendChild(ear);
+    }
     if (document.fullscreenEnabled) tools.appendChild(button("full", "Full screen", function () {
       if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(function () {});
     }));
@@ -227,7 +244,7 @@
   function story(steps, opts) {
     opts = opts || {};
     if (!stage || !tools) return;
-    var box = null, k = 0, playing = false, talk = false, spent = 0, last = 0, timer = 0, bars = [], ui = {}, from = null;
+    var box = null, k = 0, playing = false, talk = false, waited = false, spent = 0, last = 0, timer = 0, bars = [], ui = {}, from = null;
 
     var start = button("play", "Play the guided story", function () { box ? end() : begin(); }, "mode story-tool");
     start.appendChild(document.createTextNode("Story"));
@@ -253,13 +270,20 @@
       if (s.run) s.run();
       say();
     }
+    function good(v) { return (/natural|premium|enhanced|neural/i.test(v.name) ? 4 : 0) + (/samantha|daniel|google/i.test(v.name) ? 2 : 0) + (/^en.(US|GB)/i.test(v.lang) ? 1 : 0); }
     function say() {
       if (!window.speechSynthesis) return;
       speechSynthesis.cancel();
       if (!talk) return;
+      if (!speechSynthesis.getVoices().length && !waited) { // Android loads its voices late
+        waited = true;
+        var once = function () { speechSynthesis.removeEventListener("voiceschanged", once); clearTimeout(late); if (box && talk) say(); }, late = setTimeout(once, 1500);
+        speechSynthesis.addEventListener("voiceschanged", once);
+        return;
+      }
       var u = new SpeechSynthesisUtterance(steps[k].title + ". " + steps[k].text), at = k;
       // Only voices installed on the device: online voices would send the text to a server.
-      var own = speechSynthesis.getVoices().filter(function (v) { return v.localService && /^en/i.test(v.lang); })[0];
+      var own = speechSynthesis.getVoices().filter(function (v) { return v.localService && /^en/i.test(v.lang); }).sort(function (a, b) { return good(b) - good(a); })[0];
       if (!own) { talk = false; ui.voice.setAttribute("aria-pressed", "false"); toast("No offline English voice on this device"); return; }
       u.voice = own;
       u.rate = 0.98;

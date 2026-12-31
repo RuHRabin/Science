@@ -111,6 +111,7 @@
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/cinema.js"></script>
+<script src="../../assets/sound.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
 <script src="../../assets/learn.js"></script>
@@ -187,6 +188,7 @@
   let shine = 0, beat = 0; const clearT = 0.95; void ease;
   v.run((dt, time) => {
     if (!v.calm) { rain.material.uniforms.t.value = time; sky.uniforms.t.value = time; } lampR.color.setRGB(3.5, 0.2, 0.12).multiplyScalar(v.calm ? 1 : 0.35 + 0.65 * Math.max(0, Math.sin(time * 2)));
+    noisy.bed("rain", 0.05, 1700, "rain"); noisy.bed("wind", 0.12 + 0.05 * Math.sin(time * 0.4), 240 + 60 * Math.sin(time * 0.7));
     if (B) {
       const was = B.t; if (!v.calm) B.t += Math.min(dt, 0.06); const g = Math.min(1, B.t / clearT), f = B.t - clearT; let light = 0; if (f > 0) light = (1 - Math.exp(-f * 30)) * Math.exp(-f * 3.1) + 0.45 * Math.exp(-(((f - 0.55) / 0.09) ** 2)); if (v.calm) light = 0.55; shine = light; const far = mode === 1 ? Math.max(0.05, Math.min(1, 1.2 / Math.pow(+$("dist").value, 0.9))) : 1;
       const lead = f < 0 ? 0.55 : light; boltM.color.setRGB(9 * lead, 10.5 * lead, 15 * lead); const tk = f < 0 ? 0.8 : light * 0.5; twigM.color.setRGB(2.4 * tk, 2.7 * tk, 4.6 * tk); const show = v.calm || f < 1.6; main.done(show ? Math.floor(B.n * Math.min(1, g * 1.0)) : 0); let k = 0; while (k < B.tw.length && B.tw[k][3] <= g * 1.05) k++; twigs.done(show ? k : 0); main.visible = twigs.visible = f < 0 || light > 0.012;

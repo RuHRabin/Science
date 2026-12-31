@@ -307,3 +307,5 @@ a { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .stage > *, .opening, .look-hint svg, .stage::before, .stage::after { transition: none !important; animation: none !important; }
 }
+/* Narrow phones: the arrow alone leads back, so that the title and the speaker button have room. */
+@media (max-width: 430px) { .stage > .bar > a:first-child { width: 1.05em; overflow: hidden; white-space: nowrap; } }

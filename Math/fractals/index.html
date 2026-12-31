@@ -53,6 +53,7 @@
       <label for="place">Fly to</label>
       <select id="place"></select>
       <label class="check"><input type="checkbox" id="orbit" checked> Show the path of the point I touch</label>
+      <label class="check"><input type="checkbox" id="loud"> Hear the path</label>
       <div class="row"><button type="button" id="dive" aria-pressed="false">Dive</button><button type="button" id="home">Whole set</button><button type="button" id="seed">Julia set of this spot</button></div>
     </div>
     <div id="for-j" hidden>
@@ -113,7 +114,8 @@
   <h2>Simplifications</h2>
   <ul>
     <li>A computer cannot repeat forever. Points that have not escaped after the chosen number of steps are drawn black, even if they would escape later. Raise the limit if fine detail looks blocked in.</li>
-    <li>The colours and the raised, engraved look are decoration. They are based on the number of steps and the estimated distance to the edge.</li>
+    <li>The colours, the enamel, the gold wire and the stone of the 3D bulb are decoration. They are based on the number of steps and the estimated distance to the edge.</li>
+    <li>The <strong>sound</strong> plays the path of the point you touch, 1,320 steps each second. A loop of three values gives 440 vibrations per second, the note A; a loop of four gives 330. Points outside make only a short click, because their path runs away. A point that settles on one value soon falls silent.</li>
     <li>The size comparison supposes that your screen is 30 cm tall.</li>
   </ul>
 
@@ -124,6 +126,7 @@
     <li>M. Shishikura, &ldquo;The Hausdorff dimension of the boundary of the Mandelbrot set and Julia sets&rdquo;, <em>Annals of Mathematics</em> 147 (1998).</li>
     <li>R. L. Devaney, &ldquo;The Mandelbrot Set, the Farey Tree, and the Fibonacci Sequence&rdquo;, <em>American Mathematical Monthly</em> 106 (1999).</li>
     <li>K. I. Martin, <em>Superfractalthing Maths</em> (2013), for the perturbation method.</li>
+    <li>The room that lights the bulb is a photographed one from <a href="https://polyhaven.com">Poly Haven</a> (CC0).</li>
     <li>D. White, <a href="https://www.skytopia.com/project/fractal/mandelbulb.html">The Unravelling of the Real 3D Mandelbulb</a> (2009).</li>
   </ul>
   <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
@@ -133,6 +136,7 @@
 <script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
 <script src="../../assets/real.js"></script>
 <script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/sound.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
 <script src="../../assets/learn.js"></script>
@@ -165,7 +169,8 @@
   }
   if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
 
-  const v = SceneKit.view(stage, { camera: [1.75, 1.2, 2.5], fov: 42, tall: 58, min: 1.15, max: 6, lights: false, drift: 0.05 });
+  const v = SceneKit.view(stage, { camera: [1.75, 1.2, 2.5], fov: 42, tall: 58, min: 1.15, max: 6, lights: false });
+  v.rest = true; // no slow drift: at rest the picture gets finer and finer
   const { renderer, scene, camera, controls } = v;
   if (!renderer.capabilities.isWebGL2) {
     stage.insertAdjacentHTML("beforeend", '<p class="fallback">This page needs WebGL 2, which this browser does not offer.</p>');
@@ -212,7 +217,7 @@
 
   const U = {
     orbit: { value: orbitTex }, len: { value: 1 }, steps: { value: 400 }, off: { value: new THREE.Vector2() }, high: { value: 2.7 }, view: { value: new THREE.Vector2(1, 1) },
-    jitter: { value: new THREE.Vector2() }, blend: { value: 1 }, julia: { value: 0 }, colour: { value: 0 }, drift: { value: 0 },
+    jitter: { value: new THREE.Vector2() }, blend: { value: 1 }, room: { value: null }, lamp: { value: 0 }, turn: { value: 0 }, grain: { value: 0 }, lens: { value: 0 }, julia: { value: 0 }, colour: { value: 0 }, drift: { value: 0 },
     eye: { value: new THREE.Vector3() }, back: { value: new THREE.Matrix4() }, power: { value: 8 },
   };
   const PALETTE = `
@@ -227,13 +232,26 @@
       t = fract(t) * 5.0; float f = fract(t); f = f * f * (3.0 - 2.0 * f);
       return t < 1.0 ? mix(a, b, f) : t < 2.0 ? mix(b, c, f) : t < 3.0 ? mix(c, d, f) : t < 4.0 ? mix(d, e, f) : mix(e, a, f);
     }`;
+  // Light from a photograph of a real room, for reflections. Until it has loaded, a plain grey stands in.
+  const ROOM = `
+    uniform sampler2D room; uniform float lamp;
+    vec3 light(vec3 d, float blur) {
+      if (lamp < 0.5) return vec3(0.35, 0.36, 0.38) * (0.6 + 0.5 * d.y);
+      vec2 u = vec2(0.5 + atan(d.z, d.x) / 6.2831853, 0.5 + asin(clamp(d.y, -1.0, 1.0)) / 3.14159265);
+      vec3 c = textureLod(room, u, blur).rgb;
+      return c * c * (1.0 + 7.0 * pow(max(c.r, max(c.g, c.b)), 6.0)); // the photograph cuts off the lamps; give them their strength back
+    }`;
+  new THREE.TextureLoader().load(SceneKit.root + "light/atelier.webp", map => {
+    map.wrapS = THREE.RepeatWrapping; map.minFilter = THREE.LinearMipmapLinearFilter; map.generateMipmaps = true;
+    U.room.value = map; U.lamp.value = 1; dirty = true;
+  });
   const quadVert = "varying vec2 q; void main() { q = position.xy; gl_Position = vec4(position.xy, 0.0, 1.0); }";
   const flat = new THREE.ShaderMaterial({
     uniforms: U, depthTest: false, depthWrite: false, transparent: true, vertexShader: quadVert,
     fragmentShader: `
       precision highp sampler2D;
       varying vec2 q; uniform sampler2D orbit; uniform int len, steps; uniform vec2 off, view, jitter; uniform float high, blend, julia, drift;
-      ${PALETTE}
+      ${PALETTE}${ROOM}
       vec2 mul(vec2 a, vec2 b) { return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
       vec2 at(int m) { return texelFetch(orbit, ivec2(m % ${W}, m / ${W}), 0).xy; }
       void main() {
@@ -250,27 +268,47 @@
           vec2 e = z - first;
           if (dot(e, e) < dot(dz, dz) || m >= len - 1) { dz = e; m = 0; } // go back to the start of the reference before precision is lost
         }
-        vec3 col;
-        if (r2 <= 1e5) { float t = sqrt(trap); col = vec3(0.001, 0.0012, 0.0025) + 0.006 * ramp(0.30 + t * 0.5) * t; }
+        vec3 col, V = normalize(vec3(q * vec2(view.x / view.y, 1.0) * 0.42, -1.0)); // the eye looks straight down on a plate
+        if (r2 <= 1e5) { // inside: polished black stone
+          float t = sqrt(trap); vec3 N = normalize(vec3(0.05 * sin(t * 5.0), 0.05 * cos(t * 4.0), 1.0)), R = reflect(V, N);
+          col = vec3(0.001, 0.0012, 0.0025) + 0.006 * ramp(0.30 + t * 0.5) * t + light(vec3(R.x, R.z, -R.y), 2.5) * (0.03 + 0.3 * pow(1.0 - abs(V.z), 3.0));
+        }
         else {
           float mu = float(n) + 1.0 - log2(0.5 * log(r2) / log(2.0)); // smooth count of steps
           float dist = sqrt(r2 / max(dot(der, der), 1e-30)) * 0.5 * log(r2); // estimated distance to the edge, in pixels
           vec2 u = normalize(vec2(dot(z, der), z.y * der.x - z.x * der.y));
-          float light = clamp((dot(u, vec2(-0.62, 0.78)) + 1.35) / 2.35, 0.0, 1.0);
+          float up = clamp((dot(u, vec2(-0.62, 0.78)) + 1.35) / 2.35, 0.0, 1.0);
           col = ramp(0.16 * log2(max(mu, 1.0)) * (1.0 + 0.012 * mu / (1.0 + 0.004 * mu)) + 0.02 + drift);
-          col *= 0.30 + 1.05 * light;
-          col += vec3(1.0, 0.95, 0.85) * 0.35 * pow(light, 14.0);
-          col *= smoothstep(0.0, 1.6, dist);
+          // Glass enamel on a slope that rises toward the edge of the set: colour below, a clear shiny coat above.
+          vec3 N = normalize(vec3(-u * 0.62, 1.0)), R = reflect(V, N);
+          float glance = 0.05 + 0.95 * pow(1.0 - max(dot(-V, N), 0.0), 5.0), grit = fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453);
+          col *= 0.22 + 0.95 * up;
+          col *= 0.94 + 0.12 * grit * smoothstep(0.35, 0.8, dot(col, vec3(0.33)));
+          col += light(vec3(R.x, R.z, -R.y), 1.5) * glance * 1.15 + vec3(1.0, 0.95, 0.85) * (0.22 * pow(up, 14.0) + 0.5 * pow(up, 90.0));
+          float wide = view.y / 620.0;
+          col *= 0.45 + 0.55 * smoothstep(0.0, 22.0 * wide, dist); // little light reaches the narrow places
+          // A thin metal wire holds the enamel, as in old jewellery. It follows the edge of the set.
+          float wire = 1.0 - smoothstep(0.9 * wide, 1.9 * wide, dist), round = clamp(dist / (1.5 * wide), 0.0, 1.0) * 2.0 - 1.0;
+          vec3 M = normalize(vec3(u * round * 1.3, 1.0)), S = reflect(V, M), metal = colour < 0.5 || (colour > 1.5 && colour < 2.5) ? vec3(1.0, 0.66, 0.26) : vec3(0.86, 0.88, 0.92);
+          vec3 shine = metal * (0.10 + 1.5 * light(vec3(S.x, S.z, -S.y), 2.0) + 1.3 * pow(clamp(dot(M, normalize(vec3(-0.45, 0.6, 0.9))), 0.0, 1.0), 14.0));
+          col = mix(col, shine * smoothstep(0.0, 0.55 * wide, dist), wire);
         }
+        col *= 1.0 - 0.28 * smoothstep(0.35, 1.9, dot(q, q));
+        col = mix(col, col * (2.51 * col + 0.03) / (col * (2.43 * col + 0.59) + 0.14), 0.75); // film-like highlights
         gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), blend); // averaged on screen values
       }`,
   });
+  // The bulb is lit like a small stone figure on a photographer's table: rays bounce from it into a photographed room.
+  // While the view moves, one quick estimate is drawn. At rest, more and more random rays are averaged, like a long exposure.
   const bulb = new THREE.ShaderMaterial({
     uniforms: U, depthTest: false, depthWrite: false, transparent: true, vertexShader: quadVert,
     fragmentShader: `
-      varying vec2 q; uniform vec2 jitter; uniform vec3 eye; uniform mat4 back; uniform float power, blend;
-      ${PALETTE}
+      varying vec2 q; uniform vec2 jitter; uniform vec3 eye; uniform mat4 back; uniform float power, blend, grain, lens;
+      ${PALETTE}${ROOM}
       vec4 trap;
+      const vec3 SUN = vec3(-0.5405, 0.7207, 0.4342);
+      float seed;
+      float dice() { seed += 1.0; vec3 p = fract(vec3(gl_FragCoord.xy, grain * 7.0 + seed * 13.7) * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
       float map(vec3 p) { // estimated distance to the surface
         vec3 z = p; float r = length(z), dr = 1.0; trap = vec4(abs(z), dot(z, z));
         for (int i = 0; i < 7; i++) {
@@ -282,41 +320,70 @@
         }
         return 0.5 * log(max(r, 1e-6)) * r / dr;
       }
+      vec3 behind(vec3 d) { return light(d, 3.6) * 0.5; } // the room, out of focus
+      float shadow(vec3 p, vec3 L) {
+        float s = 0.006;
+        for (int i = 0; i < 34; i++) { float x = map(p + L * s); if (x < 0.0004) return 0.0; s += max(x, 0.004); if (s > 1.7) break; }
+        return 1.0;
+      }
+      vec3 stone(vec4 tr) { return clamp(mix(ramp(0.36 + 0.55 * tr.w), ramp(0.62), clamp(1.4 * tr.y, 0.0, 1.0)) * 0.72 + 0.05, 0.0, 0.92); }
+      vec3 normal(vec3 p, float e) { vec2 k = vec2(1.0, -1.0); return normalize(k.xyy * map(p + k.xyy * e) + k.yyx * map(p + k.yyx * e) + k.yxy * map(p + k.yxy * e) + k.xxx * map(p + k.xxx * e)); }
+      vec3 around(vec3 n) { float a = 6.2831853 * dice(), y = 2.0 * dice() - 1.0; return normalize(n * 1.001 + vec3(sqrt(1.0 - y * y) * cos(a), y, sqrt(1.0 - y * y) * sin(a))); }
+      float march(vec3 o, vec3 d, float from, float to, float fine, int most) {
+        float t = from;
+        for (int i = 0; i < 160; i++) { if (i >= most) break; float s = map(o + d * t); if (s < fine * (1.0 + t)) return t; t += s; if (t > to) break; }
+        return -1.0;
+      }
       void main() {
-        vec4 far = back * vec4(q + jitter, 1.0, 1.0); vec3 d = normalize(far.xyz / far.w - eye), col;
-        float b = dot(eye, d), c = dot(eye, eye) - 1.5, h = b * b - c, t = 0.0, near = 1e9; bool hit = false;
-        vec3 back0 = mix(vec3(0.006, 0.008, 0.016), 0.10 * ramp(0.22), 0.5 + 0.5 * d.y) * (1.0 - 0.45 * dot(q, q) * 0.5);
-        if (h > 0.0) {
-          t = max(-b - sqrt(h), 0.0); float end = -b + sqrt(h);
-          for (int i = 0; i < 150; i++) { float s = map(eye + d * t); near = min(near, s / t); if (s < 0.0007 * t) { hit = true; break; } t += s; if (t > end) break; }
+        seed = 0.0;
+        vec4 far = back * vec4(q + jitter, 1.0, 1.0); vec3 d = normalize(far.xyz / far.w - eye), o = eye, col;
+        if (lens > 0.0) { // a real lens: only the distance of the front surface is sharp
+          float focus = max(length(eye) - 0.95, 0.35), a = 6.2831853 * dice(), r = lens * sqrt(dice());
+          vec3 x = normalize(cross(d, vec3(0.0, 1.0, 0.0))), y = cross(x, d), at = eye + d * focus;
+          o += (x * cos(a) + y * sin(a)) * r; d = normalize(at - o);
         }
-        col = back0 + ramp(0.5) * 0.10 * exp(-near * 110.0);
-        if (hit) {
-          vec3 p = eye + d * t; float e = 0.0009 * t; vec2 k = vec2(1.0, -1.0);
-          map(p); vec4 tr = trap;
-          vec3 n = normalize(k.xyy * map(p + k.xyy * e) + k.yyx * map(p + k.yyx * e) + k.yxy * map(p + k.yxy * e) + k.xxx * map(p + k.xxx * e));
-          vec3 L = normalize(vec3(-0.6, 0.8, 0.45)); float sh = 1.0, s = 0.01;
-          for (int i = 0; i < 28; i++) { float x = map(p + n * 0.002 + L * s); sh = min(sh, 9.0 * x / s); s += clamp(x, 0.006, 0.08); if (sh < 0.01 || s > 1.6) break; }
-          sh = clamp(sh, 0.0, 1.0);
-          float ao = clamp(0.35 + 1.1 * sqrt(tr.w), 0.0, 1.0) * clamp(map(p + n * 0.05) / 0.05 * 0.8 + 0.25, 0.0, 1.0), dif = max(dot(n, L), 0.0) * sh;
-          vec3 base = mix(ramp(0.36 + 0.55 * tr.w), ramp(0.62), clamp(1.4 * tr.y, 0.0, 1.0)) * 0.9 + 0.04;
-          col = base * (dif * vec3(1.9, 1.75, 1.5) + ao * vec3(0.20, 0.26, 0.38) * (0.7 + 0.5 * n.y) + ao * 0.22 * max(dot(n, normalize(vec3(0.8, 0.1, -0.6))), 0.0));
-          col += vec3(1.0, 0.95, 0.85) * 0.5 * sh * pow(max(dot(n, normalize(L - d)), 0.0), 40.0);
-          col = mix(col, back0, smoothstep(2.0, 6.5, t) * 0.5);
+        float b = dot(o, d), h = b * b - dot(o, o) + 1.5, t = -1.0;
+        col = behind(d) * (1.0 - 0.35 * dot(q, q) * 0.5);
+        if (h > 0.0) t = march(o, d, max(-b - sqrt(h), 0.0), -b + sqrt(h), 0.0006, 160);
+        if (t > 0.0) {
+          vec3 p = o + d * t; map(p); vec4 tr = trap;
+          vec3 n = normal(p, 0.0007 * t), base = stone(tr);
+          p += n * 0.0012 * t;
+          float glance = 0.045 + 0.7 * pow(1.0 - max(dot(-d, n), 0.0), 5.0);
+          if (lens > 0.0) {
+            vec3 L = normalize(SUN + 0.16 * (vec3(dice(), dice(), dice()) * 2.0 - 1.0)); // a lamp with a size, so shadows get soft edges
+            col = base * vec3(2.5, 2.25, 1.9) * max(dot(n, L), 0.0) * shadow(p, L);
+            vec3 w = around(n); float t2 = march(p, w, 0.004, 1.9, 0.0010, 48);
+            if (t2 < 0.0) col += base * min(light(w, 3.0), vec3(2.2)) * 1.35;
+            else { // light that comes from another part of the stone
+              vec3 p2 = p + w * t2; map(p2); vec3 base2 = stone(trap), n2 = normal(p2, 0.0015); p2 += n2 * 0.003;
+              col += base * base2 * (vec3(2.5, 2.25, 1.9) * max(dot(n2, SUN), 0.0) * shadow(p2, SUN) + 0.30 * light(n2, 5.0));
+            }
+            vec3 m = normalize(reflect(d, n) + 0.20 * (vec3(dice(), dice(), dice()) * 2.0 - 1.0)); // a waxed surface
+            if (dot(m, n) > 0.0 && march(p, m, 0.006, 1.6, 0.0012, 26) < 0.0) col += glance * (min(light(m, 1.5), vec3(3.0)) + vec3(9.0, 8.4, 7.2) * smoothstep(0.965, 0.99, dot(m, SUN)));
+          } else {
+            float ao = clamp(0.35 + 1.1 * sqrt(tr.w), 0.0, 1.0) * clamp(map(p + n * 0.05) / 0.05 * 0.8 + 0.25, 0.0, 1.0);
+            col = base * (vec3(2.5, 2.25, 1.9) * max(dot(n, SUN), 0.0) * shadow(p, SUN) + 1.3 * ao * light(n, 5.0)) + glance * ao * light(reflect(d, n), 3.5);
+          }
         }
-        col = col * (2.51 * col + 0.03) / (col * (2.43 * col + 0.59) + 0.14); // film-like highlights
-        gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), blend);
+        gl_FragColor = vec4(min(max(col, 0.0), vec3(6.0)), blend); // linear light; the film curve comes at the end
       }`,
   });
   // Pictures are averaged from slightly shifted copies while nothing moves, which removes jagged edges.
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), flat), pass = new THREE.Scene(), eye = new THREE.Camera();
   quad.frustumCulled = false; pass.add(quad);
-  const sum = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false }), size = new THREE.Vector2(), had = new THREE.Vector2();
-  const copy = new THREE.Mesh(quad.geometry, new THREE.ShaderMaterial({ uniforms: { map: { value: sum.texture } }, depthTest: false, depthWrite: false, vertexShader: "varying vec2 q; void main() { q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: "varying vec2 q; uniform sampler2D map; void main() { gl_FragColor = vec4(texture2D(map, q).rgb, 1.0); }" }));
+  const deep = !!(renderer.getContext().getExtension("EXT_color_buffer_float") || renderer.getContext().getExtension("EXT_color_buffer_half_float"));
+  const sum = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false, type: deep ? THREE.HalfFloatType : THREE.UnsignedByteType, minFilter: THREE.LinearFilter }), size = new THREE.Vector2(), had = new THREE.Vector2();
+  const copy = new THREE.Mesh(quad.geometry, new THREE.ShaderMaterial({ uniforms: { map: { value: sum.texture }, film: { value: 0 }, t: { value: 0 } }, depthTest: false, depthWrite: false, vertexShader: "varying vec2 q; void main() { q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: `varying vec2 q; uniform sampler2D map; uniform float film, t;
+    void main() {
+      vec3 c = texture2D(map, q).rgb;
+      if (film > 0.5) { c *= 1.0 - 0.3 * smoothstep(0.1, 0.6, dot(q - 0.5, q - 0.5) * 1.5); c = c * (2.51 * c + 0.03) / (c * (2.43 * c + 0.59) + 0.14); c = pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }
+      gl_FragColor = vec4(c + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 120.0, 1.0);
+    }` }));
   copy.frustumCulled = false; scene.add(copy);
 
   // ---- Moving around
-  let goal = null, diving = false, morphing = false, touch = null, layer = 0;
+  let goal = null, diving = false, morphing = false, touch = null, layer = 0, strip = 0, strips = 1, slow = 0.025;
   const cam = () => cams[kind], canvas = renderer.domElement;
   const limit = () => Math.round((160 + 130 * Math.max(0, Math.log10(2.7 / cam().h)) ** 1.25) * 2 ** (+$("detail").value - 1) * 2);
   function shift(dx, dy) { cam().x += big(dx); cam().y += big(dy); dirty = true; }
@@ -342,7 +409,7 @@
   });
   const lift = e => { if (fingers.delete(e.pointerId)) { spread = 0; if (moved < 0.01) touch = spot(e); } };
   canvas.addEventListener("pointerup", lift); canvas.addEventListener("pointercancel", lift);
-  canvas.addEventListener("pointerleave", () => { if (!fingers.size) touch = null; });
+  canvas.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !fingers.size) touch = null; }); // a lifted finger leaves, too, but its point stays
   canvas.addEventListener("wheel", e => { if (kind === 2) return; e.preventDefault(); stop(); zoomAt(Math.exp(Math.max(-0.5, Math.min(0.5, e.deltaY * (e.deltaMode ? 0.05 : 0.0018)))), ...spot(e)); }, { passive: false });
   canvas.addEventListener("dblclick", e => { if (kind === 2) return; const p = spot(e), c = cam(), h = Math.max(DEEP, c.h / 5); goal = { x: c.x + big(p[0] * c.h), y: c.y + big(p[1] * c.h), h }; });
   addEventListener("keydown", e => {
@@ -379,6 +446,7 @@
   tabs.forEach((b, i) => b.addEventListener("click", () => choose(i)));
   ["colour", "power", "cr", "ci", "detail"].forEach(id => $(id).addEventListener("input", labels));
   $("place").addEventListener("input", () => { dive(false); go(+$("place").value); });
+  $("loud").addEventListener("change", () => { if (window.Sound) { if ($("loud").checked) Sound.on(); else Sound.off(); } });
   $("home").addEventListener("click", () => { dive(false); go(0); });
   $("home2").addEventListener("click", () => { goal = { x: 0n, y: 0n, h: 2.9 * tall }; });
   $("dive").addEventListener("click", () => {
@@ -408,7 +476,7 @@
   function inside(a, b) { let x = 0, y = 0, n = 0; for (; n < 3000 && x * x + y * y < 4; n++) [x, y] = [x * x - y * y + a, 2 * x * y + b]; return n >= 3000 ? "This seed lies inside the Mandelbrot set, so this Julia set is in one piece." : "This seed lies outside the Mandelbrot set, so this Julia set is dust: separate points, however solid it looks."; }
 
   // ---- The path of one point, drawn over the picture
-  const over = $("over"), pen = over.getContext("2d"); let path = false;
+  const over = $("over"), pen = over.getContext("2d"); let path = false, told = [9, 9, 0];
   function drawPath() {
     const w = stage.clientWidth, h = stage.clientHeight, k = Math.min(devicePixelRatio || 1, 2), c = kind < 2 ? cam() : null;
     if (over.width !== Math.round(w * k) || over.height !== Math.round(h * k)) { over.width = Math.round(w * k); over.height = Math.round(h * k); }
@@ -420,6 +488,14 @@
     let x = 0, y = 0, n = 0;
     for (; n < 400 && x * x + y * y <= 4; n++) { [x, y] = [x * x - y * y + p[0], 2 * x * y + p[1]]; if (pts.length < 90) pts.push([x, y]); }
     const out = x * x + y * y > 4;
+    if (window.Sound && Sound.live && Math.hypot(p[0] - told[0], p[1] - told[1]) > 0.004 * c.h && performance.now() - told[2] > 130) {
+      // The path is played as a wave, 1,320 steps per second. A loop of n values gives a steady tone of 1,320 / n vibrations per second.
+      told = [p[0], p[1], performance.now()];
+      const w = []; let a = 0, b = 0, ma = 0, mb = 0;
+      for (let i = 0; i < 1850 && a * a + b * b <= 4; i++) { [a, b] = [a * a - b * b + p[0], 2 * a * b + p[1]]; ma += (a - ma) * 0.02; mb += (b - mb) * 0.02; w.push([Math.max(-1, Math.min(1, a - ma)), Math.max(-1, Math.min(1, b - mb))]); }
+      const top = Math.max(0.05, ...w.slice(0, 700).map(q => Math.max(Math.abs(q[0]), Math.abs(q[1]))));
+      if (w.length > 3) Sound.wave(w.map(([l, r]) => [(0.7 * l + 0.3 * r) / top, (0.3 * l + 0.7 * r) / top]), w.length / 1320, 0.3); // about the same loudness everywhere
+    }
     pen.lineJoin = "round"; pen.lineWidth = 1.4; pen.strokeStyle = "rgba(255,255,255,.75)";
     pen.beginPath(); pts.forEach((s, i) => i ? pen.lineTo(X(s[0]), Y(s[1])) : pen.moveTo(X(s[0]), Y(s[1]))); pen.stroke();
     pts.forEach((s, i) => { if (!i) return; pen.beginPath(); pen.arc(X(s[0]), Y(s[1]), Math.max(2, 4.5 - i * 0.05), 0, 7); pen.fillStyle = out ? "#ff9b7a" : "#8ff0c8"; pen.fill(); });
@@ -450,14 +526,16 @@
         dirty = true;
       } else if (diving) { c.h = Math.max(DEEP, c.h * Math.exp(-dt * 0.75)); dirty = true; if (c.h <= DEEP) dive(false); }
       if (morphing && kind === 1) { swing += dt * 0.12; $("cr").value = -0.7 + 0.1 * Math.cos(swing); $("ci").value = 0.27 * Math.sin(swing * 1.31); labels(); }
-    } else dirty = dirty || !camera.position.equals(U.eye.value) || !v.calm;
+    } else dirty = dirty || camera.position.distanceTo(U.eye.value) > 2e-4 * camera.position.length(); // at rest the picture gets finer
     renderer.getDrawingBufferSize(size);
     if (!size.equals(had)) { had.copy(size); sum.setSize(size.x, size.y); dirty = true; }
-    if (dirty) layer = 0;
+    if (dirty) { layer = strip = 0; }
+    else if (kind === 2 && layer > 1) { slow += (dt - slow) * 0.15; if (strip === 0) { if (slow > 0.036 && strips < 16) { strips *= 2; slow = 0.025; } else if (slow < 0.019 && strips > 1) { strips /= 2; slow = 0.025; } } }
     if (ticks++ % 8 === 0) facts();
     drawPath();
   }, () => {
-    if (layer < 12) {
+    const most = kind < 2 ? 12 : deep ? window.Real && Real.phone ? 60 : 160 : 1;
+    if (layer < most) {
       U.view.value.copy(size);
       if (kind < 2) {
         const c = cam(), n = limit(), key = kind === 1 ? big(+$("cr").value) + "," + big(+$("ci").value) : "";
@@ -468,11 +546,17 @@
       } else { U.eye.value.copy(camera.position); U.back.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse); }
       const j = [(layer * 0.7548777) % 1 - 0.5, (layer * 0.5698403) % 1 - 0.5];
       U.jitter.value.set(layer ? 2 * j[0] / size.x : 0, layer ? 2 * j[1] / size.y : 0);
-      U.blend.value = 1 / (layer + 1);
+      copy.material.uniforms.film.value = kind === 2 ? 1 : 0;
+      U.grain.value = layer; U.lens.value = kind === 2 && layer ? 0.0055 * Math.min(1.4, camera.position.length() / 2.5) : 0;
+      // Slow devices draw a layer of the long exposure in strips, a few per frame, so that the page stays quick.
+      const parts = kind === 2 && layer ? strips : 1;
+      sum.scissorTest = parts > 1; if (parts > 1) sum.scissor.set(0, Math.floor(strip * size.y / parts), size.x, Math.ceil(size.y / parts)); else strip = 0;
+      U.blend.value = kind === 2 && layer ? 1 / (layer + 3) : 1 / (layer + 1); // the quick estimate counts like three layers, so the first random rays do not flicker
       renderer.autoClear = false;
       renderer.setRenderTarget(sum); renderer.render(pass, eye); renderer.setRenderTarget(null);
       renderer.autoClear = true;
-      layer++; dirty = false;
+      if (++strip >= parts) { strip = 0; layer++; }
+      dirty = false;
     }
     renderer.render(scene, camera);
   });

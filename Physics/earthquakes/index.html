@@ -113,6 +113,7 @@
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/workshop.js"></script>
 <script src="../../assets/cinema.js"></script>
+<script src="../../assets/sound.js"></script>
 <script src="../../assets/catalog.js"></script>
 <script src="../../assets/glossary.js"></script>
 <script src="../../assets/learn.js"></script>
@@ -197,6 +198,7 @@
   let beat = 0; void ease; v.run((dt, time) => {
     glide0.step(dt); sky.uniforms.t.value = v.calm ? 0 : time; if (!mode) { if (live) { shake(Math.min(dt, 0.05)); pose(); if (clock > ts + len * 2.2) live = false; if (clock > ts) B.forEach(b => { if (b.worst > 0.012 && pots.length < 160 && R() < dt * 5 * Math.min(4, b.worst / 0.012) * env(clock - ts, len)) { const f = Math.floor(R() * b.n), s = R() < 0.5 ? -1 : 1; pots.push({ x: b.x + block.position.x + s * 0.95, y: b.h * f, z: 0.5 + R(), t: 0, s: 0.12, w: R() * 20 }); } }); } for (let i = pots.length - 1; i >= 0; i--) { const p = pots[i]; p.t += dt; p.y = Math.max(0.05, p.y - 0.8 * dt); p.s += 0.35 * dt; if (p.t > 3) pots.splice(i, 1); } pots.forEach((p, i) => dust.put(i, p.x, p.y, p.z, p.s, tan, 0.4 * (1 - p.t / 3) * Math.min(1, p.t * 5), p.w)); dust.done(pots.length); }
     else if (auto) { const t = +$("when").value + dt * 1.1; if (t >= 28) auto = false; $("when").value = Math.min(28, t); waves(); }
+    if (window.Sound) { const strong = !mode && live && clock > ts ? env(clock - ts, len) : 0; Sound.bed("ground", 0.9 * strong, 150 + 220 * strong); if (strong > 0.25 && R() < dt * 7 * strong) Sound.crack(0, 0.10 * strong); }
     if ((beat += dt) > 0.15) { beat = 0; labels(); card(); }
   }, draw);
 })();
