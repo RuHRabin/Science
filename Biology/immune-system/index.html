@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Immune System in 3D: Viruses, Antibodies and Vaccines | Science</title>
+<meta name="description" content="Follow an infection day by day. See antibodies arrive, find out why a vaccine keeps you healthy, and build an antibody that fits.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/immune-system/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="The Immune System in 3D: Viruses, Antibodies and Vaccines | Science">
+<meta property="og:description" content="Follow an infection day by day. See antibodies arrive, find out why a vaccine keeps you healthy, and build an antibody that fits.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/immune-system/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/immune-system.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golden Y-shaped antibodies cling to spiky red viruses above a layer of cells, and a large white blood cell eats them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="The Immune System in 3D: Viruses, Antibodies and Vaccines | Science">
+<meta name="twitter:description" content="Follow an infection day by day. See antibodies arrive, find out why a vaccine keeps you healthy, and build an antibody that fits.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/immune-system.jpg">
+<meta name="twitter:image:alt" content="Golden Y-shaped antibodies cling to spiky red viruses above a layer of cells, and a large white blood cell eats them.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/immune-system/#module","name":"The Immune System in 3D: Viruses, Antibodies and Vaccines","description":"Follow an infection day by day. See antibodies arrive, find out why a vaccine keeps you healthy, and build an antibody that fits.","url":"https://ruhrbin.site/Science/Biology/immune-system/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/immune-system.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"The Immune System","item":"https://ruhrbin.site/Science/Biology/immune-system/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D view of viruses, antibodies and a white blood cell above a layer of body cells">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>The Immune System</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">An infection</button><button type="button" aria-pressed="false">Lock and key</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label class="check"><input type="checkbox" id="met"> Vaccinated (the body knows this virus)</label>
+      <label for="day">Day: <output id="day-out"></output></label>
+      <input id="day" type="range" min="0" max="21" step="0.1" value="3">
+      <label for="dose">Viruses that get in: <output id="dose-out"></output></label>
+      <input id="dose" type="range" min="1" max="5" step="0.5" value="2">
+      <label for="mut">How much the virus has changed: <output id="mut-out"></output></label>
+      <input id="mut" type="range" min="0" max="100" step="5" value="0">
+      <div class="row"><button type="button" id="play">Play three weeks</button></div>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="k1">First finger: <output id="k1-out"></output></label>
+      <input id="k1" type="range" min="1" max="9" step="1" value="5">
+      <label for="k2">Second finger: <output id="k2-out"></output></label>
+      <input id="k2" type="range" min="1" max="9" step="1" value="5">
+      <label for="k3">Third finger: <output id="k3-out"></output></label>
+      <input id="k3" type="range" min="1" max="9" step="1" value="5">
+      <div class="row"><button type="button" id="other">Another virus</button></div>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Number of viruses and antibodies over three weeks"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>The floor is a layer of cells, like the one in your nose and throat. The red balls with spikes are <strong>viruses</strong>. They enter cells and turn them into virus factories. The golden Y shapes are <strong>antibodies</strong>, made by your body to grab exactly this virus. The large soft blob is a <strong>macrophage</strong>, a white blood cell. Its name means &ldquo;big eater&rdquo;, and it deserves it.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The race:</strong> at first the viruses are faster. It takes the body days to build the right antibodies.</li>
+    <li><strong>The second time is different:</strong> tick &ldquo;Vaccinated&rdquo;. Now the antibodies come so early that the virus never gets far.</li>
+    <li><strong>Viruses change:</strong> move the last slider. At some point, the old antibodies no longer fit.</li>
+  </ul></div>
+  <h2>Two lines of defence</h2>
+  <p>The first line is fast but not picky. Skin and slime keep most germs out. Inside, white blood cells such as macrophages eat whatever looks foreign, and the body turns up the heat: fever, a runny nose and tired legs are mostly the work of your own defence, not of the virus.</p>
+  <p>The second line is slow but precise. In your blood float billions of <strong>B cells</strong>, and each one carries antibodies of a different random shape. One of them happens to fit the new virus. It is found, and then it multiplies. After about a week, there are enough antibodies to win. Other white blood cells, the <strong>T cells</strong>, kill cells that have already been infected.</p>
+  <h2>Lock and key</h2>
+  <p>In the second scene you build an antibody yourself. Its fingers have to fit the spike of the virus. Your body does not know the shape in advance. It simply makes an enormous number of random shapes, more than a hundred billion different ones are possible, and keeps those that fit. This is a little evolution inside your body, and it takes only days.</p>
+  <h2>Memory, and why vaccines work</h2>
+  <p>After the victory, some of the matching cells stay for years. When the same virus comes back, they react within a day or two, and you often notice nothing. A <strong>vaccine</strong> gives your body this memory without the illness. It shows the immune system a harmless part of the germ, or a building plan for it, as a training picture.</p>
+  <p>Edward Jenner tested this idea in 1796 with harmless cowpox against deadly smallpox. In 1980 the World Health Organization declared smallpox gone from the Earth. Vaccines against measles alone have saved more than 90 million lives since 1974.</p>
+  <h2>Why you can catch a cold again and again</h2>
+  <p>There are more than 160 kinds of cold viruses, and the flu virus changes its spikes every year. The memory is still there, but it remembers an old face. That is why the flu vaccine is renewed every season. Even then, a partly fitting memory usually makes the illness milder, as you can see with the slider at around 40&nbsp;%.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The curves come from a simple model with four equations for viruses, first defence, new antibodies and memory. Its numbers were chosen so that the course resembles a flu. They are not measurements, and real illnesses differ from person to person.</li>
+    <li>&ldquo;Ill&rdquo; here means more than 30,000 viruses in the units of the model.</li>
+    <li>Nothing is to scale. A virus is about a tenth of a thousandth of a millimetre wide, an antibody is ten times smaller, and a macrophage is two hundred times larger.</li>
+    <li>The number of viruses and antibodies in the picture grows with the number of digits, not with the real number.</li>
+    <li>T cells, signals between cells and many other players are left out. A vaccine does not protect everyone completely.</li>
+    <li>Real antibodies recognise a shape and the pattern of charges on it, not three pegs.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>K. Murphy and C. Weaver, <em>Janeway&rsquo;s Immunobiology</em>, 10th ed. (2022), for the two lines of defence, B cells and memory.</li>
+    <li>P. Baccam et al., &ldquo;Kinetics of Influenza A Virus Infection in Humans&rdquo;, <em>Journal of Virology</em> 80 (2006), for the course of a flu.</li>
+    <li>B. Briney et al., &ldquo;Commonality despite exceptional diversity in the baseline human antibody repertoire&rdquo;, <em>Nature</em> 566 (2019).</li>
+    <li>A. J. Shattock et al., &ldquo;Contribution of vaccination to improved survival and health: modelling 50 years of the Expanded Programme on Immunization&rdquo;, <em>The Lancet</em> 403 (2024), for the lives saved by measles vaccines.</li>
+    <li>World Health Organization, <em>Declaration of the global eradication of smallpox</em> (1980).</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "Uninvited guests", text: "A hundred viruses have landed in your throat. You feel nothing. But each one that gets into a cell makes thousands of copies of itself.", tab: ["mode", 0], set: { met: 0, day: 0.5, dose: 2, mut: 0 }, run: () => { act("stop"); fly([0, 1.6, 7.0], 3); } },
+    { title: "They win, for now", text: "Day four. Millions. The big eater works as hard as it can, but it is too slow. Now you have a fever, and that is your body fighting back.", run: () => { act("go", 0.5, 4, 5); fly([-1.2, 1.3, 5.6], 4); } },
+    { title: "The key is found", text: "Somewhere in your blood was a cell with exactly the right antibody. It has multiplied, and now golden Ys flood in. They cling to the spikes, and the virus cannot enter a cell any more.", run: () => { act("go", 4, 8.5, 7); fly([1.0, 1.0, 5.2], 5); } },
+    { title: "Gone", text: "After about ten days the last virus has disappeared. The antibodies stay, and so do a few cells that remember its face.", run: () => { act("go", 8.5, 12, 4); fly([0, 1.6, 7.0], 4); } },
+    { title: "The second time", text: "The same virus, but now the body knows it, from a vaccine or from the last illness. The antibodies are there within two days. You never even notice.", set: { met: 1 }, run: () => { act("go", 0, 6, 8); } },
+    { title: "A new disguise", text: "This virus has changed most of its spikes. The old antibodies hardly fit, and you get ill again. That is why there is a new flu vaccine every year.", set: { mut: 90 }, run: () => { act("go", 0, 7, 7); fly([1.2, 1.4, 6.0], 4); } },
+    { title: "Build the key yourself", text: "Here is one spike of a virus, and below the sliders waits your antibody. Move its three fingers until they fit. Your body tries billions of shapes at once.", tab: ["mode", 1], set: { k1: 5, k2: 5, k3: 5 }, run: () => { act("stop"); fly([0.6, 0.7, 6.2], 3); } },
+  ]);
+  Learn.intro({ title: "The battle you never see", line: "Every day your body fights invaders a thousand times smaller than a grain of dust. Watch one fight, from the first virus to the last." });
+  Learn.quiz([
+    { q: "Why does it take about a week until the antibodies arrive?", a: ["They have to travel from the brain", "The few cells that fit must first be found and then multiply", "The body waits for a fever"], right: 1, why: "At the start, only a handful of cells carry the right shape. Each of them divides many times." },
+    { q: "What does a vaccine do?", a: ["It kills the viruses", "It shows the body a harmless picture of the germ, so that it remembers", "It makes the blood thicker"], right: 1, why: "The memory is real, but the illness never happens. Next time the answer comes within a day or two." },
+    { q: "Why do antibiotics not help against a cold?", a: ["Colds come from viruses, and antibiotics work only against bacteria", "They are too weak", "You have to take them longer"], right: 0, why: "Viruses have no life of their own that an antibiotic could stop. Your own antibodies do the job." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, random, crowd, words } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 1.6, 7.0], target: [0, 0.1, 0], fov: 44, tall: 68, min: 2, max: 14, far: 200, lift: true, radius: 4, key: 1.0, rim: 1.3, power: 0.55, exposure: 0.9 });
+  fly = (p, s) => v.fly(p, [0, 0.1, 0], s);
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.6, from: 0.9, vignette: 0.5 }), R = random(17);
+  scene.background = new THREE.Color(0.02, 0.004, 0.008);
+  scene.fog = new THREE.FogExp2(0x1a060c, 0.055);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
+    vertexShader: "varying vec2 q; void main(){ q = position.xy; gl_Position = vec4(q, 1.0, 1.0); }",
+    fragmentShader: Cinema.NOISE + "varying vec2 q; void main(){ float n = fbm(vec3(q * 1.6, 1.0)), r = length(q * vec2(0.7, 1.0) - vec2(0.0, 0.25)); gl_FragColor = vec4(mix(vec3(0.16, 0.035, 0.05), vec3(0.018, 0.004, 0.010), smoothstep(0.0, 1.3, r)) * (0.45 + 1.0 * n), 1.0);" + Cinema.END + "}" }));
+  wall.frustumCulled = false; wall.renderOrder = -1000;
+  scene.add(wall);
+
+  // ---- Shapes built from simple parts
+  function merge(parts) {
+    const pos = [], nor = [];
+    parts.forEach(g => { const h = g.index ? g.toNonIndexed() : g; for (const x of h.attributes.position.array) pos.push(x); for (const x of h.attributes.normal.array) nor.push(x); });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+    return g;
+  }
+  const UP = V(0, 1, 0), q0 = new THREE.Quaternion(), M = new THREE.Matrix4();
+  const DIRS = Array.from({ length: 30 }, (x, i) => { const y = 1 - 2 * (i + 0.5) / 30, a = i * 2.39996, r = Math.sqrt(1 - y * y); return V(r * Math.cos(a), y, r * Math.sin(a)); });
+  const spikes = (length, thick, knob) => merge(DIRS.flatMap(d => { M.makeRotationFromQuaternion(q0.setFromUnitVectors(UP, d)); return [new THREE.CylinderGeometry(thick * 0.7, thick, length, 7).translate(0, 0.96 + length / 2, 0), new THREE.SphereGeometry(knob, 9, 7).scale(1.15, 0.7, 1.15).translate(0, 0.98 + length, 0)].map(g => g.applyMatrix4(M)); }));
+  const glowing = (r, g, b, more) => { // skin that shines at its edges, as in pictures from an electron microscope
+    const m = new THREE.MeshPhysicalMaterial(Object.assign({ color: new THREE.Color(r, g, b), roughness: 0.5, clearcoat: 0.35 }, more || {}));
+    m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += diffuseColor.rgb * (0.10 + 1.5 * pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.4));"); };
+    return m;
+  };
+  const MAXV = 210, MAXA = 420;
+  const shells = crowd(new THREE.SphereGeometry(1, 22, 16), glowing(0.50, 0.05, 0.07), MAXV), crowns = crowd(spikes(0.34, 0.055, 0.125), glowing(0.92, 0.20, 0.10), MAXV);
+  const limb = (x, y, a, l, r) => new THREE.CylinderGeometry(r, r, l, 8).rotateZ(a).translate(x, y, 0);
+  const Y3 = merge([limb(0, -0.5, 0, 0.95, 0.13), limb(-0.34, 0.32, 0.72, 0.95, 0.12), limb(0.34, 0.32, -0.72, 0.95, 0.12), ...[[0, -1], [-0.66, 0.68], [0.66, 0.68], [0, -0.04]].map(([x, y]) => new THREE.SphereGeometry(0.16, 10, 8).translate(x, y, 0)), limb(-0.56, 0.24, 0.72, 0.5, 0.1), limb(0.56, 0.24, -0.72, 0.5, 0.1)]);
+  const bodies = crowd(Y3, glowing(1.0, 0.46, 0.03), MAXA);
+  const field = new THREE.Group(), bench = new THREE.Group();
+  scene.add(field, bench);
+  field.add(shells, crowns, bodies);
+
+  // ---- The floor: a layer of cells. Infected ones turn dark red
+  const FLOOR = -1.55, TILES = [];
+  for (let i = -11; i <= 11; i++) for (let j = -9; j <= 5; j++) TILES.push([(i + (j & 1) * 0.5) * 0.98 + (R() - 0.5) * 0.18, j * 0.86 + (R() - 0.5) * 0.18, 0.9 + 0.2 * R(), R()]);
+  const tiles = crowd(new THREE.SphereGeometry(0.60, 36, 24).scale(1, 0.62, 1), glowing(0.66, 0.20, 0.20, { roughness: 0.4, clearcoat: 0.6 }), TILES.length), cores = crowd(new THREE.SphereGeometry(0.2, 20, 14).scale(1, 0.4, 1), glowing(0.45, 0.12, 0.35), TILES.length);
+  TILES.forEach((t, i) => { tiles.put(i, t[0], FLOOR, t[1], t[2]); cores.put(i, t[0] + 0.06, FLOOR + 0.33 * t[2], t[1] + 0.06, 1); });
+  tiles.done(TILES.length); cores.done(TILES.length);
+  field.add(tiles, cores);
+
+  // ---- The macrophage: a soft ball that stretches towards its next meal
+  const eater = { uniforms: { t: { value: 0 }, reach: { value: V(0, -1, 0) }, far: { value: 0 } }, at: V(-2.2, 0.5, -0.6), to: V(), rest: 0 };
+  const softM = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0.55, 0.68, 0.95), roughness: 0.45, clearcoat: 0.5, transparent: true, opacity: 0.82 });
+  softM.userData.flat = true;
+  softM.onBeforeCompile = s => {
+    Object.assign(s.uniforms, eater.uniforms);
+    s.vertexShader = s.vertexShader.replace("void main() {", Cinema.NOISE + "uniform float t, far; uniform vec3 reach; vec3 soft(vec3 p){ vec3 n = normalize(p); float k = fbm(n * 1.9 + vec3(0.0, t * 0.16, 0.0)), f = pow(max(0.0, 0.5 + 0.5 * sin(n.x * 9.0 + n.y * 7.0 + t * 0.5) * sin(n.z * 8.0 - n.y * 6.0)), 3.0); return p * (0.78 + 0.5 * k + 0.10 * f) + reach * far * pow(max(0.0, dot(n, reach)), 3.0); }\nvoid main() {")
+      .replace("#include <beginnormal_vertex>", "vec3 P0 = soft(position), tu = normalize(cross(position, vec3(0.31, 0.92, 0.17))), tv = normalize(cross(position, tu)); vec3 objectNormal = normalize(cross(soft(position + tu * 0.02) - P0, soft(position + tv * 0.02) - P0)); if (dot(objectNormal, position) < 0.0) objectNormal = -objectNormal;")
+      .replace("#include <begin_vertex>", "vec3 transformed = P0;");
+    s.fragmentShader = s.fragmentShader.replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += vec3(0.16, 0.30, 0.75) * (0.06 + 1.5 * pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.2));");
+  };
+  const soft = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 24), softM), core = new THREE.Mesh(new THREE.SphereGeometry(0.4, 32, 24).scale(1.2, 0.8, 0.9), glowing(0.25, 0.12, 0.55));
+  soft.renderOrder = 5;
+  field.add(soft, core);
+
+  // ---- The model: viruses, first line of defence, new antibodies, memory
+  let curve = [], sick = 0, peak = 0, gone = -1, mode = 0, playing = null;
+  function solve() {
+    const known = $("met").checked, match = 1 - $("mut").value / 100, h = 0.01;
+    let virus = Math.pow(10, +$("dose").value), fresh = 0, memory = known ? 0.02 : 0, first = 0;
+    curve = []; sick = peak = 0; gone = -1;
+    for (let i = 0; i <= 2100; i++) {
+      const d = i * h, seen = virus / (virus + 1e4);
+      if (i % 10 === 0) curve.push({ virus, body: fresh + memory * match });
+      first += h * (1.6 * seen * (1 - first) - 0.25 * first);
+      if (d > 4.5) fresh += h * (1.9 * fresh * (1 - fresh) + 0.004 * seen);
+      if (known && d > 0.8) memory += h * 3.2 * memory * (1 - memory) * Math.min(1, seen * 2 + 0.15);
+      virus += h * virus * (3.6 * (1 - virus / 2e7) - 1.1 * first - 9 * (fresh + memory * match));
+      if (virus < 1) { if (gone < 0 && virus > 0) gone = d; virus = 0; }
+      peak = Math.max(peak, virus);
+      if (virus > 3e4) sick += h;
+    }
+  }
+  const today = () => { const x = Math.min(209.99, +$("day").value * 10), i = Math.floor(x), f = x - i, a = curve[i], b = curve[i + 1]; return { virus: a.virus + (b.virus - a.virus) * f, body: a.body + (b.body - a.body) * f }; };
+  const big = x => x < 1 ? "none" : x < 1e3 ? num(x, 0) : x < 1e6 ? `${num(x / 1e3, x < 1e4 ? 1 : 0)} thousand` : `${num(x / 1e6, 1)} million`;
+
+  // ---- Lock and key: three pegs on the spike, three fingers on the antibody
+  const PEG = 0.085, spikeM = glowing(0.62, 0.07, 0.04), goldM = glowing(0.85, 0.36, 0.02), fitM = glowing(0.08, 0.62, 0.14), hex = new THREE.CylinderGeometry(0.27, 0.27, 1, 6).translate(0, 0.5, 0);
+  let spike = [3, 7, 5], joined = 0;
+  const skinBall = new THREE.Mesh(new THREE.SphereGeometry(4.2, 96, 64), glowing(0.50, 0.05, 0.07)), stem = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.5, 0.9, 40), spikeM), head = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.5, 0.34, 48), spikeM);
+  skinBall.position.y = -6.35; stem.position.y = -1.85; head.position.y = -1.28;
+  const pegs = [0, 1, 2].map(i => { const m = new THREE.Mesh(hex, spikeM); m.position.set((i - 1) * 0.58, -1.13, 0); return m; });
+  bench.add(skinBall, stem, head, ...pegs);
+  for (let i = 0; i < 26; i++) { const a = R() * 6.283, d = 1.5 + 2.2 * R(), x = Math.cos(a) * d, z = Math.sin(a) * d - 0.6, y = -6.35 + Math.sqrt(Math.max(0, 4.2 ** 2 - x * x - z * z)), g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.7, 16).translate(0, 0.35, 0), spikeM), new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 16).scale(1.15, 0.7, 1.15).translate(0, 0.82, 0), spikeM)); g.position.set(x, y, z); g.quaternion.setFromUnitVectors(UP, V(x, y + 6.35, z).normalize()); bench.add(g); }
+  const key = new THREE.Group(), fingers = [0, 1, 2].map(i => { const m = new THREE.Mesh(hex, goldM); m.rotation.x = Math.PI; m.position.set((i - 1) * 0.58, 0, 0); key.add(m); return m; });
+  const arm = (pts, r) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, r, 20), goldM);
+  key.add(new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.3, 48).translate(0, 0.14, 0), goldM), arm([V(0, 0.2, 0), V(0.3, 0.9, 0), V(1.2, 1.7, 0)], 0.3), arm([V(1.2, 1.7, 0), V(2.1, 0.9, 0.1), V(2.5, 0.25, 0.2)], 0.3), arm([V(1.2, 1.65, 0), V(1.25, 2.5, 0), V(1.3, 3.5, -0.1)], 0.34), new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24).translate(1.2, 1.7, 0), goldM), new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24).translate(2.52, 0.2, 0.2), goldM));
+  bench.add(key);
+  bench.scale.setScalar(0.8); bench.position.set(-0.3, -0.1, 0);
+  const tags = [words("spike of the virus", 0.2, "#ffb0a0"), words("your antibody", 0.2, "#ffd98a")];
+  tags[0].position.set(-1.95, -1.1, 0.4); tags[1].position.set(-1.75, 1.2, 0.4);
+  bench.add(...tags);
+  const want = () => spike.map(h => 10 - h), fit = () => { const w = want(), d = [1, 2, 3].reduce((a, k, i) => a + ($("k" + k).value - w[i]) ** 2, 0); return Math.round(100 * Math.exp(-d / 10)); };
+
+  // ---- Facts and the two curves
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const d = +$("day").value, n = today(), known = $("met").checked, mut = +$("mut").value;
+    $("day-out").textContent = num(d, 1); $("dose-out").textContent = num(Math.pow(10, +$("dose").value), 0); $("mut-out").textContent = mut ? `${mut}%` : "not at all";
+    [1, 2, 3].forEach(k => { $("k" + k + "-out").textContent = $("k" + k).value; });
+    $("play").textContent = playing ? "Stop" : "Play three weeks";
+    if (!mode) {
+      const over = gone >= 0 && d >= gone, ill = n.virus > 3e4;
+      say("c-title", over ? "The last virus is gone" : ill ? n.body > 0.2 ? "Ill, but the antibodies are winning" : "You are ill" : n.body > 0.25 ? "The antibodies are faster" : d < 0.3 ? "They have landed" : n.virus > 3e3 ? "It starts to scratch" : "You feel nothing yet");
+      rows($("c-data"), [["Viruses", big(n.virus)], ["Antibodies", n.body < 0.005 ? "hardly any" : `${num(Math.min(1, n.body) * 100, 0)}% of full strength`], ["Days of illness", sick < 0.05 ? "0, you notice nothing" : num(sick, 1)], ["Highest number of viruses", big(peak)]]);
+      say("c-note", over ? known ? "The body was prepared." : "From now on, the body remembers this virus. Tick “Vaccinated” to see the next time." : known && mut > 60 ? "The memory hardly fits this changed virus." : known ? "Cells that remember the virus are already multiplying." : d < 4.5 ? "The right antibody has not been found yet. Only the first defence is fighting." : "The cells with the right antibody multiply.");
+      const W = 560, H = 190, L = 40, y = q => H - 30 - q * (H - 46), x = t => L + (W - L - 4) * t / 21;
+      pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.fillStyle = "rgba(255,120,90,.13)"; const line = Math.log10(3e4) / 8; pen.fillRect(L, y(1), W - L, y(line) - y(1));
+      pen.strokeStyle = "#2c3a4c"; pen.lineWidth = 2; [0, line].forEach(q => { pen.beginPath(); pen.moveTo(L, y(q)); pen.lineTo(W, y(q)); pen.stroke(); });
+      [["#ff7a62", c => Math.log10(c.virus + 1) / 8], ["#ffc24a", c => Math.min(1, c.body) * 0.9]].forEach(([c, f]) => { pen.strokeStyle = c; pen.lineWidth = 4; pen.beginPath(); curve.forEach((p, i) => pen.lineTo(x(i / 10), y(f(p)))); pen.stroke(); });
+      pen.strokeStyle = "#e8eef6"; pen.lineWidth = 2; pen.beginPath(); pen.moveTo(x(d), 6); pen.lineTo(x(d), H - 28); pen.stroke();
+      pen.fillStyle = "#93a1b3"; pen.textAlign = "center"; [0, 7, 14, 21].forEach(t => pen.fillText(t ? `day ${t}` : "0", Math.min(W - 30, Math.max(L, x(t))), H - 8)); pen.fillStyle = "#ffa08c"; pen.textAlign = "left"; pen.fillText("viruses", W - 190, 22); pen.fillStyle = "#ffc24a"; pen.fillText("antibodies", W - 110, 22); pen.fillStyle = "#93a1b3"; pen.fillText("ill", 8, y(line) - 8);
+    } else {
+      const f = fit();
+      say("c-title", f >= 99 ? "It fits!" : f > 60 ? "Almost" : f > 20 ? "It holds a little" : "It slips off");
+      rows($("c-data"), [["How well it fits", `${f}%`], ["Shapes with these 3 fingers", "729"], ["Shapes your body can make", "more than 100 billion"]]);
+      say("c-note", f >= 99 ? "A body cell with this antibody would now multiply, thousands of times." : "Where the spike is high, the finger must be short. The closer they fit, the better they hold.");
+      const W = 560, H = 190, w = want(); pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.textAlign = "center";
+      [1, 2, 3].forEach((k, i) => { const x = 60 + i * 165, a = +$("k" + k).value, s = spike[i], U = 13, gap = a + s > 10 ? 0 : (10 - a - s) * U; pen.fillStyle = "#d8452c"; pen.fillRect(x, H - 24 - s * U, 110, s * U); pen.fillStyle = a === w[i] ? "#6fe08a" : "#f2b23a"; pen.fillRect(x, H - 24 - s * U - gap - a * U, 110, a * U); pen.fillStyle = "#93a1b3"; pen.fillText(a === w[i] ? "fits" : a + s > 10 ? "too long" : "too short", x + 55, H - 5); });
+    }
+  }
+
+  // ---- Everything that swims. Each virus has a place and a small wobble; antibodies sit on viruses or drift freely
+  const swim = Array.from({ length: MAXV }, (x, i) => ({ at: V((R() - 0.5) * 9.5, -0.85 + 3.3 * Math.pow(R(), 1.2), (R() - 0.5) * 5 - 0.7), f: R() * 6.283, s: 0.13 + 0.035 * R(), w: 0.3 + 0.5 * R(), q: new THREE.Quaternion().setFromAxisAngle(V(R() - 0.5, R() - 0.5, R() - 0.5).normalize(), 6 * R()), show: 0, eaten: 0, i })), ORDER = swim.slice();
+  const drift = Array.from({ length: MAXA }, () => ({ at: V((R() - 0.5) * 10, -0.9 + 3.6 * R(), (R() - 0.5) * 5 - 0.4), f: R() * 6.283, v: Math.floor(R() * 1e6), d: Math.floor(R() * 30), turn: R() * 6.283, stick: R(), now: V(), rot: new THREE.Quaternion(), ready: false }));
+  const p = V(), d3 = V(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), tint = new THREE.Color(), DARK = new THREE.Color(0.30, 0.10, 0.12), WHITE = new THREE.Color(1, 1, 1), spinAxis = V(0.3, 1, 0.2).normalize();
+  function swarm(dt, time) {
+    const n = today(), virus = Math.min(MAXV, Math.round(n.virus < 1 ? 0 : 6 + 27 * Math.log10(n.virus))), body = Math.min(MAXA, Math.round(n.body < 0.004 ? 0 : 420 * Math.pow(Math.min(1, n.body), 0.55))), hold = Math.min(1, n.body * 1.6), k = v.calm ? 1 : Math.min(1, dt * 3), t = v.calm ? 0 : time;
+    let live = 0;
+    ORDER.forEach((s, i) => {
+      if (s.eaten > 0) { s.eaten -= dt; if (s.eaten <= 0) { s.show = 0; } }
+      s.show += ((i < virus && s.eaten <= 0 ? 1 : 0) - s.show) * k;
+      s.pos = (s.pos || V()).set(s.at.x + 0.25 * Math.sin(t * s.w + s.f), s.at.y + 0.18 * Math.sin(t * s.w * 1.3 + s.f * 2), s.at.z + 0.2 * Math.cos(t * s.w * 0.8 + s.f));
+      if (s.eaten > 0) { s.pos.lerp(eater.at, 1 - Math.max(0, s.eaten - 3) / 1.2); s.show = Math.max(0, s.eaten - 3) / 1.2; }
+      if (s.show < 0.02) return;
+      q1.setFromAxisAngle(spinAxis, t * 0.25 * s.w + s.f).multiply(s.q);
+      s.rot = (s.rot || new THREE.Quaternion()).copy(q1);
+      shells.put(live, s.pos.x, s.pos.y, s.pos.z, s.s * s.show, q1); crowns.put(live++, s.pos.x, s.pos.y, s.pos.z, s.s * s.show, q1);
+    });
+    shells.done(live); crowns.done(live);
+    let many = 0;
+    drift.forEach((a, i) => {
+      if (i >= body) { a.ready = false; return; }
+      const s = virus > 0 && a.stick < hold ? ORDER[a.v % virus] : null;
+      if (s && s.show > 0.5) { // both hands of the Y point at the virus
+        d3.copy(DIRS[a.d]).applyQuaternion(s.rot); p.copy(s.pos).addScaledVector(d3, s.s * 1.34 + 0.16);
+        q1.setFromUnitVectors(UP, d3.negate()); q2.setFromAxisAngle(UP, a.turn); q1.multiply(q2);
+      } else {
+        p.set(a.at.x + 0.3 * Math.sin(t * 0.4 + a.f), a.at.y + 0.25 * Math.cos(t * 0.33 + a.f * 1.7), a.at.z + 0.3 * Math.sin(t * 0.37 + a.f * 2.3));
+        q1.setFromAxisAngle(d3.set(Math.cos(a.f), Math.sin(a.f * 1.3), Math.sin(a.f)).normalize(), t * 0.5 + a.f);
+      }
+      if (!a.ready) { a.ready = true; a.now.copy(p); a.rot.copy(q1); } else { a.now.lerp(p, v.calm ? 1 : Math.min(1, dt * 4)); a.rot.slerp(q1, v.calm ? 1 : Math.min(1, dt * 4)); }
+      bodies.put(many++, a.now.x, a.now.y, a.now.z, 0.125, a.rot);
+    });
+    bodies.done(many);
+    // The big eater goes for the next virus, and much faster when antibodies mark them
+    if (!eater.prey || eater.prey.eaten > 0 || ORDER.indexOf(eater.prey) >= virus) { let best = null, far = 1e9; for (let i = 0; i < virus; i++) { const s = ORDER[i]; if (s.eaten > 0 || s.show < 0.5) continue; const q = s.pos.distanceTo(eater.at); if (q < far) { far = q; best = s; } } eater.prey = best; }
+    if (!v.calm) {
+      if (eater.prey) {
+        d3.subVectors(eater.prey.pos, eater.at); const far = d3.length(); d3.normalize();
+        eater.at.addScaledVector(d3, dt * Math.min(far, 0.25 + 0.55 * hold));
+        eater.uniforms.reach.value.lerp(d3, Math.min(1, dt * 2)).normalize(); eater.uniforms.far.value += ((far < 1.9 ? 0.55 : 0.12) - eater.uniforms.far.value) * Math.min(1, dt * 2);
+        if (far < 1.05) eater.prey.eaten = 4.2;
+      } else { eater.uniforms.far.value *= 1 - Math.min(1, dt); eater.at.lerp(p.set(-1.6, 0.35, -0.4), dt * 0.2); }
+      eater.at.y = Math.max(-0.35, Math.min(1.5, eater.at.y));
+    }
+    soft.position.copy(eater.at); soft.scale.setScalar(0.92); core.position.copy(eater.at).add(p.set(-0.1, 0.05, -0.05)); core.rotation.y = t * 0.1; eater.uniforms.t.value = t;
+    const bad = Math.min(0.75, Math.pow(n.virus / 2e7, 0.3) * 0.9); // share of the cells that are infected
+    TILES.forEach((c, i) => { tiles.tint(i, tint.copy(WHITE).lerp(DARK, c[3] < bad ? 0.9 : 0)); });
+  }
+
+  const set = x => { $("day").value = x; $("day").dispatchEvent(new Event("input", { bubbles: true })); };
+  act = (what, from, to, seconds) => { if (what === "stop") playing = null; else if (v.calm) { playing = null; set(to); } else { set(from); playing = { at: from, to, rate: (to - from) / seconds }; } card(); };
+  tabs("mode", i => { mode = i; playing = null; field.visible = !i; bench.visible = !!i; card(); if (!stage.classList.contains("telling")) fly(i ? [0.6, 0.7, 6.2] : [0, 1.6, 7.0], 1.2); });
+  on("day", e => { if (e.isTrusted) playing = null; card(); });
+  on("met dose mut", () => { solve(); card(); });
+  on("k1 k2 k3", card);
+  on("play", () => { if (playing) act("stop"); else act("go", +$("day").value >= 20.9 ? 0 : +$("day").value, 21, (21 - (+$("day").value >= 20.9 ? 0 : +$("day").value)) * 0.9); });
+  on("other", () => { const old = spike.join(); do { spike = [0, 1, 2].map(() => 1 + Math.floor(Math.random() * 9)); } while (spike.join() === old); card(); });
+  bench.visible = false;
+  solve(); card();
+
+  v.run((dt, time) => {
+    if (playing) { playing.at = Math.min(playing.to, playing.at + playing.rate * dt); const end = playing.at >= playing.to; set(playing.at.toFixed(2)); if (end) { playing = null; card(); } }
+    if (!mode) { swarm(dt, time); return; }
+    const f = fit(), good = f >= 99, k = v.calm ? 1 : Math.min(1, dt * 5), fingerH = [1, 2, 3].map(i => +$("k" + i).value);
+    pegs.forEach((m, i) => { m.scale.y += (spike[i] * PEG * 1.6 - m.scale.y) * k; });
+    fingers.forEach((m, i) => { m.scale.y += (fingerH[i] * PEG * 1.6 - m.scale.y) * k; m.material = fingerH[i] === 10 - spike[i] ? fitM : goldM; });
+    const touch = -1.13 + Math.max(...fingerH.map((h, i) => (h + spike[i]) * PEG * 1.6)); // the longest pair decides how close it gets
+    joined += ((good ? 0 : 1) - joined) * k;
+    key.position.y += (touch + 0.01 + 0.35 * joined + (v.calm || good ? 0 : 0.07 * Math.sin(time * 1.6)) - key.position.y) * k;
+    key.rotation.z = v.calm || good ? 0 : 0.03 * Math.sin(time * 1.1);
+  }, draw);
+})();
+</script>
+</body>
+</html>

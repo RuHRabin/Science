@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Electric Circuits in 3D: Series, Parallel and the Fuse | Science</title>
+<meta name="description" content="Connect up to three lamps one after another or side by side. Watch the charges flow, see voltage as height, break a lamp and blow the fuse.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/circuits/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Electric Circuits in 3D: Series, Parallel and the Fuse | Science">
+<meta property="og:description" content="Connect up to three lamps one after another or side by side. Watch the charges flow, see voltage as height, break a lamp and blow the fuse.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/circuits/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/circuits.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three glowing lamps on a workbench, joined by copper wires to a battery.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Electric Circuits in 3D: Series, Parallel and the Fuse | Science">
+<meta name="twitter:description" content="Connect up to three lamps one after another or side by side. Watch the charges flow, see voltage as height, break a lamp and blow the fuse.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/circuits.jpg">
+<meta name="twitter:image:alt" content="Three glowing lamps on a workbench, joined by copper wires to a battery.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/circuits/#module","name":"Electric Circuits in 3D: Series, Parallel and the Fuse","description":"Connect up to three lamps one after another or side by side. Watch the charges flow, see voltage as height, break a lamp and blow the fuse.","url":"https://ruhrbin.site/Science/Physics/circuits/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/circuits.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Electric Circuits","item":"https://ruhrbin.site/Science/Physics/circuits/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a battery, wires with moving charges and up to three lamps">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Electric Circuits</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="How the lamps are joined" id="mode"><button type="button" aria-pressed="true">One after another</button><button type="button" aria-pressed="false">Side by side</button></div>
+    <label for="lamps">Number of lamps: <output id="lamps-out"></output></label>
+    <input id="lamps" type="range" min="1" max="3" step="1" value="2">
+    <label for="volt">Battery: <output id="volt-out"></output></label>
+    <input id="volt" type="range" min="0" max="12" step="0.5" value="9">
+    <label for="first">Resistance of the first lamp: <output id="first-out"></output></label>
+    <input id="first" type="range" min="2" max="30" step="1" value="6">
+    <label for="rest">Resistance of the others: <output id="rest-out"></output></label>
+    <input id="rest" type="range" min="2" max="30" step="1" value="6">
+    <label class="check"><input type="checkbox" id="broken"> The first lamp is broken</label>
+    <label class="check"><input type="checkbox" id="short"> A bare wire joins both sides</label>
+    <label class="check"><input type="checkbox" id="hill"> Show voltage as height</label>
+    <div class="row"><button type="button" id="fuse">Put in a new fuse</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Voltage along the way around the circuit"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A battery, some copper wire and up to three lamps. The yellow dots stand for the moving charges. They are not used up in the lamps: as many come back to the battery as have left it. What the lamps take is their <strong>energy</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>One after another (series):</strong> there is only one way. The same current runs through every lamp, and the lamps share the voltage.</li>
+    <li><strong>Side by side (parallel):</strong> every lamp has its own way. Each one gets the full voltage, and the currents add up.</li>
+    <li><strong>Break a lamp:</strong> in one circuit everything goes dark. In the other one, nobody notices.</li>
+  </ul></div>
+  <h2>Voltage, current, resistance</h2>
+  <p>Think of water. The <strong>voltage</strong> is how high the water stands, measured in volts. The <strong>current</strong> is how much flows past in a second, measured in amperes. The <strong>resistance</strong> is how narrow the pipe is, measured in ohms. Tick &ldquo;Show voltage as height&rdquo; and you see it: the battery lifts the charges up, and in each lamp they fall down again. Georg Simon Ohm found the rule that joins the three in 1827:</p>
+  <p class="formula">current = voltage &divide; resistance</p>
+  <p>The brightness of a lamp depends on its <strong>power</strong>, in watts. That is voltage times current.</p>
+  <h2>A puzzle: which lamp is brighter?</h2>
+  <p>Give the two lamps different resistances. One after another, the lamp with the <em>larger</em> resistance is brighter, because it takes the larger part of the voltage while the current is the same. Side by side, the lamp with the <em>smaller</em> resistance is brighter, because more current runs through it while the voltage is the same.</p>
+  <h2>Why your home is wired side by side</h2>
+  <p>In a house, every lamp and every socket is connected side by side. So each one gets the same voltage, and you can switch off the kitchen without losing the living room. But there is a catch: every new device adds its current. If too many run on one cable, the cable gets hot and can start a fire.</p>
+  <h2>The fuse</h2>
+  <p>That is why there is a <strong>fuse</strong>. The one here cuts the circuit as soon as more than 5 amperes flow. This happens when too many strong lamps run side by side, or when something metal joins both sides of the circuit directly. This second case is called a <strong>short circuit</strong>: hardly any resistance, so a huge current.</p>
+  <p><strong>Stay safe:</strong> experiments like this one are fine with small batteries. Never experiment with a wall socket. Its voltage of 110 to 240 volts can kill. Large batteries, such as the one in a car, can burn you when they are short-circuited.</p>
+  <h2>How fast is electricity?</h2>
+  <p>The charges themselves crawl. In a normal copper wire, they drift less than a millimetre per second. Still, the lamp lights up at once, because the wire is already full of them. All start to move almost together, like a bicycle chain: when you step on the pedal, the back wheel turns at once, although no link has yet travelled from front to back.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The dots move in the direction of the conventional current, from plus to minus. The electrons in the wire really move the other way.</li>
+    <li>The dots are far too large, too few and much too fast. Each branch has its own dots, so that you can see how the currents add up.</li>
+    <li>The resistance of a real filament lamp rises when it gets hot. Here it stays the same.</li>
+    <li>The battery has an inner resistance of 0.2 ohms. The wires have none.</li>
+    <li>A real fuse needs a moment to melt, and stands a little more than its rated current. This one melts less than half a second after the current passes 5 amperes.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>G. S. Ohm, <em>Die galvanische Kette, mathematisch bearbeitet</em> (Berlin, 1827).</li>
+    <li>D. Halliday, R. Resnick and J. Walker, <em>Fundamentals of Physics</em>, chapters 26 and 27 (current, resistance, circuits, drift speed).</li>
+    <li>OpenStax, <em>College Physics 2e</em>, chapters 20 and 21 (Ohm&rsquo;s law, series and parallel circuits, electrical safety).</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, renew = () => {};
+  Learn.story([
+    { title: "A way there and a way back", text: "A battery, a wire and a lamp. The charges run around in a circle. They leave the battery, go through the lamp and come back. If the circle is open anywhere, nothing flows.", tab: ["mode", 0], set: { lamps: 1, volt: 6, first: 6, rest: 6, broken: 0, short: 0, hill: 0 }, run: () => { renew(); fly([0.6, 3.1, 6.6], 3); } },
+    { title: "Share the voltage", text: "Three lamps one after another. All of them are dim now. They have to share the six volts of the battery, two for each.", set: { lamps: 3 }, run: () => fly([-1.6, 2.6, 5.8], 4) },
+    { title: "Voltage is height", text: "The battery lifts the charges up. In each lamp they fall down one step and give away their energy. At the end they are back at the bottom.", set: { hill: 1, volt: 9 }, run: () => fly([3.2, 2.8, 5.6], 4) },
+    { title: "One breaks, all are dark", text: "The first lamp is broken, and the only way is cut. This is how old Christmas lights worked. Good luck finding the broken one!", set: { broken: 1, hill: 0 }, run: () => fly([0.4, 2.8, 6.2], 4) },
+    { title: "Side by side", text: "Now every lamp has a way of its own, and each gets the full voltage. The first one is still broken, but the others do not care. Your home is wired like this.", tab: ["mode", 1], run: () => fly([-3.0, 4.0, 5.6], 4) },
+    { title: "Too much", text: "More voltage, smaller resistance: now the battery has to deliver more than five amperes. Click! The fuse has melted before the wire could get hot.", set: { broken: 0, volt: 12, rest: 4, first: 4 }, run: () => { renew(); fly([2.6, 3.4, 5.8], 4); } },
+    { title: "Your turn", text: "Put in a new fuse and give the lamps different resistances. Which one is brighter? Then change from one circuit to the other and look again.", tab: ["mode", 0], set: { lamps: 2, volt: 12, first: 4, rest: 12 }, run: () => { renew(); fly([0.6, 3.1, 6.6], 3); } },
+  ]);
+  Learn.intro({ title: "Follow the charge", line: "One battery, three lamps and two ways to join them. Only one of them is good enough for your home." });
+  Learn.quiz([
+    { q: "Two equal lamps hang one after another on a 12 volt battery. How much voltage does each one get?", a: ["12 volts", "6 volts", "24 volts"], right: 1, why: "In series, the lamps share the voltage. Two equal lamps get half each." },
+    { q: "You plug one more device into a socket strip. What happens to the current in the cable of the strip?", a: ["It rises", "It falls", "It stays the same"], right: 0, why: "The devices are side by side, so their currents add up. That is why overloaded strips get hot." },
+    { q: "What does a lamp use up?", a: ["The charges", "The current", "The energy that the charges carry"], right: 2, why: "As many charges come back as have left. They only give away energy on their way." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, solid, table, skin, bag, crowd, words, lamp } = Workshop;
+  const LIMIT = 5, INNER = 0.2; // fuse in amperes, inner resistance of the battery in ohms
+  const v = SceneKit.view(stage, { camera: [0.6, 3.1, 6.6], target: [0, 0.35, -0.1], fov: 42, tall: 66, min: 3, max: 14, lift: true, inner: 0x232b38, outer: 0x05060a, radius: 3.4, shadows: true, contact: 0.3, key: 0.75, rim: 0.7 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0.35, -0.1], s);
+  scene.add(table(3.4, 0));
+
+  // ---- The board, the battery and the fuse
+  const copper = metal(0xe08a52, 0.25), steel = metal(0xc8d0da, 0.25), brass = metal(0xe0b050, 0.25), black = gloss(0x23272f), FRONT = 1.45, SIDE = 2.3, Y = 0.22;
+  scene.add(solid(new THREE.BoxGeometry(5.5, 0.12, 4.1), skin("oak", 3), [0, 0.06, -0.1]));
+  const battery = new THREE.Group();
+  battery.position.set(-0.55, 0.42, FRONT);
+  battery.add(solid(new THREE.CylinderGeometry(0.28, 0.28, 1.0, 64).rotateZ(Math.PI / 2), gloss(0x1f2530), [-0.25, 0, 0]), solid(new THREE.CylinderGeometry(0.282, 0.282, 0.5, 64).rotateZ(Math.PI / 2), gloss(0xc9772e), [0.5, 0, 0]),
+    solid(new THREE.CylinderGeometry(0.1, 0.1, 0.1, 32).rotateZ(Math.PI / 2), steel, [0.8, 0, 0]), solid(new THREE.CylinderGeometry(0.25, 0.25, 0.03, 48).rotateZ(Math.PI / 2), steel, [-0.765, 0, 0]),
+    solid(new THREE.BoxGeometry(1.7, 0.12, 0.5), black, [0, -0.26, 0]), solid(new THREE.BoxGeometry(0.05, 0.5, 0.4), brass, [0.88, -0.08, 0]), solid(new THREE.BoxGeometry(0.05, 0.5, 0.4), brass, [-0.82, -0.08, 0]));
+  scene.add(battery);
+  [["+", 0.55, "#ffb08a"], ["−", -1.55, "#9ac4ff"]].forEach(([t, x, c]) => { const l = words(t, 0.4, c); l.position.set(x, 0.95, FRONT); scene.add(l); });
+  const FX = 1.45, fuseG = new THREE.Group(), melt = new THREE.MeshBasicMaterial({ toneMapped: false });
+  fuseG.position.set(FX, 0.3, FRONT);
+  fuseG.add(solid(new THREE.CylinderGeometry(0.1, 0.1, 0.16, 32).rotateZ(Math.PI / 2), steel, [-0.26, 0, 0]), solid(new THREE.CylinderGeometry(0.1, 0.1, 0.16, 32).rotateZ(Math.PI / 2), steel, [0.26, 0, 0]));
+  const tubeG = solid(new THREE.CylinderGeometry(0.09, 0.09, 0.4, 32, 1, true).rotateZ(Math.PI / 2), Workshop.clear(0xdfeaf2, 0.25)), thread = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.19, 10).rotateZ(Math.PI / 2), melt); m.position.x = s * 0.095; fuseG.add(m); return m; });
+  fuseG.add(tubeG);
+  const fuseL = words("fuse 5 A", 0.2);
+  fuseL.position.set(FX, 0.68, FRONT);
+  scene.add(fuseG, fuseL);
+  const bare = solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(SIDE, Y + 0.05, 0.85), V(1.5, Y + 0.2, 0.9), V(0.4, Y + 0.02, 0.78), V(-0.9, Y + 0.22, 0.92), V(-SIDE, Y + 0.05, 0.85)]), 90, 0.05, 14), steel); // the short circuit
+  const clips = [-SIDE, SIDE].map(x => solid(new THREE.BoxGeometry(0.2, 0.18, 0.24), gloss(0xd8412f), [x, Y + 0.03, 0.85]));
+  const loose = new THREE.Group();
+  loose.add(bare, ...clips);
+  scene.add(loose);
+
+  // ---- Lamps: a scanned bulb, a glowing wire and a halo
+  const COIL = (() => { const p = []; for (let i = 0; i <= 40; i++) p.push(V(-0.12 + 0.24 * i / 40, 0.56 + 0.03 * Math.sin(i * 1.6), 0.03 * Math.cos(i * 1.6))); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 160, 0.009, 8); })();
+  const HALO = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, uniforms: { a: { value: 0 } },
+    vertexShader: "varying vec3 n, v; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalMatrix * normal; v = -p.xyz; gl_Position = projectionMatrix * p; }",
+    fragmentShader: "varying vec3 n, v; uniform float a; void main() { gl_FragColor = vec4(1.0, 0.72, 0.34, a * pow(abs(dot(normalize(n), normalize(v))), 3.0)); }" });
+  const LAMPS = [0, 1, 2].map(i => {
+    const g = new THREE.Group(), wire = new THREE.MeshBasicMaterial({ toneMapped: false }), halo = new THREE.Mesh(new THREE.SphereGeometry(0.62, 40, 28), HALO()), light = new THREE.PointLight(0xffc27a, 0, 6, 2), name = words(String(i + 1), 0.24);
+    const coil = new THREE.Mesh(COIL, wire);
+    light.position.set(0, 0.56, 0.1); halo.position.y = 0.56; name.position.set(0, 1.12, 0);
+    g.add(Real.prop("bulb", { scale: 8.2, at: [0, 0, 0], shadow: false }), coil, halo, light, name, solid(new THREE.CylinderGeometry(0.2, 0.24, 0.16, 40), black, [0, 0.02, 0]));
+    scene.add(g);
+    return { g, wire, halo, light, coil, bright: 0 };
+  });
+
+  // ---- Wires. Each way through the circuit is a list of corners from plus to minus; "at" marks the lamps on it
+  const wires = bag(scene), dotM = lamp(0xffd34f, 1.6), dots = crowd(new THREE.SphereGeometry(0.05, 14, 10), dotM, 420);
+  dots.castShadow = dots.receiveShadow = false;
+  scene.add(dots);
+  let mode = 0, blown = false, hot = 0, spark = 0, routes = [], state = null;
+  const START = V(0.35, Y, FRONT), END = V(-1.4, Y, FRONT);
+  function build() {
+    const n = +$("lamps").value;
+    wires.empty(); routes = [];
+    const line = (pts, m) => { for (let i = 1; i < pts.length; i++) wires.add(SceneKit.rod(pts[i - 1], pts[i], 0.035, m || copper)); pts.slice(1, -1).forEach(p => wires.add(solid(new THREE.SphereGeometry(0.035, 12, 8), m || copper, p.toArray()))); };
+    const gapped = (pts, xs, z) => { // a wire along x with a gap for each lamp
+      let from = pts[0];
+      xs.forEach(x => { line([from, V(x + 0.2, Y, z)]); from = V(x - 0.2, Y, z); });
+      line([from, pts[1]]);
+    };
+    line([START, V(FX - 0.3, Y, FRONT)]); // plus side up to the fuse
+    if (!mode) {
+      const xs = n === 1 ? [0] : n === 2 ? [0.85, -0.85] : [1.4, 0, -1.4], z = -1.5;
+      line([V(FX + 0.3, Y, FRONT), V(SIDE, Y, FRONT), V(SIDE, Y, z)]);
+      gapped([V(SIDE, Y, z), V(-SIDE, Y, z)], xs, z);
+      line([V(-SIDE, Y, z), V(-SIDE, Y, FRONT), END]);
+      LAMPS.forEach((l, i) => { l.g.visible = i < n; if (i < n) l.g.position.set(xs[i], Y, z); });
+      routes.push({ pts: [START, V(SIDE, Y, FRONT), V(SIDE, Y, z), V(-SIDE, Y, z), V(-SIDE, Y, FRONT), END], lamps: xs.map((x, i) => [i, V(x, Y, z)]) });
+    } else {
+      const zs = [-1.75, -0.75, 0.25].slice(0, n), xs = n === 1 ? [0] : n === 2 ? [0.7, -0.7] : [1.1, 0, -1.1];
+      line([V(FX + 0.3, Y, FRONT), V(SIDE, Y, FRONT), V(SIDE, Y, zs[0])]);
+      line([V(-SIDE, Y, zs[0]), V(-SIDE, Y, FRONT), END]);
+      zs.forEach((z, i) => {
+        gapped([V(SIDE, Y, z), V(-SIDE, Y, z)], [xs[i]], z);
+        routes.push({ pts: [START, V(SIDE, Y, FRONT), V(SIDE, Y, z), V(-SIDE, Y, z), V(-SIDE, Y, FRONT), END], lamps: [[i, V(xs[i], Y, z)]] });
+      });
+      LAMPS.forEach((l, i) => { l.g.visible = i < n; if (i < n) l.g.position.set(xs[i], Y, zs[i]); });
+    }
+    routes.forEach(r => {
+      r.len = [0];
+      for (let i = 1; i < r.pts.length; i++) r.len.push(r.len[i - 1] + r.pts[i].distanceTo(r.pts[i - 1]));
+      r.total = r.len[r.len.length - 1];
+      r.fall = r.lamps.map(([k, p]) => { let d = 0; for (let i = 1; i < r.pts.length; i++) if (Math.abs(r.pts[i].distanceTo(p) + r.pts[i - 1].distanceTo(p) - r.pts[i].distanceTo(r.pts[i - 1])) < 1e-3) { d = r.len[i - 1] + r.pts[i - 1].distanceTo(p); break; } return [k, d]; });
+      r.phase = 0;
+    });
+  }
+
+  // ---- Ohm's law
+  function solve() {
+    const n = +$("lamps").value, U = +$("volt").value, R = [0, 1, 2].slice(0, n).map(i => i ? +$("rest").value : $("broken").checked ? Infinity : +$("first").value);
+    const load = mode ? 1 / R.reduce((a, r) => a + 1 / r, 0) : R.reduce((a, r) => a + r, 0);
+    const cut = $("short").checked ? 0.02 : Infinity, all = 1 / (1 / load + 1 / cut), want = U / (all + INNER);
+    const I = blown ? 0 : want, ends = blown ? U : U - I * INNER, through = blown ? 0 : ends / load;
+    const volts = R.map(r => blown ? 0 : mode ? (r === Infinity ? ends : ends) : load === Infinity ? (r === Infinity ? ends : 0) : through * r);
+    const amps = R.map((r, i) => blown || r === Infinity ? 0 : mode ? volts[i] / r : through);
+    return { n, U, R, I, ends, want, volts, amps, watts: volts.map((u, i) => u * amps[i]) };
+  }
+
+  // ---- Voltage as height: a curtain of light above the wires
+  const curtain = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false, toneMapped: false })), LIFT = 0.13;
+  curtain.renderOrder = 3;
+  scene.add(curtain);
+  const at = (r, d, out) => { let i = 1; while (i < r.len.length - 1 && r.len[i] < d) i++; return out.lerpVectors(r.pts[i - 1], r.pts[i], (d - r.len[i - 1]) / (r.len[i] - r.len[i - 1])); };
+  const level = (r, d) => { // volts at the distance d from the plus pole
+    if (blown) return d < 1.1 ? state.U : 0;
+    let u = state.ends;
+    r.fall.forEach(([k, s]) => { const t = Math.max(0, Math.min(1, (d - s + 0.2) / 0.4)); u -= state.volts[k] * t; });
+    return Math.max(0, u);
+  };
+  function drape() {
+    curtain.visible = $("hill").checked;
+    if (!curtain.visible) return;
+    const pos = [], col = [], a = V(), b = V(), warm = new THREE.Color(1.0, 0.32, 0.1), cold = new THREE.Color(0.1, 0.3, 1.0), c = new THREE.Color();
+    routes.forEach(r => {
+      const n = 150;
+      for (let i = 0; i < n; i++) {
+        const d = r.total * i / n, e = r.total * (i + 1) / n, u = level(r, d), w = level(r, e);
+        at(r, d, a); at(r, e, b);
+        const top = a.y + u * LIFT, next = b.y + w * LIFT;
+        pos.push(a.x, a.y, a.z, b.x, b.y, b.z, b.x, next, b.z, a.x, a.y, a.z, b.x, next, b.z, a.x, top, a.z);
+        [0, 0, w, 0, w, u].forEach(q => { c.copy(cold).lerp(warm, q / 12); col.push(c.r, c.g, c.b); });
+      }
+    });
+    curtain.geometry.dispose();
+    curtain.geometry = new THREE.BufferGeometry();
+    curtain.geometry.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    curtain.geometry.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  }
+
+  // ---- Facts and the voltage staircase
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const s = state;
+    $("lamps-out").textContent = s.n; $("volt-out").textContent = `${num(s.U, 1)} V`; $("first-out").textContent = `${$("first").value} ohms`; $("rest-out").textContent = `${$("rest").value} ohms`;
+    const lit = s.watts.filter(w => w > 0.05).length, cut = $("broken").checked;
+    say("c-title", blown ? "The fuse has blown" : s.want > LIMIT ? "Too much current" : s.U === 0 ? "No voltage, no current" : $("short").checked ? "Short circuit" : !lit ? "All dark" : lit < s.n ? "The others still shine" : s.n === 1 ? "One lamp, one way" : mode ? "Each lamp gets the full voltage" : "The lamps share the voltage");
+    rows($("c-data"), [["Current from the battery", `${num(s.I, 2)} A`], ["Voltage at each lamp", s.volts.map((u, i) => i || !cut ? num(u, 1) : "–").join(" · ") + " V"], ["Power of each lamp", s.watts.map(w => num(w, 1)).join(" · ") + " W"], ["Power of all lamps", `${num(s.watts.reduce((a, b) => a + b, 0), 1)} W`]]);
+    say("c-note", blown ? s.want > LIMIT ? `${num(s.want, 1)} amperes would flow, and the fuse stands only 5. Change something, then put in a new fuse.` : "Now the current would be small enough. Put in a new fuse." : s.want > LIMIT ? "More than 5 amperes! The fuse is melting." : s.U === 0 ? "Turn up the battery." : $("short").checked ? "Nearly all of the current takes the easy way through the bare wire." : !lit ? "The only way around is cut, so nothing can flow." : cut ? "The broken lamp cuts only its own way." : Math.max(...s.watts) > 20 ? "Very bright. A real lamp of this size would soon burn out." : s.n > 1 && $("first").value !== $("rest").value ? mode ? "Side by side, the lamp with the smaller resistance is brighter." : "One after another, the lamp with the larger resistance is brighter." : "The graph shows the voltage on the way around.");
+    const W = 560, H = 190, L = 44, top = 12, y = u => H - 34 - u / top * (H - 56);
+    pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.lineWidth = 2; pen.strokeStyle = "#2c3a4c"; pen.fillStyle = "#93a1b3"; pen.textAlign = "right";
+    [0, 6, 12].forEach(u => { pen.beginPath(); pen.moveTo(L, y(u)); pen.lineTo(W, y(u)); pen.stroke(); pen.fillText(u, L - 8, y(u) + 6); });
+    pen.textAlign = "left"; pen.fillText("plus", L, H - 8); pen.textAlign = "right"; pen.fillText("minus", W - 4, H - 8); pen.textAlign = "center"; pen.fillText("way around the circuit", W / 2, H - 8);
+    routes.forEach((r, k) => { pen.strokeStyle = ["#ffd34f", "#7fd0ff", "#ff9ad0"][k]; pen.lineWidth = 4; pen.beginPath(); for (let i = 0; i <= 200; i++) pen.lineTo(L + (W - L) * i / 200, y(level(r, r.total * i / 200)) - k * 3); pen.stroke(); });
+    pen.textAlign = "left"; pen.fillText("volts", L + 6, 18);
+  }
+  function update(rebuild) { if (rebuild) build(); state = solve(); loose.visible = $("short").checked; card(); drape(); }
+  renew = () => { blown = false; hot = spark = 0; update(); };
+  tabs("mode", i => { mode = i; update(true); });
+  on("lamps", () => update(true));
+  on("volt first rest broken short hill", () => update());
+  on("fuse", () => renew());
+  update(true);
+
+  const p = V();
+  v.run(dt => {
+    hot = state.want > LIMIT && !blown ? hot + dt : 0; // the wire of the fuse needs a moment to melt
+    if (hot > 0.4) { blown = true; hot = 0; spark = v.calm ? 0 : 1; update(); }
+    LAMPS.forEach((l, i) => {
+      const w = state.watts[i] || 0, goal = w > 0.02 ? Math.min(1.5, Math.pow(w / 14, 0.6)) : 0;
+      l.bright += (goal - l.bright) * (v.calm ? 1 : Math.min(1, dt * 9));
+      const b = l.bright;
+      l.wire.color.setRGB(0.10 + 2.4 * b, 0.07 + 1.5 * b * Math.min(1, 0.4 + b * 0.6), 0.05 + 0.85 * b * b);
+      l.halo.material.uniforms.a.value = 0.62 * Math.min(1.2, b); l.light.intensity = 1.25 * b;
+      const cut = i === 0 && $("broken").checked;
+      l.coil.visible = !cut;
+    });
+    spark = Math.max(0, spark - dt * 1.6);
+    thread.forEach((m, i) => { m.scale.x = blown ? 0.45 : 1; m.position.x = (i ? 1 : -1) * (blown ? 0.14 : 0.095); });
+    const heat = Math.min(1, state.I / LIMIT);
+    melt.color.setRGB(0.25 + 1.6 * heat * heat + 5 * spark, 0.22 + 0.35 * heat * heat + 3 * spark, 0.2 + 2 * spark);
+    // Charges: equally many on every way, and faster where the current is larger
+    let k = 0;
+    routes.forEach((r, q) => {
+      const I = blown ? 0 : mode ? state.amps[q] : state.amps[state.n - 1], n = 42, side = mode ? (q - (routes.length - 1) / 2) * 0.05 : 0;
+      if (!v.calm) r.phase = (r.phase + dt * I * 0.55 / r.total * 1.6) % 1;
+      for (let i = 0; i < n; i++) {
+        const d = ((i + 0.5) / n + r.phase) % 1 * r.total;
+        at(r, d, p);
+        const h = $("hill").checked ? level(r, d) * LIFT : 0;
+        const dip = r.fall.some(([, s]) => Math.abs(d - s) < 0.17); // inside the socket
+        dots.put(k++, p.x + side, p.y + 0.06 + h, p.z, dip && !h ? 0.001 : 1);
+      }
+    });
+    dots.done(k);
+    dotM.color.setRGB(1.7, 1.15, 0.3).multiplyScalar(state.I > 0.005 ? 1 : 0.35);
+  });
+})();
+</script>
+</body>
+</html>

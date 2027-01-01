@@ -27,5 +27,7 @@ Interactive 3D physics simulations. Each module is a single `index.html` with th
 | [Tsunami](tsunami/) | A slice of the ocean, calculated with the shallow-water equations: the wave slows down, grows, pulls the sea back and floods the coast. | [Open](https://ruhrbin.site/Science/Physics/tsunami/) |
 | [Earthquakes](earthquakes/) | Three buildings on shaking ground with resonance and rubber bearings, and P and S waves traced through the Earth model PREM. | [Open](https://ruhrbin.site/Science/Physics/earthquakes/) |
 | [Life of a Star](star-life/) | The whole life of a star between 0.1 and 40 solar masses, with its place in the Hertzsprung–Russell diagram, up to supernova, pulsar or black hole. | [Open](https://ruhrbin.site/Science/Physics/star-life/) |
+| [Electric Circuits](circuits/) | A battery and up to three lamps in series or in parallel, with moving charges, voltage drawn as height, a broken lamp, a short circuit and a fuse. | [Open](https://ruhrbin.site/Science/Physics/circuits/) |
+| [Sound](sound/) | A tone travels through air, helium, water, steel or nothing, with its wavelength and the movement of the particles, and a guitar string with frets, tension and overtones to hear. | [Open](https://ruhrbin.site/Science/Physics/sound/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Electrolysis in 3D: Split Water and Plate a Key with Copper | Science</title>
+<meta name="description" content="Send a current through water and collect hydrogen and oxygen, two to one. Light the gas, then coat an iron key with shining copper.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/electrolysis/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Electrolysis in 3D: Split Water and Plate a Key with Copper | Science">
+<meta property="og:description" content="Send a current through water and collect hydrogen and oxygen, two to one. Light the gas, then coat an iron key with shining copper.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/electrolysis/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/electrolysis.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two upside-down glass tubes in a beaker fill with bubbles of gas, twice as much on one side.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Electrolysis in 3D: Split Water and Plate a Key with Copper | Science">
+<meta name="twitter:description" content="Send a current through water and collect hydrogen and oxygen, two to one. Light the gas, then coat an iron key with shining copper.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/electrolysis.jpg">
+<meta name="twitter:image:alt" content="Two upside-down glass tubes in a beaker fill with bubbles of gas, twice as much on one side.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/electrolysis/#module","name":"Electrolysis in 3D: Split Water and Plate a Key with Copper","description":"Send a current through water and collect hydrogen and oxygen, two to one. Light the gas, then coat an iron key with shining copper.","url":"https://ruhrbin.site/Science/Chemistry/electrolysis/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/electrolysis.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Electrolysis","item":"https://ruhrbin.site/Science/Chemistry/electrolysis/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of a beaker in which electricity splits water, or coats a key with copper">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Electrolysis</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Experiment" id="mode"><button type="button" aria-pressed="true">Split water</button><button type="button" aria-pressed="false">Plate a key</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="volt">Voltage: <output id="volt-out"></output></label>
+      <input id="volt" type="range" min="0" max="12" step="0.1" value="6">
+      <label for="salt">Helper salt in the water: <output id="salt-out"></output></label>
+      <input id="salt" type="range" min="0" max="10" step="1" value="5">
+      <div class="row"><button type="button" id="bang">Light the hydrogen</button><button type="button" id="empty">Empty the tubes</button></div>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="amp">Current: <output id="amp-out"></output></label>
+      <input id="amp" type="range" min="0" max="2" step="0.1" value="0.4">
+      <label class="check"><input type="checkbox" id="swap"> Swap plus and minus</label>
+      <div class="row"><button type="button" id="fresh">Take a new key</button></div>
+    </div>
+    <label for="fast">Time runs faster: <output id="fast-out"></output></label>
+    <input id="fast" type="range" min="1" max="600" step="1" value="40">
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Collected gas or copper over time"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Two metal rods stand in water, and a power supply pushes a current through it. At once, bubbles rise. On one side it is hydrogen, on the other side oxygen. The electricity is pulling water apart into the two gases it is made of. This is called <strong>electrolysis</strong>, &ldquo;loosening with electricity&rdquo;.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Two to one:</strong> there is always twice as much hydrogen as oxygen. You are looking at the formula H<sub>2</sub>O.</li>
+    <li><strong>There is a threshold:</strong> below about 1.7 volts nothing happens, no matter how long you wait.</li>
+    <li><strong>Metal can travel, too:</strong> in the second experiment, copper leaves a bar, swims through the liquid and settles on a key.</li>
+  </ul></div>
+  <h2>What happens at the rods</h2>
+  <p>At the minus pole there are plenty of electrons. Water takes them and gives off hydrogen. At the plus pole electrons are missing. Water gives some away and leaves oxygen behind:</p>
+  <p class="formula">minus: 4 H<sub>2</sub>O + 4 e<sup>&minus;</sup> &rarr; 2 H<sub>2</sub> + 4 OH<sup>&minus;</sup><br>plus: 2 H<sub>2</sub>O &rarr; O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>&minus;</sup></p>
+  <p>Pure water hardly conducts, because there are almost no charged particles in it. A helper salt such as sodium sulfate brings them along. It is not used up.</p>
+  <h2>Why not just one volt?</h2>
+  <p>Hydrogen and oxygen hold more energy than water. This energy has to come from the current, and it takes at least 1.23 volts. Real rods need about half a volt more to get the reaction going. Everything above that only heats the water. When you light the hydrogen, the energy comes back with a bang, and what is left is water again.</p>
+  <p>This is the idea behind <strong>green hydrogen</strong>: store the electricity of a windy night as a gas and use it later for steel works, ships or chemistry. Good plants need about 50 to 55 kilowatt hours for a kilogram.</p>
+  <h2>Faraday counts electrons</h2>
+  <p>In 1834, Michael Faraday found out that the amount of stuff depends only on the amount of charge, which means current times time. Every copper particle needs exactly two electrons, every molecule of hydrogen also two. So you can count atoms with an ammeter and a clock:</p>
+  <p class="formula">mass = current &times; time &times; molar mass &divide; (electrons per particle &times; 96,485 C/mol)</p>
+  <h2>A coat of copper</h2>
+  <p>Hang a key on the minus pole and a bar of copper on the plus pole. At the bar, copper atoms give up two electrons and go into the liquid as charged particles, called <strong>ions</strong>. They colour it blue. At the key, they get their electrons back and become metal again. Chrome on taps, gold on jewellery and the copper tracks in your phone are made like this. Almost all copper for electric cables is cleaned in the same way.</p>
+  <p>Do not be in a hurry. If the current is too strong, the copper arrives faster than it can settle down neatly. The coat turns dark, rough and crumbly.</p>
+  <h2>If you want to try it</h2>
+  <p>Splitting water works with a 9 volt battery, two pencil leads and a spoon of baking soda in a glass, next to an open window. <strong>Never use table salt:</strong> it makes poisonous chlorine gas. <strong>Never use a wall socket.</strong> Do not collect the gas: hydrogen and air explode at the smallest spark.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The current is calculated with a simple rule: nothing below 1.7 volts, then a straight line that depends on the salt. Real curves bend.</li>
+    <li>Gas volumes are for 20&nbsp;&deg;C and normal air pressure. A little oxygen dissolves in real water, so you would measure slightly less.</li>
+    <li>The key has a surface of 12 cm&sup2;, and the copper settles evenly. In reality, edges get a thicker coat.</li>
+    <li>In practice, iron is first given a thin coat of nickel. In plain copper sulfate, iron takes on a loose layer of copper even without electricity.</li>
+    <li>Bubbles and ions are drawn far too large.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>M. Faraday, &ldquo;Experimental Researches in Electricity. Seventh Series&rdquo;, <em>Philosophical Transactions</em> 124 (1834).</li>
+    <li>P. Atkins and J. de Paula, <em>Physical Chemistry</em>, chapters on electrochemical cells and electrode processes.</li>
+    <li>M. Schlesinger and M. Paunovic (eds.), <em>Modern Electroplating</em>, 5th ed. (2010), for copper baths and current density.</li>
+    <li>International Energy Agency, <em>Global Hydrogen Review</em> (2023), for the energy use of electrolysers.</li>
+    <li>CODATA 2018, Faraday constant: 96,485.332 C/mol.</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "Water and two rods", text: "A beaker of water, two metal rods, two glass tubes filled with water. The power is off. The tubes will catch whatever rises from the rods.", tab: ["mode", 0], set: { volt: 0, salt: 5, fast: 40 }, run: () => { act("empty"); fly([0, 1.5, 7.2], 3); } },
+    { title: "Not yet", text: "One and a half volts, like a small battery. Nothing. Water holds together well, and this push is too weak to break it.", set: { volt: 1.5 }, run: () => fly([-0.4, 0.7, 5.0], 4) },
+    { title: "It bubbles", text: "Six volts. Hydrogen rises on the left, oxygen on the right. Look at the tubes: on the left, there is always twice as much. Water is H two O, and you can see it.", set: { volt: 6, fast: 120 }, run: () => fly([0, 1.5, 6.6], 4) },
+    { title: "Without the salt", text: "Take the salt away, and it stops almost completely. Pure water hardly conducts. The salt carries the charge, but it is not used up.", set: { salt: 0 } },
+    { title: "Back to water", text: "Now hold a flame to the hydrogen. Pop! It burns in an instant and gives back the energy. What is left are a few drops of water.", set: { salt: 5 }, run: () => { act("fill"); setTimeout(() => act("bang"), 1600); fly([-1.0, 1.4, 6.0], 3); } },
+    { title: "Dress a key in copper", text: "A new experiment. The bar on the left is copper, the key is iron. Copper atoms leave the bar, swim through the blue liquid and settle on the key.", tab: ["mode", 1], set: { amp: 0.4, swap: 0, fast: 400 }, run: () => { act("fresh"); fly([0.6, 0.9, 6.0], 3); } },
+    { title: "Patience", text: "With too much current, the coat gets dark and rough. Take a new key and find out how much current it can stand. Then swap the poles and undress it again.", set: { amp: 1.6 }, run: () => { act("fresh"); fly([1.5, 0.6, 5.2], 4); } },
+  ]);
+  Learn.intro({ title: "Take water apart", line: "Two rods, a little electricity, and water becomes two gases. Then use the same trick to turn iron into copper, at least on the outside." });
+  Learn.quiz([
+    { q: "Why is there twice as much hydrogen as oxygen?", a: ["Hydrogen is lighter and rises faster", "Every water molecule has two hydrogen atoms and one oxygen atom", "The minus pole is stronger"], right: 1, why: "The tubes show the formula H₂O. Both gases need the same space per molecule." },
+    { q: "You double the current. How much copper settles on the key in the same time?", a: ["Twice as much", "Four times as much", "The same amount"], right: 0, why: "Each copper ion needs two electrons. Twice as many electrons bring twice as many atoms." },
+    { q: "What do you get when hydrogen burns?", a: ["Carbon dioxide", "Smoke", "Water"], right: 2, why: "It joins with oxygen again. That is why hydrogen is a clean fuel, if the electricity for it was clean." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, solid, table, crowd, words, clear, random, lamp, ease } = Workshop;
+  const FARADAY = 96485.33, MOLE = 24.06, FULL = 50, AREA = 12, NEED = 1.7; // C/mol, litres of gas per mole at 20 °C, ml per tube, cm², volts
+  const v = SceneKit.view(stage, { camera: [0, 1.5, 7.2], target: [0, 0.35, 0], fov: 42, tall: 68, min: 2.4, max: 15, lift: true, inner: 0x1e2c33, outer: 0x05080a, radius: 3.6, shadows: true, contact: 0.3, key: 1.1, rim: 0.8 });
+  const { scene } = v, sound = Cinema.sound(), R = random(5);
+  fly = (p, s) => v.fly(p, [0, 0.35, 0], s);
+  const FLOOR = -1.5, WIDE = 1.75, HIGH = 1.85;
+  scene.add(table(3.7, FLOOR));
+
+  // ---- The beaker, its liquid and the power supply
+  const lathe = (pts, parts) => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), parts || 80), thin = clear(0xcfe4f0, 0.08);
+  const beaker = solid(lathe([[0, 0.01], [WIDE, 0.01], [WIDE + 0.06, 0.08], [WIDE + 0.06, 2.1], [WIDE + 0.12, 2.17]], 96), thin, [0, FLOOR, 0]);
+  const liquidM = new THREE.MeshPhysicalMaterial({ transparent: true, roughness: 0.05, clearcoat: 1, depthWrite: false }), liquid = solid(new THREE.CylinderGeometry(WIDE, WIDE, HIGH, 96).translate(0, HIGH / 2 + 0.05, 0), liquidM, [0, FLOOR, 0]);
+  thin.userData.flat = liquidM.userData.flat = true; // these do not bend the picture, so that everything inside stays visible
+  beaker.renderOrder = 6; liquid.renderOrder = 4; liquid.castShadow = false;
+  scene.add(beaker, liquid);
+  const RED = gloss(0xd8412f), BLUE = gloss(0x2f66d8);
+  const supply = new THREE.Group(), screen = document.createElement("canvas"), ink = screen.getContext("2d"), shownOn = new THREE.CanvasTexture(screen);
+  screen.width = 256; screen.height = 96; shownOn.encoding = THREE.sRGBEncoding;
+  supply.position.set(2.95, FLOOR, -1.5);
+  supply.rotation.y = -0.42;
+  supply.add(solid(new THREE.BoxGeometry(2.3, 1.15, 0.9), gloss(0x39424f), [0, 0.6, 0]), solid(new THREE.BoxGeometry(2.1, 0.95, 0.04), gloss(0x1a1f27), [0, 0.6, 0.46]), solid(new THREE.CylinderGeometry(0.14, 0.15, 0.14, 40).rotateX(Math.PI / 2), metal(0xb9c2cd, 0.3), [0.72, 0.72, 0.53]));
+  const glassy = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.4), new THREE.MeshBasicMaterial({ map: shownOn, toneMapped: false }));
+  glassy.position.set(-0.22, 0.78, 0.485);
+  supply.add(glassy);
+  [-0.86, -0.14].forEach((x, i) => supply.add(solid(new THREE.CylinderGeometry(0.085, 0.085, 0.16, 32).rotateX(Math.PI / 2), i ? RED : BLUE, [x, 0.25, 0.52])));
+  scene.add(supply);
+  supply.updateMatrixWorld();
+  const cord = (x, m, points) => solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(x, 0.25, 0.55), V(x, 0.27, 0.85)].map(p => p.applyMatrix4(supply.matrixWorld)).concat(points), false, "catmullrom", 0.35), 160, 0.03, 12), m);
+
+  // ---- Experiment 1: two rods under two tubes full of water
+  const water = new THREE.Group(), TX = 0.72, TR = 0.3, LOW = -0.62, TOP = 1.95, INSIDE = TOP - 0.1 - LOW, steel = metal(0xaeb7c2, 0.3);
+  scene.add(water);
+  const inM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x6fbdea), transparent: true, opacity: 0.5, roughness: 0.05, depthWrite: false });
+  inM.userData.flat = true;
+  const sides = [-1, 1].map(s => {
+    const g = new THREE.Group(), tube = solid(lathe([[TR, LOW], [TR, TOP - TR], [TR * 0.92, TOP - TR * 0.55], [TR * 0.7, TOP - TR * 0.22], [TR * 0.36, TOP - 0.02], [0, TOP]], 64), thin), fill = solid(new THREE.CylinderGeometry(TR * 0.94, TR * 0.94, 1, 48).translate(0, 0.5, 0), inM);
+    tube.renderOrder = 7; fill.renderOrder = 5; fill.castShadow = false;
+    g.position.x = s * TX;
+    g.add(tube, fill, solid(new THREE.CylinderGeometry(0.055, 0.055, 0.95, 24), steel, [0, -0.55, 0]), solid(new THREE.CylinderGeometry(0.075, 0.075, 0.34, 24), gloss(0x23272f), [0, -1.13, 0]));
+    for (let ml = 10; ml < FULL; ml += 10) { const ring = new THREE.Mesh(new THREE.TorusGeometry(TR + 0.006, 0.006, 6, 40, 1.5).rotateX(Math.PI / 2).rotateY(-2.3), new THREE.MeshBasicMaterial({ color: 0xe8f2f8 })); ring.position.y = TOP - 0.06 - ml / FULL * INSIDE; g.add(ring); const l = words(String(ml), 0.13); l.position.set(s * 0.44, ring.position.y, 0.12); g.add(l); }
+    const name = words(s < 0 ? "hydrogen" : "oxygen", 0.22, s < 0 ? "#ffd0b8" : "#bcdcff"), sign = words(s < 0 ? "−" : "+", 0.34, s < 0 ? "#9ac4ff" : "#ffb08a");
+    name.position.set(0, TOP + 0.24, 0); sign.position.set(s * 0.5, -1.0, 0.3);
+    g.add(name, sign);
+    water.add(g, cord(s < 0 ? -0.86 : -0.14, s < 0 ? BLUE : RED, [V(1.95, 0.5, -0.9 - 0.2 * s), V(1.5, 0.86, -0.85 - 0.15 * s), V(s < 0 ? 0 : 1.2, 0.5, -0.9), V(s * 1.15, -0.5, -0.5), V(s * 1.0, -1.25, -0.25), V(s * TX, -1.34, 0), V(s * TX, -1.1, 0)]));
+    return { s, fill, ml: 0 };
+  });
+  const flash = new THREE.PointLight(0xffd9a0, 0, 9, 2), puff = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 0.9, 0.35), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  flash.position.set(-TX, 1.2, 0.4);
+  water.add(flash, puff);
+  const MANY = 260, bubbles = crowd(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.08, clearcoat: 1, emissive: new THREE.Color(0.16, 0.2, 0.22) }), MANY), B = Array.from({ length: MANY }, (x, i) => ({ side: i % 3 === 2 ? 1 : 0, t: R(), a: R() * 6.283, r: 0.02 + 0.06 * R(), from: -0.95 + 0.85 * R(), size: 0.014 + 0.02 * R(), v: 0.55 + 0.5 * R(), on: false }));
+  bubbles.castShadow = false;
+  water.add(bubbles);
+
+  // ---- Experiment 2: a copper bar on the left, a key on the right
+  const bath = new THREE.Group(), barM = metal(0xe07f4c, 0.32), barBlock = solid(new THREE.BoxGeometry(0.2, 2.1, 0.9), barM, [-0.95, -0.12, 0]);
+  scene.add(bath);
+  const KEY = new THREE.Group(), IRON = SceneKit.color(0xa9b0ba), COPPER = SceneKit.color(0xe88650), BURNT = SceneKit.color(0x4a2418), keyM = new THREE.MeshPhysicalMaterial({ color: IRON, metalness: 0.8, roughness: 0.3 });
+  const bit = new THREE.Shape([[0, 0], [0.42, 0], [0.42, 0.16], [0.24, 0.16], [0.24, 0.24], [0.42, 0.24], [0.42, 0.46], [0, 0.46]].map(p => new THREE.Vector2(...p))), flat = { bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 48 };
+  KEY.add(solid(new THREE.TorusGeometry(0.32, 0.1, 24, 72).scale(1, 0.92, 0.6), keyM, [0, 0.46, 0]), solid(new THREE.CylinderGeometry(0.085, 0.085, 1.35, 40), keyM, [0, -0.58, 0]), solid(new THREE.TorusGeometry(0.1, 0.035, 14, 40).rotateX(Math.PI / 2), keyM, [0, 0.02, 0]), solid(new THREE.ExtrudeGeometry(bit, Object.assign({ depth: 0.08 }, flat)).translate(0, 0, -0.04), keyM, [0.06, -1.2, 0]));
+  KEY.position.set(0.95, -0.42, 0);
+  KEY.scale.setScalar(0.8);
+  const grains = crowd(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshPhysicalMaterial({ color: BURNT, roughness: 0.85, metalness: 0.3 }), 1400), G = Array.from({ length: 1400 }, (x, i) => {
+    const a = R() * 6.283, u = R();
+    return i % 2 ? [Math.cos(a) * 0.09, -0.58 + (u - 0.5) * 1.32, Math.sin(a) * 0.09, 0.3 + R()] : i % 4 ? [Math.cos(a) * (0.27 + 0.13 * u), 0.5 + Math.sin(a) * (0.29 + 0.12 * u), R() < 0.5 ? 0.07 : -0.07, 0.3 + R()] : [0.1 + 0.36 * u, -1.18 + 0.42 * R(), R() < 0.5 ? 0.06 : -0.06, 0.3 + R()];
+  });
+  KEY.add(grains);
+  const ions = crowd(new THREE.SphereGeometry(0.055, 20, 14), gloss(0xf0905a, { emissive: new THREE.Color(0.22, 0.07, 0.02) }), 46), I0 = Array.from({ length: 46 }, () => [R(), R() * 1.45 - 1.25, (R() - 0.5) * 1.5, R() * 6.283]);
+  ions.castShadow = false;
+  const signs = ["+", "−"].map(t => { const l = words(t, 0.34, t === "+" ? "#ffb08a" : "#9ac4ff"); bath.add(l); return l; }); [["copper bar", -0.95], ["iron key", 0.95]].forEach(([t, x]) => { const l = words(t, 0.2); l.position.set(x, 1.78, 0); bath.add(l); });
+  bath.add(barBlock, KEY, ions, SceneKit.rod(V(0.95, 0.24, 0), V(0.95, 1.42, 0), 0.02, steel), solid(new THREE.BoxGeometry(0.26, 0.2, 0.3), RED, [-0.95, 1.0, 0]), solid(new THREE.BoxGeometry(0.22, 0.16, 0.16), BLUE, [0.95, 1.42, 0]));
+  bath.add(cord(-0.14, RED, [V(1.9, 1.0, -1.0), V(0.4, 1.7, -0.7), V(-0.8, 1.5, -0.2), V(-0.95, 1.1, 0)]), cord(-0.86, BLUE, [V(2.0, 0.9, -0.9), V(1.5, 1.6, -0.5), V(0.95, 1.45, 0)]));
+
+  // ---- Chemistry
+  let mode = 0, seconds = 0, copper = 0, rough = 0, bang = 0, past = [], note = "";
+  const current = () => { // a threshold, then a straight line
+    const resist = 0.5 + 1 / (1 / 20000 + $("salt").value * 0.05);
+    return Math.max(0, ($("volt").value - NEED) / resist);
+  };
+  const thick = () => copper / (8.96 * AREA) * 1e4; // thousandths of a millimetre
+  const clock = s => s < 90 ? `${num(s, 0)} seconds` : s < 5400 ? `${num(s / 60, 0)} minutes` : `${num(s / 3600, 1)} hours`;
+  function step(dt) { // dt in seconds of the experiment
+    if (!mode) {
+      const I = current();
+      if (I > 0 && sides[0].ml < FULL) {
+        const t = Math.min(dt, (FULL - sides[0].ml) / (I / (2 * FARADAY) * MOLE * 1000)), mol = I * t / FARADAY;
+        sides[0].ml += mol / 2 * MOLE * 1000; sides[1].ml += mol / 4 * MOLE * 1000; seconds += t;
+      }
+    } else {
+      const I = +$("amp").value, m = I * dt / (2 * FARADAY) * 63.546;
+      if ($("swap").checked) { if (copper > 0) { const k = Math.min(1, m / copper); rough *= 1 - k; copper = Math.max(0, copper - m); seconds += dt; } }
+      else if (I > 0 && thick() < 400) { copper += m; rough += m * Math.max(0, Math.min(1, (I / AREA * 1000 - 42) / 60)); seconds += dt; }
+    }
+  }
+  function reset() { seconds = copper = rough = 0; past = []; sides.forEach(s => { s.ml = 0; }); note = ""; }
+  function ignite() {
+    if (sides[0].ml < 3) { note = "There is not enough hydrogen yet."; card(); return; }
+    bang = 1; sound.boom(0, 0.35, 0.5); note = `Pop! ${num(sides[0].ml, 0)} ml of hydrogen have turned back into a tiny drop of water.`; sides[0].ml = 0; sides[1].ml = 0; seconds = 0; past = []; card();
+  }
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const I = mode ? +$("amp").value : current(), U = +$("volt").value, swap = $("swap").checked, j = I / AREA * 1000;
+    $("volt-out").textContent = `${num(U, 1)} V`; $("salt-out").textContent = $("salt").value === "0" ? "none" : `${$("salt").value}%`; $("amp-out").textContent = `${num(+$("amp").value, 1)} A`; $("fast-out").textContent = `${$("fast").value}×`;
+    if (!mode) {
+      const full = sides[0].ml >= FULL - 0.01;
+      say("c-title", full && I > 0.01 ? "The hydrogen tube is full" : I > 0.01 ? "Water is being split" : U <= NEED ? U > 0 ? "Too weak to split water" : "The power is off" : "Hardly any current");
+      rows($("c-data"), [["Current", I < 0.01 && I > 0 ? `${num(I * 1000, 2)} thousandths of an A` : `${num(I, 2)} A`], ["Hydrogen", `${num(sides[0].ml, 1)} ml`], ["Oxygen", `${num(sides[1].ml, 1)} ml`], ["Time", clock(seconds)], ["1 kg of hydrogen would take", U > NEED ? `${num(2 * FARADAY * U / (2.016 * 3600), 0)} kWh` : "–"]]);
+      say("c-note", note || (full && I > 0.01 ? "Light it, or empty the tubes." : I > 0.01 ? U > 4 ? "Twice as much hydrogen as oxygen, always. Most of this voltage only heats the water." : "Twice as much hydrogen as oxygen, always." : U <= NEED ? "Nothing happens below about 1.7 volts." : "Pure water hardly conducts. Add some salt."));
+    } else {
+      const t = thick(), bad = copper > 0 ? rough / copper : 0;
+      say("c-title", t < 0.05 ? swap && seconds ? "The key is bare again" : "A plain iron key" : bad > 0.3 ? "A dark, rough coat" : t < 1 ? "A first breath of copper" : "A smooth copper coat");
+      rows($("c-data"), [["Time", clock(seconds)], ["Copper on the key", copper < 0.1 ? `${num(copper * 1000, 1)} mg` : `${num(copper, 2)} g`], ["Thickness of the coat", `${num(t, 1)} thousandths of a mm`], ["Copper atoms per second", I ? `${num(I / (2 * 1.602177e-19) / 1e18, 1)} billion billion` : "none"]]);
+      say("c-note", swap ? "Now the key is the plus pole. Its copper goes back into the liquid and settles on the bar." : I === 0 ? "No current, no copper." : j > 42 ? "Too fast. The copper has no time to settle in neat layers." : t > 60 ? "As thick as a hair by now." : "A hair is about 70 thousandths of a millimetre thick.");
+    }
+    graph();
+  }
+  function graph() {
+    const W = 560, H = 190, L = 52, top = mode ? Math.max(20, thick() * 1.15) : FULL, y = q => H - 30 - q / top * (H - 46), T = Math.max(60, seconds);
+    pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.fillStyle = "#93a1b3"; pen.strokeStyle = "#2c3a4c"; pen.lineWidth = 2; pen.textAlign = "right";
+    [0, 0.5, 1].forEach(k => { const q = top * k; pen.beginPath(); pen.moveTo(L, y(q)); pen.lineTo(W, y(q)); pen.stroke(); pen.fillText(num(q, 0), L - 8, y(q) + 6); });
+    (mode ? [["#ffa070", 1]] : [["#ffb08a", 1], ["#8fc4ff", 2]]).forEach(([c, k]) => { pen.strokeStyle = c; pen.lineWidth = 4; pen.beginPath(); pen.moveTo(L, y(0)); past.forEach(p => pen.lineTo(L + (W - L) * p[0] / T, y(p[k]))); pen.stroke(); });
+    pen.textAlign = "left"; pen.fillText(mode ? "thousandths of a mm" : "millilitres of gas", L + 6, 16); pen.textAlign = "right"; pen.fillText(clock(T), W - 4, H - 8);
+  }
+  function screenText() {
+    const I = mode ? +$("amp").value : current(), U = mode ? 0.4 + I * 1.1 : +$("volt").value;
+    ink.fillStyle = "#06110b"; ink.fillRect(0, 0, 256, 96); ink.fillStyle = "#7dffb0"; ink.font = "600 40px ui-monospace, monospace"; ink.textAlign = "right"; ink.fillText(`${U.toFixed(1)} V`, 244, 42); ink.fillText(`${I.toFixed(2)} A`, 244, 86); shownOn.needsUpdate = true;
+  }
+
+  act = what => {
+    if (what === "bang") ignite();
+    else if (what === "fill") { reset(); sides[0].ml = 44; sides[1].ml = 22; }
+    else reset();
+    card();
+  };
+  tabs("mode", i => { mode = i; reset(); water.visible = !i; bath.visible = !!i; liquidM.color.copy(SceneKit.color(i ? 0x1f86e8 : 0xa9d8f0)); liquidM.opacity = i ? 0.28 : 0.16; card(); screenText(); if (!stage.classList.contains("telling")) fly(i ? [0.6, 0.9, 6.0] : [0, 1.5, 7.2], 1.2); });
+  on("volt salt amp swap fast", () => { note = ""; card(); screenText(); });
+  on("bang", ignite); on("empty fresh", () => act("empty"));
+  liquidM.color.copy(SceneKit.color(0xa9d8f0)); liquidM.opacity = 0.16; bath.visible = false;
+  card(); screenText();
+
+  let last = performance.now(), tick = 0, mark = 0;
+  v.run((dt, time) => {
+    const now = performance.now(), real = Math.min(0.25, (now - last) / 1000);
+    last = now;
+    step(real * $("fast").value);
+    if (seconds > mark + Math.max(1, seconds / 120) || seconds < mark) { mark = seconds; past.push(mode ? [seconds, thick()] : [seconds, sides[0].ml, sides[1].ml]); if (past.length > 500) past = past.filter((p, i) => i % 2); }
+    if ((tick += dt) > 0.12) { tick = 0; card(); }
+    if (!mode) {
+      sides.forEach(s => { const gas = s.ml / FULL * INSIDE, h = INSIDE - gas; s.fill.scale.y = Math.max(0.001, h); s.fill.position.y = LOW; s.fill.visible = h > 0.01; s.surface = LOW + h; });
+      const I = current(), busy = sides[0].ml >= FULL ? 0 : Math.min(1, 0.12 + I / 2.4) * (I > 0.01 ? 1 : 0);
+      let n = 0;
+      B.forEach((b, i) => {
+        if (!v.calm) b.t += dt * b.v * 0.62;
+        const s = sides[b.side], end = s.surface - 0.03;
+        if (b.t >= 1) { b.t = 0; b.on = R() < busy; b.from = -0.95 + 0.85 * R(); }
+        if (v.calm) b.on = i / MANY < busy;
+        if (!b.on) return;
+        const grow = Math.min(1, b.t * 7), y = b.from + Math.max(0, b.t - 0.1) / 0.9 * (end - b.from), w = b.r + 0.14 * ease(b.t * 1.5), a = b.a + b.t * 2.4;
+        bubbles.put(n++, s.s * TX + Math.cos(a) * w + 0.012 * Math.sin(time * 9 + i), y, Math.sin(a) * w, b.size * grow);
+      });
+      bubbles.done(n);
+      bang = Math.max(0, bang - dt * 2.6);
+      flash.intensity = v.calm ? 0 : 7 * bang * bang; puff.visible = bang > 0 && !v.calm; puff.material.opacity = 0.8 * bang * bang; puff.position.set(-TX, 1.2, 0); puff.scale.set(0.27 + 0.1 * (1 - bang), 0.75, 0.27 + 0.1 * (1 - bang));
+    } else {
+      const t = thick(), cover = 1 - Math.exp(-t / 0.35), bad = copper > 0 ? rough / copper : 0, swap = $("swap").checked, flow = $("amp").value / 2 * (swap && copper <= 0 ? 0 : 1);
+      keyM.color.copy(IRON).lerp(COPPER, cover).lerp(BURNT, cover * bad * 0.85); keyM.roughness = 0.3 - 0.08 * cover + 0.55 * bad * cover; keyM.metalness = 0.8 - 0.4 * bad * cover;
+      const size = Math.min(1, t / 40) * bad * 0.02;
+      grains.visible = size > 0.002; if (grains.visible) { G.forEach((g, i) => grains.put(i, g[0], g[1], g[2], size * g[3])); grains.done(G.length); }
+      KEY.children.forEach(o => { if (o !== grains) o.scale.z = 1 + Math.min(0.35, t / 700); });
+      barBlock.scale.x = 1 - Math.min(0.6, copper / 5);
+      signs[0].position.set(swap ? 1.35 : -1.35, 1.12, 0); signs[1].position.set(swap ? -1.35 : 1.35, 1.12, 0);
+      I0.forEach((p, i) => {
+        if (!v.calm) p[0] = (p[0] + dt * (0.02 + 0.2 * Math.sqrt(flow)) * (flow ? 1 : 0)) % 1;
+        const q = swap ? 1 - p[0] : p[0], x = -0.82 + 1.64 * q, near = Math.min(1, q * 8, (1 - q) * 8), squeeze = 1 - 0.75 * Math.pow(q, 3);
+        ions.put(i, x, (p[1] + 0.5) * (0.6 + 0.4 * squeeze) - 0.5 + 0.04 * Math.sin(time * 1.3 + p[3]) * (v.calm ? 0 : 1), p[2] * squeeze * 0.7, 0.25 + 0.75 * near);
+      });
+      ions.done(I0.length);
+    }
+  });
+})();
+</script>
+</body>
+</html>

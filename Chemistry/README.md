@@ -24,5 +24,6 @@ Interactive 3D chemistry. Each module is a single `index.html` with the scene at
 | [Fireworks](fireworks/) | Eight metals and mixtures over a lake at night or in a Bunsen flame. The colours are calculated from their spectral lines. | [Open](https://ruhrbin.site/Science/Chemistry/fireworks/) |
 | [The Greenhouse Effect](greenhouse/) | Sunlight in, heat out, and what greenhouse gases do to it, with the long-term temperature for any amount of CO₂. Then one molecule in infrared light. | [Open](https://ruhrbin.site/Science/Chemistry/greenhouse/) |
 | [Snowflakes](snowflakes/) | A crystal that grows from vapour on a six-sided grid. Temperature and moisture decide between stars, plates, needles and columns. | [Open](https://ruhrbin.site/Science/Chemistry/snowflakes/) |
+| [Electrolysis](electrolysis/) | Water is split into hydrogen and oxygen, counted with Faraday's law, and an iron key is plated with copper. Too little voltage does nothing, too much current ruins the coat. | [Open](https://ruhrbin.site/Science/Chemistry/electrolysis/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).

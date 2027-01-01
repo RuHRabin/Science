@@ -31,6 +31,8 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [Tsunami](https://ruhrbin.site/Science/Physics/tsunami/): A slice of the ocean, calculated with the shallow-water equations: the wave slows down, grows, pulls the sea back and floods the coast.
 - [Earthquakes](https://ruhrbin.site/Science/Physics/earthquakes/): Three buildings on shaking ground with resonance and rubber bearings, and P and S waves traced through the Earth model PREM.
 - [Life of a Star](https://ruhrbin.site/Science/Physics/star-life/): The whole life of a star between 0.1 and 40 solar masses, with its place in the Hertzsprung–Russell diagram, up to supernova, pulsar or black hole.
+- [Electric Circuits](https://ruhrbin.site/Science/Physics/circuits/): A battery and up to three lamps in series or in parallel, with moving charges, voltage drawn as height, a broken lamp, a short circuit and a fuse.
+- [Sound](https://ruhrbin.site/Science/Physics/sound/): A tone travels through air, helium, water, steel or nothing, with its wavelength and the movement of the particles, and a guitar string with frets, tension and overtones to hear.
 
 ## Chemistry
 
@@ -54,6 +56,7 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [Fireworks](https://ruhrbin.site/Science/Chemistry/fireworks/): Eight metals and mixtures over a lake at night or in a Bunsen flame. The colours are calculated from their spectral lines.
 - [The Greenhouse Effect](https://ruhrbin.site/Science/Chemistry/greenhouse/): Sunlight in, heat out, and what greenhouse gases do to it, with the long-term temperature for any amount of CO₂. Then one molecule in infrared light.
 - [Snowflakes](https://ruhrbin.site/Science/Chemistry/snowflakes/): A crystal that grows from vapour on a six-sided grid. Temperature and moisture decide between stars, plates, needles and columns.
+- [Electrolysis](https://ruhrbin.site/Science/Chemistry/electrolysis/): Water is split into hydrogen and oxygen, counted with Faraday's law, and an iron key is plated with copper. Too little voltage does nothing, too much current ruins the coat.
 
 ## Biology
 
@@ -64,6 +67,9 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [The Leaf](https://ruhrbin.site/Science/Biology/leaf/): A block cut out of a leaf with its cells, vein and pores. Light, water, carbon dioxide and temperature decide how much sugar it makes.
 - [DNA](https://ruhrbin.site/Science/Biology/dna/): A B-DNA double helix. Type a sequence, unzip it and read it codon by codon. Includes the start of the human insulin and beta-haemoglobin genes and the sickle-cell change.
 - [Blood and Oxygen](https://ruhrbin.site/Science/Biology/blood-oxygen/): Red blood cells load and unload oxygen in the lungs, in a muscle, on a mountain and with carbon monoxide in the air. Plus one haemoglobin with its four seats.
+- [Cell Division](https://ruhrbin.site/Science/Biology/cell-division/): Mitosis and meiosis as one continuous movement you can drag back and forth, with the spindle, crossing over, a shuffle button and a pair that fails to separate.
+- [The Immune System](https://ruhrbin.site/Science/Biology/immune-system/): Three weeks of an infection with viruses, antibodies and a macrophage, with and without a vaccine, for viruses that change. Plus an antibody to build like a key.
+- [Foxes and Rabbits](https://ruhrbin.site/Science/Biology/foxes-rabbits/): A meadow with up to 600 rabbits and 200 foxes that walk, eat, have young and starve. Their numbers swing, crash or settle, depending on how fast the grass grows.
 
 ## Mathematics
 
@@ -89,10 +95,12 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [Epidemics](https://ruhrbin.site/Science/Math/epidemic/): 800 people on a square, one of them ill. Change the R number, vaccination and contacts, and compare the crowd with the SIR model.
 - [Finding the Way](https://ruhrbin.site/Science/Math/shortest-path/): Dijkstra, A* and a greedy search in a city at night with a river, a motorway and rush hour. Choose any start and goal.
 - [The Power of Doubling](https://ruhrbin.site/Science/Math/exponential-growth/): Rice that doubles on a chessboard, next to things of the same scale, and savings or debts with interest on interest.
+- [Flat Maps](https://ruhrbin.site/Science/Math/map-projections/): The globe unrolls into five flat maps. Equal circles show the distortion, a movable circle the true size of Greenland or Africa, and four flights compare the shortest way with a fixed direction.
+- [Sorting](https://ruhrbin.site/Science/Math/sorting/): Bubble, insertion, merge and quick sort on up to 120 bars, one at a time or in a race, with every comparison counted and compared with the theory.
 
 ## For teachers and readers
 
-- [Classroom activities](https://ruhrbin.site/Science/Teach/): Seventy-three short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
+- [Classroom activities](https://ruhrbin.site/Science/Teach/): Eighty-one short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
 - [Glossary](https://ruhrbin.site/Science/Glossary/): About 160 scientific words in one or two plain sentences.
 
 ## Number Art

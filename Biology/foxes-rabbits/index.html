@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Foxes and Rabbits: Predators, Prey and the Balance of Nature | Science</title>
+<meta name="description" content="A living meadow with grass, rabbits and foxes. Watch their numbers rise and fall, take the foxes away, and find out why too much food is dangerous.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/foxes-rabbits/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Foxes and Rabbits: Predators, Prey and the Balance of Nature | Science">
+<meta property="og:description" content="A living meadow with grass, rabbits and foxes. Watch their numbers rise and fall, take the foxes away, and find out why too much food is dangerous.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/foxes-rabbits/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/foxes-rabbits.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rabbits and foxes on a green meadow with brown patches where the grass has been eaten.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Foxes and Rabbits: Predators, Prey and the Balance of Nature | Science">
+<meta name="twitter:description" content="A living meadow with grass, rabbits and foxes. Watch their numbers rise and fall, take the foxes away, and find out why too much food is dangerous.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/foxes-rabbits.jpg">
+<meta name="twitter:image:alt" content="Rabbits and foxes on a green meadow with brown patches where the grass has been eaten.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/foxes-rabbits/#module","name":"Foxes and Rabbits: Predators, Prey and the Balance of Nature","description":"A living meadow with grass, rabbits and foxes. Watch their numbers rise and fall, take the foxes away, and find out why too much food is dangerous.","url":"https://ruhrbin.site/Science/Biology/foxes-rabbits/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/foxes-rabbits.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"Foxes and Rabbits","item":"https://ruhrbin.site/Science/Biology/foxes-rabbits/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D view of a meadow on which rabbits eat grass and foxes hunt rabbits">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>Foxes and Rabbits</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="rabbits">Rabbits at the start: <output id="rabbits-out"></output></label>
+    <input id="rabbits" type="range" min="0" max="300" step="10" value="120">
+    <label for="foxes">Foxes at the start: <output id="foxes-out"></output></label>
+    <input id="foxes" type="range" min="0" max="100" step="5" value="30">
+    <label for="grass">How fast the grass grows: <output id="grass-out"></output></label>
+    <input id="grass" type="range" min="0" max="100" step="5" value="50">
+    <label for="speed">Days per second: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="0" max="120" step="1" value="6">
+    <div class="row"><button type="button" id="again">Start again</button><button type="button" id="remove">Take all foxes away</button><button type="button" id="bring">Bring 10 foxes</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Number of rabbits and foxes over time"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A meadow with three players. Grass grows. Rabbits eat grass. Foxes eat rabbits. Nobody is in charge, and every animal only follows a few simple rules: walk, eat, have young, or starve. Still, something surprising comes out of it: the numbers go up and down like breathing.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>One follows the other:</strong> first there are more rabbits, then more foxes, then fewer rabbits, then fewer foxes. The fox curve is always a little late.</li>
+    <li><strong>Without foxes:</strong> the rabbits do not live in paradise. They eat the meadow bare, and then hunger keeps their number down.</li>
+    <li><strong>Too much of a good thing:</strong> let the grass grow as fast as possible. The swings get wilder and wilder, until one bad moment can wipe out a species.</li>
+  </ul></div>
+  <h2>Why the numbers swing</h2>
+  <p>Many rabbits mean plenty of food for foxes. So more young foxes survive. But many foxes catch many rabbits. Soon there are too few, and the foxes go hungry. When most of them are gone, the rabbits recover, and it starts all over again. In the 1920s, Alfred Lotka and Vito Volterra wrote this down as two short equations. Volterra wanted to help his son-in-law, a fish expert who wondered why there were so many sharks in the Adriatic Sea after the First World War. The answer: nobody had been fishing.</p>
+  <p class="formula">change of prey = births &minus; prey &times; predators<br>change of predators = prey &times; predators &minus; deaths</p>
+  <p>The most famous real example comes from Canada. The Hudson&rsquo;s Bay Company bought furs for more than a hundred years and wrote down every one. The numbers of snowshoe hares and lynx rise and fall about every ten years, and the lynx follow the hares by one or two years.</p>
+  <h2>The danger of plenty</h2>
+  <p>You might think that more food makes everything safer. In 1971, Michael Rosenzweig showed that the opposite can happen. More grass means a huge crowd of rabbits, then a huge crowd of foxes, and then a deep crash for both. In the valley between two waves, a few dry days or plain bad luck is enough, and the last fox is gone. This is called the <strong>paradox of enrichment</strong>.</p>
+  <h2>What happens when people interfere</h2>
+  <p>Wolves were wiped out in Yellowstone National Park by 1926. The elk multiplied and ate the young willows and aspens. In 1995, wolves were brought back. There are fewer elk now, and in some valleys the willows have grown again. How much of that is due to the wolves is still debated, because bears, hunters, drought and beavers also play a part. Nature rarely has just one cause.</p>
+  <p>Rabbits themselves are a warning. In 1859, a settler in Australia set free 24 of them for hunting. With plenty of food and few enemies, there were billions within about 70 years, and they are still one of the country&rsquo;s worst pests.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The world has only three kinds of living things. Real foxes also eat mice, berries and beetles, so they do not starve when rabbits are rare.</li>
+    <li>Each animal moves at random, and nobody runs away. An animal that leaves the meadow on one side comes back on the other.</li>
+    <li>Animals have no age and no sexes. One &ldquo;day&rdquo; is one step of the calculation, and young are born far more often than in reality.</li>
+    <li>The rules follow the well-known model &ldquo;Wolf Sheep Predation&rdquo;. The numbers were adjusted to this meadow. They are not measurements of real foxes and rabbits.</li>
+    <li>The animals are drawn much too large for the meadow. There is room for no more than 600 rabbits and 200 foxes.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>V. Volterra, &ldquo;Fluctuations in the Abundance of a Species considered Mathematically&rdquo;, <em>Nature</em> 118 (1926).</li>
+    <li>C. Elton and M. Nicholson, &ldquo;The Ten-Year Cycle in Numbers of the Lynx in Canada&rdquo;, <em>Journal of Animal Ecology</em> 11 (1942).</li>
+    <li>M. L. Rosenzweig, &ldquo;Paradox of Enrichment: Destabilization of Exploitation Ecosystems in Ecological Time&rdquo;, <em>Science</em> 171 (1971).</li>
+    <li>U. Wilensky, <em>NetLogo Wolf Sheep Predation model</em>, Northwestern University (1997).</li>
+    <li>W. J. Ripple and R. L. Beschta, &ldquo;Trophic cascades in Yellowstone: The first 15 years after wolf reintroduction&rdquo;, <em>Biological Conservation</em> 145 (2012).</li>
+    <li>National Museum of Australia, &ldquo;Rabbits introduced&rdquo;, in <em>Defining Moments</em>.</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "A quiet meadow", text: "Green grass, a hundred rabbits, no enemies. Each rabbit eats, walks on and has young. What could go wrong?", set: { rabbits: 100, foxes: 0, grass: 50, speed: 5 }, run: () => { act("again"); fly([0, 4.6, 7.6], 3); } },
+    { title: "Hunger", text: "Now there are twice as many. The meadow is full of bare brown patches, and the grass cannot keep up. From now on, as many starve as are born.", set: { speed: 30 }, run: () => fly([-2.0, 3.2, 6.0], 5) },
+    { title: "Here come the foxes", text: "Ten foxes arrive. For them, the table is richly laid. Their number grows, and the rabbits become fewer. Look: the grass is coming back!", set: { speed: 15 }, run: () => { act("bring"); fly([1.2, 2.6, 5.4], 5); } },
+    { title: "Up and down", text: "Too many foxes, too few rabbits. The foxes go hungry, the rabbits recover, and it starts again. In the curves, the foxes are always a little late.", set: { speed: 60 }, run: () => fly([0, 5.2, 7.4], 5) },
+    { title: "Too much grass", text: "Now the grass grows as fast as it can. Good for everybody? The swings become enormous. In every valley only a handful are left, and one unlucky day can end it all.", set: { grass: 100, foxes: 30, speed: 60 }, run: () => act("again") },
+    { title: "Your meadow", text: "Find a mixture in which all three survive for a long time. Or take the foxes away in the middle of a wave and see what happens to the grass.", set: { rabbits: 120, foxes: 30, grass: 50, speed: 12 }, run: () => { act("again"); fly([0, 4.6, 7.6], 4); } },
+  ]);
+  Learn.intro({ title: "Who eats whom?", line: "Grass, rabbits, foxes and a few simple rules. Nobody is in charge, and yet the whole meadow breathes." });
+  Learn.quiz([
+    { q: "There are suddenly very many rabbits. What happens next?", a: ["The number of foxes rises", "The number of foxes falls", "Nothing"], right: 0, why: "More food means that more young foxes survive. But it takes a while, so the fox curve is late." },
+    { q: "You take all foxes away. What keeps the number of rabbits down in the end?", a: ["Old age", "Hunger", "Nothing, it grows forever"], right: 1, why: "The grass can feed only a certain number. Ecologists call this the carrying capacity." },
+    { q: "Why can very fast-growing grass be dangerous for the foxes?", a: ["It hides the rabbits", "The swings get so large that only few are left in between", "Foxes do not like grass"], right: 1, why: "Large crowds are followed by deep crashes. When only two or three are left, bad luck is enough." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, crowd, random, ease } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 4.6, 7.6], target: [0, 0, 0.3], fov: 42, tall: 64, min: 2.2, max: 13, lift: true, photo: "park", power: 0.8, radius: 6, key: 0, rim: 0, exposure: 0.76 });
+  v.controls.maxPolarAngle = 1.42;
+  fly = (p, s) => v.fly(p, [0, 0, 0.3], s);
+  const { scene } = v, SUN = V(-0.55, 0.62, 0.35).normalize(), sky = Cinema.sky(scene, { sun: SUN.toArray(), clouds: 0.8, cover: 0.48, haze: 0.5, ground: 0x31421c, soft: 0.05 }), draw = Cinema.film(v, { glow: 0.3, from: 1.4, vignette: 0.35 });
+  const sun = new THREE.DirectionalLight(0xfff0d4, 1.7);
+  sun.position.copy(SUN).multiplyScalar(12); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -6.5, right: 6.5, top: 6.5, bottom: -6.5, near: 1, far: 26 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.01;
+  v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene.add(sun, new THREE.HemisphereLight(0xbcd4f4, 0x55603a, 0.4));
+  scene.fog = new THREE.Fog(0xa9bfcc, 16, 60);
+
+  // ---- The land: photographed moss, and soil where the grass has been eaten
+  const N = 44, WIDE = 8.8, CELL = WIDE / N, hill = (x, z) => 0.10 * Math.sin(x * 0.9 + 1) * Math.cos(z * 0.8) + 0.04 * Math.sin(x * 2.3 + z * 1.7) + 0.022 * Math.max(0, Math.hypot(x, z) - 5) ** 2;
+  const eaten = new Uint8Array(N * N * 4), eatenMap = new THREE.DataTexture(eaten, N, N, THREE.RGBAFormat);
+  eatenMap.magFilter = eatenMap.minFilter = THREE.LinearFilter; eatenMap.wrapS = eatenMap.wrapT = THREE.ClampToEdgeWrapping;
+  const gu = Object.assign({ bare: { value: eatenMap }, wide: { value: WIDE / 2 } }, Real.ground(["moss", "soil"])), land = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 });
+  land.onBeforeCompile = s => {
+    Object.assign(s.uniforms, gu);
+    s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 gp; void main() { gp = position;");
+    s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 gp; uniform sampler2D bare, mossP, soilP; uniform float wide; vec3 lin(vec3 c) { return c * c * (c * 0.3 + 0.7); } void main() {")
+      .replace("#include <color_fragment>", "vec2 at = gp.xz / (2.0 * wide) + 0.5; float n = fbm(vec3(gp.xz * 5.0, 3.0)), inside = step(abs(gp.x), wide) * step(abs(gp.z), wide); float b = smoothstep(0.34, 0.72, texture2D(bare, at).r + (n - 0.48) * 0.5) * inside; vec3 g = lin(texture2D(mossP, gp.xz * 0.42).rgb) * vec3(0.95, 1.45, 1.3) * (0.75 + 0.6 * fbm(vec3(gp.xz * 0.7, 1.0))), e = lin(texture2D(soilP, gp.xz * 0.5).rgb) * vec3(1.9, 1.9, 1.8); diffuseColor.rgb = mix(g, e, b);");
+  };
+  const meadow = new THREE.Mesh(new THREE.PlaneGeometry(40, 40, 160, 160).rotateX(-Math.PI / 2), land);
+  { const p = meadow.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, hill(p.getX(i), p.getZ(i))); meadow.geometry.computeVertexNormals(); }
+  meadow.receiveShadow = true;
+  scene.add(meadow);
+  const R0 = random(3), trees = Real.trees(46, { sun: SUN }); // the edge of the wood
+  for (let i = 0; i < 46; i++) { const a = Math.PI * (1.02 + 0.96 * (i + R0() * 0.7) / 46), d = 9.5 + 4.5 * R0(), x = Math.cos(a) * d * 1.25, z = Math.sin(a) * d; trees.put(i, x, hill(x, z) - 0.05, z, 2.6 + 1.5 * R0(), Math.floor(R0() * 4)); }
+  trees.done(46);
+  scene.add(trees);
+
+  // ---- Blades of grass: short where the meadow has been eaten
+  const TUFTS = 7600, blade = (() => { const pos = [], nor = []; for (let k = 0; k < 4; k++) { const a = k * 1.7, c = Math.cos(a), s = Math.sin(a), w = 0.012, l = 0.05; pos.push(-c * w, 0, -s * w, c * w, 0, s * w, s * l * (k % 2 ? 1 : -1), 0.13 + 0.03 * k, c * l); nor.push(0, 1, 0, 0, 1, 0, 0, 1, 0); } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); return g; })();
+  const tufts = crowd(blade, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, side: THREE.DoubleSide }), TUFTS), T = Array.from({ length: TUFTS }, (q, i) => { const out = i >= 5000, a = R0() * 6.283, d = 4.2 + 5.5 * R0() * R0(); let x = (R0() - 0.5) * WIDE, z = (R0() - 0.5) * WIDE; if (out) { x = Math.cos(a) * d * 1.25; z = Math.sin(a) * d * 1.1; } const off = Math.max(Math.abs(x), Math.abs(z)) >= WIDE / 2; return { off, x, z, y: hill(x, z), s: 0.7 + 0.7 * R0(), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), R0() * 6.283), i: off ? 0 : Math.floor((z / WIDE + 0.5) * N) * N + Math.floor((x / WIDE + 0.5) * N), h: 1, n: i }; });
+  tufts.castShadow = false;
+  { const c = new THREE.Color(); T.forEach((t, i) => tufts.tint(i, c.setRGB(0.10 + 0.10 * R0(), 0.24 + 0.14 * R0(), 0.03 + 0.03 * R0()))); }
+  scene.add(tufts);
+
+  // ---- Animals from simple round parts, coloured part by part
+  function animal(parts) {
+    const pos = [], nor = [], col = [], c = new THREE.Color();
+    parts.forEach(([at, size, hex, turn]) => {
+      const g = new THREE.SphereGeometry(1, 18, 12).scale(...size), m = new THREE.Matrix4();
+      if (turn) g.applyMatrix4(m.makeRotationFromEuler(new THREE.Euler(...turn)));
+      const h = g.translate(...at).toNonIndexed(); c.set(hex).convertSRGBToLinear();
+      for (const x of h.attributes.position.array) pos.push(x); for (const x of h.attributes.normal.array) nor.push(x);
+      for (let i = 0; i < h.attributes.position.count; i++) col.push(c.r, c.g, c.b);
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    return g;
+  }
+  const both = f => [-1, 1].map(f), FUR = 0xa98d6c, PALE = 0xd9c8ae, ORANGE = 0xd06a1e, SOCKS = 0x2c1c14, WHITE = 0xf4ede2, EYE = 0x120c08;
+  const rabbitG = animal([[[0, 0.46, -0.12], [0.33, 0.40, 0.52], FUR], [[0, 0.50, -0.42], [0.35, 0.40, 0.36], FUR], [[0, 0.40, 0.22], [0.25, 0.30, 0.30], FUR], [[0, 0.74, 0.52], [0.21, 0.22, 0.28], FUR], [[0, 0.68, 0.72], [0.13, 0.12, 0.12], PALE], [[0, 0.52, -0.80], [0.13, 0.14, 0.11], WHITE],
+    ...both(s => [[s * 0.10, 1.10, 0.36], [0.065, 0.32, 0.045], FUR, [-0.35, 0, -s * 0.16]]), ...both(s => [[s * 0.105, 1.08, 0.385], [0.038, 0.25, 0.03], 0xd8a894, [-0.35, 0, -s * 0.16]]), ...both(s => [[s * 0.175, 0.78, 0.60], [0.04, 0.045, 0.045], EYE]), ...both(s => [[s * 0.24, 0.10, -0.22], [0.10, 0.09, 0.28], PALE]), ...both(s => [[s * 0.13, 0.14, 0.34], [0.07, 0.17, 0.09], FUR])]);
+  const foxG = animal([[[0, 0.86, -0.05], [0.28, 0.30, 0.72], ORANGE], [[0, 0.90, 0.45], [0.27, 0.32, 0.32], ORANGE], [[0, 0.78, 0.56], [0.20, 0.26, 0.24], WHITE], [[0, 1.20, 0.86], [0.24, 0.21, 0.25], ORANGE], [[0, 1.11, 1.10], [0.115, 0.095, 0.24], ORANGE], [[0, 1.06, 1.08], [0.10, 0.07, 0.22], WHITE], [[0, 1.13, 1.33], [0.045, 0.04, 0.04], EYE],
+    ...both(s => [[s * 0.15, 1.43, 0.78], [0.085, 0.17, 0.05], ORANGE, [-0.15, 0, -s * 0.18]]), ...both(s => [[s * 0.15, 1.50, 0.775], [0.055, 0.09, 0.045], SOCKS, [-0.15, 0, -s * 0.18]]), ...both(s => [[s * 0.125, 1.24, 1.04], [0.032, 0.035, 0.035], EYE]),
+    ...both(s => [[s * 0.15, 0.48, 0.42], [0.075, 0.34, 0.085], ORANGE]), ...both(s => [[s * 0.15, 0.20, 0.43], [0.065, 0.21, 0.075], SOCKS]), ...both(s => [[s * 0.16, 0.52, -0.55], [0.095, 0.34, 0.13], ORANGE]), ...both(s => [[s * 0.16, 0.20, -0.58], [0.065, 0.21, 0.075], SOCKS]),
+    [[0, 0.84, -1.00], [0.17, 0.17, 0.46], ORANGE, [0.25, 0, 0]], [[0, 0.72, -1.42], [0.13, 0.13, 0.22], WHITE, [0.25, 0, 0]]]);
+  const MAXR = 600, MAXF = 200, fur = () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }); m.defines.CLEAN = 1; return m; }, herd = crowd(rabbitG, fur(), MAXR), pack = crowd(foxG, fur(), MAXF);
+  scene.add(herd, pack);
+
+  // ---- The rules. One step is one day
+  let grass = new Float32Array(N * N), rab = [], fox = [], day = 0, left = 0, hist = [], died = ["", ""], rnd = random(1), run = 0;
+  const born = (x, y, e) => ({ x, y, px: x, py: y, a: rnd() * 6.283, pa: 0, e, tone: 0.72 + 0.5 * rnd(), f: rnd() * 6.283, size: 0.35 });
+  const mate = q => { const k = born(q.x, q.y, q.e / 2); q.e /= 2; k.tone = Math.max(0.6, Math.min(1.35, q.tone + (rnd() - 0.5) * 0.15)); return k; };
+  const at = q => Math.min(N - 1, Math.floor(q.y)) * N + Math.min(N - 1, Math.floor(q.x));
+  function walk(q) {
+    q.px = q.x; q.py = q.y; q.pa = q.a; q.a += (rnd() - 0.5) * 1.6; q.x += Math.cos(q.a); q.y += Math.sin(q.a); q.e -= 1;
+    if (q.x < 0 || q.x >= N) { q.x = (q.x + N) % N; q.px = q.x; } if (q.y < 0 || q.y >= N) { q.y = (q.y + N) % N; q.py = q.y; } // out on one side, in on the other
+  }
+  function start() {
+    rnd = random(++run * 7 + 1); day = left = 0; hist = []; died = ["", ""];
+    for (let i = 0; i < N * N; i++) grass[i] = rnd() < 0.5 ? 1 : rnd();
+    rab = Array.from({ length: +$("rabbits").value }, () => born(rnd() * N, rnd() * N, rnd() * 8)); fox = Array.from({ length: +$("foxes").value }, () => born(rnd() * N, rnd() * N, rnd() * 40));
+    rab.concat(fox).forEach(q => { q.size = 1; q.pa = q.a; });
+    hist.push([rab.length, fox.length]);
+  }
+  function step() {
+    const grow = $("grass").value / 100 * 0.07, kids = [], pups = [], home = new Map();
+    for (let i = 0; i < N * N; i++) if (grass[i] < 1) grass[i] = Math.min(1, grass[i] + grow);
+    rab.forEach(q => { walk(q); q.size = Math.min(1, q.size + 0.08); const i = at(q); if (grass[i] >= 1) { grass[i] = 0; q.e += 4; } if (rnd() < 0.045 && rab.length + kids.length < MAXR) kids.push(mate(q)); });
+    rab = rab.filter(q => q.e > 0).concat(kids);
+    rab.forEach(q => { const k = at(q), l = home.get(k); if (l) l.push(q); else home.set(k, [q]); });
+    fox.forEach(q => { walk(q); q.size = Math.min(1, q.size + 0.08); const l = home.get(at(q)), prey = l && l.find(z => !z.dead); if (prey) { prey.dead = true; q.e += 20; } if (rnd() < 0.05 && fox.length + pups.length < MAXF) pups.push(mate(q)); });
+    rab = rab.filter(q => !q.dead); fox = fox.filter(q => q.e > 0).concat(pups);
+    day++; hist.push([rab.length, fox.length]); if (hist.length > 4000) hist.shift();
+    [rab, fox].forEach((l, i) => { if (!l.length && !died[i] && hist[hist.length - 2][i]) died[i] = day; });
+  }
+
+  // ---- Facts and curves
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const bare = grass.reduce((a, g) => a + (g < 1 ? 1 : 0), 0) / (N * N), r = rab.length, f = fox.length, past = hist[Math.max(0, hist.length - 12)], up = r - past[0];
+    $("rabbits-out").textContent = $("rabbits").value; $("foxes-out").textContent = $("foxes").value; $("speed-out").textContent = $("speed").value === "0" ? "stopped" : $("speed").value; const g = +$("grass").value; $("grass-out").textContent = g === 0 ? "not at all" : `back in ${num(100 / (g * 0.07), 0)} days`;
+    say("c-title", !r && !f ? "An empty meadow" : !r ? "No rabbits left" : !f ? died[1] ? "The foxes have died out" : "Rabbits without enemies" : f < 6 ? "Only a few foxes are left" : r < 40 ? "Only a few rabbits are left" : up > 12 ? "More and more rabbits" : up < -12 ? "The rabbits are losing" : "Grass, rabbits and foxes");
+    rows($("c-data"), [["Day", num(day, 0)], ["Rabbits", r], ["Foxes", f], ["Grass eaten down", `${num(bare * 100, 0)}%`]]);
+    say("c-note", !r && !f ? "Only the grass is left." : !r ? "Without food, the foxes will starve soon." : !f ? bare > 0.6 ? "Now only hunger limits the rabbits. Look at the brown patches." : "Nobody hunts them. How many can the meadow feed?" : g >= 85 ? "Plenty of grass makes the swings dangerous." : "The foxes always follow the rabbits a little late.");
+    const W = 560, H = 190, L = 44, list = hist.slice(-400), top = Math.max(100, ...list.map(p => Math.max(p[0], p[1]))) * 1.08, y = q => H - 26 - q / top * (H - 40);
+    pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.strokeStyle = "#2c3a4c"; pen.lineWidth = 2; pen.fillStyle = "#93a1b3"; pen.textAlign = "right";
+    const mark = top > 400 ? 200 : top > 200 ? 100 : 50; for (let q = 0; q < top; q += mark) { pen.beginPath(); pen.moveTo(L, y(q)); pen.lineTo(W, y(q)); pen.stroke(); pen.fillText(q, L - 6, y(q) + 6); }
+    [["#d9c3a0", 0], ["#ff8a3a", 1]].forEach(([c, k]) => { pen.strokeStyle = c; pen.lineWidth = 3.5; pen.beginPath(); list.forEach((p, i) => pen.lineTo(L + (W - L) * i / Math.max(120, list.length - 1), y(p[k]))); pen.stroke(); });
+    pen.textAlign = "left"; pen.fillStyle = "#d9c3a0"; pen.fillText("rabbits", L + 4, H - 6); pen.fillStyle = "#ff8a3a"; pen.fillText("foxes", L + 84, H - 6); pen.fillStyle = "#93a1b3"; pen.textAlign = "right"; pen.fillText(`the last ${Math.max(120, list.length - 1)} days`, W - 4, H - 6);
+  }
+
+  // ---- Drawing. Between two days, every animal moves smoothly
+  const q = new THREE.Quaternion(), tip = new THREE.Quaternion(), UP = V(0, 1, 0), SIDE = V(1, 0, 0), tone = new THREE.Color(), place = x => (x / N - 0.5) * WIDE;
+  function paint() {
+    const part = v.calm ? 1 : Math.min(1, left), fast = $("speed").value > 25, moving = !v.calm && $("speed").value > 0;
+    [[rab, herd, 0.20], [fox, pack, 0.24]].forEach(([list, m, size], kind) => {
+      list.forEach((a, i) => {
+        const x = place(a.px + (a.x - a.px) * part), z = place(a.py + (a.y - a.py) * part), hop = moving && !fast ? kind ? 0.012 * Math.abs(Math.sin(part * 12.6 + a.f)) : 0.11 * Math.abs(Math.sin(part * 6.283 + a.f)) : 0, turn = a.pa + Math.atan2(Math.sin(a.a - a.pa), Math.cos(a.a - a.pa)) * ease(part * 2);
+        q.setFromAxisAngle(UP, Math.PI / 2 - turn);
+        if (hop > 0 && !kind) q.multiply(tip.setFromAxisAngle(SIDE, -0.35 * Math.cos(part * 6.283 + a.f) * Math.sign(Math.sin(part * 6.283 + a.f))));
+        m.put(i, x, hill(x, z) + hop, z, size * (0.45 + 0.55 * a.size), q); m.tint(i, tone.setScalar(a.tone));
+      });
+      m.done(list.length);
+    });
+  }
+  let fresh = 0;
+  function turf(dt) { // the picture of the grass follows the numbers
+    if ((fresh -= dt) > 0) return;
+    fresh = 0.1;
+    for (let i = 0; i < N * N; i++) { const want = (1 - grass[i]) * 255; eaten[i * 4] += (want - eaten[i * 4]) * 0.4; eaten[i * 4 + 3] = 255; }
+    eatenMap.needsUpdate = true;
+    T.forEach((t, i) => { t.h += ((t.off ? 1 : 0.16 + 0.84 * grass[t.i]) - t.h) * 0.3; tufts.put(i, t.x, t.y - 0.005, t.z, t.s * t.h, t.q); });
+    tufts.done(TUFTS);
+  }
+
+  act = what => { if (what === "again") start(); else if (what === "remove") { fox = []; hist[hist.length - 1][1] = 0; } else if (what === "bring") for (let i = 0; i < 10 && fox.length < MAXF; i++) { const k = born(rnd() * N, rnd() * N, 20 + 20 * rnd()); k.size = 1; k.pa = k.a; fox.push(k); } died = what === "again" ? died : [died[0], fox.length ? "" : died[1]]; fresh = 0; card(); };
+  on("rabbits foxes", () => act("again")); on("again", () => act("again")); on("remove", () => act("remove")); on("bring", () => act("bring")); on("grass speed", card);
+  start(); card();
+  let last = performance.now(), tick = 0;
+  v.run((dt, time) => {
+    const now = performance.now(), real = Math.min(0.25, (now - last) / 1000);
+    last = now; left += real * $("speed").value;
+    for (let k = 0; left >= 1 && k < 40; k++) { left -= 1; step(); }
+    if (left > 1) left = 0;
+    if ((tick += real) > 0.15) { tick = 0; card(); }
+    turf(dt); paint(); sky.uniforms.t.value = v.calm ? 0 : time;
+  }, draw);
+})();
+</script>
+</body>
+</html>

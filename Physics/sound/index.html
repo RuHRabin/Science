@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sound in 3D: Waves in the Air and Notes on a String | Science</title>
+<meta name="description" content="See how air really moves when it carries a sound. Send a tone through helium, water, steel and empty space, then play a guitar string.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/sound/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Sound in 3D: Waves in the Air and Notes on a String | Science">
+<meta property="og:description" content="See how air really moves when it carries a sound. Send a tone through helium, water, steel and empty space, then play a guitar string.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/sound/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/sound.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A loudspeaker sends bands of crowded air, shown as glowing dots, towards the right.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Sound in 3D: Waves in the Air and Notes on a String | Science">
+<meta name="twitter:description" content="See how air really moves when it carries a sound. Send a tone through helium, water, steel and empty space, then play a guitar string.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/sound.jpg">
+<meta name="twitter:image:alt" content="A loudspeaker sends bands of crowded air, shown as glowing dots, towards the right.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/sound/#module","name":"Sound in 3D: Waves in the Air and Notes on a String","description":"See how air really moves when it carries a sound. Send a tone through helium, water, steel and empty space, then play a guitar string.","url":"https://ruhrbin.site/Science/Physics/sound/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/sound.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Sound","item":"https://ruhrbin.site/Science/Physics/sound/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a loudspeaker that makes waves in a block of air particles, or of a vibrating guitar string">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Sound</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Through the air</button><button type="button" aria-pressed="false">On a string</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="pitch">Pitch: <output id="pitch-out"></output></label>
+      <input id="pitch" type="range" min="100" max="2000" step="1" value="440">
+      <label for="level">Loudness: <output id="level-out"></output></label>
+      <input id="level" type="range" min="0" max="130" step="5" value="70">
+      <label for="stuff">What carries the sound</label>
+      <select id="stuff"><option value="0">Air, 20 °C</option><option value="1">Helium</option><option value="2">Water</option><option value="3">Steel</option><option value="4">Nothing (empty space)</option></select>
+      <label class="check"><input type="checkbox" id="mark" checked> Mark three particles</label>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="fret">Finger on the string: <output id="fret-out"></output></label>
+      <input id="fret" type="range" min="0" max="12" step="1" value="0">
+      <label for="pull">Pull of the string: <output id="pull-out"></output></label>
+      <input id="pull" type="range" min="30" max="120" step="1" value="80">
+      <label for="part">Way of swinging: <output id="part-out"></output></label>
+      <input id="part" type="range" min="1" max="6" step="1" value="1">
+      <div class="row"><button type="button" id="pluck">Pluck it</button></div>
+    </div>
+    <label class="check"><input type="checkbox" id="loud"> Sound</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Pressure along the wave, or shape of the string"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A loudspeaker pushes and pulls the air in front of it, hundreds of times per second. Each push squeezes the air a little, each pull thins it out. These crowded and empty places run away from the speaker. That is all a <strong>sound wave</strong> is. Your ear is a detector for tiny changes of air pressure.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The air stays where it is:</strong> follow one of the marked particles. It only swings back and forth. The pattern travels, not the air.</li>
+    <li><strong>High notes have short waves:</strong> raise the pitch, and the crowded places move closer together.</li>
+    <li><strong>No stuff, no sound:</strong> choose &ldquo;Nothing&rdquo;. The speaker still moves, but there is nobody to pass the push on.</li>
+  </ul></div>
+  <h2>Pitch and wavelength</h2>
+  <p>The <strong>pitch</strong> of a tone is how often the air swings each second. The unit is the hertz. Young people hear from about 20 to 20,000 hertz, and the upper limit falls with age. The length of the wave follows from one of the most useful rules in physics:</p>
+  <p class="formula">speed = pitch &times; wavelength</p>
+  <p>In air at 20&nbsp;&deg;C, sound travels at 343 metres per second. A tone of 343 hertz is therefore exactly one metre long. This is also why you can count the seconds between a flash and its thunder: three seconds are about one kilometre.</p>
+  <h2>Faster in helium, much faster in steel</h2>
+  <p>Sound is a push that is handed on from particle to particle. In helium the particles are light and quick, so the sound is almost three times as fast as in air. In water and steel, the particles are close together and hold each other like stiff springs: about 1,480 metres per second in water and almost 6,000 in steel. When you breathe helium, your voice sounds like a cartoon duck, because the hollow spaces in your mouth and throat now strengthen higher parts of your voice. <strong>Do not try it from a gas bottle:</strong> helium takes the place of oxygen, and people have died from it.</p>
+  <h2>How loud is loud?</h2>
+  <p>The quietest sound a healthy ear can hear moves the air by less than the width of an atom. The ear also survives sounds with a million times more pressure. Because this range is so large, loudness is measured in steps: every 20 <strong>decibels</strong> mean ten times more pressure. Whispering is about 30 decibels, talking 60, a concert 105. Around 130 it hurts.</p>
+  <p>Sounds above about 85 decibels damage your ears if they last for hours. At 100 decibels, a quarter of an hour can be enough. The fine hair cells in your inner ear do not grow back.</p>
+  <h2>A string that sings</h2>
+  <p>A guitar string is held at both ends. So only waves that fit exactly between the ends can last: one half wave, two, three and so on. The lowest one sets the pitch that you hear. The others, the <strong>overtones</strong>, give the instrument its colour. They are why a guitar and a flute sound different on the same note.</p>
+  <p class="formula">pitch = (number of half waves &divide; 2 &times; length) &times; &radic;(pull &divide; weight per metre)</p>
+  <p>A guitar player uses this rule all the time. Turning the peg changes the pull. A finger on the twelfth fret cuts the string in half, and the note goes up by exactly one <strong>octave</strong>: twice the pitch. Every fret in between raises the pitch by the same factor, the twelfth root of two, about 1.06.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The movement of the air is enormously exaggerated, and the picture runs in extreme slow motion. In normal talking, the air moves less than a thousandth of a millimetre.</li>
+    <li>Real air particles also fly about wildly at around 500 metres per second. Only the small common movement is shown.</li>
+    <li>In this block the wave goes only forwards. A real speaker sends it in all directions, so it gets weaker with distance.</li>
+    <li>For water and steel, the card gives the movement for the same pressure as in air.</li>
+    <li>The string swings far too widely, and its thickness is not to scale. A real pluck mixes all the ways of swinging. The picture shows one, and the sound plays them mixed if you choose the first.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>L. E. Kinsler et al., <em>Fundamentals of Acoustics</em>, 4th ed. (2000), for speeds of sound, pressure and particle movement.</li>
+    <li>N. H. Fletcher and T. D. Rossing, <em>The Physics of Musical Instruments</em>, 2nd ed. (1998), chapters 2 and 9.</li>
+    <li>D. R. Lide (ed.), <em>CRC Handbook of Chemistry and Physics</em>, tables of the speed of sound.</li>
+    <li>NIOSH, <em>Criteria for a Recommended Standard: Occupational Noise Exposure</em>, publication 98-126 (1998), for 85 decibels and safe times.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/sound.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "A push in the air", text: "The speaker moves forwards and squeezes the air. It moves back and thins it out. These crowded places run off to the right. When they reach your ear, you hear a tone.", tab: ["mode", 0], set: { pitch: 440, level: 90, stuff: 0, mark: 0 }, run: () => fly([0.4, 1.9, 6.4], 3) },
+    { title: "Nobody travels", text: "Now follow one of the red particles. It swings back and forth and stays at home. The wave travels, the air does not. Like the wave in a stadium.", set: { mark: 1 }, run: () => fly([0.6, 0.7, 3.9], 4) },
+    { title: "Higher, shorter", text: "Raise the pitch. The speaker moves faster, and the crowded places get closer. At 1,700 hertz, one wave is only 20 centimetres long.", set: { pitch: 1700 }, run: () => fly([0.4, 1.9, 6.4], 4) },
+    { title: "In steel", text: "Sound loves solid things. In steel it is 17 times faster than in air, so the wave is much longer than this picture. That is why you can hear a train in the rails before it comes.", set: { pitch: 1700, stuff: 3 } },
+    { title: "In space, nobody hears you", text: "Take everything away. The speaker still moves, but there is nothing to push. Every explosion in space films should be silent.", set: { stuff: 4 }, run: () => fly([-1.4, 1.4, 5.2], 4) },
+    { title: "Hold both ends", text: "A guitar string, in slow motion. It is fixed on the left and on the right, so only certain waves fit. This is the simplest one: one single belly.", tab: ["mode", 1], set: { fret: 0, pull: 80, part: 1 }, run: () => { act(); fly([-0.3, 2.9, 4.9], 3); } },
+    { title: "Half as long, twice as high", text: "Put a finger on the twelfth fret, exactly in the middle. The note jumps up by one octave. Turn on the sound, pluck, and try the other frets.", set: { fret: 12 }, run: () => { act(); fly([0.9, 2.7, 4.3], 4); } },
+  ]);
+  Learn.intro({ title: "See what you hear", line: "Sound is moving air. Watch it run, take the air away, and then make a string sing." });
+  Learn.quiz([
+    { q: "A loudspeaker plays a tone. What reaches your ear?", a: ["Air from the speaker", "A pattern of pressure", "Tiny particles of sound"], right: 1, why: "The air only swings back and forth. It hands the push on, and the pattern travels." },
+    { q: "You hear the thunder six seconds after the flash. How far away is it?", a: ["About 2 kilometres", "About 6 kilometres", "About 300 metres"], right: 0, why: "Sound needs about three seconds for one kilometre. The light arrives almost at once." },
+    { q: "How do you make a guitar string sound higher?", a: ["Make it shorter or pull it tighter", "Pluck it harder", "Use a thicker string"], right: 0, why: "A harder pluck is only louder. A heavier string swings more slowly, so it sounds lower." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, gloss, metal, solid, table, skin, crowd, words, random, arrow, lamp } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.4, 1.9, 6.4], target: [0.1, 0, 0], fov: 42, tall: 66, min: 2, max: 13, lift: true, inner: 0x1b2433, outer: 0x04050a, radius: 3.4, shadows: true, contact: 0.25, key: 0.9, rim: 0.8 });
+  const { scene } = v, sound = window.Sound;
+  fly = (p, s) => v.fly(p, [0.1, 0, 0], s);
+  scene.add(table(3.6, -1.25));
+  const air = new THREE.Group(), guitar = new THREE.Group();
+  scene.add(air, guitar);
+
+  // ---- The five materials: name, speed (m/s), density (kg/m3), colour of the particles, how orderly they stand
+  const STUFF = [["air", 343, 1.204, 0x8fc4ff, 1], ["helium", 1007, 0.166, 0xffc9a0, 1], ["water", 1482, 998, 0x3f8fff, 0.7], ["steel", 5960, 7850, 0xaab6c6, 0], ["nothing", 0, 0, 0x8fc4ff, 1]];
+  const METRES = 2, L = 5.2, X0 = -2.2; // the block is two metres long
+
+  // ---- The loudspeaker
+  const box = new THREE.Group();
+  box.position.set(X0 - 0.55, 0, 0);
+  const hole = new THREE.Shape([[-0.95, -1.15], [0.95, -1.15], [0.95, 1.15], [-0.95, 1.15]].map(p => new THREE.Vector2(...p)));
+  [[0, -0.18, 0.72], [0, 0.82, 0.2]].forEach(([x, y, r]) => { const h = new THREE.Path(); h.absarc(x, y, r, 0, 6.2832, true); hole.holes.push(h); });
+  box.add(solid(new THREE.ExtrudeGeometry(hole, { depth: 0.08, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 48 }).rotateY(Math.PI / 2), skin("rosewood", 2), [0.22, 0, 0]), solid(new THREE.BoxGeometry(1.0, 2.34, 1.94), skin("rosewood", 2), [-0.33, 0, 0]));
+  const cone = new THREE.Group(), paper = new THREE.MeshStandardMaterial({ color: SceneKit.color(0x24272d), roughness: 0.85, side: THREE.DoubleSide });
+  const ring = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), 72).rotateZ(-Math.PI / 2);
+  cone.add(solid(ring([[0.2, -0.16], [0.35, -0.10], [0.56, 0.02]]), paper), solid(new THREE.SphereGeometry(0.22, 40, 20, 0, 6.2832, 0, 1.25).rotateZ(-Math.PI / 2), gloss(0x343a44), [-0.20, 0, 0]));
+  cone.position.set(0.28, -0.18, 0);
+  const rim = solid(new THREE.TorusGeometry(0.64, 0.075, 18, 72).rotateY(Math.PI / 2), new THREE.MeshStandardMaterial({ color: SceneKit.color(0x15171b), roughness: 0.6 }), [0.28, -0.18, 0]);
+  const tweet = solid(new THREE.SphereGeometry(0.13, 32, 16), metal(0xc8d0da, 0.3), [0.22, 0.82, 0]);
+  box.add(cone, rim, tweet);
+  air.add(box);
+
+  // ---- The particles. Each has a place of its own and swings around it
+  const N = 5200, R = random(7), HOME = [], ball = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.35, clearcoat: 0.6, emissive: new THREE.Color(0x0a1420) }), cloud = crowd(new THREE.SphereGeometry(0.026, 10, 8), ball, N);
+  const nx = 40, ny = 13, nz = 10;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) for (let k = 0; k < nz; k++) HOME.push([(i + 0.5) / nx * L, ((j + 0.5) / ny - 0.5) * 2.1, ((k + 0.5) / nz - 0.5) * 1.5, R() - 0.5, R() - 0.5, R() - 0.5]);
+  cloud.castShadow = false;
+  air.add(cloud);
+  const marked = [0.24, 0.5, 0.76].map(f => { const m = solid(new THREE.SphereGeometry(0.075, 24, 16), gloss(0xff4a3a, { emissive: new THREE.Color(0.5, 0.06, 0.03) })); m.home = f * L; air.add(m); const a = arrow(lamp(0xff8a70), 0.014), b = arrow(lamp(0xff8a70), 0.014); air.add(a, b); m.arrows = [a, b]; return m; });
+  const ruler = new THREE.Group();
+  const bar = arrow(lamp(0xffd34f), 0.02), bar2 = arrow(lamp(0xffd34f), 0.02);
+  ruler.add(bar, bar2);
+  air.add(ruler);
+  let tag = null, tagText = "";
+  function label(text) { if (text === tagText) return; tagText = text; if (tag) { ruler.remove(tag); tag.material.map.dispose(); tag.material.dispose(); } tag = text ? words(text, 0.26, "#ffd98a") : null; if (tag) ruler.add(tag); }
+
+  // ---- The guitar string: 65 cm between its ends, 3.9 g per metre, like the A string of a guitar
+  const LONG = 0.65, HEAVY = 80 / (2 * LONG * 110) ** 2, W = 5.0, LEFT = -2.5, TOP = 0.02;
+  const fretX = n => LEFT + W * (1 - Math.pow(2, -n / 12)); // the finger shortens the string from the left
+  guitar.add(solid(new THREE.BoxGeometry(4.15, 0.22, 0.95), skin("rosewood", 2.4, { gloss: 0.5 }), [-1.17, -0.26, 0]));
+  const plate = solid(new THREE.CylinderGeometry(1.75, 1.75, 0.98, 96), skin("oak", 2.6, { gloss: 0.5 }), [2.55, -0.76, 0]);
+  guitar.add(plate, solid(new THREE.CylinderGeometry(0.62, 0.62, 0.02, 64), gloss(0x08090c), [1.62, -0.255, 0]), solid(new THREE.TorusGeometry(0.66, 0.035, 12, 80).rotateX(Math.PI / 2), gloss(0x2a1a10), [1.62, -0.26, 0]));
+  guitar.add(solid(new THREE.BoxGeometry(0.1, 0.22, 0.95), gloss(0xf2ead8), [LEFT, -0.08, 0]), solid(new THREE.BoxGeometry(0.16, 0.26, 1.1), gloss(0x2a1a10), [LEFT + W, -0.14, 0]));
+  for (let n = 1; n <= 14; n++) { const x = fretX(n); if (x < 0.8) guitar.add(solid(new THREE.CylinderGeometry(0.018, 0.018, 0.95, 12).rotateX(Math.PI / 2), metal(0xd8dee6, 0.2), [x, -0.145, 0])); }
+  [3, 5, 7, 9].forEach(n => guitar.add(solid(new THREE.CylinderGeometry(0.05, 0.05, 0.012, 24), gloss(0xe8eef4), [(fretX(n) + fretX(n - 1)) / 2, -0.147, 0])));
+  [-0.05, 0.05].forEach(z => guitar.add(solid(new THREE.CylinderGeometry(0.05, 0.05, 0.012, 24), gloss(0xe8eef4), [(fretX(12) + fretX(11)) / 2, -0.147, z * 5])));
+  const SEG = 160, ropeG = new THREE.CylinderGeometry(1, 1, 1, 10, SEG, true).rotateZ(-Math.PI / 2).translate(0.5, 0, 0), rope = solid(ropeG, metal(0xe6b873, 0.25)), ropeHome = ropeG.attributes.position.array.slice();
+  rope.frustumCulled = false;
+  const ghostG = new THREE.PlaneGeometry(1, 1, SEG, 1), ghost = new THREE.Mesh(ghostG, new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+  ghost.frustumCulled = false;
+  guitar.add(rope, ghost);
+  const finger = new THREE.Group(), skinM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xd99a7c), roughness: 0.6, clearcoat: 0.1 }), tipG = new THREE.LatheGeometry([[0, -0.2], [0.07, -0.185], [0.12, -0.13], [0.145, -0.04], [0.15, 0.1], [0.14, 0.45], [0.155, 0.62], [0.16, 0.8], [0.15, 1.3], [0, 1.3]].map(p => new THREE.Vector2(...p)), 40);
+  finger.add(solid(tipG, skinM), solid(new THREE.SphereGeometry(0.1, 24, 16).scale(0.85, 1.25, 0.3), gloss(0xf0c4b0), [0, 0.0, -0.135]));
+  finger.rotation.set(-0.75, 0, 0.1);
+  guitar.add(finger);
+
+  // ---- Numbers
+  let mode = 0, phase = 0, swing = 1;
+  const wave = () => {
+    const [name, c, rho] = STUFF[+$("stuff").value], f = +$("pitch").value, db = +$("level").value, p = 2e-5 * Math.pow(10, db / 20);
+    return { name, c, f, db, p, length: c ? c / f : 0, move: c ? p * Math.SQRT2 / (2 * Math.PI * f * rho * c) : 0 };
+  };
+  const string = () => { const l = LONG * Math.pow(2, -$("fret").value / 12), n = +$("part").value; return { l, n, f: n / (2 * l) * Math.sqrt($("pull").value / HEAVY) }; };
+  const NOTES = ["C", "C sharp", "D", "D sharp", "E", "F", "F sharp", "G", "G sharp", "A", "A sharp", "B"];
+  const note = f => { const m = 69 + 12 * Math.log2(f / 440), k = Math.round(m), off = Math.round((m - k) * 100); return `${NOTES[((k % 12) + 12) % 12]}${Math.abs(off) < 4 ? "" : off > 0 ? ", a little high" : ", a little low"}`; };
+  const small = x => x === 0 ? "–" : x >= 1e-3 ? `${num(x * 1e3, 1)} mm` : x >= 1e-6 ? `${num(x * 1e6, 1)} thousandths of a mm` : x >= 1e-9 ? `${num(x * 1e9, 1)} millionths of a mm` : "less than an atom";
+  const far = x => x >= 1 ? `${num(x, 2)} m` : `${num(x * 100, 1)} cm`;
+  const like = d => d < 10 ? "silence" : d < 30 ? "leaves in the wind" : d < 45 ? "a whisper" : d < 70 ? "talking" : d < 85 ? "a busy street" : d < 100 ? "a lawn mower" : d < 115 ? "a rock concert" : "it hurts";
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const w = wave(), s = string();
+    $("pitch-out").textContent = `${num(w.f, 0)} Hz`; $("level-out").textContent = `${w.db} dB, ${like(w.db)}`;
+    $("fret-out").textContent = $("fret").value === "0" ? "none" : `fret ${$("fret").value}`; $("pull-out").textContent = `${$("pull").value} newtons`; $("part-out").textContent = s.n === 1 ? "one belly" : `${s.n} bellies`;
+    if (!mode) {
+      say("c-title", !w.c ? "Nothing to push, no sound" : w.db > 110 ? "Dangerously loud" : `A tone in ${w.name}`);
+      rows($("c-data"), [["Speed of sound", w.c ? `${num(w.c, 0)} m/s` : "–"], ["Length of one wave", w.c ? far(w.length) : "–"], ["One swing takes", `${num(1000 / w.f, 2)} thousandths of a second`], ["The particles move", w.c ? small(w.move) : "–"]]);
+      say("c-note", !w.c ? "The speaker swings, but nobody hands the push on." : w.length > METRES ? "This wave is longer than the picture. The whole block swings almost together." : w.db >= 85 ? "This loud, it can damage your ears if it lasts too long." : "The red particles stay at home. Only the pattern travels.");
+      label(w.c && w.length < 1.9 ? far(w.length) : "");
+    } else {
+      say("c-title", s.n > 1 ? `Overtone number ${s.n - 1}` : `The note ${note(s.f)}`);
+      rows($("c-data"), [["Pitch", `${num(s.f, 1)} Hz`], ["Note", note(s.f)], ["Length of the string", `${num(s.l * 100, 1)} cm`], ["Waves run along it at", `${num(Math.sqrt($("pull").value / HEAVY), 0)} m/s`]]);
+      say("c-note", s.n > 1 ? "The points between the bellies never move. You can touch them lightly, and the tone goes on." : $("fret").value === "12" ? "Half the string, twice the pitch: one octave higher." : "The string swings as a whole. This is the lowest note it can play.");
+    }
+    graph();
+  }
+  function graph() {
+    const W2 = 560, H = 190; pen.clearRect(0, 0, W2, H); pen.strokeStyle = "#2c3a4c"; pen.lineWidth = 2; pen.beginPath(); pen.moveTo(0, H / 2); pen.lineTo(W2, H / 2); pen.stroke();
+    pen.lineWidth = 4; pen.strokeStyle = mode ? "#ffc98a" : "#7fd0ff"; pen.beginPath();
+    const w = wave(), s = string(), A = 62 * Math.min(1, 0.12 + w.db / 110);
+    for (let i = 0; i <= 280; i++) { const t = i / 280, y = mode ? Math.sin(Math.PI * s.n * t) * Math.cos(phase) * 66 : w.c ? A * Math.cos(2 * Math.PI * t * METRES / w.length - phase) : 0; pen.lineTo(t * W2, H / 2 - y); }
+    pen.stroke(); pen.fillStyle = "#93a1b3"; pen.font = "18px system-ui, sans-serif"; pen.fillText(mode ? "shape of the string" : "air pressure along two metres", 8, 20);
+  }
+
+  // ---- Sound. The tone is only as loud as your own device; the decibels are those of the picture
+  function pluck() {
+    swing = 1;
+    if (!sound || !sound.live) return;
+    const s = string(), T = 2.2, rate = 22050, points = new Array(Math.floor(T * rate)), many = s.n === 1 ? 9 : 1;
+    for (let i = 0; i < points.length; i++) {
+      const t = i / rate; let y = 0;
+      for (let k = 1; k <= many; k++) if (k * s.f < 9000) y += Math.sin(Math.PI * k * 0.19) / (k * k) * Math.sin(2 * Math.PI * k * s.f * t) * Math.exp(-t * (1.2 + 0.7 * k)) * (many > 1 ? 1.6 : 1.4);
+      points[i] = [y, y];
+    }
+    sound.wave(points, T, 0.3);
+  }
+  act = () => { pluck(); card(); };
+  const hum = () => { if (!sound) return; const w = wave(), yes = !mode && w.c && w.db > 5; sound.tone("air", w.f, yes ? 0.16 * Math.pow(w.db / 130, 1.6) : 0); };
+
+  tabs("mode", i => { mode = i; air.visible = !i; guitar.visible = !!i; card(); if (!stage.classList.contains("telling")) fly(i ? [-0.3, 2.9, 4.9] : [0.4, 1.9, 6.4], 1.2); });
+  on("pitch level stuff mark", card);
+  on("fret pull part", act);
+  on("pluck", act);
+  $("stuff").addEventListener("change", card);
+  guitar.visible = false;
+  card();
+
+  const c0 = new THREE.Color(), tint = new THREE.Color(), hot = new THREE.Color(1.5, 1.25, 0.75), P = V();
+  let ticks = 0;
+  v.run((dt, time) => {
+    hum();
+    const w = wave(), s = string();
+    if (!v.calm) phase += dt * (mode ? 7 * (0.75 + 0.25 * s.n) : 2.2 + 2.6 * w.f / 1000);
+    if (++ticks % 3 === 0 && !v.calm) graph();
+    if (!mode) {
+      const k = w.c ? 2 * Math.PI * METRES / w.length / L : 0, strong = Math.min(1, 0.10 + w.db / 110) * (w.db ? 1 : 0), A = k ? Math.min(0.17, 0.62 / k) * strong : 0, m = STUFF[+$("stuff").value], messy = m[4] * 0.16;
+      cone.position.x = 0.28 + 0.07 * strong * Math.sin(-phase) + 0.01; tweet.position.x = 0.22;
+      c0.set(m[3]).convertSRGBToLinear();
+      cloud.visible = !!w.c;
+      if (w.c) {
+        HOME.forEach((h, i) => {
+          const jit = v.calm ? 0 : 0.012 * m[4], x = h[0] + h[3] * messy, u = x + A * Math.sin(k * x - phase) + jit * Math.sin(time * 7 + i);
+          const tight = -A * k * Math.cos(k * x - phase); // above zero where the air is crowded
+          cloud.put(i, X0 + u, h[1] + h[4] * messy + jit * Math.sin(time * 6 + i * 1.7), h[2] + h[5] * messy, 1);
+          tint.copy(c0).multiplyScalar(0.32).lerp(hot, Math.max(0, Math.min(1, tight * 1.5)));
+          cloud.tint(i, tint);
+        });
+        cloud.done(HOME.length);
+      }
+      marked.forEach(q => {
+        q.visible = $("mark").checked && !!w.c;
+        q.arrows.forEach(a => { a.visible = q.visible; });
+        if (!q.visible) return;
+        q.position.set(X0 + q.home + A * Math.sin(k * q.home - phase), 0.15, 0.86);
+        const d = Math.max(0.05, A) + 0.12, y = 0.34;
+        q.arrows[0].set(V(X0 + q.home, y, 0.86), V(X0 + q.home + d, y, 0.86)); q.arrows[1].set(V(X0 + q.home, y, 0.86), V(X0 + q.home - d, y, 0.86));
+      });
+      const len = w.length / METRES * L;
+      ruler.visible = !!w.c && w.length < 1.9;
+      if (ruler.visible) { const a = X0 + (L - len) / 2, mid = a + len / 2; P.set(mid, 1.28, 0.75); bar.set(P, V(a + len, 1.28, 0.75)); bar2.set(P, V(a, 1.28, 0.75)); if (tag) tag.position.set(mid, 1.5, 0.75); }
+    } else {
+      const from = fretX(+$("fret").value), len = LEFT + W - from, A = 0.34 / Math.sqrt(s.n) * (0.35 + 0.65 * swing), q = Math.cos(phase), pos = ropeG.attributes.position, gp = ghostG.attributes.position;
+      if (!v.calm) swing = Math.max(0, swing - dt * 0.16);
+      for (let i = 0; i < pos.count; i++) {
+        const t = ropeHome[i * 3], x = LEFT + W * t, u = Math.max(0, (x - from) / len);
+        pos.setXYZ(i, x, TOP + ropeHome[i * 3 + 1] * 0.022, ropeHome[i * 3 + 2] * 0.022 + A * Math.sin(Math.PI * s.n * u) * q);
+      }
+      for (let i = 0; i < gp.count; i++) { const t = (i % (SEG + 1)) / SEG; gp.setXYZ(i, from + len * t, TOP, (i <= SEG ? 1 : -1) * A * Math.sin(Math.PI * s.n * t)); }
+      pos.needsUpdate = gp.needsUpdate = true;
+      finger.visible = $("fret").value !== "0"; finger.position.set(from - 0.09, 0.17, -0.06);
+    }
+  });
+})();
+</script>
+</body>
+</html>
