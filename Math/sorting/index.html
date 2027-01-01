@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sorting Algorithms in 3D: Bubble, Insertion, Merge and Quick Sort | Science</title>
+<meta name="description" content="Watch a computer bring colourful bars into order in four different ways. Count every comparison, let the methods race, and find the input that quick sort hates.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/sorting/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Sorting Algorithms in 3D: Bubble, Insertion, Merge and Quick Sort | Science">
+<meta property="og:description" content="Watch a computer bring colourful bars into order in four different ways. Count every comparison, let the methods race, and find the input that quick sort hates.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/sorting/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/sorting.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Glowing bars of different heights in rainbow colours, half of them already in order.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Sorting Algorithms in 3D: Bubble, Insertion, Merge and Quick Sort | Science">
+<meta name="twitter:description" content="Watch a computer bring colourful bars into order in four different ways. Count every comparison, let the methods race, and find the input that quick sort hates.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/sorting.jpg">
+<meta name="twitter:image:alt" content="Glowing bars of different heights in rainbow colours, half of them already in order.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/sorting/#module","name":"Sorting Algorithms in 3D: Bubble, Insertion, Merge and Quick Sort","description":"Watch a computer bring colourful bars into order in four different ways. Count every comparison, let the methods race, and find the input that quick sort hates.","url":"https://ruhrbin.site/Science/Math/sorting/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/sorting.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Sorting","item":"https://ruhrbin.site/Science/Math/sorting/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of bars that are sorted by height, one comparison at a time">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Sorting</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">One method</button><button type="button" aria-pressed="false">Race of four</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="method">Method</label>
+      <select id="method"><option value="0">Bubble sort</option><option value="1">Insertion sort</option><option value="2">Merge sort</option><option value="3">Quick sort</option></select>
+    </div>
+    <label for="count">Number of bars: <output id="count-out"></output></label>
+    <input id="count" type="range" min="5" max="120" step="1" value="40">
+    <label for="order">At the start</label>
+    <select id="order"><option value="0">Well mixed</option><option value="1">Almost in order</option><option value="2">Already in order</option><option value="3">Exactly the wrong way round</option></select>
+    <label for="speed">Comparisons per second: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="0" max="100" step="1" value="40">
+    <div class="row"><button type="button" id="play">Start</button><button type="button" id="mix">Mix again</button></div>
+    <label class="check"><input type="checkbox" id="loud"> Sound</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Comparisons needed for more and more bars"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Bars of different heights, and a computer that wants to put them in order. But a computer cannot see the whole row at once as you do. It can only compare two bars at a time and then move something. The two white ones are being compared right now. The recipe that tells it what to compare next is called an <strong>algorithm</strong>.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Same result, different work:</strong> all four methods end with the same row. Look at how many comparisons each of them needs.</li>
+    <li><strong>Double the bars:</strong> the simple methods then need four times as many comparisons, the clever ones only a little more than twice as many.</li>
+    <li><strong>The start matters:</strong> a row that is already in order is paradise for insertion sort, and a nightmare for this quick sort.</li>
+  </ul></div>
+  <h2>Four recipes</h2>
+  <ul>
+    <li><strong>Bubble sort:</strong> walk along the row and swap neighbours that stand the wrong way round. The largest one rises to the end like a bubble. Repeat until nothing changes.</li>
+    <li><strong>Insertion sort:</strong> take the next bar and push it to the left until it fits. This is how most people sort playing cards in their hand.</li>
+    <li><strong>Merge sort:</strong> split the row in halves, sort each half in the same way, then put the two together like a zip. John von Neumann described it in 1945, for one of the first computers.</li>
+    <li><strong>Quick sort:</strong> choose one bar as a judge. Everything smaller goes to its left, everything larger to its right. Then do the same on both sides. Tony Hoare invented it in 1959, when he wanted to sort words for a translation program.</li>
+  </ul>
+  <h2>Why it matters so much</h2>
+  <p>With ten bars, all methods are fast enough. But nobody sorts ten things with a computer. Simple methods compare nearly everything with everything. For a million names, that is about 500 billion comparisons. Merge sort needs about 19 million. At a hundred million comparisons per second, the first takes more than an hour, the second a fifth of a second.</p>
+  <p class="formula">simple methods: about n&sup2; &divide; 2 &nbsp;&middot;&nbsp; clever methods: about n &times; log<sub>2</sub>(n)</p>
+  <p>No method that only compares can do better than about n &times; log<sub>2</sub>(n). This can be proved. With n bars there are n &times; (n &minus; 1) &times; &hellip; &times; 1 possible orders, and every comparison can rule out only half of them.</p>
+  <h2>Divide and conquer</h2>
+  <p>The secret of the two fast methods is the same: cut a large problem into small ones of the same kind, solve those and put the answers together. Computer scientists call it <strong>divide and conquer</strong>. It is also behind fast multiplication, image compression and the search in large databases.</p>
+  <h2>A trap for quick sort</h2>
+  <p>The quick sort on this page always takes the last bar as its judge. In a mixed row, that works very well. In a row that is already in order, the last bar is always the largest one. Then nothing is divided at all, and the quick method becomes as slow as bubble sort. Good programs therefore choose the judge at random or from the middle. Modern programming languages mix several methods: merge sort for large pieces, insertion sort for small ones.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Only comparisons are counted. Real programs also need time for moving things and for reading memory.</li>
+    <li>In the race, every method makes the same number of comparisons per second. In a real computer, a step of one method can take longer than a step of another.</li>
+    <li>Merge sort needs extra space. You can see it: the bars step back into a second row before they return.</li>
+    <li>In the graph, the values for more bars are averages from formulas for a well-mixed row.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>D. E. Knuth, <em>The Art of Computer Programming, Volume 3: Sorting and Searching</em>, 2nd ed. (1998).</li>
+    <li>T. H. Cormen et al., <em>Introduction to Algorithms</em>, 4th ed. (2022), chapters 2, 7 and 8 (insertion, merge and quick sort, lower bound).</li>
+    <li>C. A. R. Hoare, &ldquo;Quicksort&rdquo;, <em>The Computer Journal</em> 5 (1962).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/sound.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "A big mess", text: "Forty bars, well mixed. You would see at once which one is the largest. A computer cannot. It can only ever compare two of them.", tab: ["mode", 0], set: { method: 0, count: 40, order: 0, speed: 30 }, run: () => { act("mix"); fly([0, 3.2, 7.4], 3); } },
+    { title: "Bubble by bubble", text: "The simplest recipe: compare two neighbours and swap them if needed. The largest bar wanders to the end. Then it starts all over again. It works, but it takes ages.", set: { speed: 62 }, run: () => { act("go"); fly([1.4, 2.4, 6.4], 5); } },
+    { title: "Like playing cards", text: "Insertion sort takes the next bar and pushes it to the left until it fits. You probably do the same with cards. About half the work.", set: { method: 1, speed: 58 }, run: () => { act("mix"); act("go"); fly([-1.4, 2.4, 6.4], 5); } },
+    { title: "Divide and conquer", text: "Merge sort is smarter. It sorts small groups and then joins two at a time like a zip. Forty bars need only about 165 comparisons instead of more than 700.", set: { method: 2, speed: 40 }, run: () => { act("mix"); act("go"); fly([0, 3.8, 6.8], 5); } },
+    { title: "The judge", text: "Quick sort chooses one bar as a judge. Smaller ones go left, larger ones go right. Then the same on both sides. Simple, and very fast.", set: { method: 3, speed: 40 }, run: () => { act("mix"); act("go"); } },
+    { title: "Ready, steady, go", text: "All four get the same bars and the same speed. Place your bets! And when it is over, look at how long the first two still need.", tab: ["mode", 1], set: { count: 50, order: 0, speed: 52 }, run: () => { act("mix"); act("go"); fly([-0.3, 4.2, 7.4], 4); } },
+    { title: "The trap", text: "Now the bars are already in order, before anybody has done anything. Who notices? Insertion sort does. But look at quick sort!", set: { order: 2 }, run: () => { act("mix"); act("go"); } },
+  ]);
+  Learn.intro({ title: "Order, please!", line: "Four recipes bring the same chaos into order. One needs a second, another one a coffee break." });
+  Learn.quiz([
+    { q: "You sort twice as many things with bubble sort. How much more work is it?", a: ["Twice as much", "Four times as much", "Ten times as much"], right: 1, why: "It compares nearly everything with everything. Twice as many bars, times twice as many partners." },
+    { q: "Your list is already almost in order. Which method is a good choice?", a: ["Insertion sort", "Bubble sort, backwards", "It makes no difference"], right: 0, why: "Every bar has to move only a little. Insertion sort then needs hardly more than one look at each." },
+    { q: "Why is merge sort so fast?", a: ["It uses a better computer", "It cuts the problem into small ones and joins sorted pieces", "It does not compare anything"], right: 1, why: "Two sorted pieces are joined in one single pass. And the number of halvings grows very slowly." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, crowd, table, random, words } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 3.2, 7.4], target: [0, 0.55, 0], fov: 42, tall: 76, min: 3, max: 16, lift: true, inner: 0x1d2536, outer: 0x05060b, radius: 3.8, shadows: true, contact: 0.3, key: 0.8, rim: 0.7 });
+  const { scene } = v, sound = window.Sound;
+  fly = (p, s) => v.fly(p, [0, 0.55, 0], s);
+  scene.add(table(4.1, 0, false));
+
+  const NAMES = ["Bubble sort", "Insertion sort", "Merge sort", "Quick sort"], TONES = ["#ff9a86", "#ffd27a", "#7fe0c0", "#8fb4ff"];
+  // ---- The four recipes. Each one works on a copy and writes down what it does:
+  // [0, a, b] compares two bars, [1, bar, place] puts a bar in a place, [2, bar, place] puts it in the second row, [3, bar] marks the judge
+  const RECIPES = [
+    (r, log, more) => { for (let end = r.length - 1, moved = true; moved && end > 0; end--) { moved = false; for (let i = 0; i < end; i++) if (more(r[i], r[i + 1])) { [r[i], r[i + 1]] = [r[i + 1], r[i]]; log.push([1, r[i], i], [1, r[i + 1], i + 1]); moved = true; } } },
+    (r, log, more) => { for (let k = 1; k < r.length; k++) for (let i = k; i > 0 && more(r[i - 1], r[i]); i--) { [r[i - 1], r[i]] = [r[i], r[i - 1]]; log.push([1, r[i - 1], i - 1], [1, r[i], i]); } },
+    (r, log, more) => { const sort = (a, b) => { if (b - a < 2) return; const m = (a + b) >> 1; sort(a, m); sort(m, b); const out = []; let i = a, j = m; while (i < m && j < b) { const x = more(r[i], r[j]) ? r[j++] : r[i++]; log.push([2, x, a + out.length]); out.push(x); } while (i < m) { log.push([2, r[i], a + out.length]); out.push(r[i++]); } while (j < b) { log.push([2, r[j], a + out.length]); out.push(r[j++]); } out.forEach((x, k) => { r[a + k] = x; log.push([1, x, a + k]); }); }; sort(0, r.length); },
+    (r, log, more) => { const sort = (a, b) => { if (b <= a) return; const judge = r[b]; log.push([3, judge]); let low = a; for (let i = a; i < b; i++) if (!more(r[i], judge)) { if (i !== low) { [r[i], r[low]] = [r[low], r[i]]; log.push([1, r[i], i], [1, r[low], low]); } low++; } if (low !== b) { [r[b], r[low]] = [r[low], r[b]]; log.push([1, r[b], b], [1, r[low], low]); } sort(a, low - 1); sort(low + 1, b); }; sort(0, r.length - 1); }
+  ];
+  function plan(start, kind) {
+    const log = [], r = start.slice();
+    let n = 0;
+    RECIPES[kind](r, log, (a, b) => { n++; log.push([0, a, b]); return a > b; }); // the number of a bar is also its rank
+    return { kind, log, total: n, right: r.every((x, i) => x === i) };
+  }
+
+  // ---- The bars
+  const MAX = 120, WIDE = 6.4, DEEP = 0.95, bar = (() => { const s = new THREE.Shape(), w = 0.5, c = 0.12; s.moveTo(-w + c, -w); s.lineTo(w - c, -w); s.quadraticCurveTo(w, -w, w, -w + c); s.lineTo(w, w - c); s.quadraticCurveTo(w, w, w - c, w); s.lineTo(-w + c, w); s.quadraticCurveTo(-w, w, -w, w - c); s.lineTo(-w, -w + c); s.quadraticCurveTo(-w, -w, -w + c, -w); return new THREE.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false, curveSegments: 5 }).rotateX(-Math.PI / 2); })();
+  const LANES = [0, 1, 2, 3].map(() => {
+    const m = crowd(bar, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.1 }), MAX);
+    m.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += diffuseColor.rgb * 0.16 + max(vec3(0.0), diffuseColor.rgb - 1.0) * 0.8;"); };
+    scene.add(m);
+    return { m, x: new Float32Array(MAX), z: new Float32Array(MAX), toX: new Float32Array(MAX), toZ: new Float32Array(MAX), glow: new Float32Array(MAX), step: 0, done: 0, place: 0 };
+  });
+  let mode = 0, start = [], going = false, budget = 0, podium = 0, lanes = [], seed = 1, tags = [];
+  const count = () => +$("count").value, rate = () => { const s = +$("speed").value; return s === 0 ? 0 : Math.round(Math.pow(10, 0.3 + s / 100 * 3.2)); };
+  const spot = i => (i - (count() - 1) / 2) * WIDE / count();
+  function mixture() {
+    const n = count(), kind = +$("order").value, r = Array.from({ length: n }, (x, i) => i), rnd = random(seed * 31 + n);
+    if (kind === 0) for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+    if (kind === 1) for (let k = 0; k < Math.max(1, n / 12); k++) { const i = Math.floor(rnd() * (n - 3)), j = i + 1 + Math.floor(rnd() * 3); [r[i], r[j]] = [r[j], r[i]]; }
+    if (kind === 3) r.reverse();
+    return r;
+  }
+  function prepare() {
+    start = mixture(); going = false; budget = podium = 0;
+    const kinds = mode ? [0, 1, 2, 3] : [+$("method").value];
+    lanes = kinds.map((k, i) => {
+      const l = LANES[i];
+      Object.assign(l, plan(start, k), { step: 0, done: 0, place: 0, judge: -1, row: mode ? (i - 1.5) * 1.35 : 0 });
+      start.forEach((b, place) => { l.toX[b] = spot(place); l.toZ[b] = 0; if (v.calm || l.size !== count()) { l.x[b] = l.toX[b]; l.z[b] = 0; } l.glow[b] = 0; });
+      l.size = count();
+      return l;
+    });
+    LANES.forEach((l, i) => { l.m.visible = i < lanes.length; });
+    tags.forEach(t => { scene.remove(t); t.material.map.dispose(); t.material.dispose(); });
+    tags = mode ? lanes.map(l => { const t = words(NAMES[l.kind], 0.32, TONES[l.kind]); t.position.set(-WIDE / 2 - 0.9, 0.28, l.row); scene.add(t); return t; }) : [];
+    card();
+  }
+  // One comparison, with all the moves that follow it. Returns false when the row is finished
+  function advance(l, quiet) {
+    if (l.step >= l.log.length) return false;
+    let seen = false;
+    while (l.step < l.log.length) {
+      const [what, a, b] = l.log[l.step];
+      if (what === 0) { if (seen) break; seen = true; l.done++; l.glow[a] = l.glow[b] = rate() > 90 ? 0.6 : 1; if (!quiet && l === lanes[lanes.length - 1]) ping(a); }
+      else if (what === 1) { l.toX[a] = spot(b); l.toZ[a] = 0; }
+      else if (what === 2) { l.toX[a] = spot(b); l.toZ[a] = -DEEP * (mode ? 0.55 : 1); }
+      else l.judge = a;
+      l.step++;
+    }
+    if (l.step >= l.log.length) { l.place = ++podium; l.judge = -1; }
+    return true;
+  }
+  let lastPing = 0;
+  function ping(b) { const now = performance.now(); if (!sound || !sound.live || now - lastPing < 45) return; lastPing = now; sound.bell(220 * Math.pow(2, b / count() * 2.5), 0.07, b / count() * 2 - 1); }
+  const over = () => lanes.every(l => l.step >= l.log.length);
+
+  // ---- Facts and the curve
+  const mean = [n => n * n / 2 - n * Math.log(n) / 2, n => n * (n - 1) / 4 + n - Math.log(n) - 0.577, n => n * Math.log2(n) - 1.25 * n + 1, n => 2 * (n + 1) * (Math.log(n) + 0.5772) - 4 * n], wait = s => s < 1 ? `${num(s, 2)} seconds` : s < 90 ? `${num(s, 0)} seconds` : s < 5400 ? `${num(s / 60, 0)} minutes` : `${num(s / 3600, 1)} hours`;
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const n = count(), end = over();
+    $("count-out").textContent = n; $("speed-out").textContent = rate() ? num(rate(), 0) : "stopped"; $("play").textContent = end ? "Once more" : going ? "Pause" : "Start";
+    if (!mode) {
+      const l = lanes[0];
+      say("c-title", end ? "Sorted!" : going || l.done ? NAMES[l.kind] : `${NAMES[l.kind]}, ready`);
+      rows($("c-data"), [["Comparisons so far", num(l.done, 0)], ["Needed in all", num(l.total, 0)], ["Everything with everything", num(n * (n - 1) / 2, 0)], ["A million names would take", wait(mean[l.kind](1e6) / 1e8)]]);
+      say("c-note", l.kind === 3 && $("order").value === "2" ? "The judge is always the largest bar. Nothing gets divided." : l.kind === 1 && $("order").value === "2" ? "One look at each bar is enough." : ["The largest bar moves to the end, again and again.", "Each bar is pushed to the left until it fits.", "Sorted pieces are joined like a zip.", "The golden bar is the judge: smaller to the left, larger to the right."][l.kind]);
+    } else {
+      const first = lanes.filter(l => l.place).sort((a, b) => a.place - b.place)[0];
+      say("c-title", end ? "All of them are done" : first ? `${NAMES[first.kind]} wins!` : going ? "The race is on" : "Four methods, the same bars");
+      rows($("c-data"), lanes.map(l => [`${l.place ? `${l.place}. ` : ""}${NAMES[l.kind]}`, `${num(l.done, 0)} of ${num(l.total, 0)}`]));
+      say("c-note", end ? "The numbers are comparisons. Try another order at the start." : "Everyone gets the same number of comparisons per second.");
+    }
+    const W = 560, H = 190, L = 62, most = mean[0](MAX), x = q => L + (W - L - 8) * q / MAX, y = q => H - 30 - q / most * (H - 44);
+    pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.lineWidth = 2; pen.strokeStyle = "#2c3a4c"; pen.fillStyle = "#93a1b3"; pen.textAlign = "right";
+    [0, 3000, 6000].forEach(q => { pen.beginPath(); pen.moveTo(L, y(q)); pen.lineTo(W, y(q)); pen.stroke(); pen.fillText(num(q, 0), L - 6, y(q) + 6); });
+    pen.textAlign = "center"; [40, 80, 120].forEach(q => pen.fillText(q === 120 ? "120 bars" : q, Math.min(W - 40, x(q)), H - 7));
+    mean.forEach((f, k) => { const mine = lanes.some(l => l.kind === k); pen.strokeStyle = TONES[k]; pen.globalAlpha = mine ? 1 : 0.35; pen.lineWidth = mine ? 4 : 2; pen.beginPath(); for (let q = 4; q <= MAX; q += 2) pen.lineTo(x(q), y(f(q))); pen.stroke(); });
+    pen.globalAlpha = 1; lanes.forEach(l => { pen.fillStyle = TONES[l.kind]; pen.beginPath(); pen.arc(x(n), Math.max(8, y(l.total)), 7, 0, 6.3); pen.fill(); });
+  }
+
+  act = what => { if (what === "mix") { seed++; prepare(); } else { if (over()) prepare(); going = true; if (v.calm) { lanes.slice().sort((a, b) => a.total - b.total).forEach(l => { while (advance(l, true)); }); going = false; } card(); } };
+  tabs("mode", i => { mode = i; prepare(); if (!stage.classList.contains("telling")) fly(i ? [-0.3, 4.2, 7.4] : [0, 3.2, 7.4], 1.2); });
+  on("method count order", prepare);
+  on("speed", card);
+  on("play", () => { if (going && !over()) { going = false; card(); } else act("go"); });
+  on("mix", () => act("mix"));
+  prepare();
+  if (!location.search && !v.calm) act("go"); // something happens on the first visit
+
+  const c = new THREE.Color(), WHITE = new THREE.Color(2.6, 2.6, 2.6), GOLD = new THREE.Color(2.6, 1.5, 0.25), size = V(), RAINBOW = Array.from({ length: 64 }, (x, i) => Workshop.hue(0.62 - 0.68 * i / 63, 0.78, 0.5));
+  let tick = 0;
+  v.run((dt, time) => {
+    if (going) {
+      budget += dt * rate();
+      for (let guard = 0; budget >= 1 && guard < 400; guard++) { budget -= 1; lanes.forEach(l => advance(l)); }
+      budget = Math.min(budget, 1);
+      if (over()) { going = false; card(); }
+      if ((tick += dt) > 0.1) { tick = 0; card(); }
+    }
+    const n = count(), w = WIDE / n * 0.84, k = v.calm ? 1 : 1 - Math.exp(-dt * Math.max(9, Math.min(40, rate() * 0.6))), tall = mode ? 1.0 : 2.3;
+    lanes.forEach(l => {
+      const ready = l.step >= l.log.length;
+      for (let b = 0; b < n; b++) {
+        l.x[b] += (l.toX[b] - l.x[b]) * k; l.z[b] += (l.toZ[b] - l.z[b]) * k; l.glow[b] = Math.max(0, l.glow[b] - dt * Math.max(5, Math.min(16, rate() * 0.12)));
+        const h = (0.06 + 0.94 * (b + 1) / n) * tall, lift = Math.abs(l.toX[b] - l.x[b]) * 0.12, wave = ready && !v.calm ? 0.05 * Math.max(0, Math.sin(time * 3 - b / n * 7)) : 0;
+        l.m.put(b, l.x[b], lift + wave, l.row + l.z[b], size.set(w, h, Math.min(0.42, Math.max(w, 0.16))));
+        c.copy(RAINBOW[Math.floor(b / n * 63.99)]);
+        if (b === l.judge) c.lerp(GOLD, 0.85);
+        l.m.tint(b, c.lerp(WHITE, Math.min(0.85, l.glow[b])));
+      }
+      l.m.done(n);
+    });
+  });
+})();
+</script>
+</body>
+</html>

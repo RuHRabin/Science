@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ruhrbin.site/Science/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://ruhrbin.site/Science/Physics/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://ruhrbin.site/Science/Chemistry/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://ruhrbin.site/Science/Biology/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://ruhrbin.site/Science/Math/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -209,7 +209,7 @@
   </url>
   <url>
     <loc>https://ruhrbin.site/Science/Teach/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -218,7 +218,7 @@
   </url>
   <url>
     <loc>https://ruhrbin.site/Science/Glossary/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -720,6 +720,78 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://ruhrbin.site/Science/assets/og/leaf.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Physics/circuits/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/circuits.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Physics/sound/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/sound.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Chemistry/electrolysis/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/electrolysis.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Biology/cell-division/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/cell-division.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Biology/immune-system/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/immune-system.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Biology/foxes-rabbits/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/foxes-rabbits.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Math/map-projections/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/map-projections.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ruhrbin.site/Science/Math/sorting/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ruhrbin.site/Science/assets/og/sorting.jpg</image:loc>
     </image:image>
   </url>
 </urlset>

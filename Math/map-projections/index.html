@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flat Maps in 3D: Why Every World Map Is Wrong | Science</title>
+<meta name="description" content="Peel the Earth and lay it flat in five different ways. Move Greenland to the equator to see its true size, and find the shortest flight.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/map-projections/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Flat Maps in 3D: Why Every World Map Is Wrong | Science">
+<meta property="og:description" content="Peel the Earth and lay it flat in five different ways. Move Greenland to the equator to see its true size, and find the shortest flight.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/map-projections/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/map-projections.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The globe half unrolled into a flat map of the world, with equal circles that grow towards the poles.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Flat Maps in 3D: Why Every World Map Is Wrong | Science">
+<meta name="twitter:description" content="Peel the Earth and lay it flat in five different ways. Move Greenland to the equator to see its true size, and find the shortest flight.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/map-projections.jpg">
+<meta name="twitter:image:alt" content="The globe half unrolled into a flat map of the world, with equal circles that grow towards the poles.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/map-projections/#module","name":"Flat Maps in 3D: Why Every World Map Is Wrong","description":"Peel the Earth and lay it flat in five different ways. Move Greenland to the equator to see its true size, and find the shortest flight.","url":"https://ruhrbin.site/Science/Math/map-projections/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/map-projections.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Flat Maps","item":"https://ruhrbin.site/Science/Math/map-projections/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a globe that unrolls into a flat map of the world">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Flat Maps</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="kind">Map</label>
+    <select id="kind"><option value="0">Mercator (the one in map apps)</option><option value="1">Gall-Peters (true areas)</option><option value="2">Equal Earth (true areas)</option><option value="3">Simple grid (latitude and longitude)</option><option value="4">Around the North Pole</option></select>
+    <label for="flat">Lay it flat: <output id="flat-out"></output></label>
+    <input id="flat" type="range" min="0" max="100" step="1" value="45">
+    <label for="lat">Move the orange circle: <output id="lat-out"></output></label>
+    <input id="lat" type="range" min="-80" max="80" step="1" value="72">
+    <label for="what">The circle is as large as</label>
+    <select id="what"><option value="0">Greenland</option><option value="1">Africa</option><option value="2">Australia</option></select>
+    <label for="trip">Flight</label>
+    <select id="trip"><option value="0">None</option><option value="1">London to Los Angeles</option><option value="2">Tokyo to New York</option><option value="3">Santiago to Sydney</option><option value="4">Dubai to San Francisco</option></select>
+    <label class="check"><input type="checkbox" id="dots" checked> Equal circles everywhere</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="How many times too large the map shows each latitude"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A globe shows the Earth as it is. But a globe does not fit into your pocket, so for two thousand years people have tried to lay it flat. Try to flatten the peel of an orange: it tears, or it stretches. It is the same with maps. <strong>Every flat map of the world is wrong somewhere.</strong> The only question is where.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The blue circles:</strong> on the globe, all of them have the same size. Watch what each map does to them.</li>
+    <li><strong>The orange circle:</strong> it has the area of Greenland. On a Mercator map, move it from Greenland to the equator and see how it shrinks.</li>
+    <li><strong>The flight:</strong> the golden line is the shortest way. On most maps it looks like a strange detour.</li>
+  </ul></div>
+  <h2>Why it is impossible</h2>
+  <p>In 1827, Carl Friedrich Gauss proved that a curved surface like a sphere cannot be made flat without stretching it. A flat sheet and a sphere have a different <strong>curvature</strong>, and bending alone never changes that. You can see it without any formula: walk from the North Pole to the equator, turn right, walk a quarter of the way around the Earth, turn right again and go back to the pole. You have walked a triangle with three right angles. On a flat sheet, that cannot exist.</p>
+  <p>So every map has to choose. It can keep the <strong>shapes</strong> of small things, or their <strong>areas</strong>, but never both.</p>
+  <h2>Mercator: right angles, wrong sizes</h2>
+  <p>In 1569, Gerardus Mercator drew a map for sailors. On it, a course with a fixed compass direction is a straight line, and small shapes look right. That is why nearly all map apps use it. The price: the closer you get to the poles, the larger everything is. The factor for areas is simple:</p>
+  <p class="formula">area on a Mercator map = true area &divide; cos&sup2;(latitude)</p>
+  <p>At 60 degrees, everything looks four times too large. Greenland seems to be as big as Africa. In truth, Africa is 14 times larger. The poles themselves would lie at infinity, so this map simply ends at 85 degrees.</p>
+  <h2>True areas</h2>
+  <p>The Gall-Peters map shows all areas correctly, but it pulls the countries near the equator long and squeezes those near the poles flat. Equal Earth, made by three cartographers in 2018, also shows all areas correctly and looks much more natural. The price here: the edges are curved, and shapes near them lean over.</p>
+  <h2>The shortest way is a curve</h2>
+  <p>The shortest way between two places on a globe lies on a <strong>great circle</strong>, a circle around the centre of the Earth. Stretch a thread between two cities on a globe, and you have it. On a flat map this line is usually curved. The red line keeps the same compass direction all the way. It looks straight on the Mercator map, but it is longer: from Tokyo to New York by about 2,000 kilometres.</p>
+  <h2>The flag of the United Nations</h2>
+  <p>The last map looks at the Earth from above the North Pole. All distances from the pole are true. You know it from the flag of the United Nations. The price is at the other end: Antarctica is pulled into a huge ring.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The Earth is treated as a perfect ball with a radius of 6,371 km. In reality it is 21 km flatter from pole to pole than at the equator.</li>
+    <li>While the globe unrolls, the picture is an animation between two states. Only the globe and the completely flat map are exact.</li>
+    <li>The orange shape is a circle with the area of Greenland (2.17 million km&sup2;), Africa (30.4) or Australia (7.7), not their outline.</li>
+    <li>&ldquo;Times too large&rdquo; compares with the equator, or with the pole for the map around the North Pole.</li>
+    <li>Real flights also follow the wind, the air traffic rules and closed areas.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>J. P. Snyder, <em>Map Projections: A Working Manual</em>, U.S. Geological Survey Professional Paper 1395 (1987).</li>
+    <li>C. F. Gauss, <em>Disquisitiones generales circa superficies curvas</em> (1827).</li>
+    <li>B. &Scaron;avri&#269;, T. Patterson and B. Jenny, &ldquo;The Equal Earth map projection&rdquo;, <em>International Journal of Geographical Information Science</em> 33 (2019).</li>
+    <li>N. A. Tissot, <em>M&eacute;moire sur la repr&eacute;sentation des surfaces et les projections des cartes g&eacute;ographiques</em> (1881), for the circles that show the distortion.</li>
+    <li>Map of the Earth: Solar System Scope (CC BY 4.0), based on NASA data. See <em>assets/solar/CREDITS.md</em>.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, move = () => {};
+  Learn.story([
+    { title: "The honest one", text: "A globe is the only true map of the Earth. All the blue circles on it have the same size, two thousand kilometres across.", set: { kind: 0, flat: 0, lat: 72, what: 0, trip: 0, dots: 1 }, run: () => { move(); fly([0, 1.2, 7.6], 3); } },
+    { title: "Lay it flat", text: "Now cut the Earth along the Pacific and unroll it. This is the Mercator map, the one on your phone. Look at the circles at the top and at the bottom.", run: () => { move("flat", 0, 100, 7); fly([0, 0, 8.0], 5); } },
+    { title: "The giant Greenland", text: "The orange circle has the size of Greenland. Up here it looks as large as Africa. Now we push it down to the equator. Watch it shrink to its true size.", set: { flat: 100, dots: 0 }, run: () => move("lat", 72, 0, 7) },
+    { title: "Fair areas", text: "This map shows every country in its true size. But look at the circles: they are pulled long at the equator and squashed near the poles. You cannot have everything.", set: { kind: 1, dots: 1, flat: 100 }, run: () => move() },
+    { title: "A good compromise", text: "Equal Earth is from 2018. The areas are still true, and it looks much more natural. Ask your school for it!", set: { kind: 2, flat: 100 } },
+    { title: "A strange detour", text: "From Tokyo to New York. The red line looks straight and short. But the plane takes the golden one, past Alaska. Fold the map back into a globe, and you see why.", set: { kind: 0, trip: 2, dots: 0, flat: 100 }, run: () => { move("flat", 100, 0, 9); fly([0, 2.4, 7.2], 9); } },
+    { title: "Your turn", text: "Try the map around the North Pole, with the same flight. Then look for the map on which your own country looks best.", set: { kind: 4, flat: 100, dots: 1 }, run: () => { move(); fly([0, 0, 8.4], 4); } },
+  ]);
+  Learn.intro({ title: "Every world map is wrong", line: "You cannot flatten a ball without stretching it. Unroll the Earth and see who gets too large, and who too small." });
+  Learn.quiz([
+    { q: "Which map shows all shapes and all areas correctly?", a: ["Mercator", "Equal Earth", "Only the globe"], right: 2, why: "Gauss proved it: a ball cannot be made flat without stretching. Each map has to give something up." },
+    { q: "On a Mercator map, Greenland looks as large as Africa. In truth, Africa is…", a: ["twice as large", "14 times as large", "a little smaller"], right: 1, why: "Africa has 30 million square kilometres, Greenland about 2. The map enlarges everything near the poles." },
+    { q: "Why do flights from Asia to North America pass close to Alaska?", a: ["It is the shortest way on the globe", "There is less traffic", "The pilots avoid water"], right: 0, why: "The shortest way is a great circle. Only the flat map makes it look like a detour." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, glide, lamp, crowd } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 0.9, 7.8], target: [0, 0, 0], fov: 42, tall: 74, min: 2.4, max: 16, lift: true, inner: 0x1a2436, outer: 0x04060b, radius: 3.4, contact: 0, key: 0.55, rim: 0.3, power: 0.9, blur: 0 });
+  const world = new THREE.Group(), slide = glide(v), EARTH = 6371, RAD = Math.PI / 180;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  move = (...a) => slide(...a);
+  v.scene.add(world);
+
+  // ---- The maps. Around the axis: x = longitude × wide(lat), y = high(lat). The last one runs from the pole outwards
+  const EDGE = 85.05 * RAD, A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2;
+  const equal = lat => { const t = Math.asin(M * Math.sin(lat)), t2 = t * t, t6 = t2 ** 3; return [Math.cos(t) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2))), t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))]; };
+  const KINDS = [
+    { name: "Mercator", wide: () => 1, high: a => { const b = Math.max(-EDGE, Math.min(EDGE, a)); return Math.log(Math.tan(Math.PI / 4 + b / 2)); }, size: 0.78, good: "Small shapes are right, sizes are not." },
+    { name: "Gall-Peters", wide: () => Math.SQRT1_2, high: a => Math.SQRT2 * Math.sin(a), size: 1.28, good: "All areas are true, but the shapes are not." },
+    { name: "Equal Earth", wide: a => equal(a)[0], high: a => equal(a)[1], size: 1.06, good: "All areas are true, and the shapes are bearable." },
+    { name: "Simple grid", wide: () => 1, high: a => a, size: 0.94, good: "Easy to draw. Neither areas nor shapes are right." },
+    { name: "Around the North Pole", polar: true, size: 0.82, good: "All distances from the North Pole are true." }
+  ];
+  const GLOBE = 1.75, kindNow = () => KINDS[+$("kind").value];
+  // Where a place (in radians) lies while the Earth is unrolled by k, from 0 (globe) to 1 (flat). lift: height above the ground
+  function place(lat, lon, k, kind, lift, out) {
+    const s = GLOBE + (kind.size - GLOBE) * k, r = 1 + (lift || 0), bend = Math.max(1e-4, 1 - k);
+    if (kind.polar) { // every meridian unrolls from the pole
+      const t = (Math.PI / 2 - lat) * bend, out2 = Math.sin(t) / bend * (1 + (r - 1) * bend), up = (Math.cos(t) - 1) / bend + r;
+      const x = out2 * Math.sin(lon), a = -out2 * Math.cos(lon), lean = k * Math.PI / 2; // and the pole turns towards us
+      const y0 = up * (1 - k) + k * (r - 1), z0 = -a;
+      return out.set(x * s, (y0 * Math.cos(lean) - z0 * Math.sin(lean)) * s, (y0 * Math.sin(lean) + z0 * Math.cos(lean)) * s);
+    }
+    const a = lon * bend, w = Math.cos(lat) + (kind.wide(lat) - Math.cos(lat)) * k, y = Math.sin(lat) + (kind.high(lat) - Math.sin(lat)) * k;
+    return out.set(Math.sin(a) / bend * w * (1 + (r - 1) * bend) * s, y * (1 + (r - 1) * bend) * s, (((Math.cos(a) - 1) / bend + 1) * w * bend + (r - 1) * (bend * w * Math.cos(a) + k)) * s);
+  }
+
+  // ---- The Earth as a bendable sheet
+  const NX = 180, NY = 120, sheetG = new THREE.PlaneGeometry(1, 1, NX, NY), texture = Real.picture("solar/earth.webp", true);
+  const sheet = new THREE.Mesh(sheetG, new THREE.MeshStandardMaterial({ map: texture, roughness: 0.85, side: THREE.DoubleSide }));
+  texture.wrapS = THREE.ClampToEdgeWrapping; texture.anisotropy = 8;
+  sheet.material.defines.CLEAN = 1;
+  sheet.frustumCulled = false;
+  world.add(sheet);
+  const thin = (hex, a) => new THREE.LineBasicMaterial({ color: hex, transparent: true, opacity: a, depthWrite: false }), net = new THREE.LineSegments(new THREE.BufferGeometry(), thin(0xffffff, 0.22));
+  net.frustumCulled = false;
+  world.add(net);
+
+  // ---- Circles on the ground: a fan of triangles and an outline
+  const AREAS = [["Greenland", 2.166], ["Africa", 30.37], ["Australia", 7.69]], reach = km2 => Math.acos(1 - km2 * 1e6 / (2 * Math.PI * EARTH * EARTH));
+  function around(lat, lon, far, turn, out) { // the place that lies `far` away in the direction `turn`
+    const a = Math.asin(Math.sin(lat) * Math.cos(far) + Math.cos(lat) * Math.sin(far) * Math.cos(turn));
+    return out.set(a, lon + Math.atan2(Math.sin(turn) * Math.sin(far) * Math.cos(lat), Math.cos(far) - Math.sin(lat) * Math.sin(a)), 0);
+  }
+  const RINGS = 8, TURNS = 64, disc = (fill, line) => {
+    const g = new THREE.BufferGeometry(), index = [];
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array((RINGS + 1) * TURNS * 3), 3));
+    for (let r = 0; r < RINGS; r++) for (let t = 0; t < TURNS; t++) { const a = r * TURNS + t, b = r * TURNS + (t + 1) % TURNS; index.push(a, a + TURNS, b, b, a + TURNS, b + TURNS); }
+    g.setIndex(index);
+    const m = new THREE.Mesh(g, fill), l = new THREE.LineLoop(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array(TURNS * 3), 3)), line);
+    m.frustumCulled = l.frustumCulled = false; m.renderOrder = 2; l.renderOrder = 3;
+    world.add(m, l);
+    return { m, l };
+  };
+  const q = V(), p = V();
+  function setDisc(d, lat, lon, far, k, kind, lift) {
+    const pos = d.m.geometry.attributes.position, line = d.l.geometry.attributes.position, clip = kind.polar ? 1.55 : EDGE;
+    for (let r = 0; r <= RINGS; r++) for (let t = 0; t < TURNS; t++) {
+      around(lat, lon, far * r / RINGS, t / TURNS * 6.28319, q);
+      place(Math.max(-clip, Math.min(clip, q.x)), q.y, k, kind, lift, p);
+      pos.setXYZ(r * TURNS + t, p.x, p.y, p.z);
+      if (r === RINGS) line.setXYZ(t, p.x, p.y, p.z);
+    }
+    pos.needsUpdate = line.needsUpdate = true;
+  }
+  const flatM = (hex, a) => new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: a, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+  const blueFill = flatM(0x4fc3ff, 0.34), blueLine = thin(0xbfe8ff, 0.95), spots = [];
+  for (const lat of [-60, -30, 0, 30, 60]) for (let lon = -150; lon <= 150; lon += Math.abs(lat) === 60 ? 60 : 30) spots.push({ lat: lat * RAD, lon: lon * RAD, d: disc(blueFill, blueLine) });
+  const big = disc(flatM(0xff8a2a, 0.62), thin(0xfff0d8, 1));
+
+  // ---- Flights
+  const CITY = { London: [51.5, -0.1], "Los Angeles": [34.05, -118.2], Tokyo: [35.7, 139.7], "New York": [40.7, -74.0], Santiago: [-33.4, -70.7], Sydney: [-33.9, 151.2], Dubai: [25.2, 55.3], "San Francisco": [37.8, -122.4] };
+  const TRIPS = [null, ["London", "Los Angeles"], ["Tokyo", "New York"], ["Santiago", "Sydney"], ["Dubai", "San Francisco"]];
+  const STEPS = 160, way = hex => { const m = crowd(new THREE.SphereGeometry(0.022, 10, 8), lamp(hex, 1.3), STEPS + 1); m.castShadow = m.receiveShadow = false; m.renderOrder = 4; world.add(m); return m; }, short = way(0xffd34f), fixed = way(0xff5a4a);
+  const ends = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.055, 24, 16), lamp(0xffffff, 1.2)); world.add(m); return m; });
+  let names = [], namesOf = "";
+  const onBall = (lat, lon) => V(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)), wrap = x => Math.atan2(Math.sin(x), Math.cos(x)), stretch = a => Math.log(Math.tan(Math.PI / 4 + a / 2));
+  function trip() {
+    const t = TRIPS[+$("trip").value];
+    if (!t) return null;
+    const [a, b] = t.map(n => CITY[n].map(x => x * RAD)), A = onBall(...a), B = onBall(...b), angle = Math.acos(A.dot(B)), dl = wrap(b[1] - a[1]), dp = b[0] - a[0], ds = stretch(b[0]) - stretch(a[0]), ratio = Math.abs(ds) > 1e-9 ? dp / ds : Math.cos(a[0]);
+    return { t, a, b, A, B, angle, dl, ds, great: angle * EARTH, rhumb: Math.hypot(dp, ratio * dl) * EARTH };
+  }
+
+  // ---- Distortion, measured with tiny steps on the finished map
+  function measure(lat, kind) {
+    const h = 1e-3, c = V(), e = V(), n = V(), lon = 0.5, la = Math.max(-1.45, Math.min(1.45, lat));
+    place(la, lon - h / Math.cos(la), 1, kind, 0, c); place(la, lon + h / Math.cos(la), 1, kind, 0, e).sub(c).divideScalar(2 * h * kind.size);
+    place(la - h, lon, 1, kind, 0, c); place(la + h, lon, 1, kind, 0, n).sub(c).divideScalar(2 * h * kind.size);
+    const area = Math.abs(e.x * n.y - e.y * n.x), sum = e.lengthSq() + n.lengthSq(), a = (Math.sqrt(sum + 2 * area) + Math.sqrt(Math.max(0, sum - 2 * area))) / 2, b = area / a;
+    return { area, shape: a / b };
+  }
+  const base = kind => measure(kind.polar ? 1.45 : 0, kind).area;
+
+  // ---- Draw everything again when a control has moved
+  const pen = $("graph").getContext("2d");
+  function update() {
+    const kind = kindNow(), k = $("flat").value / 100, pos = sheetG.attributes.position, uv = sheetG.attributes.uv, top = kind.polar ? 1.5707 : EDGE, low = kind.polar ? -1.48 : -EDGE;
+    for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) {
+      const n = j * (NX + 1) + i, edge = top + (low - top) * j / NY, lat = kind === KINDS[0] || kind.polar ? edge : (0.5 - j / NY) * Math.PI, lon = (i / NX - 0.5) * 2 * Math.PI;
+      place(lat, lon, k, kind, 0, p); pos.setXYZ(n, p.x, p.y, p.z); uv.setXY(n, i / NX, lat / Math.PI + 0.5);
+    }
+    pos.needsUpdate = uv.needsUpdate = true;
+    sheetG.computeVertexNormals();
+    const list = [], far = kind === KINDS[0] ? 84 : 88, line = (la1, lo1, la2, lo2) => { place(la1 * RAD, lo1 * RAD, k, kind, 0.003, p); list.push(p.x, p.y, p.z); place(la2 * RAD, lo2 * RAD, k, kind, 0.003, p); list.push(p.x, p.y, p.z); };
+    for (let la = -60; la <= 60; la += 30) for (let lo = -180; lo < 180; lo += 4) line(la, lo, la, lo + 4);
+    for (let lo = -180; lo <= 180; lo += 30) for (let la = -far; la < far; la += 4) line(la, lo, la + 4, lo);
+    net.geometry.dispose(); net.geometry = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(list, 3));
+    spots.forEach(s => { s.d.m.visible = s.d.l.visible = $("dots").checked; if ($("dots").checked) setDisc(s.d, s.lat, s.lon, 1000 / EARTH, k, kind, 0.006); });
+    const size = reach(AREAS[+$("what").value][1]), lon = [-40, 20, 134][+$("what").value] * RAD;
+    setDisc(big, $("lat").value * RAD, kind.polar ? lon : Math.max(-Math.PI + size, Math.min(Math.PI - size, lon)), size, k, kind, 0.012);
+    // the flight
+    const f = trip(), show = [short, fixed, ...ends];
+    show.forEach(o => { o.visible = !!f; });
+    const wanted = f ? f.t.join() : "";
+    if (wanted !== namesOf) { names.forEach(l => { world.remove(l); l.material.map.dispose(); l.material.dispose(); }); names = f ? f.t.map(n => { const l = Workshop.words(n, 0.24); world.add(l); return l; }) : []; namesOf = wanted; }
+    if (f) {
+      const sin = Math.sin(f.angle);
+      for (let i = 0; i <= STEPS; i++) {
+        const t = i / STEPS; q.copy(f.A).multiplyScalar(Math.sin((1 - t) * f.angle) / sin).addScaledVector(f.B, Math.sin(t * f.angle) / sin);
+        place(Math.asin(Math.max(-1, Math.min(1, q.y))), Math.atan2(q.x, q.z), k, kind, 0.02, p); short.put(i, p.x, p.y, p.z, 1);
+        const m = stretch(f.a[0]) + f.ds * t; place(2 * Math.atan(Math.exp(m)) - Math.PI / 2, wrap(f.a[1] + f.dl * t), k, kind, 0.02, p); fixed.put(i, p.x, p.y, p.z, 0.8);
+      }
+      short.done(STEPS + 1); fixed.done(STEPS + 1);
+      [f.a, f.b].forEach((c, i) => { place(c[0], c[1], k, kind, 0.02, p); ends[i].position.copy(p); place(c[0], c[1], k, kind, 0.14, p); names[i].position.set(p.x, p.y + 0.2, p.z + 0.06); });
+    }
+    if (f) q.addVectors(f.A, f.B); // the globe turns until the flight is in front
+    world.rotation.y = f ? -Math.atan2(q.x, q.z) * (1 - k) ** 2 : 0;
+    card(f, kind, k);
+  }
+  function card(f, kind, k) {
+    const lat = +$("lat").value, what = AREAS[+$("what").value][0], m = measure(lat * RAD, kind), too = m.area / base(kind), km = x => `${num(Math.round(x / 10) * 10, 0)} km`;
+    $("flat-out").textContent = k === 0 ? "globe" : k === 1 ? "flat" : `${$("flat").value}%`; $("lat-out").textContent = lat === 0 ? "on the equator" : `${Math.abs(lat)}° ${lat > 0 ? "north" : "south"}`;
+    if (f) {
+      say("c-title", `${f.t[0]} to ${f.t[1]}`);
+      rows($("c-data"), [["Shortest way (gold)", km(f.great)], ["Fixed direction (red)", km(f.rhumb)], ["The detour", km(f.rhumb - f.great)], ["Time saved at 900 km/h", `${num((f.rhumb - f.great) / 900, 1)} hours`]]);
+      say("c-note", k > 0.5 ? kind === KINDS[0] ? "The red line looks straight and short. It is neither on a ball." : "Move “Lay it flat” to zero and look at both lines on the globe." : "On the globe you can see it at once: gold is shorter.");
+    } else {
+      say("c-title", k === 0 ? "The globe: everything is right" : kind.name);
+      rows($("c-data"), [["At the orange circle", `${num(Math.abs(lat), 0)}°${lat > 0 ? " north" : lat < 0 ? " south" : ""}`], ["Areas look", k === 0 ? "right" : Math.abs(too - 1) < 0.015 ? "right" : `${num(too, 1)} times too large`], ["Shapes are stretched", k === 0 || m.shape < 1.01 ? "not at all" : `${num(m.shape, 1)} to 1`]]);
+      say("c-note", k === 0 ? "Turn it with your finger. Then lay it flat." : kind === KINDS[0] && lat > 60 ? `${what} looks ${num(too, 0)} times too large up here. Push it down to the equator.` : kind.good);
+    }
+    const W = 560, H = 190, L = 44, B = H - 28, most = 12, y = a => B - Math.min(1.05, Math.log2(Math.max(1, a)) / Math.log2(most)) * (B - 14), x = a => L + (W - L - 6) * (a + 85) / 170, one = base(kind);
+    pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.lineWidth = 2; pen.strokeStyle = "#2c3a4c"; pen.fillStyle = "#93a1b3"; pen.textAlign = "right";
+    [1, 2, 4, 8].forEach(a => { pen.beginPath(); pen.moveTo(L, y(a)); pen.lineTo(W, y(a)); pen.stroke(); pen.fillText(`${a}×`, L - 6, y(a) + 6); });
+    pen.textAlign = "center"; [[-60, "60° S"], [0, "equator"], [60, "60° N"]].forEach(([a, t]) => pen.fillText(t, x(a), H - 6));
+    pen.save(); pen.beginPath(); pen.rect(L, 4, W - L, B); pen.clip(); pen.strokeStyle = "#7fd0ff"; pen.lineWidth = 4; pen.beginPath(); for (let a = -83; a <= 83; a++) pen.lineTo(x(a), y(measure(a * RAD, kind).area / one)); pen.stroke(); pen.restore();
+    pen.fillStyle = "#ff9a3c"; pen.beginPath(); pen.arc(x(lat), y(too), 7, 0, 6.3); pen.fill();
+  }
+  on("kind flat lat what trip dots", update);
+  update();
+  v.run(dt => slide.step(dt));
+})();
+</script>
+</body>
+</html>

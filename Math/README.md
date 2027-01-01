@@ -26,5 +26,7 @@ Interactive 3D mathematics. Each module is a single `index.html` with the scene 
 | [Epidemics](epidemic/) | 800 people on a square, one of them ill. Change the R number, vaccination and contacts, and compare the crowd with the SIR model. | [Open](https://ruhrbin.site/Science/Math/epidemic/) |
 | [Finding the Way](shortest-path/) | Dijkstra, A* and a greedy search in a city at night with a river, a motorway and rush hour. Choose any start and goal. | [Open](https://ruhrbin.site/Science/Math/shortest-path/) |
 | [The Power of Doubling](exponential-growth/) | Rice that doubles on a chessboard, next to things of the same scale, and savings or debts with interest on interest. | [Open](https://ruhrbin.site/Science/Math/exponential-growth/) |
+| [Flat Maps](map-projections/) | The globe unrolls into five flat maps. Equal circles show the distortion, a movable circle the true size of Greenland or Africa, and four flights compare the shortest way with a fixed direction. | [Open](https://ruhrbin.site/Science/Math/map-projections/) |
+| [Sorting](sorting/) | Bubble, insertion, merge and quick sort on up to 120 bars, one at a time or in a race, with every comparison counted and compared with the theory. | [Open](https://ruhrbin.site/Science/Math/sorting/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).

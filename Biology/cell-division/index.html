@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cell Division in 3D: Mitosis and Meiosis, Step by Step | Science</title>
+<meta name="description" content="Move through a dividing cell at your own speed. See chromosomes line up and part, then shuffle them to make four cells that are all different.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/cell-division/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Cell Division in 3D: Mitosis and Meiosis, Step by Step | Science">
+<meta property="og:description" content="Move through a dividing cell at your own speed. See chromosomes line up and part, then shuffle them to make four cells that are all different.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/cell-division/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/cell-division.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing cell in the middle of its division: green threads pull coloured chromosomes to both sides.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Cell Division in 3D: Mitosis and Meiosis, Step by Step | Science">
+<meta name="twitter:description" content="Move through a dividing cell at your own speed. See chromosomes line up and part, then shuffle them to make four cells that are all different.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/cell-division.jpg">
+<meta name="twitter:image:alt" content="A glowing cell in the middle of its division: green threads pull coloured chromosomes to both sides.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/cell-division/#module","name":"Cell Division in 3D: Mitosis and Meiosis, Step by Step","description":"Move through a dividing cell at your own speed. See chromosomes line up and part, then shuffle them to make four cells that are all different.","url":"https://ruhrbin.site/Science/Biology/cell-division/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/cell-division.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"Cell Division","item":"https://ruhrbin.site/Science/Biology/cell-division/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D view of a cell that divides, with coloured chromosomes and the green threads that move them">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>Cell Division</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Kind of division" id="mode"><button type="button" aria-pressed="true">Two equal cells</button><button type="button" aria-pressed="false">Four different cells</button></div>
+    <label for="stage-t">Time: <output id="stage-t-out"></output></label>
+    <input id="stage-t" type="range" min="0" max="100" step="0.5" value="60">
+    <div class="row"><button type="button" id="play">Play</button><button type="button" id="mix">Shuffle the chromosomes</button></div>
+    <label class="check"><input type="checkbox" id="fibres" checked> Show the pulling threads</label>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label class="check"><input type="checkbox" id="cross" checked> Swap pieces (crossing over)</label>
+      <label class="check"><input type="checkbox" id="slip"> One pair sticks together</label>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Amount of DNA in each cell during the division"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A cell makes two out of one. The coloured bodies are <strong>chromosomes</strong>, tightly packed threads of DNA. Blue ones come from the father, pink ones from the mother. A human cell has 46 of them, 23 from each parent. Here there are only four, so that you can follow every single one.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The line in the middle:</strong> all chromosomes line up before they are pulled apart. The cell waits until the last one is in place.</li>
+    <li><strong>Two equal cells (mitosis):</strong> both new cells have exactly the same chromosomes as the old one.</li>
+    <li><strong>Four different cells (meiosis):</strong> each has only half of the chromosomes, in a new mixture. These are the egg cells and sperm cells.</li>
+  </ul></div>
+  <h2>Mitosis: copy and share</h2>
+  <p>Before it starts, the cell copies all of its DNA. Each chromosome now consists of two equal halves, joined at the waist. Then it goes step by step:</p>
+  <ul>
+    <li><strong>Prophase:</strong> the long threads coil up into short, thick chromosomes. The wall of the nucleus dissolves.</li>
+    <li><strong>Metaphase:</strong> thin threads, the <strong>spindle</strong>, push and pull the chromosomes into the middle.</li>
+    <li><strong>Anaphase:</strong> the halves part, and the threads pull them to opposite sides.</li>
+    <li><strong>Telophase:</strong> two new nuclei form. A ring tightens around the cell and pinches it in two.</li>
+  </ul>
+  <p>In human cells in the laboratory, this takes about an hour. Your body does it millions of times every second, mostly to replace blood cells and the lining of your gut. All of your roughly 30 trillion human cells come from one single cell.</p>
+  <h2>Meiosis: shuffle and halve</h2>
+  <p>An egg cell and a sperm cell join to make a child. If both brought all 46 chromosomes, the child would have 92. So these cells divide twice after a single copy. First, the matching chromosomes of father and mother lie side by side and swap pieces. This is called <strong>crossing over</strong>. Then the pairs are separated, and after that the halves.</p>
+  <p>It is pure chance which side each pair turns to. With two pairs there are 4 ways, with 23 pairs more than 8 million, and that is without the swapped pieces. This is why you look different from your brothers and sisters. Press the shuffle button and try it.</p>
+  <p class="formula">2<sup>23</sup> = 8,388,608 mixtures from one parent</p>
+  <h2>When something goes wrong</h2>
+  <p>Sometimes a pair does not separate. Then one cell gets one chromosome too many and another one too few. If an egg cell with two copies of chromosome 21 is fertilised, the child has three of them: this is Down syndrome. The older the mother, the more often it happens, because her egg cells have been waiting in the middle of meiosis since before her own birth.</p>
+  <p>Normal cells divide only when they get a signal. In <strong>cancer</strong>, the genes that control this are damaged, and the cell divides again and again. Many cancer medicines attack the spindle, because without it no cell can divide.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Two pairs of chromosomes instead of 23, and drawn much larger than in a real cell.</li>
+    <li>All colours are invented. Under a microscope, cells are almost clear. Researchers add glowing dyes, and their pictures look similar to this one.</li>
+    <li>The steps are smoother and more evenly timed than in reality. Before meiosis, cells often rest for a long time.</li>
+    <li>Real chromosomes swap pieces at one to three random places. Here it is always one place, near the end.</li>
+    <li>In women, meiosis makes one large egg cell and two or three tiny cells that die, not four equal ones.</li>
+    <li>Most parts of the cell, such as mitochondria, are left out.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>B. Alberts et al., <em>Molecular Biology of the Cell</em>, 7th ed. (2022), chapter 17 (the cell cycle) and the chapter on meiosis.</li>
+    <li>J. R. McIntosh and T. Hays, &ldquo;A Brief History of Research on Mitotic Mechanisms&rdquo;, <em>Biology</em> 5 (2016).</li>
+    <li>R. Sender, S. Fuchs and R. Milo, &ldquo;Revised Estimates for the Number of Human and Bacteria Cells in the Body&rdquo;, <em>PLOS Biology</em> 14 (2016), for the 30 trillion cells.</li>
+    <li>R. Sender and R. Milo, &ldquo;The distribution of cellular turnover in the human body&rdquo;, <em>Nature Medicine</em> 27 (2021).</li>
+    <li>T. Hassold and P. Hunt, &ldquo;To err (meiotically) is human&rdquo;, <em>Nature Reviews Genetics</em> 2 (2001).</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "One cell", text: "This cell has done its work for today. In its nucleus lie long, thin threads of DNA. It has just copied all of them. Now it is ready.", tab: ["mode", 0], set: { "stage-t": 0, fibres: 1 }, run: () => { act("stop"); fly([0, 1.2, 7.4], 3); } },
+    { title: "Pack up", text: "The threads coil up into thick, short chromosomes. Each one is a double: two equal copies, joined at the waist. Blue is from the father, pink from the mother.", run: () => { act("go", 0, 32, 5); fly([-0.8, 1.0, 5.4], 4); } },
+    { title: "In line, please", text: "Green threads grow from both sides and push the chromosomes into the middle. The cell waits until the last one is in place. This check saves your life every day.", run: () => { act("go", 32, 46, 5); fly([1.4, 1.2, 6.2], 4); } },
+    { title: "Pull!", text: "The copies part, and the threads pull them to both sides. One copy of everything for the left, one for the right.", run: () => { act("go", 46, 74, 6); fly([0, 1.6, 7.0], 4); } },
+    { title: "Two cells", text: "A ring tightens, and one cell becomes two. Both have the same four chromosomes as the first one. That is how you grow, and how a cut on your finger heals.", run: () => { act("go", 74, 100, 5); fly([0, 1.0, 7.8], 4); } },
+    { title: "Shuffle the cards", text: "Now a special division, for egg and sperm cells. The chromosomes of father and mother lie side by side and swap pieces. Look at the tips.", tab: ["mode", 1], set: { cross: 1, slip: 0 }, run: () => { act("go", 8, 24, 6); fly([0.5, 0.8, 4.9], 4); } },
+    { title: "Four cells, all different", text: "The cell divides twice. Each of the four gets only half of the chromosomes, in a mixture that has never existed before. One of these mixtures became you.", run: () => { act("go", 24, 100, 11); fly([0, 1.0, 9.6], 6); } },
+  ]);
+  Learn.intro({ title: "One becomes two", line: "It happens in your body millions of times while you read this line. Slow it down and look." });
+  Learn.quiz([
+    { q: "A skin cell with 46 chromosomes divides. How many does each new cell have?", a: ["23", "46", "92"], right: 1, why: "The cell copies its DNA first and then shares it equally. Both new cells have the full set." },
+    { q: "Why do egg and sperm cells have only half of the chromosomes?", a: ["They are smaller", "Together they make one full set again", "They live only for a short time"], right: 1, why: "23 from the mother and 23 from the father make 46. Without halving, the number would double in every generation." },
+    { q: "Why do brothers and sisters look different?", a: ["Chance mixes the chromosomes anew for every egg and sperm cell", "They eat different food", "The DNA is copied badly"], right: 0, why: "Each pair turns to a random side, and pieces are swapped. Two equal mixtures are almost impossible, except in identical twins, who come from one egg cell." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, random, ease, words } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 1.2, 7.4], target: [0, 0, 0], fov: 44, tall: 70, min: 2, max: 18, far: 200, lift: true, radius: 4, key: 0.9, rim: 1.1, power: 0.5, exposure: 0.9 });
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.7, from: 0.85, vignette: 0.5 }), R = random(11);
+  scene.background = new THREE.Color(0.003, 0.005, 0.012);
+
+  // ---- A dark room under the microscope, with other cells far away
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
+    vertexShader: "varying vec2 q; void main(){ q = position.xy; gl_Position = vec4(q, 1.0, 1.0); }",
+    fragmentShader: Cinema.NOISE + "varying vec2 q; void main(){ float r = length(q * vec2(0.8, 1.0)), n = fbm(vec3(q * 1.5, 4.0)); gl_FragColor = vec4(mix(vec3(0.010, 0.036, 0.052), vec3(0.002, 0.004, 0.010), smoothstep(0.0, 1.4, r)) * (0.5 + 1.1 * n), 1.0);" + Cinema.END + "}" }));
+  wall.frustumCulled = false; wall.renderOrder = -1000;
+  scene.add(wall);
+  const SKIN = (r, g, b, more) => new THREE.ShaderMaterial(Object.assign({ transparent: true, depthWrite: false, side: THREE.FrontSide, toneMapped: false, uniforms: { tint: { value: new THREE.Color(r, g, b) }, a: { value: 1 }, t: { value: 0 } },
+    vertexShader: "varying vec3 n, e, o; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalMatrix * normal; e = -p.xyz; o = position; gl_Position = projectionMatrix * p; }",
+    fragmentShader: Cinema.NOISE + "varying vec3 n, e, o; uniform vec3 tint; uniform float a, t; void main(){ float c = abs(dot(normalize(n), normalize(e))), rim = pow(1.0 - c, 2.6), s = fbm(o * 2.6 + vec3(0.0, t * 0.05, 0.0)); float k = rim * (0.75 + 0.6 * s) + 0.016 + 0.03 * s; gl_FragColor = vec4(tint * k * 1.5, a * clamp(k * 0.9, 0.0, 1.0));" + Cinema.END + "}", blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }, more || {}));
+  for (let i = 0; i < 9; i++) { // neighbours, out of focus
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), SKIN(0.06, 0.22, 0.26)), a = i / 9 * 6.283 + 0.5 * R(), z = 5 + 8 * R(), d = 4.6 + 0.55 * z + 1.5 * R();
+    m.position.set(Math.cos(a) * d * 1.25, Math.sin(a) * d * 0.72, -z); m.scale.setScalar(1.2 + 0.9 * R());
+    scene.add(m);
+  }
+
+  // ---- The cell. Its outline is a Cassini oval, which pinches itself in two when the centres move apart
+  const SIZE = 1.9, PARTS = 120;
+  class Cell {
+    constructor() { this.g = new THREE.Group(); this.m = new THREE.Mesh(new THREE.LatheGeometry(Array.from({ length: PARTS + 1 }, (x, i) => new THREE.Vector2(0.01, i)), 72), SKIN(0.20, 0.72, 0.80)); this.m.renderOrder = 8; this.g.add(this.m); this.key = ""; scene.add(this.g); }
+    // pinch 0: round. 1: just parted. above 1: two cells. volume stays the same
+    // round 1: the two parts have become balls
+    shape(pinch, size, round) {
+      const key = pinch.toFixed(4) + size.toFixed(3) + round.toFixed(3);
+      if (key === this.key) return;
+      this.key = key;
+      const a = pinch, end = Math.sqrt(1 + a * a), radius = x => Math.sqrt(Math.max(0, Math.sqrt(4 * a * a * x * x + 1) - x * x - a * a)), list = [];
+      let volume = 0;
+      for (let i = 0; i <= PARTS; i++) { const x = -end * Math.cos(Math.PI * i / PARTS); list.push([x, radius(x)]); if (i) volume += Math.PI * (list[i][1] ** 2 + list[i - 1][1] ** 2) / 2 * (x - list[i - 1][0]); }
+      const s = this.scale = size * Math.cbrt(4.18879 / volume), p = this.m.geometry.attributes.position;
+      this.centre = s * (a < 1 ? a * 0.75 : (Math.sqrt(a * a - 1) + end) / 2);
+      if (pinch > 1) { // after the parting, each half rounds itself
+        const from = Math.sqrt(a * a - 1), ball = size / Math.cbrt(2), c = ball * 1.07;
+        list.forEach(q => { const side = Math.sign(q[0]) || 1, u = Math.max(0, Math.min(1, (Math.abs(q[0]) - from) / (end - from))) * 2 - 1, rr = Math.sqrt(Math.max(0, 1 - u * u)); q[0] += (side * (c + ball * u) / s - q[0]) * round; q[1] += (ball * rr / s - q[1]) * round; });
+        this.centre += (c - this.centre) * round;
+      }
+      for (let k = 0; k <= 72; k++) { const f = k / 72 * 6.28319, c = Math.cos(f), n = Math.sin(f); for (let i = 0; i <= PARTS; i++) p.setXYZ(k * (PARTS + 1) + i, list[i][0] * s, list[i][1] * s * c, list[i][1] * s * n); }
+      p.needsUpdate = true;
+      this.m.geometry.computeVertexNormals();
+    }
+  }
+  const mother = new Cell(), daughters = [new Cell(), new Cell()];
+  const nuclei = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), SKIN(0.42, 0.40, 1.0)); m.renderOrder = 6; scene.add(m); return m; });
+
+  // ---- Chromosomes. Two kinds (long and short), each from father and mother, each doubled: eight threads
+  const DAD = new THREE.Color(0.015, 0.16, 0.95), MUM = new THREE.Color(0.95, 0.025, 0.16), LONG = [0.82, 0.52], SEG = 44, ROUND = 12;
+  const threads = [];
+  for (let kind = 0; kind < 2; kind++) for (let from = 0; from < 2; from++) for (let copy = 0; copy < 2; copy++) {
+    const g = new THREE.BufferGeometry(), count = (SEG + 1) * ROUND, index = [];
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(count * 3), 3)); g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(count * 3), 3)); g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(count * 3), 3));
+    for (let i = 0; i < SEG; i++) for (let k = 0; k < ROUND; k++) { const a = i * ROUND + k, b = i * ROUND + (k + 1) % ROUND; index.push(a, b, a + ROUND, b, b + ROUND, a + ROUND); }
+    g.setIndex(index);
+    const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.42, clearcoat: 0.5 }));
+    m.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += vColor * (0.35 + 1.1 * pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.0));"); };
+    m.frustumCulled = false; m.renderOrder = 2;
+    scene.add(m);
+    const wild = Array.from({ length: 7 }, () => V((R() - 0.5) * 1.5, (R() - 0.5) * 1.5, (R() - 0.5) * 1.5)); // the loose thread before packing
+    threads.push({ m, kind, from, copy, wild, loose: new THREE.CatmullRomCurve3(wild), at: V(), dir: V(0, 1, 0), swapped: copy === (from ? 0 : 1) });
+  }
+  const P = V(), Q = V(), A = V(), N = V(), B = V(), T = V(), W = V(), line = Array.from({ length: SEG + 1 }, () => V());
+  // pack 0: loose thread, 1: short rod. pull: sideways bend while it is being pulled. part: 0 joined at the waist, 1 single
+  function drawThread(t, pack, pull, part, side, roll) {
+    const half = LONG[t.kind] / 2, c = new THREE.Color(), pos = t.m.geometry.attributes.position, nor = t.m.geometry.attributes.normal, col = t.m.geometry.attributes.color, e = ease(pack);
+    Q.set(0, Math.cos(roll), Math.sin(roll)); // direction of the arms
+    W.set(0, -Math.sin(roll), Math.cos(roll)); // across the arms, towards the sister
+    for (let i = 0; i <= SEG; i++) {
+      const u = i / SEG * 2 - 1, y = u * half, bend = Math.abs(u);
+      P.copy(t.at).addScaledVector(Q, y * (1 - 0.25 * Math.abs(pull))).addScaledVector(W, side * (0.075 + 0.11 * bend * bend) * (1 - part)).addScaledVector(t.dir, -pull * 0.42 * bend * half * 2);
+      t.loose.getPoint(i / SEG, A); A.multiplyScalar(t.tight || 0.9).addScaledVector(W, side * 0.03).add(t.home || T.set(0, 0, 0));
+      line[i].copy(A).lerp(P, e);
+    }
+    const r = 0.022 + 0.078 * e, cross = mode && $("cross").checked && t.swapped ? 0.52 : 2;
+    for (let i = 0; i <= SEG; i++) {
+      const u = i / SEG * 2 - 1, a = line[Math.max(0, i - 1)], b = line[Math.min(SEG, i + 1)];
+      N.subVectors(b, a).normalize(); B.set(0.3, 0.2, 0.93).cross(N).normalize(); A.crossVectors(N, B);
+      const swap = crossed * (u > cross ? 1 : 0), cap = Math.sqrt(Math.max(0.02, 1 - Math.pow(Math.abs(u), 14))), waist = 1 - 0.42 * e * Math.exp(-u * u * 60), rr = r * cap * waist * (1 + 0.10 * e * Math.sin(i * 1.9));
+      c.copy(t.from ? MUM : DAD).lerp(t.from ? DAD : MUM, swap).multiplyScalar(0.55 + 0.45 * e);
+      for (let k = 0; k < ROUND; k++) { const f = k / ROUND * 6.28319, x = Math.cos(f), y = Math.sin(f), n = i * ROUND + k; T.set(0, 0, 0).addScaledVector(B, x).addScaledVector(A, y); nor.setXYZ(n, T.x, T.y, T.z); pos.setXYZ(n, line[i].x + T.x * rr, line[i].y + T.y * rr, line[i].z + T.z * rr); col.setXYZ(n, c.r, c.g, c.b); }
+    }
+    pos.needsUpdate = nor.needsUpdate = col.needsUpdate = true;
+  }
+
+  // ---- The spindle: threads of light from both poles
+  const FIB = 1400, fibreG = new THREE.BufferGeometry(), fibrePos = new Float32Array(FIB * 6), fibreCol = new Float32Array(FIB * 6), fibres = new THREE.LineSegments(fibreG, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  fibreG.setAttribute("position", new THREE.BufferAttribute(fibrePos, 3)); fibreG.setAttribute("color", new THREE.BufferAttribute(fibreCol, 3));
+  fibres.frustumCulled = false; fibres.renderOrder = 3;
+  scene.add(fibres);
+  const poles = Cinema.sparks(8);
+  scene.add(poles);
+  const GREEN = new THREE.Color(0.10, 0.75, 0.30), spark = new THREE.Color();
+  let used = 0;
+  const seg = (a, b, k) => { if (used >= FIB) return; const i = used++ * 6; fibrePos.set([a.x, a.y, a.z, b.x, b.y, b.z], i); for (let q = 0; q < 2; q++) { fibreCol[i + q * 3] = GREEN.r * k; fibreCol[i + q * 3 + 1] = GREEN.g * k; fibreCol[i + q * 3 + 2] = GREEN.b * k; } };
+  const SPREAD = Array.from({ length: 26 }, () => [R() * 6.283, 0.25 + 0.75 * Math.sqrt(R())]), a1 = V(), a2 = V();
+  function spindle(centre, axis, reach, width, k) { // bowed threads between two poles
+    if (k < 0.01) return;
+    const up = axis.x > 0.5 ? V(0, 1, 0) : V(1, 0, 0), side = V(0, 0, 1);
+    SPREAD.forEach(([a, r]) => {
+      for (let i = 0; i < 10; i++) [i, i + 1].forEach((q, j) => { const s = q / 5 - 1, w = (1 - s * s) * r * width; (j ? a2 : a1).copy(centre).addScaledVector(axis, s * reach).addScaledVector(up, Math.cos(a) * w).addScaledVector(side, Math.sin(a) * w); if (j) seg(a1, a2, 0.32 * k); });
+    });
+  }
+
+  // ---- The choreography. s runs from 0 to 1 within one division
+  let mode = 0, crossed = 0, turn = [1, 1], lean = [1, -1], playing = null;
+  const part = (x, a, b) => ease((x - a) / (b - a)), AX = V(1, 0, 0), AY = V(0, 1, 0);
+  const slotY = [[1.0, -1.0], [0.29, -0.29]]; // places on the middle line: [kind][from]
+  function pose() {
+    const t = +$("stage-t").value / 100, now = [];
+    used = 0;
+    if (!mode) {
+      const pack = part(t, 0.04, 0.24), line1 = part(t, 0.24, 0.42), pull = part(t, 0.50, 0.72), undo = part(t, 0.80, 0.97), pinch = 0.985 * part(t, 0.56, 0.90) + 0.05 * part(t, 0.89, 0.94), spin = part(t, 0.20, 0.36) * (1 - part(t, 0.74, 0.86));
+      mother.g.visible = true; daughters.forEach(d => { d.g.visible = false; });
+      mother.shape(pinch, SIZE, part(t, 0.91, 1.0));
+      const reach = Math.max(1.25 + 0.15 * line1 + 0.15 * pull, mother.centre * 1.02);
+      threads.forEach(h => {
+        const s = h.copy ? 1 : -1, y = slotY[h.kind][h.from] * 0.95, bulge = Math.sin(Math.PI * Math.min(1, pull)) * 0.9;
+        h.dir.set(s, 0, 0);
+        h.at.set(s * pull * (reach - 0.1), y * (1 - 0.3 * pull), (h.from ? 0.18 : -0.18) * (1 - pull) + (h.kind ? 0.25 : -0.2) * pull);
+        P.set((h.wild[3].x) * 0.7, h.wild[3].y * 0.7, h.wild[3].z * 0.7); h.at.lerp(P, 1 - line1);
+        h.home = V(s * (reach - 0.05) * (undo > 0 ? 1 : 0), 0, 0); h.tight = 0.9;
+        drawThread(h, pack * (1 - 0.93 * undo), pull > 0 ? bulge * 0.8 + 0.25 * (pull >= 1 ? 1 - undo : 0) : 0, part(t, 0.50, 0.56), s, Math.PI / 2 * 0 + 0.25 * (h.from ? 1 : -1) * (1 - line1));
+        if ($("fibres").checked && spin > 0.05) { A.set(s * reach, 0, 0); for (let k = -1; k < 2; k++) { P.copy(h.at); P.y += k * 0.03; seg(A, P, 1.3 * spin); } }
+      });
+      if ($("fibres").checked) spindle(V(), AX, reach, 1.25 * (1 - 0.3 * pull), spin);
+      now.push([V(-reach, 0, 0), spin], [V(reach, 0, 0), spin]);
+      nuclei.forEach((n, i) => { const first = i === 0 && t < 0.5, a = first ? 1 - part(t, 0.14, 0.26) : i < 2 ? part(t, 0.80, 0.94) : 0; n.visible = a > 0.01; n.material.uniforms.a.value = a; n.position.set(first ? 0 : (i ? 1 : -1) * (reach - 0.05), 0, 0); n.scale.setScalar(first ? 1.02 : 0.86); });
+    } else {
+      // First division: 0 to 0.52, pairs part. Second division: 0.52 to 1, halves part
+      const pack = part(t, 0.02, 0.10), pair = part(t, 0.06, 0.16), line1 = part(t, 0.22, 0.30), pull1 = part(t, 0.34, 0.46), pinch1 = 0.985 * part(t, 0.38, 0.49) + 0.05 * part(t, 0.485, 0.505), two = t >= 0.52;
+      const line2 = part(t, 0.56, 0.66), pull2 = part(t, 0.72, 0.86), undo = part(t, 0.90, 0.99), pinch2 = 0.985 * part(t, 0.76, 0.93) + 0.05 * part(t, 0.925, 0.96), spin1 = part(t, 0.21, 0.28) * (1 - part(t, 0.44, 0.52)), spin2 = part(t, 0.55, 0.64) * (1 - part(t, 0.86, 0.94));
+      crossed = part(t, 0.15, 0.20);
+      mother.g.visible = !two; daughters.forEach(d => { d.g.visible = two; });
+      mother.shape(pinch1, SIZE, part(t, 0.49, 0.52));
+      const reach1 = Math.max(1.25 + 0.2 * pull1, mother.centre * 1.02), X = mother.centre, small = SIZE / Math.cbrt(2), stuck = $("slip").checked;
+      if (two) daughters.forEach((d, i) => { d.shape(pinch2, small, part(t, 0.94, 1.0)); d.g.position.set((i ? 1 : -1) * (X + 0.3 * part(t, 0.56, 0.75)), 0, 0); d.g.rotation.z = Math.PI / 2; });
+      const out = X + 0.3 * part(t, 0.56, 0.75), reach2 = two ? Math.max(0.95 + 0.15 * pull2, daughters[0].centre * 1.02) : 0;
+      threads.forEach(h => {
+        const own = (h.from ? 1 : -1) * turn[h.kind], side = stuck && h.kind === 1 ? turn[1] : own, s = h.copy ? 1 : -1, y = h.kind ? -0.62 : 0.55;
+        // lying side by side as a pair, then in the middle, then at the first pole
+        A.set(own * 0.20, y * 0.95 * pair + h.wild[3].y * 0.6 * (1 - pair), (1 - pair) * h.wild[3].z * 0.7); A.x += (1 - pair) * h.wild[3].x * 0.7;
+        B.set(own * 0.20 + side * pull1 * (reach1 - 0.25), y * (1 - 0.35 * pull1) * (1 - 0) + (stuck && h.kind === 1 ? own * 0.18 * pull1 : 0), 0);
+        h.at.copy(A).lerp(B, line1);
+        let roll = 0, bend = pull1 * Math.sin(Math.PI * pull1) * 0.9, sister = s, loosen = 0;
+        h.dir.set(side, 0, 0);
+        if (two) { // in the second division the cells part up and down
+          const up = s * lean[h.kind], row = (h.kind ? 0.42 : -0.42) + (stuck && h.kind === 1 ? own * 0.2 : 0);
+          C.set(side * out + row * 0.9, 0, stuck && h.kind === 1 ? own * 0.15 : 0);
+          C.y = up * pull2 * (reach2 - 0.06); C.x = side * out + row * 0.9 * (1 - 0.55 * pull2);
+          h.at.lerp(C, line2);
+          roll = Math.PI / 2 * line2; sister = s * (1 - line2) - up * line2; loosen = part(t, 0.72, 0.77);
+          bend = Math.sin(Math.PI * Math.min(1, pull2)) * 0.8; h.dir.set(0, up, 0);
+          h.home = V(side * out, up * (reach2 - 0.02), 0); h.tight = 0.62;
+        } else { h.home = V(); h.tight = 0.9; }
+        drawThread(h, pack * (1 - 0.93 * undo), bend, loosen, sister, roll);
+        if ($("fibres").checked) { const k1 = spin1 * (two ? 0 : 1); if (k1 > 0.05) { A.set(side * reach1, 0, 0); seg(A, h.at, 1.5 * k1); P.copy(h.at); P.y += 0.05; seg(A, P, 1.5 * k1); } if (two && spin2 > 0.05) { A.set(side * out, s * lean[h.kind] * reach2, 0); seg(A, h.at, 1.5 * spin2); P.copy(h.at); P.x += 0.05; seg(A, P, 1.5 * spin2); } }
+      });
+      if ($("fibres").checked) { if (!two) spindle(V(), AX, reach1, 1.25 * (1 - 0.3 * pull1), spin1); else [-1, 1].forEach(s => spindle(V(s * out, 0, 0), AY, reach2, 0.95, spin2)); }
+      if (!two) now.push([V(-reach1, 0, 0), spin1], [V(reach1, 0, 0), spin1]); else [-1, 1].forEach(s => [-1, 1].forEach(u => now.push([V(s * out, u * reach2, 0), spin2])));
+      nuclei.forEach((n, i) => { const first = i === 0 && t < 0.5, a = first ? 1 - part(t, 0.16, 0.24) : t > 0.6 ? part(t, 0.88, 0.97) : 0; n.visible = a > 0.01; n.material.uniforms.a.value = a; n.position.set(first ? 0 : (i % 2 ? 1 : -1) * out, first ? 0 : (i < 2 ? 1 : -1) * (reach2 - 0.02), 0); n.scale.setScalar(first ? 1.02 : 0.66); });
+    }
+    now.forEach(([p, k], i) => poles.put(i, p.x, p.y, p.z, 0.16, spark.setRGB(0.5, 2.2, 0.9), $("fibres").checked ? k : 0)); poles.done(now.length);
+    fibreG.setDrawRange(0, used * 2); fibreG.attributes.position.needsUpdate = fibreG.attributes.color.needsUpdate = true;
+  }
+  const C = V();
+
+  // ---- Names of the steps, facts and the DNA curve
+  const STEPS = [
+    [[7, "The cell has copied its DNA", "Every thread exists twice now."], [24, "Prophase: packing", "Long threads coil up into short chromosomes."], [38, "On the way to the middle", "Threads from both sides take hold of every chromosome."], [50, "Metaphase: all in line", "The cell waits until the last one is attached."], [73, "Anaphase: pull!", "The copies part and move to opposite sides."], [89, "Telophase: two nuclei", "A ring of protein tightens around the middle."], [101, "Two equal cells", "Both have the same four chromosomes as the cell before."]],
+    [[6, "The cell has copied its DNA", "So far, this looks like any other division."], [15, "Partners find each other", "The matching chromosomes of father and mother lie side by side."], [22, "They swap pieces", "Crossing over makes chromosomes that neither parent had."], [33.5, "Pairs in line", "Chance decides which side each one turns to."], [47, "The pairs part", "Whole chromosomes move. Their two halves stay together."], [57, "Two cells with half the number", "Each has only one chromosome of every pair."], [71, "In line again", "The second division starts without another copy."], [88, "The halves part", "Now it goes on as in a normal division."], [101, "Four different cells", "Each has half of the chromosomes, in a mixture of its own."]]
+  ];
+  const dna = t => !mode ? (t < 89 ? 2 : 1) : t < 51 ? 2 : t < 92 ? 1 : 0.5;
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const t = +$("stage-t").value, step = STEPS[mode].find(s => t < s[0]), last = t >= (mode ? 88 : 89), bad = mode && $("slip").checked, cells = !mode ? (t < 89 ? 1 : 2) : t < 51 ? 1 : t < 92 ? 2 : 4;
+    $("stage-t-out").textContent = `${num(t, 0)}%`; $("play").textContent = playing ? "Stop" : t >= 99.5 ? "Play again" : "Play";
+    say("c-title", last && bad ? "One too many, one too few" : step[1]);
+    const count = cells === 1 ? "4" : !mode ? "4 and 4" : cells === 2 ? bad ? "3 and 1" : "2 and 2" : bad ? "3, 3, 1, 1" : "2, 2, 2, 2";
+    rows($("c-data"), [["Cells", cells], ["Chromosomes in each", count], ["Mixtures with 2 pairs", mode ? "4, without swapping" : "1, always the same"], ["Mixtures with our 23 pairs", mode ? "8,388,608" : "1, always the same"]]);
+    say("c-note", last && bad ? "A mistake like this is the cause of Down syndrome, if it happens with chromosome 21." : mode && !$("cross").checked && t > 15 && t < 22 ? "Swapping is switched off. The chromosomes stay as the parents had them." : step[2]);
+    const w = 560, h = 190, L = 44, y = q => h - 34 - q / 2.2 * (h - 52), x = q => L + (w - L - 6) * q / 100;
+    pen.clearRect(0, 0, w, h); pen.font = "18px system-ui, sans-serif"; pen.lineWidth = 2; pen.strokeStyle = "#2c3a4c"; pen.fillStyle = "#93a1b3"; pen.textAlign = "right";
+    [["½", 0.5], ["1", 1], ["2", 2]].forEach(([s, q]) => { pen.beginPath(); pen.moveTo(L, y(q)); pen.lineTo(w, y(q)); pen.stroke(); pen.fillText(s, L - 8, y(q) + 6); });
+    pen.strokeStyle = "#7fd6ff"; pen.lineWidth = 4; pen.beginPath(); for (let i = 0; i <= 200; i++) pen.lineTo(x(i / 2), y(dna(i / 2))); pen.stroke();
+    pen.strokeStyle = "#ffd34f"; pen.lineWidth = 3; pen.beginPath(); pen.moveTo(x(t), 8); pen.lineTo(x(t), h - 30); pen.stroke();
+    pen.textAlign = "left"; pen.fillText("sets of DNA in each cell, compared with a normal one", L, h - 8);
+  }
+  const set = t => { $("stage-t").value = t; $("stage-t").dispatchEvent(new Event("input", { bubbles: true })); };
+  function shuffle() { const was = turn.concat(lean).join(); do { turn = [0, 1].map(() => Math.random() < 0.5 ? -1 : 1); lean = [0, 1].map(() => Math.random() < 0.5 ? -1 : 1); } while (turn.concat(lean).join() === was); pose(); card(); }
+  act = (what, from, to, seconds) => { if (what === "stop") playing = null; else { set(from); if (v.calm) set(to); else playing = { to, rate: (to - from) / seconds }; } card(); };
+  tabs("mode", i => { mode = i; crossed = 0; pose(); card(); if (!stage.classList.contains("telling")) { fly(i ? [0, 1.2, 8.8] : [0, 1.2, 7.4], 1.2); } });
+  on("stage-t", e => { if (e.isTrusted) playing = null; pose(); card(); });
+  on("fibres cross slip", () => { pose(); card(); });
+  on("play", () => { if (playing) playing = null; else act("go", +$("stage-t").value >= 99.5 ? 0 : +$("stage-t").value, 100, (100 - (+$("stage-t").value >= 99.5 ? 0 : +$("stage-t").value)) / (mode ? 6 : 8)); card(); });
+  on("mix", shuffle);
+  pose(); card();
+
+  const DUST = Array.from({ length: 130 }, () => [(R() - 0.5) * 16, (R() - 0.5) * 9, -6 * R() + 1, R() * 6.283, 0.4 + R()]), dust = Cinema.sparks(130), pale = new THREE.Color(0.10, 0.26, 0.30);
+  scene.add(dust);
+  v.run((dt, time) => {
+    if (playing) { const t = Math.min(playing.to, +$("stage-t").value + playing.rate * dt), end = t >= playing.to; set(t.toFixed(3)); if (end || +$("stage-t").value >= playing.to) { playing = null; card(); } else playing.rest = t; }
+    DUST.forEach((d, i) => dust.put(i, d[0] + 0.3 * Math.sin((v.calm ? 0 : time) * 0.12 * d[4] + d[3]), d[1] + 0.3 * Math.cos((v.calm ? 0 : time) * 0.1 * d[4] + d[3]), d[2], 0.02 + 0.02 * d[4], pale)); dust.done(DUST.length);
+    [mother, ...daughters].forEach(c => { c.m.material.uniforms.t.value = v.calm ? 0 : time; });
+  }, draw);
+})();
+</script>
+</body>
+</html>

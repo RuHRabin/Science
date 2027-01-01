@@ -11,5 +11,8 @@ Interactive 3D biology. Each module is a single `index.html` with the scene at t
 | [The Leaf](leaf/) | A block cut out of a leaf with its cells, vein and pores. Light, water, carbon dioxide and temperature decide how much sugar it makes. | [Open](https://ruhrbin.site/Science/Biology/leaf/) |
 | [DNA](dna/) | A B-DNA double helix. Type a sequence, unzip it and read it codon by codon. Includes the start of the human insulin and beta-haemoglobin genes and the sickle-cell change. | [Open](https://ruhrbin.site/Science/Biology/dna/) |
 | [Blood and Oxygen](blood-oxygen/) | Red blood cells load and unload oxygen in the lungs, in a muscle, on a mountain and with carbon monoxide in the air. Plus one haemoglobin with its four seats. | [Open](https://ruhrbin.site/Science/Biology/blood-oxygen/) |
+| [Cell Division](cell-division/) | Mitosis and meiosis as one continuous movement you can drag back and forth, with the spindle, crossing over, a shuffle button and a pair that fails to separate. | [Open](https://ruhrbin.site/Science/Biology/cell-division/) |
+| [The Immune System](immune-system/) | Three weeks of an infection with viruses, antibodies and a macrophage, with and without a vaccine, for viruses that change. Plus an antibody to build like a key. | [Open](https://ruhrbin.site/Science/Biology/immune-system/) |
+| [Foxes and Rabbits](foxes-rabbits/) | A meadow with up to 600 rabbits and 200 foxes that walk, eat, have young and starve. Their numbers swing, crash or settle, depending on how fast the grass grows. | [Open](https://ruhrbin.site/Science/Biology/foxes-rabbits/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).
