@@ -33,6 +33,10 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [Life of a Star](https://ruhrbin.site/Science/Physics/star-life/): The whole life of a star between 0.1 and 40 solar masses, with its place in the Hertzsprung–Russell diagram, up to supernova, pulsar or black hole.
 - [Electric Circuits](https://ruhrbin.site/Science/Physics/circuits/): A battery and up to three lamps in series or in parallel, with moving charges, voltage drawn as height, a broken lamp, a short circuit and a fuse.
 - [Sound](https://ruhrbin.site/Science/Physics/sound/): A tone travels through air, helium, water, steel or nothing, with its wavelength and the movement of the particles, and a guitar string with frets, tension and overtones to hear.
+- [Volcanoes](https://ruhrbin.site/Science/Physics/volcano/): An erupting volcano that can be cut open. Stickiness and gas decide between lava rivers, fountains, a dome and a column of ash, whose height follows a published rule.
+- [Roller Coaster](https://ruhrbin.site/Science/Physics/roller-coaster/): A track with a first hill, a loop and a second hill, calculated with friction on four worlds. Coloured bands show the energy, the card shows the g-forces, and the front seat is free.
+- [How Wings Fly](https://ruhrbin.site/Science/Physics/flight/): A wing in a wind tunnel with smoke that follows the exact flow around it, four flyers from an albatross to an airliner, thin air up to 12 km, flaps and the stall.
+- [Quantum Double Slit](https://ruhrbin.site/Science/Physics/double-slit/): Photons, electrons or C₆₀ molecules arrive one by one and draw the calculated pattern. Close a slit or watch the way, and the stripes are gone.
 
 ## Chemistry
 
@@ -57,6 +61,7 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [The Greenhouse Effect](https://ruhrbin.site/Science/Chemistry/greenhouse/): Sunlight in, heat out, and what greenhouse gases do to it, with the long-term temperature for any amount of CO₂. Then one molecule in infrared light.
 - [Snowflakes](https://ruhrbin.site/Science/Chemistry/snowflakes/): A crystal that grows from vapour on a six-sided grid. Temperature and moisture decide between stars, plates, needles and columns.
 - [Electrolysis](https://ruhrbin.site/Science/Chemistry/electrolysis/): Water is split into hydrogen and oxygen, counted with Faraday's law, and an iron key is plated with copper. Too little voltage does nothing, too much current ruins the coat.
+- [Distillation](https://ruhrbin.site/Science/Chemistry/distillation/): A flask, a column of up to eight steps, a cooler and a receiver. Alcohol and water follow measured vapour data, and sea water leaves its salt behind.
 
 ## Biology
 
@@ -70,6 +75,8 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [Cell Division](https://ruhrbin.site/Science/Biology/cell-division/): Mitosis and meiosis as one continuous movement you can drag back and forth, with the spindle, crossing over, a shuffle button and a pair that fails to separate.
 - [The Immune System](https://ruhrbin.site/Science/Biology/immune-system/): Three weeks of an infection with viruses, antibodies and a macrophage, with and without a vaccine, for viruses that change. Plus an antibody to build like a key.
 - [Foxes and Rabbits](https://ruhrbin.site/Science/Biology/foxes-rabbits/): A meadow with up to 600 rabbits and 200 foxes that walk, eat, have young and starve. Their numbers swing, crash or settle, depending on how fast the grass grows.
+- [The Eye](https://ruhrbin.site/Science/Biology/eye/): An eye cut in half with rays from a tree to the retina, a lens that changes its shape and grows stiff with age, and a field of cones that answer to red, green and blue light.
+- [Heredity](https://ruhrbin.site/Science/Biology/heredity/): Punnett squares for one or two genes as a wooden tray of peas, next to up to 400 children drawn by chance and sorted into heaps.
 
 ## Mathematics
 
@@ -97,10 +104,13 @@ Author on X: https://x.com/RuHRabin (@RuHRabin)
 - [The Power of Doubling](https://ruhrbin.site/Science/Math/exponential-growth/): Rice that doubles on a chessboard, next to things of the same scale, and savings or debts with interest on interest.
 - [Flat Maps](https://ruhrbin.site/Science/Math/map-projections/): The globe unrolls into five flat maps. Equal circles show the distortion, a movable circle the true size of Greenland or Africa, and four flights compare the shortest way with a fixed direction.
 - [Sorting](https://ruhrbin.site/Science/Math/sorting/): Bubble, insertion, merge and quick sort on up to 120 bars, one at a time or in a race, with every comparison counted and compared with the theory.
+- [Secret Codes](https://ruhrbin.site/Science/Math/secret-codes/): A cipher wheel for your own message, three intercepted letters to break by letter frequency, and RSA with small primes as jumps around a clock.
+- [Neural Networks](https://ruhrbin.site/Science/Math/neural-network/): A network of up to three layers learns to tell orange from blue examples while you watch. New examples show whether it understood the rule or learned by heart.
+- [Tilings](https://ruhrbin.site/Science/Math/tilings/): Regular polygons around a point, any four-sided tile, and the Penrose pattern divided up to six times, with its ratio of tiles against the golden ratio.
 
 ## For teachers and readers
 
-- [Classroom activities](https://ruhrbin.site/Science/Teach/): Eighty-one short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
+- [Classroom activities](https://ruhrbin.site/Science/Teach/): Ninety-one short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
 - [Glossary](https://ruhrbin.site/Science/Glossary/): About 160 scientific words in one or two plain sentences.
 
 ## Number Art

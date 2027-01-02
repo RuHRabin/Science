@@ -28,5 +28,8 @@ Interactive 3D mathematics. Each module is a single `index.html` with the scene 
 | [The Power of Doubling](exponential-growth/) | Rice that doubles on a chessboard, next to things of the same scale, and savings or debts with interest on interest. | [Open](https://ruhrbin.site/Science/Math/exponential-growth/) |
 | [Flat Maps](map-projections/) | The globe unrolls into five flat maps. Equal circles show the distortion, a movable circle the true size of Greenland or Africa, and four flights compare the shortest way with a fixed direction. | [Open](https://ruhrbin.site/Science/Math/map-projections/) |
 | [Sorting](sorting/) | Bubble, insertion, merge and quick sort on up to 120 bars, one at a time or in a race, with every comparison counted and compared with the theory. | [Open](https://ruhrbin.site/Science/Math/sorting/) |
+| [Secret Codes](secret-codes/) | A cipher wheel for your own message, three intercepted letters to break by letter frequency, and RSA with small primes as jumps around a clock. | [Open](https://ruhrbin.site/Science/Math/secret-codes/) |
+| [Neural Networks](neural-network/) | A network of up to three layers learns to tell orange from blue examples while you watch. New examples show whether it understood the rule or learned by heart. | [Open](https://ruhrbin.site/Science/Math/neural-network/) |
+| [Tilings](tilings/) | Regular polygons around a point, any four-sided tile, and the Penrose pattern divided up to six times, with its ratio of tiles against the golden ratio. | [Open](https://ruhrbin.site/Science/Math/tilings/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).

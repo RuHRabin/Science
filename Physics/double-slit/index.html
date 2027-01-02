@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Double-Slit Experiment in 3D: Waves, Particles and Watching | Science</title>
+<meta name="description" content="Fire light, electrons or whole molecules at two slits, one at a time. Watch a wave pattern grow out of single dots, and see it vanish when you look.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/double-slit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="The Double-Slit Experiment in 3D: Waves, Particles and Watching | Science">
+<meta property="og:description" content="Fire light, electrons or whole molecules at two slits, one at a time. Watch a wave pattern grow out of single dots, and see it vanish when you look.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/double-slit/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/double-slit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Glowing dots gather into bright stripes on a dark screen behind a wall with two slits.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="The Double-Slit Experiment in 3D: Waves, Particles and Watching | Science">
+<meta name="twitter:description" content="Fire light, electrons or whole molecules at two slits, one at a time. Watch a wave pattern grow out of single dots, and see it vanish when you look.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/double-slit.jpg">
+<meta name="twitter:image:alt" content="Glowing dots gather into bright stripes on a dark screen behind a wall with two slits.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/double-slit/#module","name":"The Double-Slit Experiment in 3D: Waves, Particles and Watching","description":"Fire light, electrons or whole molecules at two slits, one at a time. Watch a wave pattern grow out of single dots, and see it vanish when you look.","url":"https://ruhrbin.site/Science/Physics/double-slit/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/double-slit.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Quantum Double Slit","item":"https://ruhrbin.site/Science/Physics/double-slit/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a source, a wall with two narrow slits and a screen on which particles arrive one by one">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Quantum Double Slit</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="kind">What flies</label>
+    <select id="kind"><option value="0">Red light</option><option value="1">Blue light</option><option value="2" selected>Electrons</option><option value="3">Football molecules (C₆₀)</option></select>
+    <label for="gap">Distance of the slits: <output id="gap-out"></output></label>
+    <input id="gap" type="range" min="1" max="6" step="0.25" value="3">
+    <label for="rate">Particles per second: <output id="rate-out"></output></label>
+    <input id="rate" type="range" min="0" max="100" step="1" value="45">
+    <label class="check"><input type="checkbox" id="one"> Close one slit</label>
+    <label class="check"><input type="checkbox" id="watch"> Watch which slit it takes</label>
+    <label class="check"><input type="checkbox" id="wave" checked> Show the wave of chance</label>
+    <div class="row"><button type="button" id="many">Send 5,000</button><button type="button" id="clear">Clean the screen</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Number of hits across the screen, compared with the calculation"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>On the left is a source that sends out particles, one after another. In the middle is a wall with two narrow slits. On the right, a screen shows where each particle lands. Every one leaves a single dot, like a tiny ball. But after a few thousand dots, stripes appear. Balls do not make stripes. Waves do.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>One at a time:</strong> set the slowest speed. There is never more than one particle on its way, and yet the stripes come.</li>
+    <li><strong>Close one slit:</strong> some places that were dark before now get hits. Opening a second way made it <em>impossible</em> to get there.</li>
+    <li><strong>Watch:</strong> put a detector at the slits. As soon as it is known which way the particle took, the stripes are gone.</li>
+  </ul></div>
+  <h2>The only mystery</h2>
+  <p>The physicist Richard Feynman said that this experiment contains the heart of quantum mechanics, in truth the <em>only</em> mystery. Each particle is described by a <strong>wave of chance</strong>. This wave goes through both slits. Behind them, the two parts overlap: where crest meets crest, the particle is likely to arrive, where crest meets trough, it never does. When it hits the screen, it does so at one single place, and nobody can predict where. Only the chances are known, but these exactly.</p>
+  <p class="formula">distance between the stripes = wavelength &times; distance to the screen &divide; distance of the slits</p>
+  <h2>Everything is a wave</h2>
+  <p>In 1801, Thomas Young showed the stripes with light. In 1924, Louis de Broglie claimed that matter does the same: the faster and the heavier something is, the shorter its wave. He was right. In 1961, Claus J&ouml;nsson made the stripes with electrons, in 1989 a team around Akira Tonomura filmed how they build up dot by dot, and in 1999, a group in Vienna did it with football-shaped molecules of 60 carbon atoms. Later they used molecules of up to 2,000 atoms.</p>
+  <p>Why do you not get stripes when you walk through a door? Your wave is about 10<sup>&minus;35</sup> metres long, far too short to ever notice.</p>
+  <h2>What does &ldquo;watching&rdquo; mean?</h2>
+  <p>It has nothing to do with a person who looks, or with consciousness. What counts is whether anything in the world has noted which way the particle took: a detector, a flash of light, even an air molecule that was bumped. Then the two ways can no longer overlap. This is why large things behave so normally: they are &ldquo;watched&rdquo; all the time by the air and the light around them. It is also why quantum computers have to be kept so cold and so well shielded.</p>
+  <h2>And what does it do when nobody watches?</h2>
+  <p>Here honest physicists shrug. The calculation is never wrong, but what it tells us about reality has been debated for a hundred years. Does the particle really take both ways? Are there many worlds? Is the wave only what we know? All of these views predict the same dots.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The dots are drawn at random from the exact formula for two slits and a distant screen. The electric or quantum equations are not solved.</li>
+    <li>Nothing is to scale. Each experiment has its own real sizes, given in the card. In the picture they all look alike.</li>
+    <li>The slits are four times narrower than their smallest distance in the picture. The slit width stays the same when you move them apart.</li>
+    <li>The glowing wave is a picture of the chance to find the particle. Nobody can see it. The flying dot before the screen is only a hint that something is under way.</li>
+    <li>The detector is perfect and disturbs nothing except the overlap.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>R. P. Feynman, R. B. Leighton and M. Sands, <em>The Feynman Lectures on Physics</em>, volume III, chapter 1.</li>
+    <li>A. Tonomura et al., &ldquo;Demonstration of single-electron buildup of an interference pattern&rdquo;, <em>American Journal of Physics</em> 57 (1989).</li>
+    <li>C. J&ouml;nsson, &ldquo;Elektroneninterferenzen an mehreren k&uuml;nstlich hergestellten Feinspalten&rdquo;, <em>Zeitschrift f&uuml;r Physik</em> 161 (1961).</li>
+    <li>M. Arndt et al., &ldquo;Wave&ndash;particle duality of C<sub>60</sub> molecules&rdquo;, <em>Nature</em> 401 (1999).</li>
+    <li>Y. Y. Fein et al., &ldquo;Quantum superposition of molecules beyond 25 kDa&rdquo;, <em>Nature Physics</em> 15 (2019).</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "Two doors", text: "A source, a wall with two slits and a screen. We send one electron. It leaves one dot. Nothing special yet.", set: { kind: 2, gap: 3, rate: 12, one: 0, watch: 0, wave: 0 }, run: () => { act("clear"); fly([-3.6, 2.2, 5.6], 3); } },
+    { title: "Wait for it", text: "More and more dots. They look random. But slowly, something appears that nobody has ordered: stripes! Places where many land, and places where none do.", set: { rate: 92 }, run: () => fly([0.2, 1.3, 5.6], 5) },
+    { title: "A wave of chance", text: "Here is the explanation. Each electron is described by a wave. It goes through both slits and overlaps with itself. Where crest meets trough, the electron never arrives.", set: { wave: 1 }, run: () => fly([-1.8, 3.9, 4.6], 4) },
+    { title: "Close one door", text: "With one slit, the stripes are gone. Look: dots now land where it was dark before. One way less, and more places can be reached. Try to explain that with balls.", set: { one: 1 }, run: () => { act("clear"); act("many"); fly([-1.0, 2.0, 5.4], 4); } },
+    { title: "Do not look!", text: "Both slits are open again, but a detector notes which one the electron takes. The stripes vanish. Nature does not let us have both: the way and the waves.", set: { one: 0, watch: 1 }, run: () => { act("clear"); act("many"); fly([-3.4, 2.0, 4.6], 4); } },
+    { title: "Even footballs", text: "These are molecules of 60 carbon atoms, shaped like a football. In 1999, they made stripes, too. There is no known size at which it stops. It only gets harder to keep them unwatched.", set: { kind: 3, watch: 0 }, run: () => { act("clear"); act("many"); fly([0.2, 1.3, 5.6], 4); } },
+    { title: "Your turn", text: "Move the slits closer together. What happens to the stripes? Then find out whether red or blue light makes wider ones.", set: { kind: 0, gap: 2, rate: 88 }, run: () => act("clear") },
+  ]);
+  Learn.intro({ title: "Which way did it go?", line: "One particle, two slits. Ask which way it took, and the answer changes what happens." });
+  Learn.quiz([
+    { q: "Only one electron is under way at a time. Do the stripes still appear?", a: ["No, they need each other", "Yes, each one overlaps with itself", "Only with light"], right: 1, why: "The wave of a single electron goes through both slits. The pattern grows dot by dot." },
+    { q: "What makes the stripes vanish?", a: ["That a person looks at the screen", "That the way of the particle is recorded anywhere", "That the room is bright"], right: 1, why: "It does not take a person. Any trace of the way is enough, even a bumped air molecule." },
+    { q: "You move the slits closer together. The stripes…", a: ["move apart", "move closer together", "stay the same"], right: 0, why: "The distance of the stripes is the wavelength times the way to the screen, divided by the distance of the slits." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { num, rows, say, on, metal, solid, gloss } = Workshop;
+  const v = SceneKit.view(stage, { camera: [-3.0, 2.2, 5.6], target: [0.3, 0.1, 0], fov: 44, tall: 74, min: 2, max: 14, far: 200, lift: true, radius: 4, key: 0.7, rim: 1.0, power: 0.35, exposure: 0.9 });
+  fly = (p, s) => v.fly(p, [0.3, 0.1, 0], s);
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.9, from: 0.8, vignette: 0.5 });
+  scene.background = new THREE.Color(0.004, 0.005, 0.010);
+  // name, colour, real wavelength, real distance to the screen, real distance of the slits for gap = 1, text for the sizes
+  const KINDS = [
+    { name: "Red light", c: [3.0, 0.22, 0.12], css: "#ff6a55", lambda: 650e-9, far: 1, unit: 30e-6 },
+    { name: "Blue light", c: [0.25, 0.75, 3.4], css: "#6fa8ff", lambda: 450e-9, far: 1, unit: 30e-6 },
+    { name: "Electrons", c: [0.35, 2.3, 1.3], css: "#6fe0b4", lambda: 5.4e-12, far: 1.5, unit: 0.1e-6 },
+    { name: "Football molecules", c: [2.4, 1.25, 0.2], css: "#ffc24a", lambda: 2.5e-12, far: 1.25, unit: 40e-9 }
+  ];
+  const WALL = -0.6, SCREEN = 2.6, WIDE = 4.4, HIGH = 2.4, kind = () => KINDS[+$("kind").value], gap = () => +$("gap").value;
+  const waves = () => [1, 450 / 650, 0.85, 0.85][+$("kind").value] * 0.9; // stripes in the picture: 0.9 units for gap 1
+
+  // ---- Source, wall and screen
+  const dark = gloss(0x1a1f29), steel = metal(0x6c7a8c, 0.35), src = new THREE.Group();
+  src.add(solid(new THREE.CylinderGeometry(0.3, 0.34, 0.9, 48).rotateZ(Math.PI / 2), steel), solid(new THREE.CylinderGeometry(0.12, 0.2, 0.3, 40).rotateZ(-Math.PI / 2), metal(0xd0a050, 0.3), [0.58, 0, 0]), solid(new THREE.BoxGeometry(0.5, 1.2, 0.5), dark, [0, -0.85, 0]));
+  src.position.set(-3.6, 0, 0);
+  const tipM = new THREE.MeshBasicMaterial({ toneMapped: false }), muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.06, 20, 14), tipM);
+  muzzle.position.set(0.74, 0, 0); src.add(muzzle);
+  scene.add(src, solid(new THREE.BoxGeometry(9, 0.08, 5.4), new THREE.MeshPhysicalMaterial({ color: 0x0a0d13, roughness: 0.35, clearcoat: 0.6 }), [0, -1.5, 0]));
+  const SLIT = 0.10, pieces = [0, 1, 2].map(() => { const m = solid(new THREE.BoxGeometry(0.06, HIGH, 1), dark); scene.add(m); return m; }), lids = solid(new THREE.BoxGeometry(0.05, 1.5, SLIT * 1.7), metal(0xc05040, 0.4), [WALL - 0.06, 0, 0]);
+  const frame = solid(new THREE.BoxGeometry(0.08, 0.1, WIDE + 0.1), steel, [WALL, HIGH / 2 + 0.05, 0]), rims = [0, 1].map(() => { const m = solid(new THREE.BoxGeometry(0.02, 1.5, SLIT + 0.03), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.35, toneMapped: false })); scene.add(m); return m; });
+  scene.add(lids, frame);
+  for (const y of [1, -1]) scene.add(solid(new THREE.BoxGeometry(0.06, HIGH / 2 - 0.75, WIDE), dark, [WALL, y * (HIGH / 4 + 0.375), 0]));
+  const eyes = [0, 1].map(() => { const g = new THREE.Group(), lensM = new THREE.MeshBasicMaterial({ toneMapped: false }); g.add(solid(new THREE.BoxGeometry(0.16, 0.16, 0.16), steel), solid(new THREE.CylinderGeometry(0.05, 0.07, 0.1, 24), dark, [0, -0.12, 0])); const l = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), lensM); l.position.y = -0.17; g.add(l); g.lens = lensM; scene.add(g); return g; });
+  const canvas = document.createElement("canvas"), ink = canvas.getContext("2d"), map = new THREE.CanvasTexture(canvas);
+  canvas.width = 1024; canvas.height = 560;
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(WIDE, HIGH), new THREE.ShaderMaterial({ uniforms: { map: { value: map }, tone: { value: new THREE.Color() } }, vertexShader: "varying vec2 q; void main(){ q = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: "varying vec2 q; uniform sampler2D map; uniform vec3 tone; void main(){ float k = texture2D(map, q).r; gl_FragColor = vec4(vec3(0.010, 0.012, 0.018) + tone * k * 1.5 + vec3(0.9) * k * k * 0.7, 1.0);" + Cinema.END + "}", side: THREE.DoubleSide }));
+  sheet.rotation.y = -Math.PI / 2; sheet.position.set(SCREEN, 0, 0);
+  scene.add(sheet, solid(new THREE.BoxGeometry(0.06, HIGH + 0.12, WIDE + 0.12), dark, [SCREEN + 0.04, 0, 0]));
+
+  // ---- The wave of chance on a level plane, from the exact sum of two round waves
+  const U = { gap: { value: 0.5 }, t: { value: 0 }, both: { value: 1 }, one: { value: 0 }, tone: { value: new THREE.Color() }, a: { value: 1 }, k: { value: 30 } };
+  const field = new THREE.Mesh(new THREE.PlaneGeometry(SCREEN + 2.8, WIDE, 1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, vertexShader: "varying vec3 p; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
+    fragmentShader: "varying vec3 p; uniform float gap, t, both, one, a, k; uniform vec3 tone; void main(){ float x = p.x - (" + WALL.toFixed(2) + "), I; if (x < 0.0) { float s = length(vec2(p.x + 2.8, p.z)); I = (0.5 + 0.5 * cos(k * s - t)) * exp(-p.z * p.z * 1.2 / (0.2 + s * 0.35)) * 0.55 * smoothstep(0.0, 0.2, s); }" +
+      " else { float r1 = length(vec2(x, p.z - gap * 0.5)), r2 = length(vec2(x, p.z + gap * 0.5)), e1 = exp(-pow(atan(p.z - gap * 0.5, x) / 0.62, 2.0)) / sqrt(0.35 + r1), e2 = exp(-pow(atan(p.z + gap * 0.5, x) / 0.62, 2.0)) / sqrt(0.35 + r2); e2 *= 1.0 - one; vec2 w1 = e1 * vec2(cos(k * r1 - t), sin(k * r1 - t)), w2 = e2 * vec2(cos(k * r2 - t), sin(k * r2 - t)); float sum = length(w1 + w2), apart = sqrt(dot(w1, w1) + dot(w2, w2)), amp = mix(apart, sum, both); float ripple = both > 0.5 ? 0.5 + 0.5 * (w1.x + w2.x) / max(sum, 0.05) : 0.5 + 0.25 * (cos(k * r1 - t) * e1 + cos(k * r2 - t) * e2) / max(apart, 0.05); I = amp * amp * (0.35 + 0.65 * ripple) * 0.8; }" +
+      " gl_FragColor = vec4(tone * I * a * 0.5, 1.0);" + Cinema.END + "}" }));
+  field.position.set((SCREEN - 2.8) / 2, 0.0, 0);
+  scene.add(field);
+  const flyers = Cinema.sparks(60), FLY = [], flash = Cinema.sparks(80), FLASH = [], tint = new THREE.Color();
+  scene.add(flyers, flash);
+
+  // ---- The chance for each place on the screen
+  const BINS = 110, hits = new Float32Array(BINS); let total = 0, curve = [], sum = [];
+  function chance(z) { // z across the screen
+    const s = waves(), d = gap(), env = Math.PI * z / (s * 2.05), e = env === 0 ? 1 : Math.sin(env) / env;
+    if ($("one").checked) { return e * e; }
+    return $("watch").checked ? e * e : e * e * 2 * Math.cos(Math.PI * z * d / s) ** 2;
+  }
+  function prepare() {
+    curve = Array.from({ length: 880 }, (x, i) => chance((i + 0.5) / 880 * WIDE - WIDE / 2)); let a = 0; sum = curve.map(c => a += c); sum = sum.map(c => c / a); curve = curve.map(c => c / a);
+  }
+  const pick = () => { const r = Math.random(); let lo = 0, hi = 879; while (lo < hi) { const m = (lo + hi) >> 1; if (sum[m] < r) lo = m + 1; else hi = m; } return (lo + Math.random()) / 880 * WIDE - WIDE / 2; };
+  function dot(z, y, show) {
+    const X = (z / WIDE + 0.5) * 1024, Y = (0.5 - y / HIGH) * 560, r = 3.2; // the sheet is turned: +z lies on the right when seen from the source
+    const g = ink.createRadialGradient(X, Y, 0, X, Y, r * 1.8); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(0.45, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)"); ink.fillStyle = g; ink.fillRect(X - 7, Y - 7, 14, 14);
+    hits[Math.min(BINS - 1, Math.floor((z / WIDE + 0.5) * BINS))]++; total++; if (show) FLASH.push([z, y, 0]);
+  }
+  const height = () => { let y; do { y = (Math.random() + Math.random() - 1) * 1.15; } while (Math.abs(y) > HIGH / 2 - 0.1); return y; };
+  function wipe() { ink.globalCompositeOperation = "source-over"; ink.fillStyle = "#000"; ink.fillRect(0, 0, 1024, 560); hits.fill(0); total = 0; FLY.length = FLASH.length = 0; map.needsUpdate = true; ink.globalCompositeOperation = "lighter"; }
+  const rate = () => { const r = +$("rate").value; return r ? Math.pow(10, -0.3 + r / 100 * 3) : 0; }, size = m => m >= 0.9995e-3 ? `${num(m * 1e3, 1)} mm` : m >= 1e-6 ? `${num(m * 1e6, m < 1e-5 ? 1 : 0)} thousandths of a mm` : m >= 1e-9 ? `${num(m * 1e9, m < 1e-8 ? 1 : 0)} millionths of a mm` : `${num(m * 1e12, 1)} billionths of a mm`;
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const k = kind(), d = gap() * k.unit, r = rate(), one = $("one").checked, watch = $("watch").checked;
+    $("gap-out").textContent = size(d); $("rate-out").textContent = r ? num(r, r < 10 ? 1 : 0) : "none";
+    say("c-title", one ? "One slit: no stripes" : watch ? "Watched: the stripes are gone" : total < 150 ? "Only random dots so far" : total < 800 ? "Do you see something?" : "Stripes! It was a wave");
+    rows($("c-data"), [["Dots on the screen", num(total, 0)], ["Length of the wave", size(k.lambda)], ["Stripes should be apart by", one || watch ? "no stripes" : size(k.lambda * k.far / d)], ["On the way right now", r ? r < 12 ? "never more than one" : "one after another" : "nothing"]]);
+    say("c-note", one ? "With one way, there is nothing to overlap with." : watch ? "The detector knows the way, so the two parts can no longer overlap." : total < 150 ? "Wait, or send 5,000 at once." : "Every particle came alone. Still, all of them together draw a wave.");
+    const W = 560, H = 190, B = H - 8, top = Math.max(...curve) * 1.15; pen.clearRect(0, 0, W, H);
+    const most = Math.max(total * top * 880 / BINS, 4); pen.fillStyle = k.css; pen.globalAlpha = 0.65; for (let i = 0; i < BINS; i++) { const h = Math.min(B, hits[i] / most * B); pen.fillRect(i / BINS * W, B - h, W / BINS - 1, h); }
+    pen.globalAlpha = 1; pen.strokeStyle = "#fff"; pen.lineWidth = 2.5; pen.beginPath(); curve.forEach((c, i) => { if (i % 3 === 0) pen.lineTo(i / 880 * W, B - Math.min(1, c / top) * B * (total ? 1 : 0.98)); }); pen.stroke();
+    pen.font = "18px system-ui, sans-serif"; pen.fillStyle = "#93a1b3"; pen.fillText("hits, and the calculation", 8, 18);
+  }
+  function dress() {
+    const k = kind(), d = gap() * 0.17 + 0.05, one = $("one").checked, edge = WIDE / 2, half = d / 2; prepare();
+    const set = (m, a, b) => { m.position.set(WALL, 0, (a + b) / 2); m.scale.set(1, 1.5 / HIGH, b - a); }; set(pieces[0], -edge, -half - SLIT / 2); set(pieces[1], -half + SLIT / 2, half - SLIT / 2); set(pieces[2], half + SLIT / 2, edge);
+    lids.visible = one; lids.position.z = -half; rims.forEach((m, i) => { m.position.set(WALL, 0, i ? half : -half); m.material.color.setRGB(...k.c).multiplyScalar(one && !i ? 0 : 0.5); });
+    eyes.forEach((g, i) => { g.visible = $("watch").checked && !(one && !i); g.position.set(WALL + 0.14, 0.98, i ? half : -half); });
+    U.gap.value = d; U.one.value = one ? 1 : 0; U.both.value = $("watch").checked && !one ? 0 : 1; U.tone.value.setRGB(...k.c); sheet.material.uniforms.tone.value.setRGB(...k.c).multiplyScalar(0.55); tipM.color.setRGB(...k.c); U.k.value = Math.min(46, 2 * Math.PI * (SCREEN - WALL) / (waves() * d / gap()));
+    field.visible = $("wave").checked; card();
+  }
+  act = what => { if (what === "clear") wipe(); else { for (let i = 0; i < 5000; i++) dot(pick(), height(), false); map.needsUpdate = true; } card(); };
+  on("kind gap one watch", () => { wipe(); dress(); }); $("kind").addEventListener("change", () => { wipe(); dress(); }); on("rate", card); on("wave", dress); on("many", () => act("many")); on("clear", () => act("clear"));
+  wipe(); dress();
+
+  let due = 0, tick = 0, seen = 0;
+  v.run((dt, time) => {
+    const r = rate(), k = kind();
+    if (!v.calm) U.t.value = time * 5;
+    if (v.calm) { for (due += dt * r; due >= 1; due--) { dot(pick(), height(), false); seen = 1; } } else if (r) {
+      for (due += dt * r; due >= 1; due--) { const show = r < 60 || FLY.length < 20; if (show && FLY.length < 58) FLY.push({ t: 0, z: pick(), y: height(), side: $("one").checked ? 1 : Math.random() < 0.5 ? -1 : 1 }); else dot(pick(), height(), FLASH.length < 60); seen = 1; }
+    }
+    let n = 0;
+    for (let i = FLY.length - 1; i >= 0; i--) {
+      const f = FLY[i]; f.t += dt * 2.2;
+      if (f.t >= 1) { dot(f.z, f.y, true); seen = 1; FLY.splice(i, 1); continue; }
+      const x = -2.8 + 2.2 * Math.min(1, f.t / 0.5) + (SCREEN - WALL) * Math.max(0, (f.t - 0.5) / 0.5), known = $("watch").checked || $("one").checked, half = (gap() * 0.17 + 0.05) / 2;
+      if (f.t < 0.5) { flyers.put(n++, x, 0, 0, 0.10, tint.setRGB(...k.c), 0.9); } else if (known) { const u = (f.t - 0.5) * 2, z = f.side * half + (f.z - f.side * half) * u; flyers.put(n++, x, f.y * u, z, 0.10, tint.setRGB(...k.c), 0.9); }
+      if (f.t > 0.46 && f.t < 0.62 && $("watch").checked && !$("one").checked) eyes[f.side > 0 ? 1 : 0].lit = 1;
+    }
+    flyers.done(n); n = 0;
+    for (let i = FLASH.length - 1; i >= 0; i--) { const f = FLASH[i]; f[2] += dt * 3.5; if (f[2] >= 1) { FLASH.splice(i, 1); continue; } flash.put(n++, SCREEN - 0.03, f[1], f[0], 0.06 + 0.14 * f[2], tint.setRGB(...k.c), 0.8 * (1 - f[2])); }
+    flash.done(n);
+    eyes.forEach(g => { g.lit = Math.max(0, (g.lit || 0) - dt * 5); g.lens.color.setRGB(0.2 + 3 * g.lit, 0.05 + 0.5 * g.lit, 0.05); });
+    if (seen) { map.needsUpdate = true; seen = 0; }
+    if ((tick += dt) > 0.15) { tick = 0; card(); }
+  }, draw);
+})();
+</script>
+</body>
+</html>

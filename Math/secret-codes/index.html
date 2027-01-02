@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Secret Codes in 3D: Caesar, Codebreaking and Public Keys | Science</title>
+<meta name="description" content="Turn Caesar&#x27;s wheel, break a secret message by counting its letters, and see how your browser agrees on a secret in public with prime numbers.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/secret-codes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Secret Codes in 3D: Caesar, Codebreaking and Public Keys | Science">
+<meta property="og:description" content="Turn Caesar&#x27;s wheel, break a secret message by counting its letters, and see how your browser agrees on a secret in public with prime numbers.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/secret-codes/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/secret-codes.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two golden rings with the alphabet, one inside the other, turned against each other on a wooden table.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Secret Codes in 3D: Caesar, Codebreaking and Public Keys | Science">
+<meta name="twitter:description" content="Turn Caesar&#x27;s wheel, break a secret message by counting its letters, and see how your browser agrees on a secret in public with prime numbers.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/secret-codes.jpg">
+<meta name="twitter:image:alt" content="Two golden rings with the alphabet, one inside the other, turned against each other on a wooden table.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/secret-codes/#module","name":"Secret Codes in 3D: Caesar, Codebreaking and Public Keys","description":"Turn Caesar's wheel, break a secret message by counting its letters, and see how your browser agrees on a secret in public with prime numbers.","url":"https://ruhrbin.site/Science/Math/secret-codes/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/secret-codes.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Secret Codes","item":"https://ruhrbin.site/Science/Math/secret-codes/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a cipher wheel, of towers that count letters, or of a ring of numbers for public keys">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Secret Codes</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">The wheel</button><button type="button" aria-pressed="false">Break it</button><button type="button" aria-pressed="false">Public key</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="text">Your message</label>
+      <input id="text" type="text" maxlength="40" value="MEET ME AT NOON" autocomplete="off" spellcheck="false">
+      <label for="shift">Turn of the wheel: <output id="shift-out"></output></label>
+      <input id="shift" type="range" min="0" max="25" step="1" value="3">
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="letter">Intercepted message</label>
+      <select id="letter"><option value="0">From a spy</option><option value="1">From a pirate</option><option value="2">From a scientist</option></select>
+      <label for="guess">Turn it back by: <output id="guess-out"></output></label>
+      <input id="guess" type="range" min="0" max="25" step="1" value="0">
+    </div>
+    <div data-for="2" data-tabs="mode" hidden>
+      <label for="p">First secret prime: <output id="p-out"></output></label>
+      <input id="p" type="range" min="0" max="5" step="1" value="1">
+      <label for="q">Second secret prime: <output id="q-out"></output></label>
+      <input id="q" type="range" min="0" max="5" step="1" value="3">
+      <label for="secret">Secret number: <output id="secret-out"></output></label>
+      <input id="secret" type="range" min="2" max="32" step="1" value="7">
+      <label class="check"><input type="checkbox" id="open"> Open it with the private key</label>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="The message and its code"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>People have been hiding messages for thousands of years, and others have tried to read them anyway. This page shows three steps of this race: a wheel like the one Julius Caesar could have used, the trick that breaks it, and the idea that protects your bank account today.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The wheel:</strong> each letter is replaced by another one, always the same number of places further on.</li>
+    <li><strong>Break it:</strong> the towers count the letters. The pattern of the language is still there, it is only pushed aside.</li>
+    <li><strong>Public key:</strong> everybody may know how to lock the box. Only one person can open it.</li>
+  </ul></div>
+  <h2>Caesar&rsquo;s wheel</h2>
+  <p>The Roman writer Suetonius tells us that Caesar replaced every letter by the one three places further on. A became D, B became E. To read it, you go three places back. The number 3 is the <strong>key</strong>. A wheel with two rings does it without counting. Mathematicians call it <strong>calculating with a clock</strong>: after Z comes A again, as 1 comes after 12.</p>
+  <p class="formula">code = (letter + key) modulo 26</p>
+  <h2>How to break it</h2>
+  <p>There are only 25 useful keys, so you could simply try all of them. But there is a more elegant way, which also works for much better codes of this kind. In English, every eighth letter is an E. In the code, another letter is just as common. The Arab scholar <strong>al-Kindi</strong> described this idea in Baghdad in the 9th century. Counting letters was the end of all codes that always replace a letter in the same way.</p>
+  <p>Later machines changed the key after every letter. The German <strong>Enigma</strong> had about 159 million million million settings. It was still broken, first by Polish mathematicians around Marian Rejewski, later in Bletchley Park in England, where Alan Turing and thousands of women and men worked.</p>
+  <h2>A lock for everyone</h2>
+  <p>All of these codes have one problem: both sides need the same key. How do you send the key if somebody is listening? In the 1970s, mathematicians found a way that sounds impossible. Imagine you give open padlocks to everybody. Anyone can lock a box with one of them, but only you have the key to open it.</p>
+  <p>The <strong>RSA</strong> method from 1977 builds such a padlock out of numbers. You choose two prime numbers and multiply them. You publish the product <em>n</em>, and a number <em>e</em>. To lock a secret number, it is multiplied by itself <em>e</em> times, on a clock with <em>n</em> hours. To open it, you do the same with another number <em>d</em>, and the secret comes out again. You can only calculate <em>d</em> if you know the two primes.</p>
+  <p class="formula">lock: c = m<sup>e</sup> mod n &nbsp;&middot;&nbsp; open: m = c<sup>d</sup> mod n</p>
+  <p>Here the primes are tiny, and you could find them in your head: 55 is 5 times 11. Real keys use primes with more than 300 digits. Multiplying them takes a computer less than a thousandth of a second. Taking the product apart would take all computers on Earth together far longer than the age of the universe, at least with every method known today.</p>
+  <h2>Where you use this</h2>
+  <p>Whenever you see a closed lock in your browser, a method of this kind has agreed on a secret key, while anybody could listen. Large quantum computers could one day break RSA. That is why new methods have been chosen since 2024 that should stand up to them.</p>
+  <p><strong>A word of advice:</strong> do not use the codes on this page for real secrets. And the weakest point is rarely the mathematics. Use a long password, a different one for every important account, and never give it to anybody who calls you.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Only the 26 letters from A to Z are changed. Spaces stay, which makes breaking the code even easier.</li>
+    <li>RSA is shown in its school-book form with tiny numbers. Real programs add random filling, otherwise equal messages would give equal codes.</li>
+    <li>In practice, RSA and its relatives only protect a short key. The message itself is then locked with a faster method.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>Suetonius, <em>The Lives of the Twelve Caesars</em>, Julius Caesar, chapter 56.</li>
+    <li>S. Singh, <em>The Code Book</em> (1999), for al-Kindi, Enigma and the history of public keys.</li>
+    <li>R. L. Rivest, A. Shamir and L. Adleman, &ldquo;A Method for Obtaining Digital Signatures and Public-Key Cryptosystems&rdquo;, <em>Communications of the ACM</em> 21 (1978).</li>
+    <li>NIST, FIPS 203, 204 and 205, <em>Post-Quantum Cryptography Standards</em> (2024).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {};
+  Learn.story([
+    { title: "Caesar's secret", text: "Two rings with the alphabet. The inner one is turned by three places. Look for a letter on the outer ring, and write down its neighbour on the inner one. M becomes P.", tab: ["mode", 0], set: { text: "MEET ME AT NOON", shift: 3 }, run: () => fly([0, 4.5, 4.0], 3) },
+    { title: "The key is the turn", text: "Turn the wheel, and the same message looks completely different. Your friend only has to know one number to read it. So does your enemy.", set: { shift: 17 }, run: () => fly([1.4, 4.2, 4.6], 4) },
+    { title: "A letter falls into your hands", text: "Now you are the code breaker. The towers count how often each letter appears. The glass towers show what is normal in English. They do not fit at all.", tab: ["mode", 1], set: { letter: 0, guess: 0 }, run: () => fly([0, 2.4, 6.8], 3) },
+    { title: "Push until it fits", text: "Turn it back step by step. At one place, all towers suddenly match their glass twins. The language has given itself away. Read the message!", set: { guess: 7 }, run: () => fly([1.6, 2.0, 6.2], 4) },
+    { title: "A lock for everybody", text: "A very different idea. This clock has 55 hours, because 5 times 11 is 55. This number may be known to the whole world. The secret number 7 jumps around the clock and lands somewhere else.", tab: ["mode", 2], set: { p: 1, q: 3, secret: 7, open: 0 }, run: () => fly([0, 4.6, 5.2], 3) },
+    { title: "And back again", text: "Only who knows the two primes can calculate the second key. With it, the number jumps on and lands exactly where it started. Like magic, but it is mathematics.", set: { open: 1 }, run: () => fly([-1.4, 4.0, 5.0], 4) },
+    { title: "Your turn", text: "Write a message, turn the wheel and send the result to a friend. Do not tell them the key. Just tell them about the towers.", tab: ["mode", 0], run: () => fly([0, 4.5, 4.0], 3) },
+  ]);
+  Learn.intro({ title: "Can you keep a secret?", line: "Caesar could not, at least not from someone who can count. Learn his code, break it, and then meet the lock that protects your phone." });
+  Learn.quiz([
+    { q: "How can you break a code that always replaces a letter by the same other one?", a: ["By counting how often each letter appears", "Only with a quantum computer", "It cannot be broken"], right: 0, why: "The most common letter in the code is most likely an E. The pattern of the language cannot be hidden this way." },
+    { q: "What is special about a public key?", a: ["It is very short", "Everybody may know it, because it can only lock and not open", "It is changed every day"], right: 1, why: "It is like an open padlock that you give away. Only your private key opens it." },
+    { q: "Why is RSA hard to break?", a: ["Nobody knows the method", "Nobody knows a fast way to take a huge number apart into its primes", "The computers are not allowed to"], right: 1, why: "The method is completely public. A good code must be safe even if everything except the key is known." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, solid, table, metal, gloss, bag, crowd, words, clear, lamp } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 4.5, 4.0], target: [0, 0.2, 0], fov: 42, tall: 84, min: 2.4, max: 13, lift: true, inner: 0x2a241c, outer: 0x080706, radius: 3.4, shadows: true, contact: 0.3, key: 1.0, rim: 0.8 });
+  const { scene } = v, A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  fly = (p, s) => v.fly(p, mode === 1 ? [0, 0.7, 0] : [0, 0.2, 0], s);
+  scene.add(table(4.0, 0, false));
+  let mode = 0;
+  const wheel = new THREE.Group(), towers = new THREE.Group(), clock = new THREE.Group(); scene.add(wheel, towers, clock);
+
+  // ---- The wheel: two brass rings with engraved letters
+  function engraved(r0, r1, ink, size) { // a flat ring with the alphabet drawn on it
+    const c = document.createElement("canvas"), x = c.getContext("2d"), S = 1024; c.width = c.height = S; x.translate(S / 2, S / 2); x.fillStyle = "#fff"; x.fillRect(-S / 2, -S / 2, S, S); x.strokeStyle = ink; x.fillStyle = ink; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `600 ${size * S}px Georgia, serif`; const mid = (r0 + r1) / 2 / r1 * S / 2;
+    for (let i = 0; i < 26; i++) { x.save(); x.rotate(i / 26 * 2 * Math.PI); x.fillText(A[i], 0, -mid); x.restore(); x.save(); x.rotate((i + 0.5) / 26 * 2 * Math.PI); x.lineWidth = 3; x.beginPath(); x.moveTo(0, -r0 / r1 * S / 2 - 4); x.lineTo(0, -S / 2 + 4); x.stroke(); x.restore(); }
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
+  }
+  function ring(r0, r1, h, hex, size) {
+    const g = new THREE.Group(), m = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(hex), metalness: 0.85, roughness: 0.34, map: engraved(r0, r1, "#1c120a", size) }), face = new THREE.Mesh(new THREE.CircleGeometry(r1, 120).rotateX(-Math.PI / 2), m); face.position.y = h; face.receiveShadow = true;
+    g.add(solid(new THREE.LatheGeometry([[0, 0], [r1 - 0.02, 0], [r1, 0.03], [r1, h - 0.03], [r1 - 0.02, h - 0.001], [0, h - 0.001]].map(p => new THREE.Vector2(...p)), 120), metal(hex, 0.34)), face); return g;
+  }
+  const outer = ring(1.42, 2.0, 0.16, 0xd8a648, 0.085), inner = ring(0.86, 1.40, 0.30, 0xc07a48, 0.10), knob = new THREE.Group();
+  knob.add(solid(new THREE.CylinderGeometry(0.84, 0.86, 0.06, 90), gloss(0x2c1c12), [0, 0.32, 0]), solid(new THREE.LatheGeometry([[0, 0.34], [0.34, 0.34], [0.30, 0.42], [0.16, 0.50], [0.20, 0.62], [0.13, 0.70], [0, 0.71]].map(p => new THREE.Vector2(...p)), 60), metal(0xd8a648, 0.25)));
+  wheel.add(outer, inner, knob);
+  const pointer = new THREE.Group(), pm = new THREE.Mesh(new THREE.RingGeometry(0.88, 1.98, 24, 1, Math.PI / 2 - Math.PI / 26, 2 * Math.PI / 26).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.85, 0.35), transparent: true, opacity: 0.30, depthWrite: false, toneMapped: false })); pm.position.y = 0.312; pointer.add(pm); wheel.add(pointer);
+
+  // ---- Counting letters. How common they are in English, in percent
+  const NORMAL = [8.17, 1.49, 2.78, 4.25, 12.7, 2.23, 2.02, 6.09, 6.97, 0.15, 0.77, 4.03, 2.41, 6.75, 7.51, 1.93, 0.10, 5.99, 6.33, 9.06, 2.76, 0.98, 2.36, 0.15, 1.97, 0.07];
+  const SECRETS = [["MEET THE OTHER AGENT AT THE OLD STATION TONIGHT SHE WEARS A RED HAT AND CARRIES THE LETTER THAT WE NEED", 7], ["THE TREASURE IS HIDDEN UNDER THE TREE NEAR THE EASTERN SHORE TAKE NINE STEPS TOWARDS THE SETTING SUN AND DIG THERE", 19], ["NATURE TELLS HER SECRETS TO THOSE WHO ASK THE RIGHT QUESTIONS AND THEN HAVE THE PATIENCE TO COUNT THE ANSWERS", 11]];
+  const turn = (s, k) => s.replace(/[A-Z]/g, c => A[(A.indexOf(c) + k + 2600) % 26]), share = s => { const c = Array(26).fill(0); let n = 0; for (const q of s) { const i = A.indexOf(q); if (i >= 0) { c[i]++; n++; } } return c.map(x => 100 * x / n); };
+  const box = new THREE.BoxGeometry(0.17, 1, 0.17).translate(0, 0.5, 0), real = crowd(box, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.3, clearcoat: 0.8 }), 26), glassM = clear(0xcfe6ff, 0.22); glassM.userData.flat = true; const ghosts = crowd(new THREE.BoxGeometry(0.25, 1, 0.25).translate(0, 0.5, 0), glassM, 26), now = Array(26).fill(0); ghosts.renderOrder = 4;
+  const tx = i => (i - 12.5) * 0.225; towers.add(real, ghosts); A.split("").forEach((c, i) => { const l = words(c, 0.24, "#ffe9b8"); l.position.set(tx(i), 0.14, 0.42); towers.add(l); }); NORMAL.forEach((h, i) => ghosts.put(i, tx(i), 0, 0, V(1, Math.max(0.02, h * 0.115), 1))); ghosts.done(26);
+  const readout = bag(towers); let shownText = "";
+
+  // ---- Public key: a clock with n hours. Multiplying again and again makes the number jump around
+  const PRIMES = [3, 5, 7, 11, 13, 17], gcd = (a, b) => b ? gcd(b, a % b) : a, beads = crowd(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.28, clearcoat: 1 }), 240), jumps = bag(clock), RINGR = 2.0; clock.add(beads, solid(new THREE.CylinderGeometry(RINGR + 0.24, RINGR + 0.28, 0.08, 120), gloss(0x1d232e), [0, 0.04, 0]));
+  const marker = solid(new THREE.SphereGeometry(0.11, 32, 24), new THREE.MeshPhysicalMaterial({ color: new THREE.Color(1.0, 0.62, 0.05), roughness: 0.2, clearcoat: 1, emissive: new THREE.Color(0.7, 0.32, 0.02) })); clock.add(marker);
+  function keys() {
+    const p = PRIMES[+$("p").value]; let q = PRIMES[+$("q").value]; if (p === q) q = PRIMES[(+$("q").value + 1) % 6]; const n = p * q, f = (p - 1) * (q - 1); let e = 3; while (gcd(e, f) !== 1) e += 2; let d = 1; while ((e * d) % f !== 1) d++; if (d === e) d += f; // the same number would hide the idea
+    const m = Math.min(+$("secret").value, n - 1), pow = (b, k) => { let r = 1; for (let i = 0; i < k; i++) r = r * b % n; return r; }, c = pow(m, e); return { p, q, n, f, e, d, m, c, back: pow(c, d) };
+  }
+  const at = (k, n, y) => { const a = k / n * 2 * Math.PI; return V(Math.sin(a) * RINGR, y || 0.16, -Math.cos(a) * RINGR); };
+  let path = [], walk = 0;
+  function plan() {
+    const k = keys(), open = $("open").checked, from = open ? k.c : k.m, times = open ? k.d : k.e; path = [from]; let r = from; for (let i = 1; i < times; i++) { r = r * from % k.n; path.push(r); } walk = v.calm ? path.length : 0;
+    jumps.empty(); const size = Math.min(0.075, 2.4 / k.n * 2);
+    for (let i = 0; i < k.n; i++) { const s = at(i, k.n); beads.put(i, s.x, 0.08 + size, s.z, i === k.m || i === k.c ? size * 1.7 : size); beads.tint(i, i === k.m ? new THREE.Color(0.1, 0.8, 0.25) : i === k.c ? new THREE.Color(0.95, 0.12, 0.06) : i % k.p === 0 || i % k.q === 0 ? new THREE.Color(0.30, 0.36, 0.48) : new THREE.Color(0.62, 0.68, 0.78)); } beads.done(k.n);
+    const show = Math.min(path.length - 1, 40); for (let i = 0; i < show; i++) { const a = at(path[i], k.n), b = at(path[i + 1], k.n), h = 0.25 + a.distanceTo(b) * 0.28; if (a.distanceTo(b) < 0.01) continue; const t = solid(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, a.clone().lerp(b, 0.5).setY(h * 1.6), b), 30, 0.011, 8), lamp(open ? 0x7fe0a8 : 0xffa060, 0.9)); t.castShadow = false; t.step = i; jumps.add(t); }
+    [[k.m, `secret ${k.m}`, "#9af0b0"], [k.c, `code ${k.c}`, "#ffb0a0"]].forEach(([i, t, c]) => { const s = at(i, k.n), l = words(t, 0.26, c); l.position.set(s.x * 1.22, 0.36, s.z * 1.22); jumps.add(l); }); const l = words(`clock with ${k.n} hours`, 0.26, "#ffe9b8"); l.position.set(0, 0.3, 0); jumps.add(l);
+  }
+
+  // ---- Facts, and the message written out
+  const pen = $("graph").getContext("2d"), put = (text, y, colour, size) => { pen.fillStyle = colour; let s = size || 30; pen.font = `600 ${s}px ui-monospace, Menlo, monospace`; while (pen.measureText(text).width > 540 && s > 13) { s--; pen.font = `600 ${s}px ui-monospace, Menlo, monospace`; } pen.fillText(text, 10, y); }, small = (t, y) => { pen.font = "17px system-ui, sans-serif"; pen.fillStyle = "#93a1b3"; pen.fillText(t, 10, y); };
+  const split = (t, n) => { const l = [""]; t.split(" ").forEach(w => { if ((l[l.length - 1] + " " + w).length > n) l.push(w); else l[l.length - 1] += (l[l.length - 1] ? " " : "") + w; }); return l; };
+  function card() {
+    pen.clearRect(0, 0, 560, 190); pen.textAlign = "left";
+    if (mode === 0) {
+      const k = +$("shift").value, t = $("text").value.toUpperCase().replace(/[^A-Z ]/g, ""), c = turn(t, k); $("shift-out").textContent = k === 1 ? "1 place" : `${k} places`;
+      say("c-title", k === 0 ? "Nothing is hidden" : k === 3 ? "Caesar's own code" : k === 13 ? "The code that opens itself" : `The key is ${k}`); rows($("c-data"), [["A becomes", A[k]], ["E becomes", A[(4 + k) % 26]], ["To read it", k ? `turn ${26 - k} more, or ${k} back` : "just read it"], ["Useful keys", "25"]]);
+      say("c-note", k === 13 ? "Use it twice, and the message is back. Thirteen is half of 26." : k === 0 ? "Turn the wheel." : "Find a letter on the outer ring. Its code stands next to it on the inner one."); small("message", 24); put(t || "…", 60, "#ffe09a"); small("code", 108); put(c || "…", 146, "#ff9a7c");
+    } else if (mode === 1) {
+      const [t, k] = SECRETS[+$("letter").value], g = +$("guess").value, c = turn(t, k), r = turn(c, -g), s = share(r), off = s.reduce((a, x, i) => a + Math.abs(x - NORMAL[i]), 0) / 2, best = s.indexOf(Math.max(...s)); $("guess-out").textContent = g === 1 ? "1 place" : `${g} places`;
+      say("c-title", g === k ? "You have broken it!" : off < 45 ? "Closer" : "It makes no sense yet"); rows($("c-data"), [["Most common letter now", `${A[best]}, ${num(s[best], 0)}%`], ["Normal in English", "E, 13%"], ["Agreement with English", `${num(100 - off, 0)}%`]]); say("c-note", g === k ? "The language gave itself away. Now you can read it." : "Push the towers until they fit into the glass ones.");
+      pen.font = "600 21px ui-monospace, Menlo, monospace"; pen.fillStyle = g === k ? "#8ff0a8" : "#ffb49c"; split(r, 42).slice(0, 6).forEach((l, i) => pen.fillText(l, 8, 32 + i * 30));
+    } else {
+      const k = keys(), open = $("open").checked; $("p-out").textContent = k.p; $("q-out").textContent = k.q; $("secret-out").textContent = k.m;
+      say("c-title", open ? "Opened: the secret is back" : "Locked with the public key"); rows($("c-data"), [["Everybody knows", `n = ${k.n}, e = ${k.e}`], ["Only you know", `${k.p}, ${k.q} and d = ${k.d}`], ["Secret number", k.m], ["Code", k.c]]);
+      say("c-note", k.m === k.c ? "This number happens to lock to itself. With large numbers, that practically never happens." : open ? `${k.c} times itself, ${k.d} times, on a clock with ${k.n} hours.` : `${k.m} times itself, ${k.e} times, on a clock with ${k.n} hours.`);
+      small("lock (anybody can)", 24); put(`${k.m}^${k.e} mod ${k.n} = ${k.c}`, 62, open ? "#8a7466" : "#ffb07c"); small("open (only with the private key)", 110); put(`${k.c}^${k.d} mod ${k.n} = ${k.back}`, 148, open ? "#8ff0a8" : "#5d7466");
+    }
+  }
+  tabs("mode", i => { mode = i; wheel.visible = i === 0; towers.visible = i === 1; clock.visible = i === 2; if (i === 2) plan(); card(); if (!stage.classList.contains("telling")) fly([[0, 4.5, 4.0], [0, 2.4, 6.8], [0, 4.6, 5.2]][i], 1.2); });
+  on("text shift letter guess", card); $("letter").addEventListener("change", card); on("p q secret open", () => { plan(); card(); });
+  towers.visible = clock.visible = false; card();
+
+  const c0 = new THREE.Color(), GOOD = new THREE.Color(0.10, 0.78, 0.28), BAD = new THREE.Color(0.95, 0.30, 0.08), look = { a: 0, p: 0 }, tmp = V();
+  v.run((dt, time) => {
+    const k = v.calm ? 1 : Math.min(1, dt * 6);
+    if (mode === 0) { // the inner ring is turned, and the pointer visits the letters of the message
+      const goal = $("shift").value / 26 * 2 * Math.PI, t = $("text").value.toUpperCase().replace(/[^A-Z]/g, ""); look.a += Math.atan2(Math.sin(goal - look.a), Math.cos(goal - look.a)) * k; inner.rotation.y = look.a;
+      const i = t ? A.indexOf(t[Math.floor((v.calm ? 0 : time) * 0.9) % t.length]) : 0, want = -i / 26 * 2 * Math.PI; look.p += Math.atan2(Math.sin(want - look.p), Math.cos(want - look.p)) * (v.calm ? 1 : Math.min(1, dt * 9)); pointer.rotation.y = look.p; pointer.visible = !!t;
+    } else if (mode === 1) {
+      const [t, key] = SECRETS[+$("letter").value], r = turn(turn(t, key), -$("guess").value), s = share(r), good = +$("guess").value === key;
+      s.forEach((x, i) => { now[i] += (x - now[i]) * k; real.put(i, tx(i), 0, 0, tmp.set(1, Math.max(0.01, now[i] * 0.115), 1)); real.tint(i, c0.copy(good ? GOOD : BAD)); }); real.done(26);
+      const line = r.slice(0, 34); if (line !== shownText) { shownText = line; readout.empty(); const l = words(line.trim() + "…", 0.27, good ? "#a8f8b8" : "#ffc0a8"); l.position.set(0, 2.75, -0.3); readout.add(l); }
+    } else {
+      if (!v.calm) walk = (walk + dt * Math.max(1.1, path.length / 9)) % (path.length + 1.5); const i = Math.min(path.length - 1, Math.floor(walk)), f = Math.min(1, walk - i), n = keys().n, a = at(path[i], n, 0.2), b = at(path[Math.min(path.length - 1, i + 1)], n, 0.2), h = (0.25 + a.distanceTo(b) * 0.28) * 1.6;
+      marker.position.copy(a).multiplyScalar((1 - f) ** 2).addScaledVector(tmp.copy(a).lerp(b, 0.5).setY(h), 2 * f * (1 - f)).addScaledVector(b, f * f); jumps.children.forEach(o => { if (o.step !== undefined) o.visible = o.step <= walk; });
+    }
+  });
+})();
+</script>
+</body>
+</html>

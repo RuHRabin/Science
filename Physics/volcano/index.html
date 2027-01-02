@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Volcanoes in 3D: Why Some Flow and Others Explode | Science</title>
+<meta name="description" content="Mix your own magma, runny or sticky, with little gas or a lot, and watch the volcano react: glowing rivers, fountains of fire or a column of ash 30 km high.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/volcano/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Volcanoes in 3D: Why Some Flow and Others Explode | Science">
+<meta property="og:description" content="Mix your own magma, runny or sticky, with little gas or a lot, and watch the volcano react: glowing rivers, fountains of fire or a column of ash 30 km high.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/volcano/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/volcano.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A volcano at dusk throws out glowing lava, and a red river runs down its side.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Volcanoes in 3D: Why Some Flow and Others Explode | Science">
+<meta name="twitter:description" content="Mix your own magma, runny or sticky, with little gas or a lot, and watch the volcano react: glowing rivers, fountains of fire or a column of ash 30 km high.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/volcano.jpg">
+<meta name="twitter:image:alt" content="A volcano at dusk throws out glowing lava, and a red river runs down its side.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/volcano/#module","name":"Volcanoes in 3D: Why Some Flow and Others Explode","description":"Mix your own magma, runny or sticky, with little gas or a lot, and watch the volcano react: glowing rivers, fountains of fire or a column of ash 30 km high.","url":"https://ruhrbin.site/Science/Physics/volcano/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/volcano.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Volcanoes","item":"https://ruhrbin.site/Science/Physics/volcano/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of an erupting volcano that can be cut open to show the magma inside">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Volcanoes</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="silica">Stickiness of the magma: <output id="silica-out"></output></label>
+    <input id="silica" type="range" min="46" max="76" step="1" value="54">
+    <label for="gas">Gas in the magma: <output id="gas-out"></output></label>
+    <input id="gas" type="range" min="0" max="6" step="0.1" value="2.6">
+    <label for="sun">Time of day: <output id="sun-out"></output></label>
+    <input id="sun" type="range" min="-12" max="50" step="1" value="-3">
+    <label class="check"><input type="checkbox" id="inside"> Look inside</label>
+    <label class="check"><input type="checkbox" id="loud"> Sound</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Kinds of eruption by stickiness and gas"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>Deep under a volcano lies a chamber of molten rock, the <strong>magma</strong>. It is lighter than the solid rock around it, so it pushes upwards. When it reaches the surface, it is called <strong>lava</strong>. Whether it flows out quietly or blows up the mountain depends mostly on two things: how sticky it is, and how much gas it holds.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Runny and little gas:</strong> glowing rivers, as on Hawaii. Beautiful, slow enough to walk away from, and bad for houses.</li>
+    <li><strong>Sticky and much gas:</strong> the gas cannot escape until everything bursts. Ash rises higher than any aeroplane flies.</li>
+    <li><strong>Look inside:</strong> tick the box. The bubbles grow on their way up, as in a bottle of cola that is opened.</li>
+  </ul></div>
+  <h2>Like a bottle of cola</h2>
+  <p>In a closed bottle, the gas is dissolved and you see no bubbles. When you open it, the pressure falls and the gas comes out. Magma holds water vapour and carbon dioxide in the same way. On its way up, the weight of the rock above it gets smaller, the bubbles grow and push the magma ahead of them, faster and faster.</p>
+  <p>In runny magma, the bubbles rise and burst at the surface. In sticky magma they are trapped. Their pressure grows until the magma is torn into tiny pieces. This is <strong>volcanic ash</strong>: not burnt wood, but rock and glass, ground to powder.</p>
+  <h2>What makes magma sticky?</h2>
+  <p>Mostly silica, the stuff that sand is made of. Its atoms link up to long chains that get tangled. Magma with 50&nbsp;% silica flows a little like honey. With 75&nbsp;%, it is a million times stickier and hardly moves at all. Sticky magma forms where one plate of the Earth dives under another, for example around the Pacific, in the &ldquo;Ring of Fire&rdquo;.</p>
+  <h2>How high does the ash go?</h2>
+  <p>The hot ash heats the air, and the mixture rises like a balloon. Volcanologists have compared many eruptions and found a simple rule:</p>
+  <p class="formula">height in kilometres &asymp; 2 &times; (cubic metres of magma per second)<sup>0.241</sup></p>
+  <p>In 1991, the ash of Mount Pinatubo in the Philippines rose about 35 kilometres. Its fine droplets dimmed the Sun around the world, and the Earth became about half a degree cooler for a year or two. In 2010, the much smaller Eyjafjallaj&ouml;kull on Iceland stopped the air traffic over Europe for days, because ash melts inside jet engines.</p>
+  <h2>The greatest danger is not the lava</h2>
+  <p>When a column of ash gets too heavy, it collapses and races down the slope as a <strong>pyroclastic flow</strong>: a cloud of gas and hot stones at several hundred degrees, faster than a car on a motorway. Nobody can outrun it. This is what destroyed towns around Vesuvius in the year 79. Mud flows of ash and water reach even farther.</p>
+  <p><strong>If you live near a volcano or visit one:</strong> follow the warnings of the authorities and leave when they say so. In falling ash, stay indoors, close the windows, and protect your mouth, nose and eyes. Keep out of valleys, because that is where mud and hot clouds go. Most eruptions announce themselves for days or weeks with small earthquakes and swelling ground.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Two sliders stand for a complicated machine. The step from stickiness and gas to the strength of the eruption is a rule made for this page. The height of the ash then follows the published rule above.</li>
+    <li>The speed of the lava is calculated for a flow one metre deep on a slope of 10 degrees, and limited to 58&nbsp;km/h. Very runny lava would become turbulent and not get any faster.</li>
+    <li>The mountain is steeper and the glowing pieces are much larger than in reality. Time runs faster.</li>
+    <li>Real volcanoes often change their style within a single eruption. Water, ice and the shape of the vent also matter.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>L. G. Mastin et al., &ldquo;A multidisciplinary effort to assign realistic source parameters to models of volcanic ash-cloud transport and dispersion during eruptions&rdquo;, <em>Journal of Volcanology and Geothermal Research</em> 186 (2009), for the height of the ash.</li>
+    <li>H. Sigurdsson (ed.), <em>The Encyclopedia of Volcanoes</em>, 2nd ed. (2015), for magma, gas and styles of eruption.</li>
+    <li>D. Giordano, J. K. Russell and D. B. Dingwell, &ldquo;Viscosity of magmatic liquids: A model&rdquo;, <em>Earth and Planetary Science Letters</em> 271 (2008).</li>
+    <li>U.S. Geological Survey, Volcano Hazards Program, for hazards and safety advice.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/sound.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {};
+  Learn.story([
+    { title: "A mountain made of itself", text: "Every layer of this mountain was once liquid. It has built itself, one eruption after another. Now it is awake again.", set: { silica: 52, gas: 1.6, sun: -3, inside: 0 }, run: () => fly([1.4, 2.2, 8.6], 3) },
+    { title: "What is going on inside", text: "Deep below lies the chamber of molten rock. It is lighter than the rock around it and pushes up. On the way the bubbles grow, as in a bottle of cola.", set: { inside: 1 }, run: () => fly([0, 0.9, 9.4], 4) },
+    { title: "The quiet kind", text: "Runny magma with little gas. The bubbles escape easily. Glowing rivers run down the slope, as on Hawaii. You could walk away from them.", set: { inside: 0, silica: 48, gas: 0.5, sun: -6 }, run: () => fly([2.6, 1.9, 6.6], 4) },
+    { title: "Fountains of fire", text: "A little more gas, and it throws glowing pieces into the air, every few seconds. On the Italian island of Stromboli, it has been like this for more than a thousand years.", set: { silica: 54, gas: 2.6 }, run: () => fly([0.6, 1.8, 7.4], 4) },
+    { title: "The cork is stuck", text: "Now the magma is sticky and full of gas. The bubbles are trapped until it all bursts. The rock is torn to powder, and the ash rises for tens of kilometres.", set: { silica: 72, gas: 5, sun: 22 }, run: () => fly([-1.0, 1.8, 11.5], 4) },
+    { title: "Sticky, but harmless?", text: "The same sticky magma without gas. It is squeezed out slowly, like toothpaste, and piles up in the crater. But gas can build up below. Such domes are watched closely.", set: { gas: 0.3 }, run: () => fly([1.8, 2.6, 6.2], 4) },
+    { title: "Your turn", text: "Mix your own magma. Where exactly does the quiet river turn into an explosion?", set: { silica: 60, gas: 3, sun: 4 }, run: () => fly([1.4, 2.2, 9.0], 3) },
+  ]);
+  Learn.intro({ title: "Mix your own magma", line: "A little stickier, a little more gas, and a glowing river becomes the loudest thing on Earth." });
+  Learn.quiz([
+    { q: "Which magma is the most dangerous?", a: ["Runny, with little gas", "Sticky, with much gas", "All are equally dangerous"], right: 1, why: "Sticky magma traps its gas. The pressure grows until everything is torn apart at once." },
+    { q: "What is volcanic ash?", a: ["Burnt trees", "Rock and glass, torn to powder", "Smoke from a fire deep down"], right: 1, why: "Nothing burns in a volcano. The bubbles tear the magma into tiny sharp pieces." },
+    { q: "Why do the bubbles grow on the way up?", a: ["The pressure gets smaller", "It gets hotter", "They join with the air"], right: 0, why: "There is less rock above them that presses. It is the same when you open a bottle of cola." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { num, rows, say, on, random } = Workshop;
+  const v = SceneKit.view(stage, { camera: [1.4, 2.2, 8.6], target: [0, 1.35, 0], fov: 46, tall: 66, min: 3, max: 18, far: 400, lift: true, photo: "sky", power: 0.35, radius: 6, key: 0, rim: 0, exposure: 0.85 });
+  v.controls.maxPolarAngle = 1.56;
+  fly = (p, s) => v.fly(p, [0, 1.35, 0], s);
+  const { scene } = v, sky = Cinema.sky(scene, { sun: [-0.7, -0.05, -0.7], clouds: 0.5, cover: 0.34, haze: 0.9, ground: 0x0d0f12 }), draw = Cinema.film(v, { glow: 0.85, from: 1.1, vignette: 0.4 }), sound = Cinema.sound(), R = random(41);
+  v.renderer.localClippingEnabled = true;
+  const sun = new THREE.DirectionalLight(0xffe6c8, 1), air = new THREE.HemisphereLight(0x8fb0e0, 0x2a2420, 0.3), fire = new THREE.PointLight(0xff5a1e, 0, 9, 2);
+  fire.position.set(0, 2.75, 0);
+  scene.fog = new THREE.Fog(0x000000, 9, 46);
+  scene.add(sun, air, fire);
+
+  // ---- The mountain: a cone with gullies and a crater. The same function places lava, stones and hot clouds
+  const TOP = 2.3, RIM = 0.34;
+  const wave = (a, r) => 0.55 * Math.sin(a * 7 + 1.3 * Math.sin(r * 2.1)) + 0.3 * Math.sin(a * 13 + 2 + r * 1.7) + 0.2 * Math.sin(a * 23 + r * 3.1);
+  const height = (x, z) => {
+    const r = Math.hypot(x, z), a = Math.atan2(z, x), slope = TOP * Math.exp(-Math.max(0, r - RIM) / 1.55) * 1.02, rough = wave(a, r) * 0.085 * Math.min(1, r) * Math.exp(-r / 4);
+    return r < RIM ? TOP - 0.36 * (1 - (r / RIM) ** 2) + rough : slope + rough - 0.02;
+  };
+  const geo = new THREE.PlaneGeometry(2, 2, 300, 150), p0 = geo.attributes.position, gully = new Float32Array(p0.count);
+  for (let i = 0; i < p0.count; i++) { const a = (p0.getX(i) + 1) * Math.PI, r = 0.001 + 60 * Math.pow((p0.getY(i) + 1) / 2, 3.0), x = Math.cos(a) * r, z = Math.sin(a) * r; gully[i] = wave(a, r); p0.setXYZ(i, x, height(x, z), z); }
+  geo.setAttribute("gully", new THREE.BufferAttribute(gully, 1));
+  geo.computeVertexNormals();
+  const cut = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0), far = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e4), U = Object.assign({ t: { value: 0 }, flow: { value: 0 }, hot: { value: 1 }, ashen: { value: 0 } }, Real.ground(["rock", "soil"]));
+  const rock = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, side: THREE.DoubleSide, clippingPlanes: [far] });
+  rock.onBeforeCompile = s => {
+    Object.assign(s.uniforms, U);
+    s.vertexShader = s.vertexShader.replace("void main() {", "attribute float gully; varying vec3 gp; varying float gu; void main() { gp = position; gu = gully;");
+    s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 gp; varying float gu; uniform sampler2D rockP, soilP; uniform float t, flow, hot, ashen; vec3 lin(vec3 c) { return c * c * (c * 0.3 + 0.7); } float glow; void main() {")
+      .replace("#include <color_fragment>", "float r = length(gp.xz); vec3 k = lin(texture2D(rockP, gp.xz * 0.55).rgb) * 0.62, e = lin(texture2D(soilP, gp.xz * 0.4).rgb); k = mix(k * vec3(0.50, 0.44, 0.42), e * vec3(0.8, 0.95, 0.55), smoothstep(2.6, 5.0, r + fbm(gp * 1.3) * 2.0)); k = mix(k, vec3(0.16, 0.155, 0.15), ashen * 0.85 * smoothstep(9.0, 2.0, r)); diffuseColor.rgb = k;" +
+        " float reach = flow * 4.6, lane = smoothstep(-0.16, -0.46, gu + 0.30 * (fbm(gp * 2.2) - 0.5)) * step(0.3, r), front = smoothstep(reach, reach - 0.9, r); float crust = fbm(vec3(gp.xz * 5.0 - normalize(gp.xz) * t * 0.35, t * 0.03)); float lava = lane * front * smoothstep(0.02, 0.2, flow); glow = lava * (0.25 + 1.6 * smoothstep(0.40, 0.62, crust)) * (1.25 - r / 6.0); float pit = smoothstep(0.30, 0.20, r); glow = max(glow, pit * hot * (0.6 + 1.5 * smoothstep(0.42, 0.6, fbm(vec3(gp.xz * 9.0, t * 0.25))))); diffuseColor.rgb *= 1.0 - 0.9 * max(lava, pit);")
+      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += mix(vec3(1.5, 0.10, 0.01), vec3(3.4, 1.05, 0.18), clamp(glow * 0.55, 0.0, 1.0)) * glow;");
+  };
+  const mount = new THREE.Mesh(geo, rock);
+  scene.add(mount);
+
+  // ---- The cut through the Earth: layers, the chamber and the pipe
+  const line = new Float32Array(512 * 4);
+  for (let i = 0; i < 512; i++) line[i * 4] = height((i / 511 - 0.5) * 24, 0.0001);
+  const profile = new THREE.DataTexture(line, 512, 1, THREE.RGBAFormat, THREE.FloatType);
+  profile.magFilter = profile.minFilter = THREE.NearestFilter;
+  const CU = { t: U.t, line: { value: profile }, gas: { value: 0.2 }, sticky: { value: 0 }, light: { value: 1 }, rise: { value: 0.5 } };
+  const section = new THREE.Mesh(new THREE.PlaneGeometry(24, 9).translate(0, -1.7, 0), new THREE.ShaderMaterial({ uniforms: CU, side: THREE.DoubleSide,
+    vertexShader: "varying vec2 q; void main(){ q = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: Cinema.NOISE + "varying vec2 q; uniform sampler2D line; uniform float t, gas, sticky, light, rise;\n" +
+      "float top(float x){ float f = (x / 24.0 + 0.5) * 511.0, i = floor(f); return mix(texture2D(line, vec2((i + 0.5) / 512.0, 0.5)).r, texture2D(line, vec2((i + 1.5) / 512.0, 0.5)).r, f - i); }\n" +
+      "void main(){ float h = top(q.x); if (q.y > h) discard; float deep = h - q.y, n = fbm(vec3(q * 1.6, 2.0)), cone = smoothstep(0.0, 0.4, h * 1.0 - 0.25);" +
+      " float band = sin(deep * 26.0 + n * 7.0), strat = sin(q.y * 9.0 + n * 3.0); vec3 c = mix(mix(vec3(0.15, 0.11, 0.09), vec3(0.24, 0.20, 0.17), 0.5 + 0.5 * strat), mix(vec3(0.085, 0.07, 0.065), vec3(0.20, 0.135, 0.10), 0.5 + 0.5 * band), step(0.0, q.y) * cone); c *= (0.55 + 0.9 * n) * light;" +
+      " vec2 a = (q - vec2(0.0, -1.45)) * vec2(0.50, 1.35); float chamber = 1.0 - length(a) + 0.28 * (fbm(vec3(q * 2.2, 7.0)) - 0.5), pipe = 0.17 + 0.07 * sin(q.y * 3.0) * (fbm(vec3(q.y * 1.5, 0.0, 1.0))) - abs(q.x + 0.10 * sin(q.y * 1.7)); pipe = mix(-1.0, pipe, step(-1.5, q.y)); float m = max(chamber * 1.2, pipe * 3.0), melt = smoothstep(0.0, 0.05, m);" +
+      " c += vec3(1.3, 0.16, 0.02) * exp(-max(0.0, -m) * 7.0) * 0.35 * (1.0 - melt); float s = fbm(vec3(q.x * 3.0, q.y * 3.0 - t * rise, t * 0.06)); vec3 l = mix(vec3(1.5, 0.20, 0.02), vec3(3.2, 1.15, 0.22), smoothstep(0.35, 0.68, s)); l *= mix(1.15, 0.75, sticky);" +
+      " float up = clamp((q.y + 1.6) / 3.9, 0.0, 1.0), cell = mix(15.0, 6.5, up); vec2 g = vec2(q.x, q.y - t * rise * (0.6 + up)) * cell, id = floor(g), f = fract(g) - 0.5; float rnd = hash(vec3(id, 3.0)); vec2 o = (vec2(hash(vec3(id, 5.0)), hash(vec3(id, 9.0))) - 0.5) * 0.45; float size = 0.34 * sqrt(rnd) * smoothstep(0.02, 0.5, gas * (0.25 + 1.1 * up)); float b = smoothstep(size, size - 0.09, length(f - o)) * step(rnd, 0.15 + gas); l = mix(l, vec3(4.0, 2.4, 1.1), b * 0.75);" +
+      " gl_FragColor = vec4(mix(c, l, melt), 1.0);" + Cinema.END + "}" }));
+  section.position.z = -0.002;
+  scene.add(section);
+
+  // ---- What comes out: glowing pieces, ash and hot clouds
+  const bombs = Cinema.sparks(900), BOMB = [], ash = Cinema.puffs(620), ASH = Array.from({ length: 620 }, (x, i) => ({ t: R(), a: R() * 6.283, s: R(), v: 0.7 + 0.6 * R(), k: i < 150 ? 1 : 0, w: R() })), dome = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 5), new THREE.MeshStandardMaterial({ color: 0x191513, roughness: 1 }));
+  dome.material.onBeforeCompile = s => { s.uniforms.t = U.t; s.vertexShader = s.vertexShader.replace("void main() {", Cinema.NOISE + "varying vec3 dp; void main() { dp = position;").replace("#include <begin_vertex>", "vec3 transformed = position * (0.8 + 0.45 * fbm(position * 2.5));"); s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 dp; uniform float t; void main() {").replace("#include <emissivemap_fragment>", "float cr = smoothstep(0.05, 0.0, abs(fbm(dp * 3.0) - 0.47)); totalEmissiveRadiance += vec3(2.6, 0.45, 0.05) * cr * 0.9;"); };
+  scene.add(ash, bombs, dome);
+
+  // ---- From two sliders to an eruption
+  function state() {
+    const s = +$("silica").value, g = +$("gas").value, sticky = Math.max(0, Math.min(1, (s - 48) / 24)), burst = Math.min(1, g / 5.5) * (0.22 + 0.78 * Math.pow(sticky, 0.8));
+    const log = 1.6 + sticky * 6.6, speed = Math.min(16, 2600 * 9.81 * 0.1736 / (3 * Math.pow(10, log))), volume = Math.pow(10, -0.6 + 5.8 * Math.min(1, burst * 1.08)), ashHigh = burst < 0.16 ? 0 : 2 * Math.pow(volume, 0.241);
+    const kind = burst < 0.16 ? sticky > 0.6 ? 1 : 0 : burst < 0.36 ? 2 : burst < 0.62 ? 3 : 4;
+    return { s, g, sticky, burst, log, speed, ashHigh, kind, flow: Math.max(0, 1 - sticky * 1.7) * (1 - burst * 0.8), dome: kind === 1 ? 1 : 0 };
+  }
+  const KINDS = [["Glowing rivers", "Runny lava, little gas: the style of Hawaii."], ["A dome of sticky lava", "It is squeezed out like toothpaste. Such domes can collapse or explode later."], ["Fountains of fire", "Every few seconds, bubbles burst and throw glowing pieces. The style of Stromboli."], ["Violent blasts of ash", "The gas tears the magma into ash. Aeroplanes have to stay away."], ["A giant eruption", "The ash reaches the stratosphere and can cool the whole Earth, as Pinatubo did in 1991."]];
+  const pen = $("graph").getContext("2d");
+  let S = state();
+  const pace = m => m >= 1 ? `${num(m * 3.6, 0)} km/h` : m * 3600 >= 1 ? `${num(m * 3600, 0)} m per hour` : m * 86400 >= 1 ? `${num(m * 86400, 0)} m per day` : m * 86400 * 100 >= 1 ? `${num(m * 8640000, 0)} cm per day` : "hardly at all";
+  function card() {
+    S = state();
+    $("silica-out").textContent = S.s < 53 ? "runny" : S.s < 63 ? "thick" : S.s < 70 ? "sticky" : "very sticky"; $("gas-out").textContent = `${num(S.g, 1)}%`; const e = +$("sun").value; $("sun-out").textContent = e < -7 ? "night" : e < 3 ? "dusk" : e < 20 ? "morning" : "day";
+    say("c-title", KINDS[S.kind][0]);
+    rows($("c-data"), [["Silica in the magma", `${S.s}%`], ["Lava flows at", pace(S.speed)], ["Ash rises to", S.ashHigh ? `${num(S.ashHigh, 0)} km` : "no ash"], ["For comparison", "aeroplanes fly at 11 km"]]);
+    say("c-note", KINDS[S.kind][1]);
+    const W = 560, H = 190, L = 34, B = H - 28, x = s => L + (W - L - 4) * (s - 46) / 30, y = g => B - (B - 6) * g / 6, tones = ["#c8481c", "#7a5140", "#e08a2c", "#7e8794", "#b9c0cc"];
+    pen.clearRect(0, 0, W, H); const old = [$("silica").value, $("gas").value];
+    for (let i = 0; i < 30; i++) for (let j = 0; j < 20; j++) { $("silica").value = 46.5 + i; $("gas").value = (j + 0.5) * 0.3; pen.fillStyle = tones[state().kind]; pen.globalAlpha = 0.75; pen.fillRect(x(46 + i), y((j + 1) * 0.3), (W - L) / 30 + 0.5, (B - 6) / 20 + 0.5); }
+    $("silica").value = old[0]; $("gas").value = old[1];
+    pen.globalAlpha = 1; pen.fillStyle = "#fff"; pen.beginPath(); pen.arc(x(S.s), y(S.g), 8, 0, 6.3); pen.fill(); pen.strokeStyle = "#10151d"; pen.lineWidth = 3; pen.stroke();
+    pen.font = "18px system-ui, sans-serif"; pen.fillStyle = "#93a1b3"; pen.fillText("runny", L, H - 7); pen.textAlign = "right"; pen.fillText("sticky", W - 4, H - 7); pen.textAlign = "left"; pen.save(); pen.translate(20, B); pen.rotate(-Math.PI / 2); pen.fillText("more gas →", 0, 0); pen.restore();
+    pen.fillStyle = "#fff"; pen.font = "600 17px system-ui, sans-serif"; pen.fillText("rivers", x(47), y(0.35)); pen.fillText("fountains", x(50), y(3.4)); pen.fillText("dome", x(69), y(0.25)); pen.fillText("giant", x(69), y(5));
+    rock.clippingPlanes = [$("inside").checked ? cut : far]; section.visible = $("inside").checked;
+  }
+  on("silica gas sun inside", card);
+  card();
+
+  const flowNow = { v: S.flow }, tint = new THREE.Color();
+  let puff = 0, next = 0;
+  v.run((dt, time) => {
+    const e = $("sun").value * Math.PI / 180, day = Math.max(0, Math.min(1, (+$("sun").value + 6) / 30)), t = v.calm ? 20 : time;
+    sky.sun(-0.72 * Math.cos(e), Math.sin(e), -0.55 * Math.cos(e)); sky.uniforms.t.value = v.calm ? 0 : time;
+    const dusk = Math.max(0, 1 - Math.abs($("sun").value) / 13);
+    scene.fog.color.setRGB(0.008 + 0.34 * day + 0.30 * dusk, 0.010 + 0.46 * day + 0.13 * dusk, 0.018 + 0.62 * day + 0.05 * dusk); sky.uniforms.ground.value.copy(scene.fog.color);
+    sun.position.set(-4 * Math.cos(e) * 1.2, 1.5 + 7 * Math.max(0, Math.sin(e)), 4); sun.intensity = 0.12 + 1.35 * day; air.intensity = 0.16 + 0.5 * day; CU.light.value = 0.45 + 1.3 * day;
+    U.t.value = t; flowNow.v += (S.flow - flowNow.v) * (v.calm ? 1 : Math.min(1, dt * 0.7)); U.flow.value = flowNow.v; U.hot.value = S.dome ? 0.2 : 1; U.ashen.value += ((S.kind > 2 ? 0.8 : 0) - U.ashen.value) * (v.calm ? 1 : dt * 0.5);
+    CU.gas.value = S.g / 6; CU.sticky.value = S.sticky; CU.rise.value = 0.12 + 0.75 * S.burst + 0.3 * (1 - S.sticky);
+    dome.visible = S.dome > 0; if (dome.visible) { dome.scale.set(0.42, 0.34, 0.42); dome.position.set(0, TOP - 0.12, 0); }
+    const beat = 0.6 + 0.4 * Math.sin(t * 2.3) * Math.sin(t * 0.9);
+    fire.intensity = (S.dome ? 0.4 : 1.6 + 2.5 * S.burst) * (1 - 0.6 * day) * beat;
+    // glowing pieces fly on real parabolas
+    const wild = S.dome ? 0 : S.kind === 0 ? 0.25 : S.kind === 2 ? 1 : 0.6;
+    if (!v.calm || !BOMB.length) {
+      next -= dt;
+      const rate = S.kind === 2 ? (Math.sin(t * 1.9) > 0.1 ? 420 : 40) : 150 * wild;
+      for (puff += v.calm ? 260 * wild : rate * dt; puff >= 1 && BOMB.length < 880; puff--) { const a = R() * 6.283, up = (1.1 + 3.4 * Math.min(1, S.burst * 2 + 0.12)) * (0.65 + 0.5 * R()), out = up * (0.06 + 0.24 * R()); BOMB.push({ x: Math.cos(a) * 0.1, y: TOP - 0.15, z: Math.sin(a) * 0.1, vx: Math.cos(a) * out, vy: up, vz: Math.sin(a) * out, t: v.calm ? R() * 1.2 : 0, s: 0.016 + 0.03 * R() * R(), life: 1.8 + 1.6 * R() }); }
+      puff = Math.min(puff, 1);
+    }
+    let n = 0;
+    for (let i = BOMB.length - 1; i >= 0; i--) {
+      const b = BOMB[i]; if (!v.calm) b.t += dt;
+      const x = b.x + b.vx * b.t, z = b.z + b.vz * b.t, y = b.y + b.vy * b.t - 1.55 * b.t * b.t, ground = height(x, z) + 0.01, cool = Math.max(0, 1 - b.t / b.life);
+      if (cool <= 0 || y < ground - 0.4) { BOMB.splice(i, 1); continue; }
+      if (S.dome && !v.calm) b.t += dt;
+      bombs.put(n++, x, Math.max(ground, y), z, b.s * 1.9, tint.setRGB(4.2 * cool, 1.25 * cool * cool, 0.16 * cool * cool)); if (y < ground) b.life = Math.min(b.life, b.t + 0.5);
+    }
+    bombs.done(n);
+    // ash: a jet, then a rising, widening column, and an umbrella where it stops
+    const high = S.ashHigh ? 0.8 + 3.1 * Math.min(1, S.ashHigh / 34) : 0, steam = S.ashHigh ? 0 : 0.5;
+    n = 0;
+    if (high || steam) ASH.forEach((q, i) => {
+      if (!v.calm) q.t += dt * q.v * (high ? 0.085 + 0.06 * S.burst : 0.10);
+      if (q.t > 1) { q.t -= 1; q.a = R() * 6.283; q.s = R(); }
+      if (!high && i > 60) return;
+      const u = q.t, flat = Math.max(0, u - 0.72) / 0.28, H = high || 1.3, y = TOP - 0.1 + H * (1 - Math.pow(1 - Math.min(1, u / 0.78), 2.2)) + 0.16 * Math.sin(q.s * 9) * flat, grow = high ? 0.10 + 0.62 * Math.pow(u, 0.8) * (0.55 + 0.45 * S.burst) : 0.08 + 0.35 * u, out = grow * (0.35 + 0.9 * q.s) + flat * (high ? 2.5 * S.burst : 0), x = Math.cos(q.a + u) * out + (high ? 0.5 : 0.35) * u * u * 1.3, z = Math.sin(q.a + u) * out, lit = (0.10 + 0.95 * day), hot = Math.exp(-u * 11) * (high ? 1 : 0.25) * (1.15 - day * 0.5), g = high ? 0.17 : 0.6;
+      tint.setRGB(g * lit * 0.98 + 1.9 * hot, g * lit * 0.93 + 0.42 * hot, g * lit * 0.9 + 0.05 * hot);
+      ash.put(n++, x, y, z, grow * (high ? 0.9 : 0.6) + 0.07, tint, (high ? 0.72 : 0.20) * Math.min(1, u * 14) * Math.min(1, (1 - u) * 5), q.w);
+    });
+    if (S.kind === 4) for (let i = 0; i < 0.35 * ASH.length && n < 619; i++) { // the column collapses: a hot cloud runs down the slope
+      const q = ASH[i], u = (q.t * 1.7 + q.s) % 1, a = -0.5 + 0.9 * (q.w - 0.5) + (i % 3 ? 2.3 : 0), r = 0.4 + 4.6 * u, x = Math.cos(a) * r, z = Math.sin(a) * r, size = 0.14 + 0.5 * u * (0.5 + q.s); tint.setScalar(0.20 * (0.12 + 0.95 * day)); ash.put(n++, x, height(x, z) + size * 0.45, z, size, tint, 0.6 * Math.min(1, u * 8) * Math.min(1, (1 - u) * 4), q.w + 0.3);
+    }
+    ash.done(n);
+    sound.bed("volcano", S.dome ? 0.05 : 0.12 + 0.55 * S.burst, 160 + 300 * S.burst);
+    if (S.kind === 2 && next <= 0 && !v.calm) { next = 3.2 + 2 * R(); sound.boom(0, 0.25, 1.4); }
+  }, draw);
+})();
+</script>
+</body>
+</html>

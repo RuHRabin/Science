@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roller Coaster in 3D: Energy, Loops and G-Forces | Science</title>
+<meta name="description" content="Build a roller coaster and ride it. See height turn into speed, feel the forces in the loop, and find out how high the first hill must be.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/roller-coaster/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Roller Coaster in 3D: Energy, Loops and G-Forces | Science">
+<meta property="og:description" content="Build a roller coaster and ride it. See height turn into speed, feel the forces in the loop, and find out how high the first hill must be.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/roller-coaster/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/roller-coaster.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red roller coaster train races through a loop on a track above a green meadow.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Roller Coaster in 3D: Energy, Loops and G-Forces | Science">
+<meta name="twitter:description" content="Build a roller coaster and ride it. See height turn into speed, feel the forces in the loop, and find out how high the first hill must be.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/roller-coaster.jpg">
+<meta name="twitter:image:alt" content="A red roller coaster train races through a loop on a track above a green meadow.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/roller-coaster/#module","name":"Roller Coaster in 3D: Energy, Loops and G-Forces","description":"Build a roller coaster and ride it. See height turn into speed, feel the forces in the loop, and find out how high the first hill must be.","url":"https://ruhrbin.site/Science/Physics/roller-coaster/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/roller-coaster.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Roller Coaster","item":"https://ruhrbin.site/Science/Physics/roller-coaster/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a roller coaster with a first hill, a loop and a second hill">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>Roller Coaster</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="hill">First hill: <output id="hill-out"></output></label>
+    <input id="hill" type="range" min="10" max="60" step="1" value="40">
+    <label for="loop">Height of the loop: <output id="loop-out"></output></label>
+    <input id="loop" type="range" min="0" max="40" step="1" value="22">
+    <label for="second">Second hill: <output id="second-out"></output></label>
+    <input id="second" type="range" min="0" max="50" step="1" value="18">
+    <label for="rub">Friction: <output id="rub-out"></output></label>
+    <input id="rub" type="range" min="0" max="10" step="0.5" value="2">
+    <label for="world">Where</label>
+    <select id="world"><option value="9.81">Earth</option><option value="3.71">Mars</option><option value="1.62">The Moon</option><option value="24.79">Jupiter</option></select>
+    <label class="check"><input type="checkbox" id="ride"> Sit in the front seat</label>
+    <label class="check"><input type="checkbox" id="slow"> Slow motion</label>
+    <div class="row"><button type="button" id="go">Let it go</button></div>
+    <label class="check"><input type="checkbox" id="loud"> Sound</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Energy of height, energy of motion and heat along the track"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A roller coaster train has no engine. A chain pulls it up the first hill, and from there on it lives on what it has: height. On the way down, height turns into speed, on the way up, speed turns back into height. Physicists say: <strong>energy</strong> is never lost, it only changes its form.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The coloured bands:</strong> blue is the energy of height, yellow the energy of motion, red is heat from friction. Together they always reach the same line.</li>
+    <li><strong>The first hill is the highest:</strong> without an engine, no later hill can be higher.</li>
+    <li><strong>The top of the loop:</strong> if the train is too slow there, it falls. How high must the first hill be?</li>
+  </ul></div>
+  <h2>From height to speed</h2>
+  <p>How fast is the train at the bottom? Only the height matters, not the weight and not the shape of the track:</p>
+  <p class="formula">speed = &radic;(2 &times; gravity &times; height)</p>
+  <p>From 40 metres this gives 28 metres per second, or 100 km/h. A full train and an empty one would be equally fast if there were no friction. To be twice as fast, you need a hill four times as high.</p>
+  <h2>What keeps you in your seat in the loop?</h2>
+  <p>Nothing pulls you outwards. Your body wants to go straight on, and the track keeps bending it into a circle. At the top, gravity already pulls you down, and a slow train needs less than that to stay on its circle. So it would fall. The train must at least be fast enough that gravity alone bends its path exactly onto the circle:</p>
+  <p class="formula">speed at the top &gt; &radic;(gravity &times; radius)</p>
+  <p>From this follows a beautiful rule: without friction, the first hill must be at least <strong>1.25 times</strong> as high as the loop. Gravity cancels out, so this is true on every planet.</p>
+  <h2>G-forces</h2>
+  <p>Standing on the ground, you feel 1&nbsp;g, your normal weight. In a dip, the seat also has to push you upwards, and you feel heavier: at 4&nbsp;g, your head weighs as much as 20 kilograms. On top of a hill, you can feel 0&nbsp;g and float. At about 5&nbsp;g upwards, the blood leaves the head and many people faint.</p>
+  <p>A perfectly round loop is a bad idea: without friction, the force at the bottom is always 6&nbsp;g larger than at the top, for any size. You can see it in the card. That is why real loops have the shape of a drop, narrow at the top and wide at the bottom. The engineer Werner Stengel used this shape in 1976 for the first modern loop, in California.</p>
+  <h2>Where does the energy go?</h2>
+  <p>Wheels rub, air is pushed aside, and everything gets a little warmer. This heat is spread out and cannot push the train any more. So each hill has to be lower than the one before, and at the end the rest goes into the brakes.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The loop is a perfect circle, so that the rule of 1.25 can be seen. Real loops are not.</li>
+    <li>The train is treated as a single point. In a long train, the last cars are pulled over the hill and feel something different.</li>
+    <li>Friction is a fixed share of the force on the wheels, plus a little for the air. The air is the same on all planets, which is not true.</li>
+    <li>Real trains have extra wheels under the track and would not fall down. They would stop upside down or roll back, which is not pleasant either.</li>
+    <li>The chain that pulls the train up is not shown.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>D. Halliday, R. Resnick and J. Walker, <em>Fundamentals of Physics</em>, chapters 6 to 8 (circular motion, energy).</li>
+    <li>A.-M. Pendrill, &ldquo;Rollercoaster loop shapes&rdquo;, <em>Physics Education</em> 40 (2005).</li>
+    <li>R. M&uuml;ller, &ldquo;Roller coasters without differential equations &ndash; a Newtonian approach to constrained motion&rdquo;, <em>European Journal of Physics</em> 31 (2010).</li>
+    <li>NASA, <em>Planetary Fact Sheet</em>, for the gravity of the planets.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/sound.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "No engine", text: "This train has no motor. A chain has pulled it to the top of the first hill. From now on it has only one thing: height.", set: { hill: 40, loop: 22, second: 18, rub: 2, world: "9.81", ride: 0, slow: 0 }, run: () => { act("top"); fly([-5.4, 3.4, 8.4], 3); } },
+    { title: "Height becomes speed", text: "Down it goes. The blue energy of height shrinks, the yellow energy of motion grows. At the bottom it is almost 100 kilometres per hour fast.", run: () => { act("go"); fly([0, 2.2, 10.2], 4); } },
+    { title: "Too slow", text: "A lower hill. It makes it up the loop, but at the top it is too slow. Gravity wins, and it falls. Do not worry, real trains have wheels under the track.", set: { hill: 24, slow: 1 }, run: () => { act("go"); fly([-0.6, 1.9, 6.0], 4); } },
+    { title: "The rule of 1.25", text: "Without friction, the hill must be one and a quarter times as high as the loop. Twenty-eight metres for a loop of twenty-two. It works, but only just.", set: { hill: 28, rub: 0 }, run: () => { act("go"); } },
+    { title: "And on the Moon?", text: "Everything is slower there. But does it still get through? Yes! The rule is the same everywhere, because weak gravity also pulls less at the top.", set: { world: "1.62", slow: 0 }, run: () => { act("go"); fly([0, 2.2, 10.2], 4); } },
+    { title: "Get in", text: "Back on Earth, in the front seat. Watch how heavy you are in the loop: eight times your weight! No human can stand that, and that is why real loops are not round. On the hill you are as light as a feather.", set: { world: "9.81", hill: 42, rub: 2, second: 26, ride: 1 }, run: () => act("go") },
+    { title: "Your turn", text: "Build your own. Can you make the second hill so that people float on top of it?", set: { ride: 0 }, run: () => { act("top"); fly([0, 2.2, 10.2], 2); } },
+  ]);
+  Learn.intro({ title: "All it has is height", line: "No engine, no fuel. Build a hill, add a loop, and see whether the train comes out on the other side." });
+  Learn.quiz([
+    { q: "Why must the first hill be the highest?", a: ["It looks more exciting", "The train gets all its energy there and only loses some on the way", "The chain is strongest there"], right: 1, why: "Without an engine, the train can never climb higher than its energy allows." },
+    { q: "Two equal trains, one full and one empty, no friction. Which one is faster at the bottom?", a: ["The full one", "The empty one", "Both are equally fast"], right: 2, why: "The heavy train has more energy, but it also needs more to get moving. The weight cancels out." },
+    { q: "You feel weightless on top of a hill. Why?", a: ["Gravity is weaker up there", "You and the seat fall together for a moment", "The air lifts you"], right: 1, why: "If the track bends away as fast as you fall, the seat no longer pushes you. That push is what you feel as weight." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, gloss, metal, solid, bag, crowd, random } = Workshop;
+  const UNIT = 0.07; // one metre in scene units
+  const v = SceneKit.view(stage, { camera: [0, 2.2, 10.2], target: [0, 1.35, 0], fov: 44, tall: 74, near: 0.02, min: 1.5, max: 24, far: 300, lift: true, photo: "park", power: 0.8, radius: 7, key: 0, rim: 0, exposure: 0.78 });
+  v.controls.maxPolarAngle = 1.55;
+  fly = (p, s) => { if (!riding()) v.fly(p, [0, 1.35, 0], s); };
+  const { scene } = v, SUN = V(-0.5, 0.62, 0.55).normalize(), sky = Cinema.sky(scene, { sun: SUN.toArray(), clouds: 0.9, cover: 0.5, haze: 0.4, ground: 0x6f8f9f }), draw = Cinema.film(v, { glow: 0.3, from: 1.5, vignette: 0.35 }), sound = Cinema.sound(), R = random(12);
+  const riding = () => $("ride").checked;
+  const sun = new THREE.DirectionalLight(0xfff0d8, 1.7);
+  sun.position.copy(SUN).multiplyScalar(16); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 9, bottom: -6, near: 1, far: 36 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.01;
+  v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene.add(sun, new THREE.HemisphereLight(0xbcd6f8, 0x55603a, 0.45));
+  scene.fog = new THREE.Fog(0xa8c2d2, 22, 90);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(120, 96).rotateX(-Math.PI / 2), Workshop.skin("moss", 3, { gloss: 1, bump: 0.5, tint: 0xd0ffb0 }));
+  ground.receiveShadow = true;
+  scene.add(ground);
+  { const wood = Real.trees(70, { sun: SUN }); for (let i = 0; i < 70; i++) { const a = R() * 6.283, d = 13 + 22 * R(), back = Math.sin(a) > 0.35; wood.put(i, Math.cos(a) * d * 1.3, 0, back ? -Math.sin(a) * d : Math.sin(a) * d - 5, 2.2 + 1.8 * R(), Math.floor(R() * 4)); } wood.done(70); scene.add(wood); }
+
+  // ---- The track: first hill, dip, loop, dip, second hill, run-out. Points every 25 cm, with slope and curvature
+  const X0 = -112, FOOT = -38, END = 114;
+  let path = [], result = null;
+  function layout() {
+    const h = +$("hill").value, r = $("loop").value / 2, h2 = +$("second").value, raw = [], half = (x, a, b, from, to) => from + (to - from) * (1 - Math.cos(Math.PI * (x - a) / (b - a))) / 2, add = (x, y, z) => raw.push(V(x, y, z));
+    for (let x = X0; x < X0 + 8; x += 0.5) add(x, h, 0);
+    for (let x = X0 + 8; x < FOOT; x += 0.4) add(x, half(x, X0 + 8, FOOT, h, 0), 0);
+    const mid = -14, wide = r > 0 ? Math.max(3.2, r * 0.22) : 0;
+    for (let x = FOOT; x < mid; x += 0.5) add(x, 0, 0);
+    if (r > 0) for (let i = 0; i <= 160; i++) { const a = i / 160 * 2 * Math.PI; add(mid + r * Math.sin(a), r * (1 - Math.cos(a)), -wide * (a - Math.sin(a) * 0.6) / (2 * Math.PI)); }
+    const a = mid + 18, b = a + 46, c = b + 46, z = -wide;
+    for (let x = mid + 0.5; x < a; x += 0.5) add(x, 0, z);
+    for (let x = a; x < b; x += 0.4) add(x, half(x, a, b, 0, h2), z);
+    for (let x = b; x < c; x += 0.4) add(x, half(x, b, c, h2, 0), z);
+    for (let x = c; x <= END; x += 0.5) add(x, 0, z);
+    const len = [0]; for (let i = 1; i < raw.length; i++) len.push(len[i - 1] + raw[i].distanceTo(raw[i - 1]));
+    const STEP = 0.25, n = Math.floor(len[len.length - 1] / STEP); path = []; let k = 1;
+    for (let i = 0; i <= n; i++) { const s = i * STEP; while (k < raw.length - 1 && len[k] < s) k++; path.push({ s, p: raw[k - 1].clone().lerp(raw[k], Math.max(0, Math.min(1, (s - len[k - 1]) / (len[k] - len[k - 1] || 1)))) }); }
+    path.step = STEP;
+    path.forEach((q, i) => { const a = path[Math.max(0, i - 4)].p, b = path[Math.min(n, i + 4)].p; q.t = b.clone().sub(a).normalize(); });
+    path.forEach((q, i) => { const a = path[Math.max(0, i - 4)], b = path[Math.min(n, i + 4)]; q.k = b.t.clone().sub(a.t).divideScalar(b.s - a.s || 1); q.k.addScaledVector(q.t, -q.k.dot(q.t)); });
+    const inLoop = q => r > 0 && Math.abs(q.p.x - mid) < r + 0.2 && q.p.z < -0.001 && q.p.z > -wide + 0.001;
+    path.forEach(q => { q.loop = inLoop(q); if (q.loop) q.up = V(mid, r, q.p.z).sub(q.p).normalize(); else q.up = V(0, 1, 0).addScaledVector(q.t, -q.t.y).normalize(); });
+    Object.assign(path, { h, r, h2, mid, foot: FOOT, topOfHill: b, end: len[len.length - 1] });
+  }
+  const spot = s => { const x = Math.max(0, Math.min(path.length - 1.001, s / path.step)), i = Math.floor(x), f = x - i, a = path[i], b = path[i + 1]; return { p: a.p.clone().lerp(b.p, f), t: a.t.clone().lerp(b.t, f).normalize(), up: a.up.clone().lerp(b.up, f).normalize(), k: a.k.clone().lerp(b.k, f), loop: a.loop }; };
+  // Forces on one kilogram: gravity, the push of the track, friction. Returns the change of speed and the push in g
+  function forces(s, speed) {
+    const g = +$("world").value, q = spot(s), push = q.k.clone().multiplyScalar(speed * speed); push.y += g; push.addScaledVector(q.t, -push.dot(q.t)); // what the track must give
+    const normal = push.dot(q.up), rub = $("rub").value / 100;
+    return { q, normal, felt: normal / 9.81, a: -g * q.t.y, drag: rub * Math.abs(normal) * 0.6 + rub * 0.018 * speed * speed };
+  }
+  function simulate() { // the whole ride in advance, for the facts and the graph
+    let s = 7.5, w = 0.6, top = 0, most = 1, least = 1, end = "", high = null, heat = 0;
+    const g = +$("world").value, E = g * path.h + 0.18, log = [];
+    for (let i = 0; i < 60000; i++) {
+      const f = forces(s, w), h = 0.01;
+      if (i % 6 === 0) log.push([s, g * f.q.p.y, w * w / 2, heat]);
+      if (f.q.loop && f.normal < 0) { end = "fall"; high = s; break; }
+      w += h * (f.a - Math.sign(w) * f.drag); s += h * w; heat += f.drag * Math.abs(w) * h;
+      top = Math.max(top, Math.abs(w)); if (s > 12) { most = Math.max(most, f.felt); least = Math.min(least, f.felt); }
+      if (f.q.loop && Math.abs(f.q.p.y - 2 * path.r) < 0.15 && w > 0) path.topSpeed = w;
+      if (w < 0) { end = "back"; high = s; break; }
+      if (s >= path.end - 3) { end = "home"; break; }
+    }
+    return { end: end || "back", top, most, least, log, E, high };
+  }
+
+  // ---- Rails, ties and supports
+  const built = bag(scene), red = gloss(0xd8362a), white = metal(0xdfe6ee, 0.35), steel = metal(0x9fb0c4, 0.35);
+  function build() {
+    layout(); built.empty(); path.topSpeed = 0;
+    const gauge = 0.8, side = V(), pts = [[], [], []];
+    path.forEach((q, i) => { if (i % 3) return; side.crossVectors(q.t, q.up).normalize(); [[-gauge, 0], [gauge, 0], [0, -1.1]].forEach(([a, b], k) => pts[k].push(q.p.clone().addScaledVector(side, a).addScaledVector(q.up, b).add(V(0, 2.2, 0)).multiplyScalar(UNIT))); });
+    pts.forEach((l, k) => { const o = solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(l), Math.min(900, l.length * 2), k < 2 ? 0.014 : 0.026, 8), k < 2 ? steel : red); built.add(o); });
+    const ties = crowd(new THREE.BoxGeometry(0.15, 0.014, 0.022), red, 700), legs = [], m = new THREE.Matrix4(), rot = new THREE.Quaternion(); let n = 0;
+    for (let s = 0; s < path.end && n < 700; s += 2.2) { const q = spot(s); side.crossVectors(q.t, q.up).normalize(); rot.setFromRotationMatrix(m.makeBasis(side, q.up, q.t.clone().negate())); const p = q.p.add(V(0, 2.2, 0)).addScaledVector(q.up, -0.42).multiplyScalar(UNIT); ties.put(n++, p.x, p.y, p.z, 1, rot); if (n % 5 === 0 && !(q.loop && q.up.y < 0.55) && p.y > 0.2) legs.push(p); }
+    ties.done(n); built.add(ties);
+    legs.forEach(p => [-1, 1].forEach(k => built.add(SceneKit.rod(V(p.x, p.y - 0.06, p.z), V(p.x, 0, p.z + k * (0.08 + p.y * 0.14)), 0.018, white))));
+    if (path.r > 0) { const x = path.mid * UNIT, y = (path.r + 2.2) * UNIT, z = -0.02, w = path.r * UNIT; [-1, 1].forEach(k => { built.add(SceneKit.rod(V(x + k * (w + 0.06), y, z - (k > 0 ? 0 : 0.2)), V(x + k * (w + 0.5), 0, z - 0.1 - (k > 0 ? 0 : 0.2)), 0.024, white)); built.add(SceneKit.rod(V(x + k * w * 0.72, y + w * 0.74, z - 0.16), V(x + k * (w + 0.5), 0, z - 0.1 - (k > 0 ? 0 : 0.2)), 0.02, white)); }); }
+    built.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    result = simulate();
+  }
+
+  // ---- The train: three cars with seats and riders
+  const cars = [0, 1, 2].map(k => {
+    const g = new THREE.Group(), people = new THREE.Group(), body = gloss(k ? 0xd8362a : 0xf0b020), dark = gloss(0x1c2028), shape = new THREE.Shape([[-0.13, 0], [0.13, 0], [0.16, 0.05], [0.13, 0.085], [-0.13, 0.085], [-0.15, 0.05]].map(p => new THREE.Vector2(...p)));
+    g.add(solid(new THREE.ExtrudeGeometry(shape, { depth: 0.15, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 3 }).translate(0, 0.03, -0.075), body));
+    if (!k) g.add(solid(new THREE.SphereGeometry(0.085, 32, 20).scale(1.25, 0.55, 1), body, [0.13, 0.075, 0]));
+    [-0.06, 0.06].forEach((x, i) => { g.add(solid(new THREE.BoxGeometry(0.02, 0.09, 0.14), dark, [x - 0.035, 0.14, 0])); [-0.036, 0.036].forEach((z, j) => { people.add(solid(new THREE.SphereGeometry(0.02, 16, 12), new THREE.MeshStandardMaterial({ color: SceneKit.color([0xf0c8a4, 0x8a5a3c, 0xd8a078, 0xb8805a][(i * 2 + j + k) % 4]), roughness: 0.7 }), [x, 0.178, z]), solid(new THREE.CylinderGeometry(0.018, 0.022, 0.05, 14), gloss([0x3a78d8, 0x38a070, 0xe8e4da, 0x8a50b8][(i + j * 2 + k) % 4]), [x, 0.135, z])); }); });
+    [-0.09, 0.09].forEach(x => [-0.062, 0.062].forEach(z => g.add(solid(new THREE.CylinderGeometry(0.02, 0.02, 0.018, 20).rotateX(Math.PI / 2), dark, [x, 0.022, z]))));
+    g.add(people); g.people = people;
+    scene.add(g);
+    return g;
+  });
+  let s = 7, speed = 0, state = "top", fall = null, heat = 0, wait = 0, felt = 1;
+  function reset() { s = 7; speed = 0; heat = 0; state = "top"; fall = null; felt = +$("world").value / 9.81; }
+  const mat = new THREE.Matrix4(), side = V();
+  function pose(g, q, lift) { side.crossVectors(q.t, q.up).normalize(); g.quaternion.setFromRotationMatrix(mat.makeBasis(q.t, q.up, side)); g.position.copy(q.p).add(V(0, 2.2, 0)).multiplyScalar(UNIT).addScaledVector(q.up, lift || 0); }
+
+  // ---- Facts and the energy bands
+  const pen = $("graph").getContext("2d");
+  function card(quick) {
+    const ok = result.end;
+    if (!quick) { $("hill-out").textContent = `${$("hill").value} m`; $("loop-out").textContent = $("loop").value === "0" ? "no loop" : `${$("loop").value} m`; $("second-out").textContent = $("second").value === "0" ? "none" : `${$("second").value} m`; $("rub-out").textContent = $("rub").value === "0" ? "none" : `${num(+$("rub").value, 1)}%`; }
+    say("c-title", ok === "home" ? "It makes the whole ride" : ok === "fall" ? "It falls out of the loop" : "It is too slow and rolls back");
+    rows($("c-data"), [["Speed now", `${num(Math.abs(speed) * 3.6, 0)} km/h`], ["You feel", `${num(felt, 1)} g`], ["Top speed", `${num(result.top * 3.6, 0)} km/h`], ["Strongest force", `${num(result.most, 1)} g`], ["Weakest force", `${num(result.least, 1)} g`]]);
+    say("c-note", ok === "fall" ? "At the top of the loop, it needs more speed. Build a higher first hill or a smaller loop." : ok === "back" ? "All of its energy is used up before the top." : result.most > 6 && path.r > 0 ? "A round loop always gives about 6 g or more at its foot, too much for people. That is why real loops have the shape of a drop." : result.most > 6 ? "More than 6 g: most people would faint." : result.least < -0.05 ? "On the hill, only the belt would keep you in your seat." : result.least < 0.3 ? "For a moment, people float." : "Blue is height, yellow is motion, red is heat.");
+    const W = 560, H = 190, B = H - 8, x = a => W * a / path.end, y = e => (B - 8) * e / result.E; pen.clearRect(0, 0, W, H);
+    for (let i = 0; i < result.log.length - 1; i++) { const l = result.log[i], n = result.log[i + 1], a = x(l[0]), w = Math.max(0.6, x(n[0]) - a + 0.5); let b = B; [["#d84a34", l[3]], ["#3f7fe0", l[1]], ["#f2c13a", l[2]]].forEach(([c, e]) => { const h = y(e); pen.fillStyle = c; pen.fillRect(a, b - h, w, h); b -= h; }); }
+    pen.fillStyle = "#fff"; pen.fillRect(x(Math.min(s, path.end)) - 1.5, 4, 3, B - 4);
+    pen.font = "18px system-ui, sans-serif"; pen.fillStyle = "#c8d2de"; pen.fillText("energy along the track", 8, 18);
+  }
+  act = what => { reset(); if (what === "go") { state = "run"; speed = 0.6; if (v.calm) { s = result.end === "home" ? path.end - 4 : result.high; speed = 0; felt = 1; state = "done"; } } place(); card(); };
+  function place() {
+    cars.forEach((g, k) => {
+      if (fall) { g.position.copy(fall.p[k]); g.quaternion.copy(fall.q[k]); return; }
+      pose(g, spot(s - k * 4.7), 0.012);
+    });
+  }
+  on("hill loop second rub world", () => { build(); act("top"); }); $("world").addEventListener("change", () => { build(); act("top"); });
+  on("go", () => act("go")); on("slow", () => card());
+  const home = V(), homeT = V();
+  on("ride", () => { v.controls.enabled = !riding(); if (riding()) { home.copy(v.camera.position); homeT.copy(v.controls.target); if (state !== "run") act("go"); } else if (home.lengthSq()) { v.camera.up.set(0, 1, 0); v.camera.position.copy(home); v.controls.target.copy(homeT); } });
+  build(); act(location.search || v.calm ? "top" : "go");
+
+  const eye = V(), look = V(), up = V();
+  let tick = 0;
+  v.run((dt, time) => {
+    sky.uniforms.t.value = v.calm ? 0 : time;
+    const pace = dt * ($("slow").checked ? 0.25 : 1);
+    if (state === "run" && !v.calm) {
+      for (let left = pace; left > 1e-6; left -= 0.005) {
+        const h = Math.min(0.005, left), f = forces(s, speed);
+        felt = f.felt;
+        if (f.q.loop && f.normal < 0) { // the track cannot pull: from now on it flies
+          state = "fall"; fall = { t: 0, p: cars.map(c => c.position.clone()), q: cars.map(c => c.quaternion.clone()), v: f.q.t.clone().multiplyScalar(speed * UNIT) }; felt = 0; break;
+        }
+        const a = f.a - Math.sign(speed) * f.drag; speed += a * h; s += speed * h;
+        if (Math.abs(speed) < 0.05 && Math.abs(f.a) < f.drag) speed = 0;
+        if (s > path.end - 16) speed += (-speed * 1.6) * h; // brakes
+        if (s > path.end - 4 || (s > path.end - 16 && speed < 0.6) || (speed === 0 && s > 12)) { state = "done"; wait = 0; felt = 1; break; }
+      }
+    } else if (state === "fall") {
+      const g = $("world").value * UNIT; fall.v.y -= g * pace; fall.t += pace;
+      fall.p.forEach((p, k) => { p.addScaledVector(fall.v, pace); if (p.y < 0.05) { p.y = 0.05; } else fall.q[k].multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), -pace * (0.8 + k * 0.3))); });
+      if (fall.p[0].y <= 0.06) { fall.v.multiplyScalar(Math.max(0, 1 - pace * 6)); speed = 0; if (fall.t > 4) { state = "done"; wait = 0; } }
+    } else if (state === "done" && !v.calm && (wait += dt) > 2.5) act("go");
+    place();
+    cars[0].people.visible = !riding();
+    if (riding()) {
+      const q = spot(s); eye.copy(cars[0].position).addScaledVector(q.up, 0.19).addScaledVector(q.t, 0.02); look.copy(eye).addScaledVector(q.t, 1).addScaledVector(q.up, -0.12); up.lerp(q.up, Math.min(1, dt * 12)).normalize(); if (up.lengthSq() < 0.1) up.set(0, 1, 0);
+      if (!fall) { v.camera.up.copy(up); v.camera.position.copy(eye); v.camera.lookAt(look); v.camera.updateMatrixWorld(); }
+    }
+    sound.bed("coaster", state === "run" ? Math.min(0.5, Math.abs(speed) / 60) : 0, 240 + Math.abs(speed) * 22);
+    if ((tick += dt) > 0.1) { tick = 0; card(true); }
+  }, draw);
+})();
+</script>
+</body>
+</html>

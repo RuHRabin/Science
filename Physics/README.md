@@ -29,5 +29,9 @@ Interactive 3D physics simulations. Each module is a single `index.html` with th
 | [Life of a Star](star-life/) | The whole life of a star between 0.1 and 40 solar masses, with its place in the Hertzsprung–Russell diagram, up to supernova, pulsar or black hole. | [Open](https://ruhrbin.site/Science/Physics/star-life/) |
 | [Electric Circuits](circuits/) | A battery and up to three lamps in series or in parallel, with moving charges, voltage drawn as height, a broken lamp, a short circuit and a fuse. | [Open](https://ruhrbin.site/Science/Physics/circuits/) |
 | [Sound](sound/) | A tone travels through air, helium, water, steel or nothing, with its wavelength and the movement of the particles, and a guitar string with frets, tension and overtones to hear. | [Open](https://ruhrbin.site/Science/Physics/sound/) |
+| [Volcanoes](volcano/) | An erupting volcano that can be cut open. Stickiness and gas decide between lava rivers, fountains, a dome and a column of ash, whose height follows a published rule. | [Open](https://ruhrbin.site/Science/Physics/volcano/) |
+| [Roller Coaster](roller-coaster/) | A track with a first hill, a loop and a second hill, calculated with friction on four worlds. Coloured bands show the energy, the card shows the g-forces, and the front seat is free. | [Open](https://ruhrbin.site/Science/Physics/roller-coaster/) |
+| [How Wings Fly](flight/) | A wing in a wind tunnel with smoke that follows the exact flow around it, four flyers from an albatross to an airliner, thin air up to 12 km, flaps and the stall. | [Open](https://ruhrbin.site/Science/Physics/flight/) |
+| [Quantum Double Slit](double-slit/) | Photons, electrons or C₆₀ molecules arrive one by one and draw the calculated pattern. Close a slit or watch the way, and the stripes are gone. | [Open](https://ruhrbin.site/Science/Physics/double-slit/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).
