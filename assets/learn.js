@@ -224,7 +224,16 @@
   function intro(o) {
     if (before || params.toString() || !stage) return;
     var box = el("div", "opening"), row = el("div", "opening-row");
-    box.appendChild(el("h2", "", o.title));
+    // Every word is a piece of its own, so that looks.css can arrange them
+    var title = el("h2"), words = o.title.split(" "), half = null, turn = Math.ceil(words.length / 2), parted = document.body.dataset.opening === "split";
+    words.forEach(function (w, i) {
+      if (parted && (i === 0 || i === turn)) { half = el("span", "half"); title.appendChild(half); }
+      var s = el("span", "w", w);
+      s.style.setProperty("--i", i);
+      (half || title).appendChild(s);
+      (half || title).appendChild(document.createTextNode(" "));
+    });
+    box.appendChild(title);
     box.appendChild(el("p", "", o.line));
     function leave() { box.classList.add("gone"); setTimeout(function () { box.remove(); }, 900); }
     if (begin) {
@@ -512,6 +521,7 @@
       var m = window.SCIENCE.modules[path], subject = path.split("/")[0], li = el("li"), a = el("a", "mcard");
       a.href = root + path + "/";
       a.style.setProperty("--c", "var(--" + subject.toLowerCase() + ")");
+      a.dataset.look = path.split("/")[1]; // the card wears the typeface and the colours of its lesson (looks.css)
       var pic = el("span", "mcard-pic"), img = el("img"), text = el("span", "mcard-text");
       img.loading = "lazy"; img.alt = ""; img.width = 720; img.height = 405;
       img.src = root + "assets/cover/" + path.split("/")[1] + "-s.webp";

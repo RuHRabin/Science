@@ -59,16 +59,18 @@ The repository is organised by subject. Put new work in the folder that fits bes
 
 ```text
 Science/
-├── index.html                  # Book-style contents page
-├── style.css                   # Layout of contents, subject and gallery pages
+├── index.html                  # Home page
 ├── assets/                     # Shared images and scripts
-│   ├── ui.css                  # Colour themes, theme menu, module cards
+│   ├── ui.css                  # Colour themes, theme menu, search window, "Up next" cards
+│   ├── looks.css               # The look of every lesson: typeface, colours, title card, article layout
+│   ├── type.css                # All typefaces
+│   ├── home/, letters.js       # Style and opening picture of the home page
 │   ├── module.css              # Layout of module pages
 │   ├── catalog.js              # List of all modules and learning paths
 │   ├── site.js                 # Search window and offline support
 │   ├── glossary.js             # Words that explain themselves
 │   ├── activities.js           # Classroom activities
-│   ├── vendor/, fonts/         # Libraries and typeface, with licences
+│   ├── vendor/, fonts/         # Libraries and typefaces, with licences
 │   ├── learn.js                # Guided story, quiz, toolbar, "Up next"
 │   ├── cinema.js               # Film effects: glow, sky, water, smoke, sparks, flames
 │   ├── sound.js                # All sounds, made on the device, with care for phones
@@ -96,7 +98,8 @@ Science/
 1. Copy `templates/module-template.html` to `<Subject>/<module-name>/index.html`. Use a lowercase, hyphenated folder name.
 2. Replace every `TODO` in the copy: title, meta description, subject, scene code, story, quiz and article.
 3. Add a line to `assets/catalog.js` and a picture `assets/cover/<module-name>-s.webp` (720 × 405, without panels or text).
-4. Add a card to `<Subject>/index.html` and to the root `index.html` (copy one that is there), and a row to `<Subject>/README.md`.
+4. Add a list entry to `<Subject>/index.html` and to the root `index.html` (copy one that is there), and a row to `<Subject>/README.md`. The scripts of the pages do the rest: a new ball falls in Physics, a new cell grows in Biology, and Math finds a new rectangle of squares. In Chemistry, a new lesson gets a plain beaker until you draw a glass for it in `Chemistry/chemistry.js`.
+   Then give the lesson a look: choose a title card (`data-opening`) and an article layout (`data-pages`) on `<body>`, and add a line with a typeface and colours at the end of `assets/looks.css`. No two lessons may share both typeface and title card. Without a look, the page still works in plain style.
 5. Run `python3 .github/scripts/check_site.py --write-offline`. It checks the links and brings `offline.json` up to date, the list of files that visitors can save for offline use.
 6. Explain new scientific words in `assets/glossary.js`. They become tappable in every article.
 7. If you can, add a classroom activity to `assets/activities.js`. Try it yourself and check the answer in the simulation.

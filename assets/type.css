@@ -1,0 +1,92 @@
+/* Display and text faces of the pages. A browser only loads the ones that a page really uses.
+   Licences: assets/fonts/LICENSES.md (all are free: SIL Open Font License or Apache 2.0). */
+@font-face { font-family: "Familjen Grotesk"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/familjen-grotesk-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/familjen-grotesk-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "B612 Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/b612-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "B612 Mono"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/b612-mono-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Abril Fatface"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/abril-fatface-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "STIX Two Text"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/stix-two-text-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "STIX Two Text"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/stix-two-text-greek-400-normal.woff2") format("woff2"); unicode-range: U+0370-03FF; }
+@font-face { font-family: "STIX Two Text"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/stix-two-text-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "STIX Two Text"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/stix-two-text-greek-400-italic.woff2") format("woff2"); unicode-range: U+0370-03FF; }
+@font-face { font-family: "STIX Two Text"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/stix-two-text-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "STIX Two Text"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/stix-two-text-greek-700-normal.woff2") format("woff2"); unicode-range: U+0370-03FF; }
+@font-face { font-family: "Caveat"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/caveat-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Dela Gothic One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/dela-gothic-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bagel Fat One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/bagel-fat-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Zilla Slab"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/zilla-slab-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Zilla Slab"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/zilla-slab-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Young Serif"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/young-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Piazzolla"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/piazzolla-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Piazzolla"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/piazzolla-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/bodoni-moda-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/bodoni-moda-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/bodoni-moda-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Gochi Hand"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/gochi-hand-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/literata-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/literata-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/newsreader-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/newsreader-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/newsreader-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Stint Ultra Expanded"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/stint-ultra-expanded-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alfa Slab One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/alfa-slab-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Audiowide"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/audiowide-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bebas Neue"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/bebas-neue-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bungee"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bungee Inline"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/bungee-inline-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bungee Shade"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/bungee-shade-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Caprasimo"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/caprasimo-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Chango"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/chango-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Chonburi"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/chonburi-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Climate Crisis"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/climate-crisis-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "DotGothic16"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/dotgothic16-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Doto"; font-weight: 900; font-style: normal; font-display: swap; src: url("fonts/doto-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "Encode Sans Expanded"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/encode-sans-expanded-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Ewert"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/ewert-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fjalla One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/fjalla-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Gajraj One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/gajraj-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Geo"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/geo-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Gloock"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/gloock-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Grenze Gotisch"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/grenze-gotisch-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Gruppo"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/gruppo-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Iceland"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/iceland-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IM Fell Double Pica"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/im-fell-double-pica-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IM Fell English SC"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/im-fell-english-sc-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jura"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/jura-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Krona One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/krona-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "League Gothic"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/league-gothic-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Libre Caslon Display"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/libre-caslon-display-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Limelight"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/limelight-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Londrina Shadow"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/londrina-shadow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Londrina Solid"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/londrina-solid-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Megrim"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/megrim-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Michroma"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/michroma-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Modak"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/modak-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Monoton"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/monoton-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nixie One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/nixie-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Oswald"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/oswald-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poiret One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/poiret-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rakkas"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/rakkas-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rammetto One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/rammetto-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Red Rose"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/red-rose-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rozha One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/rozha-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rubik Mono One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/rubik-mono-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rye"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/rye-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Saira Extra Condensed"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/saira-extra-condensed-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Share Tech Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/share-tech-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Shrikhand"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/shrikhand-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Silkscreen"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/silkscreen-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Six Caps"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/six-caps-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Special Elite"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/special-elite-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Syne"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/syne-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Texturina"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/texturina-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Tilt Neon"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/tilt-neon-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Tilt Warp"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/tilt-warp-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "VT323"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/vt323-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Wallpoet"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/wallpoet-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Yeseva One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/yeseva-one-latin-400-normal.woff2") format("woff2"); }

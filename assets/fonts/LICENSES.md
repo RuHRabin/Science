@@ -1,0 +1,81 @@
+# Typefaces
+
+Every typeface here is free to use and to share. The files are subsets from [Fontsource](https://fontsource.org).
+The text of the SIL Open Font License 1.1 is in [LICENSE](LICENSE); the Apache License 2.0 is at <https://www.apache.org/licenses/LICENSE-2.0>.
+
+- **Spectral**: SIL Open Font License 1.1, see [LICENSE](LICENSE).
+- **Familjen Grotesk**: SIL Open Font License 1.1. Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
+- **B612 Mono**: SIL Open Font License 1.1. Copyright 2012 The B612 Project Authors (https://github.com/polarsys/b612)
+- **Abril Fatface**: SIL Open Font License 1.1. Copyright (c) 2011, TypeTogether (www.type-together.com),
+- **STIX Two Text**: SIL Open Font License 1.1. Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts), with Reserved Font Name "TM Math". STIX Fonts™ is a trademark of The Institute of Electrical and Electronics Engineers, Inc.
+- **Caveat**: SIL Open Font License 1.1. Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+- **Dela Gothic One**: SIL Open Font License 1.1. Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
+- **Schibsted Grotesk**: SIL Open Font License 1.1. Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+- **Bagel Fat One**: SIL Open Font License 1.1. Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat)
+- **Zilla Slab**: SIL Open Font License 1.1. Copyright 2017, The Mozilla Foundation
+- **Young Serif**: SIL Open Font License 1.1. Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)
+- **Piazzolla**: SIL Open Font License 1.1. Copyright 2018 The Piazzolla Project Authors (https://github.com/huertatipografica/piazzolla)
+- **Bodoni Moda**: SIL Open Font License 1.1. Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+- **Gochi Hand**: SIL Open Font License 1.1. Copyright (c) 2011, Juan Pablo del Peral (juandelperal@htfonts.com),
+- **Literata**: SIL Open Font License 1.1. Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)
+- **Newsreader**: SIL Open Font License 1.1. Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+- **Stint Ultra Expanded**: SIL Open Font License 1.1. Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI)
+- **Alfa Slab One**: SIL Open Font License 1.1. Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | info@jmsole.cl), with Reserved Font Name "Alfa Slab".
+- **Audiowide**: SIL Open Font License 1.1. Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names "Audiowide"
+- **Barlow Condensed**: SIL Open Font License 1.1. Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+- **Bebas Neue**: SIL Open Font License 1.1. Copyright © 2010 by Dharma Type.
+- **Big Shoulders Display**: SIL Open Font License 1.1. Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
+- **Bungee**: SIL Open Font License 1.1. Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)
+- **Bungee Inline**: SIL Open Font License 1.1. Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)
+- **Bungee Shade**: SIL Open Font License 1.1. Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)
+- **Caprasimo**: SIL Open Font License 1.1. Copyright 2023 The Caprasimo Project Authors (https://github.com/docrepair-fonts/caprasimo-fonts).
+- **Chango**: SIL Open Font License 1.1. Copyright (c) 2011 Fontstage (info@fontstage.com), with Reserved Font Names, 'Chango'
+- **Chonburi**: SIL Open Font License 1.1. Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)
+- **Climate Crisis**: SIL Open Font License 1.1. Copyright 2020 The Climate Crisis Project Authors (https://github.com/dancoull/ClimateCrisis)
+- **Cormorant Garamond**: SIL Open Font License 1.1. Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+- **DotGothic16**: SIL Open Font License 1.1. Copyright 2020 The DotGothic16 Project Authors (https://github.com/fontworks-fonts/DotGothic16)
+- **Doto**: SIL Open Font License 1.1. Copyright 2024 The Doto Project Authors (https://github.com/oliverlalan/Doto)
+- **Encode Sans Expanded**: SIL Open Font License 1.1. Copyright 2012 The Encode Project Authors (impallari@gmail.com), with Reserved Font Name "Encode Sans”.
+- **Ewert**: SIL Open Font License 1.1. Copyright (c) 2011 Johan Kallas (johankallas@gmail.com),
+- **Fjalla One**: SIL Open Font License 1.1. Copyright 2012 The Fjalla One Project Authors (https://github.com/SorkinType/FjallaOne)
+- **Gajraj One**: SIL Open Font License 1.1. Copyright 2022 The Gajrajone Project Authors (https://github.com/googlefonts/googlefonts-project-template)
+- **Geo**: SIL Open Font License 1.1. Copyright (c) 2000-2010, Ben Weiner (ben@readingtype.org.uk),
+- **Gloock**: SIL Open Font License 1.1. Copyright 2022 The Gloock Project Authors (https://github.com/duartp/gloock)
+- **Grenze Gotisch**: SIL Open Font License 1.1. Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
+- **Gruppo**: SIL Open Font License 1.1. Copyright 2010 The Gruppo Project Authors (https://github.com/googlefonts/GruppoFont)
+- **Iceland**: SIL Open Font License 1.1. Copyright (c) 2011, Cyreal (www.cyreal.org),
+- **IM Fell Double Pica**: SIL Open Font License 1.1. Copyright (c) 2010, Igino Marini (mail@iginomarini.com)
+- **IM Fell English SC**: SIL Open Font License 1.1. Copyright (c) 2010, Igino Marini (mail@iginomarini.com)
+- **Jura**: SIL Open Font License 1.1. Copyright 2019 The Jura Project Authors (https://github.com/ossobuffo/jura)
+- **Krona One**: SIL Open Font License 1.1. Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com),
+- **League Gothic**: SIL Open Font License 1.1. Copyright 2010 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic)
+- **Libre Caslon Display**: SIL Open Font License 1.1. Copyright 2012 The Libre Caslon Display Authors (https://github.com/impallari/Libre-Caslon-Display)
+- **Limelight**: SIL Open Font License 1.1. Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com),
+- **Londrina Shadow**: SIL Open Font License 1.1. Copyright 2011 The Londrina Shadow Authors (https://github.com/marcelommp/Londrina-Typeface), with Reserved Font Name "Londrina Shadow"
+- **Londrina Solid**: SIL Open Font License 1.1. Copyright 2011 The Londrina Solid Authors (https://github.com/marcelommp/Londrina-Typeface), with Reserved Font Name "Londrina Solid”
+- **Megrim**: SIL Open Font License 1.1. Copyright (c) 2009, 2010, 2011 Daniel Johnson (<il.basso.buffo@gmail.com>).
+- **Michroma**: SIL Open Font License 1.1. Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)
+- **Modak**: SIL Open Font License 1.1. Copyright (c) 2015 Ek Type (www.ektype.in)
+- **Monoton**: SIL Open Font License 1.1. Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk),
+- **Nixie One**: SIL Open Font License 1.1. Copyright (c) 2011 by Jovanny Lemonad (http://www.jovanny.ru)
+- **Oswald**: SIL Open Font License 1.1. Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+- **Poiret One**: SIL Open Font License 1.1. Copyright 2011 The Poiret One Project Authors (https://github.com/alexeiva/poiretone)
+- **Rakkas**: SIL Open Font License 1.1. Copyright 2016 Zeynep Akay
+- **Rammetto One**: SIL Open Font License 1.1. Copyright 2011 The Rammetto Project Authors (https://github.com/googlefonts/RammettoFont), with Reserved Font Name Rammetto.
+- **Red Rose**: SIL Open Font License 1.1. Copyright 2018 The Red Rose Project Authors (https://github.com/magictype/redrose)
+- **Rozha One**: SIL Open Font License 1.1. Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).
+- **Rubik Mono One**: SIL Open Font License 1.1. Copyright 2015 The Rubik Project Authors (mail@hubertfischer.com)
+- **Rye**: SIL Open Font License 1.1. Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com),
+- **Saira Extra Condensed**: SIL Open Font License 1.1. Copyright 2016 The Saira Project Authors (omnibus.type@gmail.com), with reserved font name "Saira".
+- **Share Tech Mono**: SIL Open Font License 1.1. Copyright (c) 2012, Carrois Type Design, Ralph du Carrois (post@carrois.com www.carrois.com), with Reserved Font Name 'Share'
+- **Shrikhand**: SIL Open Font License 1.1. Copyright (c) 2015 Jonny Pinhorn (jonpinhorn.typedesign@gmail.com)
+- **Silkscreen**: SIL Open Font License 1.1. Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)
+- **Six Caps**: SIL Open Font License 1.1. Copyright (c) 2011, Vernon Adams (vern@newtypography.co.uk),
+- **Special Elite**: Apache License 2.0. "Licensor" shall mean the copyright owner or entity authorized by
+- **Syne**: SIL Open Font License 1.1. Copyright 2017 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface)
+- **Texturina**: SIL Open Font License 1.1. Copyright 2020 The Texturina Project Authors (https://github.com/Omnibus-Type/Texturina)
+- **Tilt Neon**: SIL Open Font License 1.1. Copyright 2019 The Tilt Project Authors (https://github.com/googlefonts/Tilt-Fonts)
+- **Tilt Warp**: SIL Open Font License 1.1. Copyright 2019 The Tilt Project Authors (https://github.com/googlefonts/Tilt-Fonts)
+- **VT323**: SIL Open Font License 1.1. Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
+- **Wallpoet**: SIL Open Font License 1.1. Copyright (c) 6 April 2011, Lars Berggren (lars@punktlars.se),
+- **Yeseva One**: SIL Open Font License 1.1. Copyright 2012 The Yeseva One Project Authors (lemonad@jovanny.ru), with Reserved Font Name "Yeseva".

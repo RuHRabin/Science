@@ -26,18 +26,21 @@
 <script src="../assets/site.js" defer></script>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../assets/ui.css">
-<link rel="stylesheet" href="../style.css"><title>Science Activities for the Classroom, with Answers | Science</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ruhrbin.site/Science/Teach/#page","name":"Science Activities for the Classroom, with Answers","description":"Ready-made classroom activities for interactive physics, chemistry, biology and math simulations: a direct link, clear steps and checked answers. Free to print.","url":"https://ruhrbin.site/Science/Teach/","inLanguage":"en","author":{"@id":"https://ruhrbin.site/#person"},"isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"image":"https://ruhrbin.site/Science/assets/og/home.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"For teachers","item":"https://ruhrbin.site/Science/Teach/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+<link rel="stylesheet" href="../assets/type.css">
+<link rel="stylesheet" href="teach.css"><title>Science Activities for the Classroom, with Answers | Science</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ruhrbin.site/Science/Teach/#page","name":"Science Activities for the Classroom, with Answers","description":"Ready-made classroom activities for interactive physics, chemistry, biology and math simulations: a direct link, clear steps and checked answers. Free to print.","url":"https://ruhrbin.site/Science/Teach/","inLanguage":"en","author":{"@id":"https://ruhrbin.site/#person"},"isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"image":"https://ruhrbin.site/Science/assets/og/home.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"For teachers","item":"https://ruhrbin.site/Science/Teach/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
-<body style="--c:var(--artc)">
-<header class="topbar"><div class="theme-picker" data-theme-picker></div></header>
-<main class="page wide">
-<a class="back" href="../">&larr; All of Science</a>
+<body>
+<header class="board">
+<nav class="no-print" aria-label="Site"><a href="../">&larr; Science</a><a href="../Glossary/">Glossary</a><button type="button" data-find>Search</button></nav>
 <h1>For teachers</h1>
 <p class="lede">Short activities for the classroom, for homework or just for you. Each one opens the simulation with the right settings, asks a real question and comes with a checked answer.</p>
-<div class="finder no-print" role="group" aria-label="Choose activities">
-<button class="btn" type="button" data-show="" aria-pressed="true">All</button><button class="btn" type="button" data-show="Physics" aria-pressed="false">Physics</button><button class="btn" type="button" data-show="Chemistry" aria-pressed="false">Chemistry</button><button class="btn" type="button" data-show="Biology" aria-pressed="false">Biology</button><button class="btn" type="button" data-show="Math" aria-pressed="false">Math</button>
-<button class="btn" type="button" id="answers" aria-pressed="false">Show all answers</button><button class="btn" type="button" id="print">Print</button>
+<div class="rota no-print" role="group" aria-label="Choose activities">
+<button type="button" data-show="" aria-pressed="true">All</button><button type="button" data-show="Physics" aria-pressed="false">Physics</button><button type="button" data-show="Chemistry" aria-pressed="false">Chemistry</button><button type="button" data-show="Biology" aria-pressed="false">Biology</button><button type="button" data-show="Math" aria-pressed="false">Math</button>
+<button type="button" id="answers" aria-pressed="false">Show all answers</button><button type="button" id="print">Print</button>
 </div>
+<i class="chalk" aria-hidden="true"></i>
+</header>
+<main>
 <noscript><p>The activities need JavaScript.</p></noscript>
 <div class="activities" id="list"></div>
 <section class="how no-print">
@@ -50,8 +53,8 @@
 <li><strong>Privacy.</strong> There are no accounts, no tracking and no calls to other websites. Quiz results stay on the student's own device.</li>
 </ul>
 </section>
-<footer>Part of <a href="../">Science</a>. Free to use, copy and change under the <a href="https://github.com/RuHRabin/Science/blob/main/LICENSE">MIT License</a>.</footer>
 </main>
+<footer>Part of <a href="../">Science</a>. Free to use, copy and change under the <a href="https://github.com/RuHRabin/Science/blob/main/LICENSE">MIT License</a>.</footer>
 <script src="../assets/catalog.js"></script>
 <script src="../assets/activities.js"></script>
 <script>
@@ -63,14 +66,15 @@
     var box = el("article", "activity"), module = SCIENCE.modules[a.open.split("/").slice(0, 2).join("/")];
     box.id = a.id;
     box.dataset.subject = a.subject;
-    box.style.setProperty("--c", "var(--" + a.subject.toLowerCase() + ")");
-    box.appendChild(el("p", "activity-meta", a.subject + " · " + module.title + " · ages " + a.age + " · " + a.minutes + " minutes"));
+    box.style.setProperty("--r", (((list.children.length * 7) % 9) - 4) * 0.35 + "deg");
+    var meta = el("p", "activity-meta"); meta.appendChild(el("b", "", a.subject + ": " + module.title)); meta.appendChild(el("span", "", "ages " + a.age)); meta.appendChild(el("span", "", a.minutes + " min"));
+    box.appendChild(meta);
     box.appendChild(el("h2", "", a.title));
     box.appendChild(el("p", "activity-goal", a.goal + " Topic: " + a.topic + "."));
     var ol = el("ol");
     a.steps.forEach(function (s) { ol.appendChild(el("li", "", s)); });
     box.appendChild(ol);
-    var link = el("a", "btn no-print", "Open with these settings"), url = el("p", "activity-url", "ruhrbin.site/Science/Teach/#" + a.id), d = el("details"), sum = el("summary", "", "Answer");
+    var link = el("a", "go no-print", "Open with these settings"), url = el("p", "activity-url", "ruhrbin.site/Science/Teach/#" + a.id), d = el("details"), sum = el("summary", "", "Answer");
     link.href = "../" + a.open;
     d.appendChild(sum); d.appendChild(el("p", "", a.answer));
     box.appendChild(link); box.appendChild(url); box.appendChild(d);

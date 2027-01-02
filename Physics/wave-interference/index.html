@@ -32,6 +32,8 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="stylesheet" href="../../assets/ui.css">
 <link rel="stylesheet" href="../../assets/module.css">
+<link rel="stylesheet" href="../../assets/type.css">
+<link rel="stylesheet" href="../../assets/looks.css">
 <style>
   .stage {
     --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
@@ -66,7 +68,7 @@
 <script src="../../assets/embed.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/wave-interference/#module","name":"Wave Interference in 3D: Two-Source Ripple Tank","description":"An interactive 3D ripple tank: two sources make bright and dark fringes. Change wavelength, spacing and phase to see constructive and destructive interference.","url":"https://ruhrbin.site/Science/Physics/wave-interference/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/wave-interference.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"Wave Interference","item":"https://ruhrbin.site/Science/Physics/wave-interference/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
-<body data-subject="physics">
+<body data-subject="physics" data-look="wave-interference" data-opening="label" data-pages="margin">
 <section class="stage" id="stage" aria-label="3D water-surface simulation of circular waves from two sources interfering">
   <header class="bar">
     <a href="../">&larr; Physics</a>
@@ -142,6 +144,7 @@
     { title: "Out of step", text: "Let one ball dip exactly when the other rises. The whole pattern shifts, and the middle, where the water moved most, is now still. Headphones that cancel noise use this trick.", set: { lambda: 1.4, phase: 180 } },
     { title: "Your turn", text: "Bring the sources closer together, or pull them apart. How many calm lines can you make?", set: { phase: 0 } },
   ]);
+  Learn.intro({ title: "Where waves cancel", line: "Two sources in one tank of water. In some places the waves double, in others the water stands still." });
   Learn.quiz([
     { q: "At one point, a crest from one source always meets a trough from the other. What do you see?", a: ["Very high waves", "Almost still water", "Waves moving twice as fast"], right: 1, why: "The heights add up to nearly zero. This is destructive interference." },
     { q: "Both sources move in step. The path difference at a point is exactly one wavelength. What happens there?", a: ["The waves add up", "The waves cancel"], right: 0, why: "Shifted by a whole wavelength, crests still meet crests, so the point is on a bright, antinodal line." },

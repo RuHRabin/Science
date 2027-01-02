@@ -32,6 +32,8 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="stylesheet" href="../../assets/ui.css">
 <link rel="stylesheet" href="../../assets/module.css">
+<link rel="stylesheet" href="../../assets/type.css">
+<link rel="stylesheet" href="../../assets/looks.css">
 <style>
   .stage {
     --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
@@ -81,7 +83,7 @@
 <script src="../../assets/embed.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/molecules/#module","name":"Molecular Shapes in 3D: VSEPR Geometry Viewer","description":"Rotate eleven molecules in 3D, from water to benzene. See bond angles, lone pairs and polarity, and learn how VSEPR theory predicts each molecule's shape.","url":"https://ruhrbin.site/Science/Chemistry/molecules/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/molecules.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Molecular Shapes","item":"https://ruhrbin.site/Science/Chemistry/molecules/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
-<body data-subject="chemistry">
+<body data-subject="chemistry" data-look="molecules" data-opening="tilt" data-pages="press">
 <section class="stage" id="stage" aria-label="3D model of the selected molecule">
   <header class="bar">
     <a href="../">&larr; Chemistry</a>
@@ -170,6 +172,7 @@
     { title: "A ring that shares", text: "In benzene, some electrons belong to no single bond. They are shared by the whole ring, so all six sides are exactly equal.", set: { mol: 10 } },
     { title: "Your turn", text: "Choose a molecule and hide the lone pairs. Can you still explain its shape?", set: { mol: 0 } },
   ]);
+  Learn.intro({ title: "Shapes you can hold", line: "Pick a molecule, turn it around, and find out why water is bent and carbon dioxide is not." });
   Learn.quiz([
     { q: "Why is the angle in water smaller than in methane?", a: ["Oxygen is heavier than carbon", "Two lone pairs push the bonds together", "Hydrogen atoms attract each other"], right: 1, why: "Lone pairs take up more room than bonds, so the bonds are squeezed from 109.5° to 104.5°." },
     { q: "Carbon dioxide has two polar bonds. Why is the molecule not polar?", a: ["It is straight, so the two pulls cancel", "Oxygen and carbon pull equally hard", "It is a gas"], right: 0, why: "The two bonds pull in exactly opposite directions." },

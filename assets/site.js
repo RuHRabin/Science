@@ -114,6 +114,7 @@
   });
 
   function ready() {
+    document.querySelectorAll("[data-find]").forEach(function (b) { b.title = "Search (/)"; b.addEventListener("click", open); });
     var bar = document.querySelector(".tools"), top = document.querySelector(".topbar, main > .top"), b = document.createElement("button");
     if (!bar && !top) return;
     b.type = "button";

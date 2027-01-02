@@ -9,7 +9,7 @@
 
 [**Explore the site**](https://ruhrbin.site/Science/) · [**Modules**](#the-3d-modules) · [**Number Art**](#number-art-gallery) · [**For teachers**](#for-teachers-and-students) · [**FAQ**](#faq) · [**Contribute**](CONTRIBUTING.md)
 
-<a href="https://ruhrbin.site/Science/"><img src="assets/preview/banner.webp" width="900" alt="Four views from the Science project: a black hole with its glowing disk, steel balls of a Newton\'s cradle above a wooden table, a beating heart, and rice on a chessboard"></a>
+<a href="https://ruhrbin.site/Science/"><img src="assets/preview/banner.webp" width="900" alt="The word Science built from seven objects: a strand of DNA, a magnet, a rocket, an abacus, a molecule, the Earth cut open and a crystal"></a>
 
 </div>
 
@@ -535,7 +535,8 @@ The digits of π, e, φ and √2 are computed exactly in the browser with BigInt
 - **Mobile-friendly.** Touch controls (drag to rotate, pinch to zoom, tap to select), and control panels that fold away on small screens.
 - **Real data, cited.** Orbital elements from NASA JPL, molecular geometries from NIST, lattice constants from standard references, with every source listed in the module's article.
 - **Honest about simplifications.** Every article has a *Simplifications* section that says what the model leaves out or exaggerates.
-- **Nine colour themes.** Auto, Paper, Old book, Night, Aurora, Ember, Blueprint, Chalkboard and High contrast, on every page except Elementum 3D, remembered between visits.
+- **No two pages look alike.** The home page spells its name with seven 3D objects. In Physics, the lessons are balls that fall with the gravity of five worlds. In Chemistry, each one stands on a shelf in its own glass. In Biology, they are cells of a living tissue. In Math, they fill a rectangle with squares of which no two have the same size. Every lesson has a title card, a typeface and colours of its own. The controls stay in the same place everywhere.
+- **Nine colour themes for reading.** Auto wears the colours of the lesson. Paper, Old book, Night, Aurora, Ember, Blueprint, Chalkboard and High contrast are for everyone who prefers the same colours on every lesson. The choice is remembered between visits.
 - **Accessible.** Labelled controls, keyboard shortcuts, readable contrast, and support for the *reduce motion* setting, which pauses animations.
 - **Fast and light.** Each module is one HTML file plus a few small shared scripts. Repeated objects are drawn with instancing, and slow devices get a simpler picture automatically.
 - **Privacy-friendly.** No analytics, cookies or trackers, and no requests to other websites: libraries and fonts are part of this repository. Your theme, visited modules and quiz results stay in your own browser.
@@ -822,7 +823,6 @@ Report a bug, correct a fact, suggest a topic, or build a new module from the st
 ```text
 Science/
 ├── index.html                  # Home page: all modules, search, learning paths, live artwork
-├── style.css                   # Layout of the contents, subject and gallery pages
 ├── 404.html                    # "Page not found" page
 ├── llms.txt                    # Plain-text project summary for AI assistants and search
 ├── sw.js, offline.json         # Offline support and the list of files it can save
@@ -831,7 +831,10 @@ Science/
 ├── CITATION.cff                # Citation metadata ("Cite this repository" on GitHub)
 ├── assets/
 │   ├── favicon.ico, favicon.webp
-│   ├── ui.css                  # The colour themes, theme menu and module cards (every page)
+│   ├── ui.css                  # The colour themes, theme menu, search window and "Up next" cards (every page)
+│   ├── looks.css               # The look of every lesson: typeface, colours, title card, article layout
+│   ├── type.css                # All typefaces. A browser only loads the ones a page uses
+│   ├── home/, letters.js       # The home page and the seven objects that spell its name
 │   ├── module.css              # Layout of module pages: stage, panels, story, quiz, article
 │   ├── theme.js                # Theme menu
 │   ├── catalog.js              # List of all modules and the learning paths
@@ -839,8 +842,8 @@ Science/
 │   ├── site.js                 # Search window and offline support, on every page
 │   ├── glossary.js             # Scientific words in plain language
 │   ├── activities.js           # Classroom activities
-│   ├── vendor/, fonts/         # three.js r128 (MIT) and Spectral (SIL OFL), with their licences
-│   ├── progress.js             # Marks visited modules on the contents pages
+│   ├── vendor/, fonts/         # three.js r128 (MIT) and the typefaces (SIL OFL or Apache 2.0), with their licences
+│   ├── progress.js             # Marks visited modules on the home and subject pages
 │   ├── cover/                  # Pictures for the cards (-s) and the opening screens
 │   ├── embed.js                # The Embed button on module pages
 │   ├── cinema.js               # Film effects: glow, sky, water, smoke, sparks, flames
@@ -873,7 +876,7 @@ Science/
 └── LICENSE
 ```
 
-Each subject folder has an `index.html` that lists its modules and a `README.md`. Every module is a single `index.html` in its own lowercase, hyphenated folder; the only shared code is in `assets/`.
+Each subject folder has an `index.html` that lists its modules, a style sheet and a script of its own for the way they are shown, and a `README.md`. Every module is a single `index.html` in its own lowercase, hyphenated folder; the only shared code is in `assets/`.
 
 ## Roadmap
 
@@ -881,6 +884,7 @@ Each subject folder has an `index.html` that lists its modules and a `README.md`
 - [x] Physics, Chemistry, Biology and Math sections with two or more modules each
 - [x] An article with sources and simplifications for every module
 - [x] Colour themes and the Number Art gallery
+- [x] A design of its own for every page and every lesson
 - [x] Mobile-friendly controls and reduced-motion support
 - [x] Sitemap, link-sharing images for every page and a GitHub social preview
 - [x] Guided stories, quizzes and learning paths
