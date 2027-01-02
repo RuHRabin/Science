@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Eye in 3D: Focus, Pupil and Colour Vision | Science</title>
+<meta name="description" content="Look into a cut-open eye. Move a tree closer and see the lens change its shape, turn down the light, and mix colours for three kinds of cone cells.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/eye/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="The Eye in 3D: Focus, Pupil and Colour Vision | Science">
+<meta property="og:description" content="Look into a cut-open eye. Move a tree closer and see the lens change its shape, turn down the light, and mix colours for three kinds of cone cells.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/eye/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/eye.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An eye cut in half: rays of light from a small tree run through the pupil and the lens and draw it upside down on the back wall.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="The Eye in 3D: Focus, Pupil and Colour Vision | Science">
+<meta name="twitter:description" content="Look into a cut-open eye. Move a tree closer and see the lens change its shape, turn down the light, and mix colours for three kinds of cone cells.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/eye.jpg">
+<meta name="twitter:image:alt" content="An eye cut in half: rays of light from a small tree run through the pupil and the lens and draw it upside down on the back wall.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/eye/#module","name":"The Eye in 3D: Focus, Pupil and Colour Vision","description":"Look into a cut-open eye. Move a tree closer and see the lens change its shape, turn down the light, and mix colours for three kinds of cone cells.","url":"https://ruhrbin.site/Science/Biology/eye/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/eye.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"The Eye","item":"https://ruhrbin.site/Science/Biology/eye/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D view of an eye cut in half with rays of light, or of the light-sensitive cells in it">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>The Eye</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Scene" id="mode"><button type="button" aria-pressed="true">Seeing sharply</button><button type="button" aria-pressed="false">Seeing colours</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="far">Distance of the tree: <output id="far-out"></output></label>
+      <input id="far" type="range" min="0" max="100" step="1" value="70">
+      <label for="light">Light: <output id="light-out"></output></label>
+      <input id="light" type="range" min="0" max="100" step="1" value="60">
+      <label for="age">Age of the eye: <output id="age-out"></output></label>
+      <input id="age" type="range" min="5" max="80" step="1" value="15">
+      <label class="check"><input type="checkbox" id="auto" checked> The lens adjusts itself</label>
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="red">Red light: <output id="red-out"></output></label>
+      <input id="red" type="range" min="0" max="100" step="1" value="100">
+      <label for="green">Green light: <output id="green-out"></output></label>
+      <input id="green" type="range" min="0" max="100" step="1" value="60">
+      <label for="blue">Blue light: <output id="blue-out"></output></label>
+      <input id="blue" type="range" min="0" max="100" step="1" value="0">
+      <label for="type">Whose eye</label>
+      <select id="type"><option value="0">All three kinds of cones</option><option value="1">Without red cones</option><option value="2">Without green cones</option><option value="3">Without blue cones</option></select>
+    </div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="What this eye sees"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>An eye, cut in half. Light from the little tree enters through the clear window at the front, the <strong>cornea</strong>, passes the hole in the coloured iris, the <strong>pupil</strong>, and is bent once more by the <strong>lens</strong>. On the back wall, the <strong>retina</strong>, it draws a small picture. The picture is upside down. Your brain has got used to it and never mentions it.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Move the tree closer:</strong> the lens becomes rounder. A ring of muscle does that, hundreds of times a day.</li>
+    <li><strong>Turn down the light:</strong> the pupil opens. It lets in up to sixteen times as much light, but the picture gets less sharp if the focus is off.</li>
+    <li><strong>Get older:</strong> the lens turns stiff. From about 45 on, near things become blurred, for everybody.</li>
+  </ul></div>
+  <h2>Two lenses, not one</h2>
+  <p>Most of the work is done by the cornea: about two thirds of the bending happens where the light passes from air into the eye. But the cornea cannot change. The soft lens behind it does the fine work. Opticians measure this in <strong>dioptres</strong>: the whole eye has about 60. To read a book at 25 centimetres, it needs 4 more.</p>
+  <p class="formula">extra power in dioptres = 1 &divide; distance in metres</p>
+  <h2>The best place and the blind spot</h2>
+  <p>In the middle of the retina is a tiny pit, the <strong>fovea</strong>. Only there do you see really sharply, in an area as large as your thumbnail at arm&rsquo;s length. Everything else is surprisingly blurred. You do not notice it, because your eyes jump to a new place about three times a second.</p>
+  <p>Where the nerve leaves the eye, there are no light cells at all. This is the <strong>blind spot</strong>. Try it: close your left eye and look with the right one at the cross. Now move slowly closer to the screen, from about 50 centimetres. At some point the dot disappears, and your brain fills the gap with the background.</p>
+  <p style="display:flex;justify-content:space-between;max-width:24rem;font-size:2rem;line-height:1" aria-hidden="true"><span>+</span><span>&#9679;</span></p>
+  <h2>Three kinds of cones make all colours</h2>
+  <p>In the second scene you look down on the retina itself. About 6 million <strong>cones</strong> see colours in bright light. There are three kinds, one each for long (reddish), middle (greenish) and short (bluish) waves. From just three numbers the brain makes every colour you know. That is why a screen needs only red, green and blue. Mix red and green light, and you see yellow, although there is no yellow light at all.</p>
+  <p>Another 120 million cells, the <strong>rods</strong>, work in the dark. They cannot tell colours apart. That is why all cats are grey at night.</p>
+  <h2>Colour blindness</h2>
+  <p>About 1 in 12 men and 1 in 200 women see red and green less well, because one kind of cone is missing or different. The plans for both of these cones lie on the X chromosome. Men have only one, so they have no spare. Most of them see many colours, just fewer than others. Good maps and signals therefore never rely on red and green alone.</p>
+  <h2>Look after them</h2>
+  <p>Never look into the Sun or into a laser pointer. The lens collects the light into one point and can burn the retina without any pain. Children who spend much time outdoors become short-sighted less often. If you suddenly see flashes of light, a shower of dark dots or a shadow, see an eye doctor on the same day.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The bending is calculated as for one thin lens with 59 dioptres that can add some. In the picture, the rays bend at the cornea and at the lens.</li>
+    <li>The change of the lens is exaggerated. The distance of the tree is shown on a shrinking scale.</li>
+    <li>The blur grows with the size of the pupil and the missing dioptres. Small errors of every real eye are left out.</li>
+    <li>The loss with age follows a rule of thumb by Hofstetter. People differ.</li>
+    <li>The colours of the cones are signposts. Real cones are nearly transparent. Their mixture on the retina differs a lot from person to person.</li>
+    <li>What a colour-blind person sees is an estimate from a published model. Your screen also plays a part.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>E. R. Kandel et al., <em>Principles of Neural Science</em>, 6th ed. (2021), chapters on vision.</li>
+    <li>H. W. Hofstetter, &ldquo;Useful age-amplitude formula&rdquo;, <em>Optical World</em> 38 (1950).</li>
+    <li>A. B. Watson and J. I. Yellott, &ldquo;A unified formula for light-adapted pupil size&rdquo;, <em>Journal of Vision</em> 12 (2012).</li>
+    <li>G. M. Machado, M. M. Oliveira and L. A. F. Fernandes, &ldquo;A Physiologically-based Model for Simulation of Color Vision Deficiency&rdquo;, <em>IEEE Transactions on Visualization and Computer Graphics</em> 15 (2009).</li>
+    <li>H. Hofer et al., &ldquo;Organization of the Human Trichromatic Cone Mosaic&rdquo;, <em>Journal of Neuroscience</em> 25 (2005).</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {};
+  Learn.story([
+    { title: "A camera made of water", text: "An eye, cut in half. Light from the tree comes in on the left, and on the back wall it draws a picture. It is tiny and upside down.", tab: ["mode", 0], set: { far: 70, light: 60, age: 15, auto: 1 }, run: () => fly([-2.6, 1.2, 6.9], 3) },
+    { title: "Come closer", text: "The tree comes nearer. Look at the lens behind the pupil: it becomes rounder and bends the light more strongly. You can feel this muscle when you look at your fingertip for a long time.", set: { far: 8 }, run: () => fly([0.2, 0.7, 4.8], 4) },
+    { title: "If it did not adjust", text: "Now the lens stays as it was for far things. The rays would meet only behind the eye. On the retina, each point becomes a blurred spot.", set: { auto: 0 } },
+    { title: "It gets dark", text: "In bright light the pupil is two millimetres wide. In the dark it opens to seven or eight. Stand in front of a mirror, turn the lamp off and on, and watch your own.", set: { auto: 1, far: 70, light: 0 }, run: () => fly([-3.6, 0.9, 4.6], 4) },
+    { title: "Seventy years later", text: "The lens has become stiff, like old rubber. Far things are still sharp, near ones are not. That is why grandparents hold the newspaper at arm's length.", set: { age: 70, light: 60, far: 12 }, run: () => fly([0.2, 0.7, 5.4], 4) },
+    { title: "Down on the retina", text: "These are the cones, the cells that see colours. There are three kinds. Red and green light are on, and the brain calls this yellow. But there is no yellow light here.", tab: ["mode", 1], set: { red: 100, green: 90, blue: 0, type: 0 }, run: () => fly([0, 3.6, 5.2], 3) },
+    { title: "One kind is missing", text: "One man in twelve sees red and green less well. Here the green cones are missing. Move the sliders and compare the two spots in the card.", set: { red: 90, green: 30, type: 2 } },
+  ]);
+  Learn.intro({ title: "Look into your own eye", line: "A hole, a lens and a wall full of light cells. Everything you have ever seen came through here, upside down." });
+  Learn.quiz([
+    { q: "How does the eye focus on near things?", a: ["The eyeball gets longer", "The lens becomes rounder", "The pupil moves forwards"], right: 1, why: "A camera moves its lens. The eye changes the shape of its lens instead." },
+    { q: "Why does your screen need only three colours of light?", a: ["Your eye has only three kinds of cones", "More would be too expensive", "There are only three colours in nature"], right: 0, why: "The brain builds all colours from three numbers. An animal with other cones would find our screens strange." },
+    { q: "Where in the eye do you see nothing at all?", a: ["In the middle", "Where the nerve leaves", "At the edge of the pupil"], right: 1, why: "There are no light cells there. The brain fills in the gap, so you never notice it." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, solid, crowd, random, words } = Workshop;
+  const v = SceneKit.view(stage, { camera: [-2.6, 1.2, 6.9], target: [-0.6, 0, 0], fov: 42, tall: 76, min: 2, max: 15, lift: true, radius: 3.6, key: 1.0, rim: 1.1, power: 0.7, exposure: 0.9 });
+  const { scene } = v, draw = Cinema.film(v, { glow: 0.45, from: 1.0, vignette: 0.45 }), R = random(21);
+  fly = (p, s) => v.fly(p, mode ? [0, 0, 0] : [-0.6, 0, 0], s);
+  let mode = 0;
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, vertexShader: "varying vec2 q; void main(){ q = position.xy; gl_Position = vec4(q, 1.0, 1.0); }", fragmentShader: "varying vec2 q; void main(){ float r = length(q * vec2(0.8, 1.0)); gl_FragColor = vec4(mix(vec3(0.040, 0.058, 0.085), vec3(0.004, 0.006, 0.012), smoothstep(0.0, 1.4, r)), 1.0);" + Cinema.END + "}" }));
+  wall.frustumCulled = false; wall.renderOrder = -1000; scene.add(wall);
+  const eye = new THREE.Group(), field = new THREE.Group();
+  scene.add(eye, field);
+
+  // ---- The eyeball: half a shell. The cut lies at z = 0 and looks at us; the light comes from the left
+  const C = 0.9, RAD = 1.45, HOLE = 0.62, open = Math.asin(HOLE / RAD);
+  const shell = (r, mat, a, b) => { const g = new THREE.SphereGeometry(r, 96, 72, 0, Math.PI, a, b - a); g.rotateZ(Math.PI / 2).rotateX(Math.PI); const m = new THREE.Mesh(g, mat); m.position.x = C; return m; }; // theta 0 points to the left
+  const white = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xf2ece4), roughness: 0.45, clearcoat: 0.5, side: THREE.DoubleSide }), retina = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xc8583a), roughness: 0.55, clearcoat: 0.35, side: THREE.DoubleSide });
+  retina.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 rp; void main() { rp = normalize(position);"); s.fragmentShader = s.fragmentShader.replace("void main() {", Cinema.NOISE + "varying vec3 rp; void main() {").replace("#include <color_fragment>", "vec3 n = normalize(vec3(0.94, -0.30, -0.16)), f = normalize(vec3(1.0, 0.0, -0.05)); float d = acos(clamp(dot(rp, n), -1.0, 1.0)); vec3 u = normalize(cross(n, vec3(0.0, 1.0, 0.0))), w = cross(u, n); float a = atan(dot(rp, w), dot(rp, u)), k = a + 0.9 * (fbm(rp * 3.2) - 0.5) * smoothstep(0.1, 0.9, d); float thin = 0.075 * exp(-d * 1.1); float big = smoothstep(thin, 0.0, abs(sin(k * 2.5 + 0.5)) * d * 0.55), fine = smoothstep(thin * 0.6, 0.0, abs(sin(k * 7.0 + 1.0 + 2.0 * fbm(rp * 6.0))) * d * 0.35) * smoothstep(0.35, 0.7, d); diffuseColor.rgb *= 0.75 + 0.5 * fbm(rp * 7.0); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.26, 0.012, 0.012), max(big, fine * 0.7)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.72, 0.42), smoothstep(0.19, 0.15, d)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.30, 0.055, 0.02), 0.7 * exp(-pow(acos(clamp(dot(rp, f), -1.0, 1.0)) / 0.17, 2.0)));"); };
+  eye.add(shell(RAD, white, open, Math.PI), shell(RAD - 0.10, retina, open + 0.35, Math.PI));
+  const cutRing = (r0, r1, a0, a1, mat, z) => { const s = new THREE.Shape(); s.absarc(0, 0, r1, a0, a1, false); s.absarc(0, 0, r0, a1, a0, true); const m = new THREE.Mesh(new THREE.ShapeGeometry(s, 90), mat); m.position.set(C, 0, z || 0); return m; };
+  const flat = hex => new THREE.MeshStandardMaterial({ color: SceneKit.color(hex), roughness: 0.6, side: THREE.DoubleSide });
+  eye.add(cutRing(RAD - 0.055, RAD, -Math.PI + open, Math.PI - open, flat(0xf4eee6)), cutRing(RAD - 0.10, RAD - 0.055, -Math.PI + open + 0.1, Math.PI - open - 0.1, flat(0x7a2c22)));
+  const nerve = solid(new THREE.CylinderGeometry(0.19, 0.17, 1.1, 40).rotateZ(Math.PI / 2 - 0.3).translate(C + (RAD + 0.42) * 0.945, -(RAD + 0.42) * 0.31, -0.24), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xe8c898), roughness: 0.5, clearcoat: 0.4 })); eye.add(nerve);
+  // cornea, iris and lens
+  const clearM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xcfe8f6), transparent: true, opacity: 0.22, roughness: 0.04, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), lensM = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xbfe2f4), transparent: true, opacity: 0.38, roughness: 0.05, clearcoat: 1, depthWrite: false });
+  clearM.userData.flat = lensM.userData.flat = true;
+  const XC = C - RAD * Math.cos(open), cr = 0.78, bulge = Math.asin(HOLE / cr), cornea = (() => { const g = new THREE.SphereGeometry(cr, 64, 40, 0, Math.PI, 0, bulge).rotateZ(Math.PI / 2).rotateX(Math.PI), m = new THREE.Mesh(g, clearM); m.position.x = XC + cr * Math.cos(bulge); m.renderOrder = 6; return m; })();
+  eye.add(cornea);
+  { const s = new THREE.Shape(), a = Math.PI - bulge; s.absarc(0, 0, cr, a, 2 * Math.PI - a, false); s.absarc(0, 0, cr - 0.05, 2 * Math.PI - a, a, true); const m = new THREE.Mesh(new THREE.ShapeGeometry(s, 50), new THREE.MeshStandardMaterial({ color: SceneKit.color(0xd8ecf6), roughness: 0.3, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })); m.position.x = cornea.position.x; eye.add(m); }
+  const LX = XC + 0.24, irisM = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { hole: { value: 0.2 }, light: { value: 1 } }, vertexShader: "varying vec2 q; void main(){ q = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: Cinema.NOISE + "varying vec2 q; uniform float hole, light; void main(){ float r = length(q), a = atan(q.y, q.x); if (r < hole) discard; float u = (r - hole) / (0.64 - hole), s = fbm(vec3(cos(a) * 9.0, sin(a) * 9.0, u * 1.2)), f = pow(abs(sin(a * 46.0 + s * 8.0)), 0.6); vec3 c = mix(vec3(0.24, 0.13, 0.03), vec3(0.03, 0.20, 0.34), smoothstep(0.1, 0.5, u + 0.3 * (s - 0.5))); c *= (0.35 + 0.9 * f) * (0.7 + 0.8 * s); c *= smoothstep(0.0, 0.07, u) * (1.0 - 0.75 * smoothstep(0.84, 1.0, u)); gl_FragColor = vec4(c * 1.7 * light, 1.0);" + Cinema.END + "}" });
+  const iris = new THREE.Mesh(new THREE.RingGeometry(0.02, 0.64, 120, 12, Math.PI / 2, Math.PI), irisM); // the half behind the cut
+  iris.rotation.y = Math.PI / 2; iris.position.x = LX - 0.13;
+  eye.add(iris);
+  const lens = new THREE.Mesh(new THREE.BufferGeometry(), lensM); lens.position.x = LX + 0.17; lens.renderOrder = 5; eye.add(lens);
+  const muscle = [-1, 1].map(k => { const m = solid(new THREE.SphereGeometry(0.16, 24, 16).scale(1.1, 0.7, 0.8), flat(0xb04a3c), [LX + 0.16, k * 0.80, -0.10]); eye.add(m); return m; }), strings = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xe8d8c8, transparent: true, opacity: 0.6 })); eye.add(strings);
+
+  // ---- The tree and the rays
+  const tree = new THREE.Group(), small = new THREE.Group();
+  const leaf = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x3fa04a), roughness: 0.6 }), bark = flat(0x7a4a2a), grow = g => { g.add(solid(new THREE.CylinderGeometry(0.06, 0.09, 0.5, 20), bark, [0, 0.25, 0]), solid(new THREE.ConeGeometry(0.42, 0.62, 40), leaf, [0, 0.72, 0]), solid(new THREE.ConeGeometry(0.34, 0.55, 40), leaf, [0, 1.02, 0]), solid(new THREE.ConeGeometry(0.23, 0.45, 40), leaf, [0, 1.32, 0]), solid(new THREE.SphereGeometry(0.07, 20, 14), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 0.5, 0.2) }), [0, 1.58, 0])); };
+  grow(tree); grow(small); scene.add(tree); eye.add(small);
+  const SCREEN = C + RAD - 0.12, beams = [], beamM = [new THREE.Color(1.6, 0.42, 0.16), new THREE.Color(0.25, 1.0, 0.45)];
+  for (let i = 0; i < 6; i++) { const m = new THREE.MeshBasicMaterial({ color: beamM[i < 3 ? 0 : 1], transparent: true, opacity: 0.75, toneMapped: false }); const parts = [0, 1, 2].map(() => { const r = SceneKit.rod(V(), V(0, 1, 0), 0.011, m); scene.add(r); return r; }); beams.push(parts); }
+  const UP = V(0, 1, 0), d = V(), lay = (o, a, b) => { d.subVectors(b, a); const l = d.length(); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(UP, d.divideScalar(l)); o.scale.set(0.011, l, 0.011); };
+  [["cornea", XC - 0.35, 0.92], ["iris", LX - 0.05, 1.22], ["lens", LX + 0.35, -1.12], ["retina", C + 0.95, 1.55], ["nerve", C + RAD + 0.75, -1.0]].map(([t, x, y]) => { const l = words(t, 0.23, "#c8d6e4"); l.position.set(x, y, 0.1); eye.add(l); });
+
+  // ---- Sharpness
+  const metres = () => 0.07 * Math.pow(10 / 0.07, $("far").value / 100), pupil = () => 7.6 - 5.4 * Math.pow($("light").value / 100, 0.65), reserve = () => Math.max(0.5, 18.5 - 0.3 * $("age").value);
+  const sharp = () => { const need = 1 / metres(), give = $("auto").checked ? Math.min(need, reserve()) : 0, miss = need - give, p = pupil(); return { need, give, miss, p, blur: miss * p }; }; // blur as an angle in thousandths
+  let round = 0, wide = 0.2;
+  function shapeLens() { // its volume stays the same: rounder means smaller across
+    const thick = 0.13 + 0.10 * round, high = 0.52 * (1 - 0.14 * round), pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI; pts.push(new THREE.Vector2(high * Math.pow(Math.sin(t), 0.85), -Math.cos(t) * thick * (i < 20 ? 0.8 : 1.15))); }
+    lens.geometry.dispose(); lens.geometry = new THREE.LatheGeometry(pts, 60, Math.PI, Math.PI).rotateZ(-Math.PI / 2); lens.high = high;
+    const p = []; for (let k = -1; k < 2; k += 2) for (let i = 0; i < 7; i++) p.push(LX + 0.10 + i * 0.022, k * high * 0.97, -0.02 - i * 0.02, LX + 0.10 + i * 0.022, k * 0.72, -0.04 - i * 0.03); strings.geometry.dispose(); strings.geometry = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
+    muscle.forEach((m, k) => { m.position.y = (k ? 1 : -1) * (0.80 - 0.05 * round); m.scale.y = 0.9 + 0.35 * round; });
+  }
+  function trace() {
+    const s = sharp(), D = metres(), X = -1.35 - 2.9 * $("far").value / 100, size = 1.05 - 0.15 * $("far").value / 100; tree.position.set(X, -0.82 * size, 0); tree.scale.setScalar(size);
+    // where the rays would meet: on the retina if the eye is focused, otherwise behind it
+    const focus = SCREEN + Math.min(3, s.miss * 0.16), pic = 0.55 * Math.pow(0.11 / (D + 0.11), 0.28), top = V(X, 0.84 * size, 0), foot = V(X, -0.80 * size, 0), hole = wide * 0.92, corneaX = y => cornea.position.x - Math.sqrt(Math.max(0, cr * cr - y * y));
+    [top, foot].forEach((from, k) => [-1, 0, 1].forEach((u, i) => { const y = u * hole, end = V(focus, (k ? 1 : -1) * pic * (focus - LX) / (SCREEN - LX), 0), yc = y * 1.12 + (from.y - y) * 0.03, a = V(corneaX(yc), yc, 0.012), b = V(LX + 0.17, y, 0.012), t = (SCREEN - b.x) / (end.x - b.x), c = V(SCREEN, y + (end.y - y) * t, 0.012), parts = beams[k * 3 + i]; from.z = 0.012; lay(parts[0], from, a); lay(parts[1], a, b); lay(parts[2], b, c); }));
+    small.position.set(SCREEN - 0.03, pic, -0.05); small.rotation.z = Math.PI; small.scale.set(0.12, pic * 2 / 1.64, 0.12); small.visible = s.blur < 9;
+  }
+
+  // ---- The cones of the retina, seen from above
+  const COLS = 46, ROWS = 30, CONE = [], coneG = new THREE.LatheGeometry([[0, 0], [0.5, 0], [0.52, 0.5], [0.44, 0.95], [0.3, 1.5], [0.14, 2.1], [0, 2.2]].map(p => new THREE.Vector2(...p)), 18), cones = crowd(coneG, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.35, clearcoat: 0.7 }), COLS * ROWS);
+  cones.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += max(vec3(0.0), diffuseColor.rgb - 0.25) * 0.9;"); };
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { const k = R(); CONE.push([(i - COLS / 2 + (j % 2) / 2) * 0.17 + 0.03 * (R() - 0.5), (j - ROWS / 2) * 0.148 + 0.03 * (R() - 0.5), k < 0.06 ? 2 : k < 0.38 ? 1 : 0, 0.13 + 0.02 * R(), R()]); }
+  field.add(cones, solid(new THREE.BoxGeometry(8.6, 0.3, 5.0), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0x6a2018), roughness: 0.6 }), [-0.1, -0.62, 0]));
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 2.1, 5, 72, 1, true).translate(0, 2.0, 0), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.10, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false, toneMapped: false })); field.add(beam);
+  const LMS = [[0.31399, 0.63951, 0.04650], [0.15537, 0.75789, 0.08670], [0.01775, 0.10944, 0.87257]], BLIND = [null, [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]], [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]], [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]]];
+  const mul = (m, c) => m.map(r => r[0] * c[0] + r[1] * c[1] + r[2] * c[2]), lin = () => ["red", "green", "blue"].map(k => Math.pow($(k).value / 100, 2.2)), css = c => `rgb(${c.map(x => Math.round(255 * Math.pow(Math.max(0, Math.min(1, x)), 1 / 2.2))).join(",")})`;
+  const nameOf = c => { const [r, g, b] = c.map(x => Math.pow(Math.max(0, x), 1 / 2.2)), m = Math.max(r, g, b), n = Math.min(r, g, b); if (m < 0.08) return "black"; if (m - n < 0.14 * m + 0.02) return m > 0.85 ? "white" : "grey"; let h = m === r ? (g - b) / (m - n) : m === g ? 2 + (b - r) / (m - n) : 4 + (r - g) / (m - n); h = (h * 60 + 360) % 360; const t = h < 14 || h > 345 ? "red" : h < 42 ? "orange" : h < 70 ? "yellow" : h < 160 ? "green" : h < 200 ? "turquoise" : h < 255 ? "blue" : h < 290 ? "violet" : "pink"; return t === "orange" && m < 0.6 ? "brown" : t; };
+
+  // ---- Facts
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const s = sharp(), D = metres(), lux = Math.pow(10, -1 + 5.5 * $("light").value / 100), type = +$("type").value;
+    $("far-out").textContent = D < 1 ? `${num(D * 100, 0)} cm` : `${num(D, 1)} m`; $("light-out").textContent = lux < 1 ? "moonlight" : lux < 30 ? "candlelight" : lux < 800 ? "a room" : lux < 9000 ? "a cloudy day" : "full sunlight"; $("age-out").textContent = `${$("age").value} years`; ["red", "green", "blue"].forEach(k => { $(k + "-out").textContent = `${$(k).value}%`; });
+    const W = 560, H = 190; pen.clearRect(0, 0, W, H); pen.textAlign = "center";
+    if (!mode) {
+      const near = 1 / reserve(); say("c-title", s.blur < 1 ? "Sharp" : s.blur < 6 ? "A little blurred" : "Blurred");
+      rows($("c-data"), [["Width of the pupil", `${num(s.p, 1)} mm`], ["The lens adds", `${num(s.give, 1)} dioptres`], ["Still missing", s.miss < 0.05 ? "nothing" : `${num(s.miss, 1)} dioptres`], ["Nearest sharp point", near > 1 ? `${num(near, 1)} m` : `${num(near * 100, 0)} cm`]]);
+      say("c-note", s.miss > 0.05 && !$("auto").checked ? "The rays would meet behind the eye." : s.miss > 0.05 ? "Too close for this eye. The lens cannot get any rounder." : s.p > 6 ? "In the dark the pupil is wide open." : "The rays from each point meet again in one point on the retina.");
+      pen.fillStyle = `rgb(${[238, 234, 222].map(x => Math.round(x * (0.35 + 0.65 * Math.min(1, $("light").value / 55)))).join(",")})`; pen.fillRect(0, 0, W, H); pen.save(); pen.filter = `blur(${Math.min(40, s.blur * 1.5).toFixed(1)}px)`; pen.fillStyle = "#14181f"; pen.font = "700 74px Georgia, serif"; pen.fillText("E F P T O Z", W / 2, 84); pen.font = "700 40px Georgia, serif"; pen.fillText("L P E D F C Z P", W / 2, 136); pen.font = "700 21px Georgia, serif"; pen.fillText("D E F P O T E C L E F O D", W / 2, 172); pen.restore();
+      shapeLens(); trace();
+    } else {
+      const c = lin(), seen = type ? mul(BLIND[type], c) : c, r = mul(LMS, c), n1 = nameOf(c), n2 = nameOf(seen);
+      say("c-title", n1 === "black" ? "No light" : `You would call it ${n1}`); rows($("c-data"), ["Red", "Green", "Blue"].map((n, i) => [`${n} cones answer`, type === i + 1 ? "missing" : `${num(Math.min(1, r[i]) * 100, 0)}%`]));
+      say("c-note", type ? n1 === n2 ? "For this colour there is hardly a difference." : `Without these cones, it looks more like ${n2}.` : n1 === "yellow" ? "There is no yellow light here. The brain makes it up from red and green." : "Three answers are enough for every colour that you know.");
+      [[c, "normal eyes", 0], [seen, type ? "this eye" : "this eye: the same", 1]].forEach(([q, t, i]) => { pen.fillStyle = css(q); pen.beginPath(); pen.arc(W * (0.28 + 0.44 * i), 78, 66, 0, 6.3); pen.fill(); pen.strokeStyle = "#3a4757"; pen.lineWidth = 2; pen.stroke(); pen.fillStyle = "#a9b6c6"; pen.font = "18px system-ui, sans-serif"; pen.fillText(t, W * (0.28 + 0.44 * i), 176); });
+      const t = new THREE.Color(), base = [[0.9, 0.10, 0.05], [0.10, 0.75, 0.16], [0.08, 0.20, 1.0]], top = Math.max(0.02, ...r); CONE.forEach((q, i) => { const k = q[2], dead = type === k + 1, in1 = Math.hypot(q[0], q[1]) < 2.05 ? 1 : 0.12, a = dead ? 0 : Math.min(1, r[k]) * in1, b = base[k]; cones.put(i, q[0], -0.47 - (dead ? 0.24 : 0), q[1], q[3]); if (dead) t.setRGB(0.05, 0.045, 0.045); else t.setRGB(b[0] * (0.10 + 1.5 * a), b[1] * (0.10 + 1.5 * a), b[2] * (0.10 + 1.5 * a)); cones.tint(i, t); }); cones.done(CONE.length);
+      beam.material.color.setRGB(...c); beam.visible = top > 0.021;
+    }
+  }
+  tabs("mode", i => { mode = i; eye.visible = tree.visible = !i; beams.forEach(b => b.forEach(o => { o.visible = !i; })); field.visible = !!i; card(); if (!stage.classList.contains("telling")) fly(i ? [0, 3.6, 5.2] : [-2.6, 1.2, 6.9], 1.2); });
+  on("far light age auto red green blue type", card); $("type").addEventListener("change", card);
+  field.visible = false; card();
+  v.run(dt => {
+    if (mode) return;
+    const s = sharp(), goalR = Math.min(1, s.give / 12), goalW = 0.055 + 0.052 * (s.p - 1) * 0.95, k = v.calm ? 1 : Math.min(1, dt * 4);
+    if (Math.abs(goalR - round) > 0.002 || Math.abs(goalW - wide) > 0.001) { round += (goalR - round) * k; wide += (goalW - wide) * k; irisM.uniforms.hole.value = wide; shapeLens(); trace(); }
+    irisM.uniforms.light.value = 0.5 + 0.7 * $("light").value / 100;
+  }, draw);
+})();
+</script>
+</body>
+</html>

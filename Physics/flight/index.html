@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How Wings Fly: Lift, Angle and Stall in 3D | Science</title>
+<meta name="description" content="Put a wing into the wind and watch the air bend around it. Tilt it, speed up, climb, and find out when 70 tonnes can fly and when the wing gives up.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Physics/flight/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="How Wings Fly: Lift, Angle and Stall in 3D | Science">
+<meta property="og:description" content="Put a wing into the wind and watch the air bend around it. Tilt it, speed up, climb, and find out when 70 tonnes can fly and when the wing gives up.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Physics/flight/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/flight.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lines of coloured smoke flow around a wing in a wind tunnel, faster above it than below.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="How Wings Fly: Lift, Angle and Stall in 3D | Science">
+<meta name="twitter:description" content="Put a wing into the wind and watch the air bend around it. Tilt it, speed up, climb, and find out when 70 tonnes can fly and when the wing gives up.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/flight.jpg">
+<meta name="twitter:image:alt" content="Lines of coloured smoke flow around a wing in a wind tunnel, faster above it than below.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Physics/flight/#module","name":"How Wings Fly: Lift, Angle and Stall in 3D","description":"Put a wing into the wind and watch the air bend around it. Tilt it, speed up, climb, and find out when 70 tonnes can fly and when the wing gives up.","url":"https://ruhrbin.site/Science/Physics/flight/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/flight.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Physics","item":"https://ruhrbin.site/Science/Physics/"},{"@type":"ListItem","position":3,"name":"How Wings Fly","item":"https://ruhrbin.site/Science/Physics/flight/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="physics">
+<section class="stage" id="stage" aria-label="3D view of a wing in a wind tunnel with lines of smoke that flow around it">
+  <header class="bar">
+    <a href="../">&larr; Physics</a>
+    <h1>How Wings Fly</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="plane">Who flies</label>
+    <select id="plane"><option value="0">Small plane (1.1 tonnes)</option><option value="1" selected>Airliner (70 tonnes)</option><option value="2">Albatross (9 kg)</option><option value="3">A barn door (100 kg)</option></select>
+    <label for="angle">Angle of the wing: <output id="angle-out"></output></label>
+    <input id="angle" type="range" min="-6" max="24" step="0.5" value="5">
+    <label for="speed">Speed: <output id="speed-out"></output></label>
+    <input id="speed" type="range" min="0" max="1000" step="5" value="300">
+    <label for="high">Height above the sea: <output id="high-out"></output></label>
+    <input id="high" type="range" min="0" max="12" step="0.5" value="0">
+    <label class="check"><input type="checkbox" id="flaps"> Flaps out</label>
+    <label class="check"><input type="checkbox" id="press" checked> Show the pressure on the wing</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Lift against the angle of the wing"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A piece of a wing in a wind tunnel. The wind comes from the left, and lines of smoke make it visible. Orange smoke is fast, blue smoke is slow. For the wing it makes no difference whether it moves through still air or the air moves past it.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The air leaves downwards:</strong> behind the wing, the smoke points down. The wing pushes the air down, and the air pushes the wing up.</li>
+    <li><strong>Faster above than below:</strong> where the smoke is orange, the pressure is low. The wing is sucked up more than it is pushed.</li>
+    <li><strong>Too steep:</strong> above about 15 degrees, the smoke tears off the upper side. The lift collapses. This is called a <strong>stall</strong>.</li>
+  </ul></div>
+  <h2>Two ways to say the same thing</h2>
+  <p>People love to argue about why planes fly. Both explanations are right. The first is from Newton: a wing throws air downwards, and for every push there is an equal push back. An airliner moves many tonnes of air down every second. The second looks at pressure: the air above the wing is faster and has a lower pressure than the air below. Both give exactly the same force.</p>
+  <p><strong>A popular mistake:</strong> you may have heard that the air above has to hurry because it takes a longer way and must meet the air below at the back. Watch the smoke: it does not meet again. The upper air arrives much earlier.</p>
+  <h2>How much can a wing carry?</h2>
+  <p class="formula">lift = &frac12; &times; density of the air &times; speed&sup2; &times; area of the wing &times; lift coefficient</p>
+  <p>The speed counts squared. Twice as fast gives four times the lift. That is why a plane needs a long runway before it can take off. The <strong>lift coefficient</strong> tells how well the wing does its job. It grows with the angle, by about 0.1 per degree, until the stall. Even a flat door flies if it is fast and tilted. It just has a much larger drag.</p>
+  <h2>Slow is difficult</h2>
+  <p>For landing, a plane has to be slow. So it tilts its wing more and extends the <strong>flaps</strong> at the back. They bend the wing and make more lift, at the price of more drag. You can hear and see them move if you sit near the wing.</p>
+  <h2>Thin air</h2>
+  <p>At 11 kilometres, the air is less than a third as dense as at the ground. The wing needs almost twice the speed to carry the same weight. But there is also much less drag, so the plane needs less fuel for each kilometre. That is why airliners fly so high.</p>
+  <h2>The stall</h2>
+  <p>At a steep angle, the air can no longer follow the upper side. It tears off and tumbles, and most of the lift is gone. The cure sounds wrong: push the nose <em>down</em>, so that the air can follow the wing again. Every pilot practises this. It has nothing to do with the engine, a stalled plane can have its engines at full power.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The smoke follows the exact solution for an ideal gas without friction around a wing of a special shape (Joukowsky, 1910). It is two-dimensional: the swirls at the wing tips are missing.</li>
+    <li>The lift of a real wing with tips is smaller. This is included with the usual rule for the aspect ratio.</li>
+    <li>The tumbling air of a stall is only drawn, not calculated. The lift after the stall is a typical curve.</li>
+    <li>Close to the speed of sound, air behaves differently. Above about 700 km/h, the real numbers would be different.</li>
+    <li>All four have the same wing shape in the picture. The barn door is flat in reality, of course.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>J. D. Anderson, <em>Fundamentals of Aerodynamics</em>, 6th ed. (2017), chapters 4 and 5.</li>
+    <li>H. Babinsky, &ldquo;How do wings work?&rdquo;, <em>Physics Education</em> 38 (2003), for the smoke that does not meet again.</li>
+    <li>NASA Glenn Research Center, <em>Beginner&rsquo;s Guide to Aeronautics</em>.</li>
+    <li>ICAO, <em>Manual of the ICAO Standard Atmosphere</em>, Doc 7488, for the density of the air.</li>
+  </ul>
+  <p><a href="../">Back to Physics</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {};
+  Learn.story([
+    { title: "Wind and smoke", text: "A wing in the wind, held perfectly level. The smoke splits at the front and closes behind it. It is curved on top, so there is already a little lift.", set: { plane: 1, angle: 0, speed: 300, high: 0, flaps: 0, press: 0 }, run: () => fly([-0.6, 1.0, 6.8], 3) },
+    { title: "Tilt it", text: "Now the nose goes up by eight degrees. Look behind the wing: the air is pushed down. And whoever pushes the air down is pushed up by it.", set: { angle: 8 }, run: () => fly([1.6, 0.6, 6.4], 4) },
+    { title: "A race that nobody wins together", text: "Follow two puffs of smoke, one above and one below. The upper one is much faster and arrives first. They never meet again, whatever you may have heard.", set: { press: 1 }, run: () => fly([0.2, 0.7, 5.2], 4) },
+    { title: "Is it enough?", text: "This airliner weighs 70 tonnes. At 200 kilometres per hour the wing carries only a part of it. Speed counts squared, so a little faster helps a lot.", set: { speed: 200, angle: 8 }, run: () => fly([-0.6, 1.0, 6.8], 4) },
+    { title: "Too steep", text: "Just tilt it more? Up to about 15 degrees that works. Then the air tears off the upper side, and the lift collapses. Every pilot is trained for this moment.", set: { angle: 19 }, run: () => fly([0.8, 0.9, 5.8], 4) },
+    { title: "Thin air", text: "At eleven kilometres, the air is thin. The wing needs 850 kilometres per hour now. But the drag is small, and that saves fuel.", set: { high: 11, speed: 850, angle: 3 }, run: () => fly([-0.6, 1.0, 6.8], 4) },
+    { title: "Your turn", text: "Land the airliner as slowly as you can without falling out of the sky. Do not forget the flaps!", set: { high: 0, speed: 260, angle: 6, flaps: 0 } },
+  ]);
+  Learn.intro({ title: "Seventy tonnes on thin air", line: "Hold a wing into the wind, tilt it, and see where the lift comes from. And what happens when you want too much." });
+  Learn.quiz([
+    { q: "A plane flies twice as fast at the same angle. Its lift becomes…", a: ["twice as large", "four times as large", "the same"], right: 1, why: "The speed counts squared: twice as much air is met, and it is pushed down twice as fast." },
+    { q: "Why does the lift collapse when the wing is too steep?", a: ["The engine is too weak", "The air can no longer follow the upper side", "The plane becomes heavier"], right: 1, why: "The flow tears off and tumbles. This is a stall. The cure is to lower the nose." },
+    { q: "Does the air above the wing meet the air below again behind the wing?", a: ["Yes, both arrive at the same time", "No, the upper air arrives earlier", "No, the lower air arrives earlier"], right: 1, why: "The story of the equal travel time is a popular mistake. Smoke in wind tunnels shows it clearly." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, solid, crowd, arrow, lamp, metal, skin, random } = Workshop;
+  const v = SceneKit.view(stage, { camera: [-0.6, 1.0, 6.8], target: [0, 0, 0], fov: 42, tall: 72, min: 2.4, max: 14, lift: true, inner: 0x18222f, outer: 0x030508, radius: 3.4, shadows: true, contact: 0.25, key: 1.1, rim: 1.0 });
+  const { scene } = v, R = random(4), RAD = Math.PI / 180;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+
+  // ---- Joukowsky's wing: a circle that is bent into a wing by z = c + 1/c. The flow around a circle is known exactly
+  const CX = -0.10, CY = 0.10, A = Math.hypot(1 - CX, CY), BETA = Math.asin(CY / A), SCALE = 0.62;
+  const map = (x, y) => { const d = x * x + y * y; return [x + x / d, y - y / d]; };
+  const field = (x, y, al, gamma) => { // wind at the point c = x + iy of the circle plane, and the way a particle takes there
+    const dx = x - CX, dy = y - CY, d2 = dx * dx + dy * dy, ca = Math.cos(al), sa = Math.sin(al);
+    // W = e^(-i a) - A² e^(i a) / (c - c0)² + i G / (2 pi (c - c0)), and W = u - i v in the circle plane
+    const qx = (dx * dx - dy * dy) / (d2 * d2), qy = -2 * dx * dy / (d2 * d2), wx = ca - A * A * (ca * qx - sa * qy) + gamma * dy / (2 * Math.PI * d2), wy = -sa - A * A * (ca * qy + sa * qx) + gamma * dx / (2 * Math.PI * d2);
+    const r2 = x * x + y * y, ex = 1 - (x * x - y * y) / (r2 * r2), ey = 2 * x * y / (r2 * r2), m = ex * ex + ey * ey + 1e-4; // dz/dc
+    const ux = (wx * ex + wy * ey) / m, uy = (wy * ex - wx * ey) / m; // u - i v in the real plane
+    const vx = ux, vy = -uy, px = (vx * ex + vy * ey) / m, py = (vy * ex - vx * ey) / m;
+    return [px, py, Math.hypot(ux, uy)];
+  };
+  const outline = []; for (let i = 0; i <= 160; i++) { const a = -BETA + i / 160 * 2 * Math.PI, p = map(CX + A * Math.cos(a), CY + A * Math.sin(a)); outline.push([p[0], p[1], a]); }
+
+  // ---- The wing itself, with the pressure painted on it
+  const SPAN = 2.6, wing = new THREE.Group(), N = outline.length, wingG = new THREE.BufferGeometry(), steel = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.15, side: THREE.DoubleSide });
+  {
+    const pos = [], col = [], idx = [], put = (x, y, z) => { pos.push(x * SCALE, y * SCALE, z); col.push(1, 1, 1); };
+    outline.forEach(p => put(p[0], p[1], -SPAN / 2)); outline.forEach(p => put(p[0], p[1], SPAN / 2));
+    for (let i = 0; i < N - 1; i++) idx.push(i, i + N, i + 1, i + 1, i + N, i + N + 1);
+    wingG.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); wingG.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); wingG.setIndex(idx); wingG.computeVertexNormals();
+  }
+  const face = new THREE.Shape(outline.slice(0, -1).map(p => new THREE.Vector2(p[0] * SCALE, p[1] * SCALE))), capM = metal(0x8d99a8, 0.35), caps = [-1, 1].map(k => { const m = solid(new THREE.ShapeGeometry(face), capM); m.material.side = THREE.DoubleSide; m.position.z = k * SPAN / 2; return m; });
+  const flap = solid(new THREE.BoxGeometry(0.42, 0.045, SPAN * 0.98).translate(0.2, -0.01, 0), metal(0xc8d0da, 0.3), [2 * SCALE - 0.06, -0.01, 0]);
+  wing.add(solid(wingG, steel), ...caps, flap);
+  scene.add(wing);
+  // the wind tunnel: floor, frame and a stand
+  scene.add(solid(new THREE.BoxGeometry(12, 0.1, 4.2), skin("concrete", 3), [0, -1.9, 0]), solid(new THREE.CylinderGeometry(0.05, 0.07, 1.75, 24), metal(0x7b8696, 0.35), [-0.35, -1.0, 0]));
+  for (const x of [-4.6, 4.6]) { const m = metal(0x3b4654, 0.5); scene.add(solid(new THREE.BoxGeometry(0.12, 3.9, 0.12), m, [x, 0.05, -2]), solid(new THREE.BoxGeometry(0.12, 3.9, 0.12), m, [x, 0.05, 2]), solid(new THREE.BoxGeometry(0.12, 0.12, 4.1), m, [x, 2.0, 0])); }
+  const grid = new THREE.Group(), thin = metal(0x566273, 0.5); for (let i = -9; i <= 9; i++) { grid.add(SceneKit.rod(V(-4.6, -1.8, i * 0.21), V(-4.6, 1.95, i * 0.21), 0.006, thin), SceneKit.rod(V(-4.6, 0.08 + i * 0.205, -1.95), V(-4.6, 0.08 + i * 0.205, 1.95), 0.006, thin)); } scene.add(grid);
+  const up = arrow(lamp(0x7dffb0, 1.2), 0.05), down = arrow(lamp(0xff8a7a, 1.2), 0.05);
+  scene.add(up, down);
+  const upL = Workshop.words("lift", 0.24, "#a8ffcc"), downL = Workshop.words("weight", 0.24, "#ffb8ac"); scene.add(upL, downL);
+
+  // ---- Numbers
+  const PLANES = [["The small plane", 1111, 16.2, 7.5], ["The airliner", 70000, 122.6, 9.5], ["The albatross", 9, 0.65, 15], ["The barn door", 100, 4, 1]];
+  function air(h) { const T = h < 11 ? 288.15 - 6.5 * h : 216.65, p = h < 11 ? Math.pow(T / 288.15, 5.2559) : 0.22336 * Math.exp(-(h - 11) / 6.3416); return 1.225 * p * 288.15 / T; }
+  const STALL = 15, liftOf = (angle, span, flaps) => { // typical curve of a wing with a given aspect ratio
+    const slope = 2 * Math.PI * span / (span + 2) * RAD, zero = -3, top = STALL - (flaps ? 2 : 0), extra = flaps ? 0.85 : 0, line = a => slope * (a - zero) + extra;
+    if (angle <= top) return line(angle);
+    const drop = Math.min(1, (angle - top) / 3); return line(top) * (1 - 0.48 * drop) - 0.01 * Math.max(0, angle - top - 3);
+  };
+  const state = () => { const [name, mass, area, span] = PLANES[+$("plane").value], angle = +$("angle").value, speed = $("speed").value / 3.6, rho = air(+$("high").value), flaps = $("flaps").checked, c = liftOf(angle, span, flaps), lift = 0.5 * rho * speed * speed * area * c, weight = mass * 9.81, stall = angle > STALL - (flaps ? 2 : 0), best = liftOf(STALL - (flaps ? 2 : 0), span, flaps); return { name, mass, area, span, angle, speed, rho, flaps, c, lift, weight, stall, share: lift / weight, slowest: Math.sqrt(2 * weight / (rho * area * best)) * 3.6 }; };
+  let S = state();
+  const pen = $("graph").getContext("2d"), kg = m => m >= 1000 ? `${num(m / 1000, m < 1e4 ? 1 : 0)} t` : `${num(m, m < 20 ? 1 : 0)} kg`;
+  function card() {
+    S = state();
+    $("angle-out").textContent = `${num(S.angle, 1)}°`; $("speed-out").textContent = `${$("speed").value} km/h`; $("high-out").textContent = $("high").value === "0" ? "at the sea" : `${num(+$("high").value, 1)} km`;
+    say("c-title", S.speed === 0 ? "No wind, no lift" : S.stall ? "Stall! The air tears off" : S.share > 1.05 ? `${S.name} climbs` : S.share > 0.95 ? `${S.name} flies level` : S.share < 0 ? "The wing pushes down" : "Not enough lift");
+    rows($("c-data"), [["The wing carries", S.lift < 0 ? "nothing" : kg(S.lift / 9.81)], ["Weight", kg(S.mass)], ["Lift coefficient", num(S.c, 2)], ["Density of the air", `${num(S.rho, 2)} kg/m³`], ["Slowest speed here", `${num(S.slowest, 0)} km/h`]]);
+    say("c-note", S.speed === 0 ? "Turn on the wind." : S.stall ? "Lower the nose, and the air will follow the wing again." : S.share > 1.05 ? "More lift than weight: up it goes." : S.share > 0.95 ? "Lift and weight are equal." : S.speed * 3.6 > S.slowest ? "Fast enough, but the angle is too small." : "Faster, or flaps out. Tilting alone is not enough.");
+    const W = 560, H = 190, L = 40, B = H - 28, x = a => L + (W - L - 4) * (a + 6) / 30, y = c => B - (B - 8) * (c + 0.4) / 2.9;
+    pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.fillStyle = "rgba(255,120,90,.12)"; const top = STALL - (S.flaps ? 2 : 0); pen.fillRect(x(top), 4, W - x(top), B - 4); pen.strokeStyle = "#2c3a4c"; pen.lineWidth = 2; pen.fillStyle = "#93a1b3"; pen.textAlign = "right"; [0, 1, 2].forEach(c => { pen.beginPath(); pen.moveTo(L, y(c)); pen.lineTo(W, y(c)); pen.stroke(); pen.fillText(c, L - 8, y(c) + 6); });
+    pen.textAlign = "center"; [0, 10, 20].forEach(a => pen.fillText(`${a}°`, x(a), H - 6)); pen.fillStyle = "#ffa08c"; pen.fillText("stall", (x(top) + W) / 2, 22);
+    pen.strokeStyle = "#7fd0ff"; pen.lineWidth = 4; pen.beginPath(); for (let a = -6; a <= 24; a += 0.25) pen.lineTo(x(a), y(liftOf(a, S.span, S.flaps))); pen.stroke();
+    if (S.speed > 5) { const need = S.weight / (0.5 * S.rho * S.speed * S.speed * S.area); if (need < 2.5) { pen.strokeStyle = "#ff9a86"; pen.setLineDash([8, 7]); pen.lineWidth = 2; pen.beginPath(); pen.moveTo(L, y(need)); pen.lineTo(W, y(need)); pen.stroke(); pen.setLineDash([]); pen.textAlign = "left"; pen.fillStyle = "#ff9a86"; pen.fillText("needed", L + 6, y(need) - 6); } }
+    pen.fillStyle = "#ffd34f"; pen.beginPath(); pen.arc(x(S.angle), y(S.c), 7, 0, 6.3); pen.fill();
+    flow();
+  }
+
+  // ---- Lines of smoke. The flow does not change with time, so each line is calculated once and the puffs run along it
+  const LINES = 27, LONG = 210, STEP = 0.045, lines = [], SHEETS = [1.33, -1.33];
+  function flow() {
+    const al = S.angle * RAD, strong = S.stall ? 0.45 : 1, gamma = 4 * Math.PI * A * Math.sin(al + BETA + (S.flaps ? 0.10 : 0)) * strong, ca = Math.cos(al), sa = Math.sin(al);
+    lines.length = 0;
+    for (let k = 0; k < LINES; k++) {
+      const h = (k - (LINES - 1) / 2) * 0.195, l = []; const x = -7.2 * ca - h * sa, y = -7.2 * sa + h * ca - gamma * 0.02; // start far in front, across the wind
+      const turn = (a, b) => [a * ca + b * sa, -a * sa + b * ca]; // the picture is turned so that the wind is level
+      let px = x, py = y;
+      for (let i = 0; i < LONG * 3; i++) {
+        for (let q = 0; q < 2; q++) {
+          const h1 = STEP / 2, f = field(px, py, al, gamma), m = field(px + f[0] * h1 / 2, py + f[1] * h1 / 2, al, gamma);
+          px += m[0] * h1; py += m[1] * h1;
+          const dx = px - CX, dy = py - CY, d = Math.hypot(dx, dy); if (d < A * 1.012) { px = CX + dx / d * A * 1.012; py = CY + dy / d * A * 1.012; }
+        }
+        { const z = map(px, py), t = turn(z[0], z[1]), s = field(px, py, al, gamma)[2]; l.push([t[0] * SCALE, t[1] * SCALE, s]); if (t[0] * SCALE > 4.7) break; }
+      }
+      lines.push(l);
+    }
+    // pressure on the skin, by Bernoulli's rule: fast air presses less
+    const c = wingG.attributes.color, show = $("press").checked && S.speed > 0;
+    outline.forEach((p, i) => { const s = field(CX + A * 1.004 * Math.cos(p[2]), CY + A * 1.004 * Math.sin(p[2]), al, gamma)[2], cp = Math.max(-2.6, 1 - Math.min(3, s) ** 2), r = show ? cp > 0 ? 0.75 + 0.25 * cp : 0.75 + 0.62 * cp / 2.6 : 0.82, g = show ? cp > 0 ? 0.75 - 0.60 * cp : 0.75 + 0.25 * cp / 2.6 : 0.85, b = show ? cp > 0 ? 0.75 - 0.65 * cp : 0.75 + 0.25 * -cp / 2.6 : 0.9; [i, i + N].forEach(q => c.setXYZ(q, Math.max(0.05, r) ** 2, Math.max(0.05, g) ** 2, b ** 2)); });
+    c.needsUpdate = true;
+  }
+  const puffs = crowd(new THREE.SphereGeometry(0.024, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), 9000), tint = new THREE.Color(), SLOW = new THREE.Color(0.10, 0.34, 1.0), MID = new THREE.Color(0.30, 0.56, 0.80), FAST = new THREE.Color(1.5, 0.52, 0.06);
+  puffs.castShadow = puffs.receiveShadow = false;
+  scene.add(puffs);
+  on("plane angle speed high flaps press", card);
+  $("plane").addEventListener("change", card);
+  card();
+
+  let clock = 0;
+  const swirl = Array.from({ length: LINES }, () => R() * 6.283);
+  v.run((dt, time) => {
+    const real = S.speed * 3.6, pace = real ? 0.35 + 1.5 * Math.pow(real / 1000, 0.5) : 0;
+    if (!v.calm) clock += dt * pace;
+    wing.rotation.z += (-S.angle * RAD - wing.rotation.z) * (v.calm ? 1 : Math.min(1, dt * 8));
+    flap.rotation.z += ((S.flaps ? -0.55 : -0.06) - flap.rotation.z) * (v.calm ? 1 : Math.min(1, dt * 5));
+    let n = 0;
+    const shift = clock / STEP, phase = shift % 1.5;
+    SHEETS.forEach((z, k) => lines.forEach((l, q) => {
+      for (let i = phase; i < l.length - 1 && n < 9000; i += 1.5) {
+        if ((((i - shift) % 15) + 15) % 15 > 10.5) continue; // gaps, so that the movement can be seen
+        const j = Math.floor(i), f = i - j, a = l[j], b = l[j + 1]; let x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f, w = z;
+        const s = a[2];
+        if (S.stall && x > -0.9) { // the torn-off air tumbles behind the upper side
+          const near = Math.exp(-(((y - 0.12 - 0.1 * x) / 0.62) ** 2)) * Math.min(1, (x + 0.9) * 0.9), t = v.calm ? 3 : time;
+          y += near * (0.34 * Math.sin(x * 3.1 - t * 4.2 + swirl[q] * 0.5) + 0.13 * Math.sin(x * 7.3 - t * 6.0 + swirl[q])); x += near * 0.28 * Math.cos(x * 3.7 - t * 4.6 + swirl[q]); w += near * 0.14 * Math.sin(x * 4 + swirl[q] * 2 - t * 3);
+        }
+        tint.copy(s < 1 ? SLOW : MID); if (s < 1) tint.lerp(MID, Math.max(0, (s - 0.45) / 0.55)); else tint.lerp(FAST, Math.min(1, (s - 1) / 0.75));
+        puffs.put(n, x, y, w, k ? 0.7 : 1); puffs.tint(n++, k ? tint.multiplyScalar(0.25) : tint);
+      }
+    }));
+    puffs.done(real ? n : 0);
+    const size = Math.max(-1, Math.min(1.35, S.share * 0.75));
+    up.set(V(-0.1, 0.1, 1.5), V(-0.1, 0.1 + size, 1.5)); down.set(V(0.12, -0.02, 1.5), V(0.12, -0.77, 1.5));
+    upL.visible = Math.abs(size) > 0.1; upL.position.set(-0.34, 0.1 + size, 1.42); downL.position.set(0.5, -0.78, 1.42);
+  });
+})();
+</script>
+</body>
+</html>

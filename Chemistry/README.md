@@ -25,5 +25,6 @@ Interactive 3D chemistry. Each module is a single `index.html` with the scene at
 | [The Greenhouse Effect](greenhouse/) | Sunlight in, heat out, and what greenhouse gases do to it, with the long-term temperature for any amount of CO₂. Then one molecule in infrared light. | [Open](https://ruhrbin.site/Science/Chemistry/greenhouse/) |
 | [Snowflakes](snowflakes/) | A crystal that grows from vapour on a six-sided grid. Temperature and moisture decide between stars, plates, needles and columns. | [Open](https://ruhrbin.site/Science/Chemistry/snowflakes/) |
 | [Electrolysis](electrolysis/) | Water is split into hydrogen and oxygen, counted with Faraday's law, and an iron key is plated with copper. Too little voltage does nothing, too much current ruins the coat. | [Open](https://ruhrbin.site/Science/Chemistry/electrolysis/) |
+| [Distillation](distillation/) | A flask, a column of up to eight steps, a cooler and a receiver. Alcohol and water follow measured vapour data, and sea water leaves its salt behind. | [Open](https://ruhrbin.site/Science/Chemistry/distillation/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).

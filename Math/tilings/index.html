@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tilings in 3D: From Bathroom Floors to Penrose Patterns | Science</title>
+<meta name="description" content="Which shapes cover a floor without gaps? Try every regular polygon, bend a four-sided tile as you like, and grow a pattern that never repeats.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/tilings/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Tilings in 3D: From Bathroom Floors to Penrose Patterns | Science">
+<meta property="og:description" content="Which shapes cover a floor without gaps? Try every regular polygon, bend a four-sided tile as you like, and grow a pattern that never repeats.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/tilings/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/tilings.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A floor of blue and golden diamond tiles in a star pattern with fivefold symmetry that never repeats.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Tilings in 3D: From Bathroom Floors to Penrose Patterns | Science">
+<meta name="twitter:description" content="Which shapes cover a floor without gaps? Try every regular polygon, bend a four-sided tile as you like, and grow a pattern that never repeats.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/tilings.jpg">
+<meta name="twitter:image:alt" content="A floor of blue and golden diamond tiles in a star pattern with fivefold symmetry that never repeats.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/tilings/#module","name":"Tilings in 3D: From Bathroom Floors to Penrose Patterns","description":"Which shapes cover a floor without gaps? Try every regular polygon, bend a four-sided tile as you like, and grow a pattern that never repeats.","url":"https://ruhrbin.site/Science/Math/tilings/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/tilings.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Tilings","item":"https://ruhrbin.site/Science/Math/tilings/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a floor that is covered with tiles of different shapes">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Tilings</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="Kind of tiles" id="mode"><button type="button" aria-pressed="true">Regular</button><button type="button" aria-pressed="false">Any four corners</button><button type="button" aria-pressed="false">Never repeating</button></div>
+    <div data-for="0" data-tabs="mode">
+      <label for="sides">Corners of the tile: <output id="sides-out"></output></label>
+      <input id="sides" type="range" min="3" max="12" step="1" value="6">
+    </div>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="bx">Push one corner sideways: <output id="bx-out"></output></label>
+      <input id="bx" type="range" min="-100" max="100" step="2" value="10">
+      <label for="by">Push it up or down: <output id="by-out"></output></label>
+      <input id="by" type="range" min="-100" max="100" step="2" value="70">
+    </div>
+    <div data-for="2" data-tabs="mode" hidden>
+      <label for="depth">Times divided: <output id="depth-out"></output></label>
+      <input id="depth" type="range" min="0" max="6" step="1" value="4">
+      <label class="check"><input type="checkbox" id="relief" checked> Raise the wide tiles</label>
+    </div>
+    <label for="gap">Width of the joints: <output id="gap-out"></output></label>
+    <input id="gap" type="range" min="0" max="20" step="1" value="5">
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="The corner at which the tiles meet, or the number of tiles of each kind"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A floor, covered with tiles. They must not overlap, and there must be no gaps. This sounds like a job for a craftsman, but it has kept mathematicians busy for more than two thousand years. And one of the great questions about it was answered only in 2023, by a hobby mathematician.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Only three:</strong> of all regular shapes, only the triangle, the square and the hexagon fill the floor.</li>
+    <li><strong>Any four corners will do:</strong> pull one corner wherever you like, even inwards. The tiles still fit.</li>
+    <li><strong>Order without repetition:</strong> the last pattern has rules, but it never repeats itself, however far you walk.</li>
+  </ul></div>
+  <h2>A full turn has 360 degrees</h2>
+  <p>Look at a point where the corners of several tiles meet. Together, their angles must make a full turn. A regular shape with <em>n</em> corners has this angle in each of them:</p>
+  <p class="formula">angle = 180&deg; &minus; 360&deg; &divide; n</p>
+  <p>For the triangle this is 60&deg;, and six of them fit. Four squares with 90&deg; fit, and three hexagons with 120&deg;. The pentagon has 108&deg;: three leave a gap, four are too many. And from seven corners on, already three are too many. So there are exactly three regular tilings. The Greek Pappus wrote this down more than 1,600 years ago, and praised the bees: of these three, the hexagon encloses the most honey with the least wax. That it even beats <em>all other</em> ways to divide a surface was proved only in 1999.</p>
+  <h2>The trick with the half turn</h2>
+  <p>Why does every shape with four corners work? Turn a copy by half a turn and put it against one side. Do the same with all sides. At every point, all four different corners now meet. And the four angles of any four-sided shape add up to 360&deg;. Always. With five corners it is much harder: only 15 families of such tiles exist. An amateur, <strong>Marjorie Rice</strong>, found four of them in the 1970s at her kitchen table.</p>
+  <h2>A pattern that never repeats</h2>
+  <p>In 1974, Roger Penrose found two tiles that can cover an infinite floor, but never in a repeating way. The third scene shows a later version: a wide and a narrow diamond. All sides are equally long, and the angles are 72&deg; and 36&deg;. Each tile can be divided into smaller ones of the same two kinds. Do that again and again, and the floor grows without end.</p>
+  <p>Count the wide and the narrow tiles. The more you have, the closer their ratio gets to the <strong>golden ratio</strong>, 1.618&hellip; This number cannot be written as a fraction. And that is the reason why the pattern can never repeat: a repeating pattern would always have a fraction.</p>
+  <p class="formula">wide tiles &divide; narrow tiles &rarr; (1 + &radic;5) &divide; 2 = 1.618&hellip;</p>
+  <h2>From mathematics to metal</h2>
+  <p>Everybody thought this was a game. Then in 1982, Dan Shechtman saw exactly this fivefold symmetry in a metal, where it was supposed to be impossible. Nobody believed him, and he was asked to leave his research group. In 2011, he received the Nobel Prize. Such <strong>quasicrystals</strong> are now known in hundreds of alloys, and even in a meteorite.</p>
+  <p>One question stayed open: is there a <em>single</em> tile that can never repeat? In 2023, David Smith, a retired print technician from England, found one while playing with paper shapes. It has 13 sides and looks like a hat.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The floor is only a small piece of an endless one. Around the edge, the ratio of the tiles is not exact yet.</li>
+    <li>For shapes that do not fit, only the tiles around one corner are shown.</li>
+    <li>In the second scene, corners may be pushed so far that two sides would cross. The page stops a little before that.</li>
+    <li>The joints are only for your eyes. In mathematics, the tiles touch.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>B. Gr&uuml;nbaum and G. C. Shephard, <em>Tilings and Patterns</em> (1987).</li>
+    <li>T. C. Hales, &ldquo;The Honeycomb Conjecture&rdquo;, <em>Discrete &amp; Computational Geometry</em> 25 (2001).</li>
+    <li>R. Penrose, &ldquo;The r&ocirc;le of aesthetics in pure and applied mathematical research&rdquo;, <em>Bulletin of the Institute of Mathematics and its Applications</em> 10 (1974).</li>
+    <li>D. Shechtman et al., &ldquo;Metallic Phase with Long-Range Orientational Order and No Translational Symmetry&rdquo;, <em>Physical Review Letters</em> 53 (1984).</li>
+    <li>D. Smith, J. S. Myers, C. S. Kaplan and C. Goodman-Strauss, &ldquo;An aperiodic monotile&rdquo;, arXiv:2303.10798 (2023).</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {};
+  Learn.story([
+    { title: "Honeycomb", text: "A floor of hexagons. At every corner three tiles meet, and there is no gap anywhere. Bees build like this. What about other shapes?", tab: ["mode", 0], set: { sides: 6, gap: 5 }, run: () => fly([0, 5.4, 5.2], 3) },
+    { title: "Five do not fit", text: "Three pentagons around a point. There is a gap of 36 degrees, too narrow for a fourth one. That is why you have never seen a bathroom with regular pentagons.", set: { sides: 5 }, run: () => fly([0.6, 4.4, 3.6], 4) },
+    { title: "Eight are too fat", text: "With eight corners, only two fit side by side, and a square hole remains. In fact many old floors have exactly that: octagons and small squares.", set: { sides: 8 }, run: () => fly([0, 5.0, 4.4], 4) },
+    { title: "Any four corners", text: "Here is a tile that looks quite random. And yet it fits! Every second one is turned by half a turn. Try to find four corners that do not work. You will not succeed.", tab: ["mode", 1], set: { bx: 10, by: 70 }, run: () => fly([0, 5.6, 5.0], 3) },
+    { title: "Even bent inwards", text: "Push the corner far inwards. It becomes an arrowhead, and it still covers the floor. The four angles always make a full turn.", set: { bx: -88, by: -84 }, run: () => fly([1.4, 4.8, 4.6], 4) },
+    { title: "It never repeats", text: "Two diamonds, one wide, one narrow. Look for a piece that repeats in all directions. There is none. But you will find stars and flowers everywhere, and never the same surroundings twice.", tab: ["mode", 2], set: { depth: 4, relief: 1 }, run: () => fly([0, 5.6, 4.6], 3) },
+    { title: "The golden number", text: "Divide the tiles again. And count. The number of wide ones divided by the number of narrow ones gets closer and closer to 1.618, the golden ratio. It was hiding in the floor.", set: { depth: 6 }, run: () => fly([-1.2, 4.4, 4.4], 5) },
+  ]);
+  Learn.intro({ title: "A floor without gaps", line: "Three shapes can do it, seven cannot, and two diamonds cover an endless floor without ever repeating themselves." });
+  Learn.quiz([
+    { q: "Why can regular pentagons not cover a floor?", a: ["Their angle of 108° does not divide a full turn", "Their sides are not straight", "They can, but it is ugly"], right: 0, why: "Three make 324 degrees, four make 432. Nothing in between is possible." },
+    { q: "You cut any shape with four straight sides out of paper, many times. Can it cover a floor?", a: ["Only if it has right angles", "Always", "Never without gaps"], right: 1, why: "Turn every second one by half a turn. Then all four angles meet at each point, and together they make 360 degrees." },
+    { q: "What is special about the Penrose pattern?", a: ["It has gaps", "It covers everything but never repeats", "It uses an endless number of shapes"], right: 1, why: "Two shapes are enough. The ratio of their numbers is the golden ratio, which is not a fraction." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, solid, bag, crowd } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 5.4, 5.2], target: [0, 0, 0], fov: 42, tall: 66, min: 2, max: 13, lift: true, inner: 0x20293a, outer: 0x05070c, radius: 3.6, shadows: true, contact: 0.3, key: 1.0, rim: 0.7 });
+  const { scene } = v, PHI = (1 + Math.sqrt(5)) / 2, FLOOR = 3.3, THICK = 0.14;
+  v.controls.maxPolarAngle = 1.5;
+  fly = (p, s) => v.fly(p, [0, 0, 0], s);
+  scene.add(solid(new THREE.CylinderGeometry(FLOOR + 0.55, FLOOR + 0.62, 0.16, 120), new THREE.MeshPhysicalMaterial({ color: 0x0b0e14, roughness: 0.5, clearcoat: 0.4 }), [0, -0.1, 0]));
+  const floor = bag(scene), signs = bag(scene);
+  // Glazed tiles: every one is a little different, like real ones
+  const glaze = () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.08 }), BLUES = [0x1f5fa8, 0x2c7fc4, 0x174a86], GOLDS = [0xd8a23c, 0xe6b854, 0xc88c28], REDS = [0xb8432c, 0xcc5a3c, 0x9c3420], noise = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+  // A tile as a body with a bevelled edge. points: corners around the middle, against the clock
+  function tile(points, h) {
+    const s = new THREE.Shape(points.map(p => new THREE.Vector2(p[0], -p[1]))), b = 0.018; return new THREE.ExtrudeGeometry(s, { depth: h - b, bevelEnabled: true, bevelSize: 0, bevelThickness: b, bevelOffset: -b, bevelSegments: 3, curveSegments: 1 }).rotateX(-Math.PI / 2);
+  }
+  const inset = (pts, d) => { // moves all sides inwards by d
+    const n = pts.length, area = pts.reduce((a, p, i) => a + p[0] * pts[(i + 1) % n][1] - p[1] * pts[(i + 1) % n][0], 0), dir = area > 0 ? 1 : -1; return pts.map((p, i) => { const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], e1 = [p[0] - a[0], p[1] - a[1]], e2 = [b[0] - p[0], b[1] - p[1]], l1 = Math.hypot(...e1), l2 = Math.hypot(...e2), n1 = [-e1[1] / l1 * dir, e1[0] / l1 * dir], n2 = [-e2[1] / l2 * dir, e2[0] / l2 * dir], k = 1 + n1[0] * n2[0] + n1[1] * n2[1]; return [p[0] + (n1[0] + n2[0]) / Math.max(0.25, k) * d, p[1] + (n1[1] + n2[1]) / Math.max(0.25, k) * d]; });
+  };
+  let mode = 0, facts = {};
+  const joint = () => $("gap").value / 1000 * 1.1, tone = new THREE.Color(), spin = new THREE.Quaternion(), UP = V(0, 1, 0), pick = (list, a, b) => tone.copy(SceneKit.color(list[Math.floor(noise(a, b) * list.length)])).multiplyScalar(0.88 + 0.24 * noise(b + 3, a));
+  function lay(geometry, list) { // list: [x, z, turn, palette, height]
+    if (!list.length) return; const m = crowd(geometry, glaze(), list.length); list.forEach(([x, z, a, c, y], i) => { m.put(i, x, y || 0, z, 1, spin.setFromAxisAngle(UP, a)); m.tint(i, pick(c, Math.round(x * 97), Math.round(z * 89))); }); m.done(list.length); floor.add(m);
+  }
+  // ---- Regular shapes
+  function regular() {
+    const n = +$("sides").value, angle = 180 - 360 / n, fits = Math.floor(360 / angle + 1e-9), left = 360 - fits * angle, good = left < 1e-6, side = n === 3 ? 0.98 : n === 4 ? 0.72 : n === 6 ? 0.46 : Math.min(1.15, 3.4 / n + 0.25), R = side / 2 / Math.sin(Math.PI / n), inner = R * Math.cos(Math.PI / n), base = Array.from({ length: n }, (x, i) => { const a = (i + 0.5) * 2 * Math.PI / n; return [R * Math.sin(a), -R * Math.cos(a)]; }), g = tile(inset(base, joint()), THICK), list = []; // one side faces away from us, so the corners are easy to find
+    if (good) {
+      if (n === 4) for (let i = -9; i <= 9; i++) for (let j = -9; j <= 9; j++) list.push([i * side, j * side, 0, (i + j) & 1 ? BLUES : GOLDS]);
+      if (n === 3) { const h = side * Math.sqrt(3) / 2; for (let j = -8; j <= 8; j++) for (let i = -9; i <= 9; i++) { const x = i * side + (j & 1) * side / 2, z = j * h; list.push([x, z + h / 3 - h / 2, 0, BLUES], [x + side / 2, z - h / 3 + h / 2, Math.PI, GOLDS]); } }
+      if (n === 6) for (let j = -9; j <= 9; j++) for (let i = -9; i <= 9; i++) { const k = (((i - j) % 3) + 3) % 3; list.push([(i + j / 2) * 2 * inner, j * 1.5 * R, 0, [BLUES, GOLDS, REDS][k]]); }
+    } else for (let k = 0; k < fits; k++) { const a = (k + 0.5) * angle * Math.PI / 180; list.push([Math.sin(a) * R, -Math.cos(a) * R, 0, [BLUES, GOLDS, REDS][k % 3], 0, a]); }
+    if (good) { const hex = n === 6 ? tile(inset(base.map(([x, z]) => { const c = Math.cos(Math.PI / 6), s = Math.sin(Math.PI / 6); return [x * c - z * s, x * s + z * c]; }), joint()), THICK) : g; lay(hex, list.filter(t => Math.hypot(t[0], t[1]) < FLOOR - 0.1)); }
+    else { // around one point: turn each tile so that one of its corners lies exactly there
+      list.forEach(t => { t[2] = -t[5] + Math.PI + Math.PI / n; }); lay(g, list); const a0 = fits * angle * Math.PI / 180, wedge = new THREE.Shape(); wedge.moveTo(0, 0); for (let i = 0; i <= 30; i++) { const a = a0 + (2 * Math.PI - a0) * i / 30; wedge.lineTo(Math.sin(a) * 1.7, Math.cos(a) * 1.7); }
+      const w = new THREE.Mesh(new THREE.ShapeGeometry(wedge).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 0.22, 0.10), transparent: true, opacity: 0.55, side: THREE.DoubleSide, toneMapped: false })); w.position.y = 0.02; floor.add(w); const m = (a0 + 2 * Math.PI) / 2, l = Workshop.words(`${num(left, left % 1 ? 1 : 0)}° left`, 0.3, "#ffb8a0"); l.position.set(Math.sin(m) * 2.05, 0.3, -Math.cos(m) * 2.05); signs.add(l);
+    }
+    facts = { n, angle, fits, left, good };
+  }
+  // ---- Any shape with four corners: A, B, C stay, D is pushed
+  function quad() {
+    const A = [-0.42, -0.34], B = [0.46, -0.40], C = [0.36, 0.38], x = +$("bx").value / 100, y = +$("by").value / 100; let D = [-0.34 - 0.5 * x, 0.34 + 0.5 * y];
+    const cross = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); // keep the corner on its own side of AC or only a little inside
+    for (let i = 0; i < 60 && (cross(A, B, D) < 0.05 || cross(B, C, D) < 0.05 || Math.abs(cross(C, A, D)) < 0.05); i++) D = [D[0] * 0.95 + -0.5 * 0.05, D[1] * 0.95 + 0.5 * 0.05];
+    const P = [A, B, C, D], e1 = [C[0] - A[0], C[1] - A[1]], e2 = [D[0] - B[0], D[1] - B[1]], g = tile(inset(P, joint()), THICK), a = [], b = [], sum = [A[0] + B[0], A[1] + B[1]]; // the half turn about the middle of AB
+    for (let i = -14; i <= 14; i++) for (let j = -14; j <= 14; j++) { const sx = i * e1[0] + j * e2[0], sz = i * e1[1] + j * e2[1]; if (Math.hypot(sx, sz) < FLOOR - 0.3) a.push([sx, sz, 0, BLUES]); const tx = sx + sum[0], tz = sz + sum[1]; if (Math.hypot(tx, tz) < FLOOR - 0.3) b.push([tx, tz, Math.PI, GOLDS]); }
+    lay(g, a); lay(g.clone(), b); const ang = P.map((p, i) => { const u = P[(i + 3) % 4], w = P[(i + 1) % 4], t = Math.atan2(u[1] - p[1], u[0] - p[0]) - Math.atan2(w[1] - p[1], w[0] - p[0]); return ((t * 180 / Math.PI) % 360 + 360) % 360; }); facts = { ang };
+  }
+  // ---- Penrose: every tile is made of two half tiles (triangles) that can be divided again and again
+  function penrose() {
+    const depth = +$("depth").value, R = 3.9; let T = []; for (let i = 0; i < 10; i++) { const b = (2 * i - 1) * Math.PI / 10, c = (2 * i + 1) * Math.PI / 10, B = [R * Math.cos(b), R * Math.sin(b)], C = [R * Math.cos(c), R * Math.sin(c)]; T.push(i % 2 ? [0, [0, 0], B, C] : [0, [0, 0], C, B]); }
+    const mix = (a, b) => [a[0] + (b[0] - a[0]) / PHI, a[1] + (b[1] - a[1]) / PHI]; for (let k = 0; k < depth; k++) { const next = []; T.forEach(([c, A, B, C]) => { if (c === 0) { const P = mix(A, B); next.push([0, C, P, B], [1, P, C, A]); } else { const Q = mix(B, A), S = mix(B, C); next.push([1, S, C, A], [1, Q, S, B], [0, S, Q, A]); } }); T = next; }
+    const seen = new Map(); T.forEach(([c, A, B, C]) => { const m = [(B[0] + C[0]) / 2, (B[1] + C[1]) / 2], key = `${Math.round(m[0] * 2e3)},${Math.round(m[1] * 2e3)}`; if (!seen.has(key)) seen.set(key, { c, A, B, C, m, n: 1 }); else seen.get(key).n++; }); // B to C is the line on which two halves meet
+    const len = R / Math.pow(PHI, depth), wide = [], thin = []; seen.forEach(t => { if (t.n < 2) return; if (Math.hypot(...t.m) > FLOOR + 0.15) return; const a = Math.atan2(t.A[1] - t.m[1], t.A[0] - t.m[0]); (t.c ? wide : thin).push([t.m[0], t.m[1], -a, t.c ? GOLDS : BLUES, t.c && $("relief").checked ? 0.07 : 0]); });
+    const half = (deg, r) => { const a = deg / 2 * Math.PI / 180; return [[r * Math.cos(a), 0], [0, r * Math.sin(a)], [-r * Math.cos(a), 0], [0, -r * Math.sin(a)]]; }; const d = Math.min(joint(), len * 0.08); if (wide.length) lay(tile(inset(half(108, len), d), THICK), wide); if (thin.length) lay(tile(inset(half(36, len), d), THICK), thin); facts = { wide: wide.length, thin: thin.length, depth };
+  }
+  function build() { floor.empty(); signs.empty(); [regular, quad, penrose][mode](); card(); }
+
+  const pen = $("graph").getContext("2d"), NAMES = ["", "", "", "Triangle", "Square", "Pentagon", "Hexagon", "Heptagon", "Octagon", "Nine corners", "Ten corners", "Eleven corners", "Twelve corners"];
+  function card() {
+    const W = 560, H = 190, f = facts; pen.clearRect(0, 0, W, H); pen.textAlign = "center"; pen.font = "18px system-ui, sans-serif"; $("gap-out").textContent = $("gap").value === "0" ? "none" : `${num(+$("gap").value, 0)} mm`; $("sides-out").textContent = $("sides").value; $("bx-out").textContent = `${$("bx").value}%`.replace("-", "−"); $("by-out").textContent = `${$("by").value}%`.replace("-", "−"); $("depth-out").textContent = $("depth").value;
+    const pie = (angles, css) => { let a = -Math.PI / 2; angles.forEach((d, i) => { const e = a + d * Math.PI / 180; pen.fillStyle = css[i % css.length]; pen.beginPath(); pen.moveTo(W / 2, 95); pen.arc(W / 2, 95, 78, a, e); pen.fill(); pen.strokeStyle = "#0b0e14"; pen.lineWidth = 3; pen.stroke(); if (d > 14) { pen.fillStyle = "#fff"; pen.fillText(`${num(d, d % 1 > 0.05 && d % 1 < 0.95 ? 1 : 0)}°`, W / 2 + 52 * Math.cos((a + e) / 2), 101 + 52 * Math.sin((a + e) / 2)); } a = e; }); };
+    if (mode === 0) { say("c-title", f.good ? `${NAMES[f.n]}: a perfect floor` : `${NAMES[f.n]}: it does not fit`); rows($("c-data"), [["Angle at each corner", `${num(f.angle, f.angle % 1 ? 1 : 0)}°`], ["Tiles around a point", f.fits], ["Together", `${num(f.fits * f.angle, f.angle % 1 ? 1 : 0)}° of 360°`], ["Left over", f.good ? "nothing" : `${num(f.left, f.left % 1 ? 1 : 0)}°`]]); say("c-note", f.good ? f.n === 6 ? "Bees have known it for millions of years." : "A full turn, without a gap." : `One more tile would need ${num(f.angle, f.angle % 1 ? 1 : 0)}°.`); pie(Array(f.fits).fill(f.angle).concat(f.good ? [] : [f.left]), Array(f.fits).fill(0).map((x, i) => ["#2c7fc4", "#d8a23c", "#b8432c"][i % 3]).concat(["#3a1614"])); }
+    else if (mode === 1) { const bent = f.ang.some(a => a > 180); say("c-title", bent ? "An arrowhead, and it fits" : "It fits, as always"); rows($("c-data"), [["The four angles", f.ang.map(a => num(a, 0)).join(" · ") + "°"], ["Together", `${num(f.ang.reduce((a, b) => a + b, 0), 0)}°`], ["Gaps", "none"]]); say("c-note", "The golden tiles are the same as the blue ones, turned by half a turn."); pie(f.ang, ["#2c7fc4", "#d8a23c", "#b8432c", "#4f9a6a"]); }
+    else { const r = f.thin ? f.wide / f.thin : 0; say("c-title", f.depth < 2 ? "Ready to be divided" : "It never repeats"); rows($("c-data"), [["Wide tiles", num(f.wide, 0)], ["Narrow tiles", num(f.thin, 0)], ["Wide ÷ narrow", f.thin && f.wide ? num(r, 3) : "–"], ["Golden ratio", "1.618…"]]); say("c-note", f.depth < 3 ? "Divide the tiles a few more times." : "Look for stars. Each has different surroundings."); const top = Math.max(1, f.wide, f.thin); [[f.wide, "#d8a23c", "wide"], [f.thin, "#2c7fc4", "narrow"]].forEach(([n, c, t], i) => { pen.fillStyle = c; pen.fillRect(90, 34 + i * 72, 430 * n / top, 44); pen.textAlign = "right"; pen.fillStyle = "#a9b6c6"; pen.fillText(t, 80, 62 + i * 72); }); }
+  }
+  tabs("mode", i => { mode = i; build(); if (!stage.classList.contains("telling")) fly([[0, 5.4, 5.2], [0, 5.6, 5.0], [0, 5.6, 4.6]][i], 1.2); });
+  on("sides bx by depth relief gap", build);
+  build();
+  v.run(() => {});
+})();
+</script>
+</body>
+</html>

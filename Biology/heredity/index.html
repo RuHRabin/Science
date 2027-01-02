@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Heredity in 3D: Mendel&#x27;s Peas and the Rules of Inheritance | Science</title>
+<meta name="description" content="Cross two pea plants like Gregor Mendel, sort hundreds of children, and discover why two yellow peas can have a green child.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Biology/heredity/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Heredity in 3D: Mendel&#x27;s Peas and the Rules of Inheritance | Science">
+<meta property="og:description" content="Cross two pea plants like Gregor Mendel, sort hundreds of children, and discover why two yellow peas can have a green child.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Biology/heredity/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/heredity.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yellow and green peas, smooth and wrinkled, sorted into heaps next to a wooden tray with four fields.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Heredity in 3D: Mendel&#x27;s Peas and the Rules of Inheritance | Science">
+<meta name="twitter:description" content="Cross two pea plants like Gregor Mendel, sort hundreds of children, and discover why two yellow peas can have a green child.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/heredity.jpg">
+<meta name="twitter:image:alt" content="Yellow and green peas, smooth and wrinkled, sorted into heaps next to a wooden tray with four fields.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Biology/heredity/#module","name":"Heredity in 3D: Mendel's Peas and the Rules of Inheritance","description":"Cross two pea plants like Gregor Mendel, sort hundreds of children, and discover why two yellow peas can have a green child.","url":"https://ruhrbin.site/Science/Biology/heredity/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/heredity.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Biology","item":"https://ruhrbin.site/Science/Biology/"},{"@type":"ListItem","position":3,"name":"Heredity","item":"https://ruhrbin.site/Science/Biology/heredity/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="biology">
+<section class="stage" id="stage" aria-label="3D view of a wooden tray with the possible children of two pea plants, and heaps of peas that were drawn by chance">
+  <header class="bar">
+    <a href="../">&larr; Biology</a>
+    <h1>Heredity</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <div class="tabs" role="group" aria-label="How many genes" id="mode"><button type="button" aria-pressed="true">Colour</button><button type="button" aria-pressed="false">Colour and shape</button></div>
+    <label for="mc">Mother, colour</label>
+    <select id="mc"><option value="0" selected>YY: yellow, pure</option><option value="1">Yy: yellow, carries green</option><option value="2">yy: green</option></select>
+    <label for="fc">Father, colour</label>
+    <select id="fc"><option value="0">YY: yellow, pure</option><option value="1">Yy: yellow, carries green</option><option value="2" selected>yy: green</option></select>
+    <div data-for="1" data-tabs="mode" hidden>
+      <label for="ms">Mother, shape</label>
+      <select id="ms"><option value="0">RR: smooth, pure</option><option value="1" selected>Rr: smooth, carries wrinkled</option><option value="2">rr: wrinkled</option></select>
+      <label for="fs">Father, shape</label>
+      <select id="fs"><option value="0">RR: smooth, pure</option><option value="1" selected>Rr: smooth, carries wrinkled</option><option value="2">rr: wrinkled</option></select>
+    </div>
+    <label for="kids">Number of children: <output id="kids-out"></output></label>
+    <input id="kids" type="range" min="4" max="400" step="4" value="80">
+    <div class="row"><button type="button" id="again">Draw new children</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Number of children of each kind, compared with the rule"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>In the wooden tray lie all possible children of two pea plants. Next to it are heaps of real children, drawn by chance like in nature. In the 1850s and 60s, the monk <strong>Gregor Mendel</strong> grew about 28,000 pea plants in his monastery garden in Brno, sorted their peas and counted. He found rules that are true for every living thing, including you.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>Two yellow parents, a green child:</strong> both carry the green version without showing it.</li>
+    <li><strong>Three to one:</strong> on average, three of four children are yellow. With few children, chance plays tricks. With many, the rule shows.</li>
+    <li><strong>Two genes mix freely:</strong> in the second scene, kinds appear that neither parent has.</li>
+  </ul></div>
+  <h2>Two copies of everything</h2>
+  <p>You have two copies of almost every gene, one from your mother and one from your father. Genes come in different versions, called <strong>alleles</strong>. In peas, one version makes yellow seeds (Y), another one leaves them green (y). If a plant has both, the seed is yellow. The yellow version is <strong>dominant</strong>, the green one <strong>recessive</strong>. Recessive does not mean weak or rare. It only means that it does not show as long as the other one is there.</p>
+  <p>When a plant makes pollen or egg cells, each of them gets only one of the two copies, by pure chance. That is the whole secret of the tray: along the top is what the father can give, on the left what the mother can give. This drawing is called a <strong>Punnett square</strong>.</p>
+  <h2>Why green comes back</h2>
+  <p>Mendel crossed pure yellow with pure green peas. All the children were yellow. Green seemed to be lost. But in the next generation it was back, in one quarter of the peas. So it had not been mixed like paint. It was only hidden, and it came back unchanged. That was a revolutionary thought. He counted 6,022 yellow and 2,001 green peas: 3.01 to 1.</p>
+  <h2>Two genes at once</h2>
+  <p>Smooth or wrinkled is decided by another gene. The two are handed on independently, because they lie on different chromosomes. So there are 16 equal fields, and on average <strong>9 : 3 : 3 : 1</strong>. Every new gene makes the number of mixtures larger. With about 20,000 genes, no two people are alike, except for identical twins.</p>
+  <p>Today we know what is behind it. The wrinkled peas have a broken plan for one enzyme. They make less starch and more sugar, hold more water when fresh, and shrivel when they dry. The green ones lack a helper that takes the green of the leaves apart.</p>
+  <h2>And in people?</h2>
+  <p>A few things follow the same simple rule, for example some illnesses. In <strong>cystic fibrosis</strong>, both parents can be healthy carriers, and each child has a risk of one in four. Each one: chance has no memory. Blood groups work in a similar way, with three versions instead of two. Most things, such as height, skin colour or talent, depend on hundreds of genes and on how we live. Even eye colour is more complicated than many school books say: two blue-eyed parents can have a brown-eyed child.</p>
+  <h2>Nobody listened</h2>
+  <p>Mendel published his work in 1866. Hardly anyone understood it. He died in 1884, and only in 1900 three researchers found the same rules again and noticed that somebody had been 34 years faster.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>In the second scene, the two genes are independent. Genes that lie close together on the same chromosome are often handed on together.</li>
+    <li>Seeds with Yy and with YY look exactly the same here. In nature there can be small differences.</li>
+    <li>Changes of genes (mutations) are left out.</li>
+    <li>The peas are drawn much larger than in reality.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>G. Mendel, &ldquo;Versuche &uuml;ber Pflanzen-Hybriden&rdquo;, <em>Verhandlungen des naturforschenden Vereines in Br&uuml;nn</em> 4 (1866).</li>
+    <li>J. B. Reid and J. J. Ross, &ldquo;Mendel&rsquo;s Genes: Toward a Full Molecular Characterization&rdquo;, <em>Genetics</em> 189 (2011), for what the genes do.</li>
+    <li>B. Alberts et al., <em>Molecular Biology of the Cell</em>, 7th ed. (2022), chapter on inheritance.</li>
+    <li>J. H. McDonald, <em>Myths of Human Genetics</em> (2011), for eye colour and other school-book examples.</li>
+  </ul>
+  <p><a href="../">Back to Biology</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "Pure yellow, pure green", text: "The mother has only yellow versions of the gene, the father only green ones. What will the children look like? All of them yellow! Green seems to be lost.", tab: ["mode", 0], set: { mc: 0, fc: 2, kids: 80 }, run: () => { act(); fly([0, 3.8, 5.7], 3); } },
+    { title: "But it was only hiding", text: "Now we cross two of these children. Both are yellow, but each carries a green version. Look at the tray: one field of four is green again.", set: { mc: 1, fc: 1 }, run: () => { act(); fly([-1.4, 3.9, 5.2], 4); } },
+    { title: "Chance plays tricks", text: "Only four children. Three to one? Not always. It can be four to nothing, or two to two. Draw again a few times and see.", set: { kids: 4 }, run: () => { act(); fly([1.6, 3.4, 5.4], 4); } },
+    { title: "The more, the closer", text: "Four hundred children. Now it is always close to three to one. Mendel understood that he had to count thousands of peas. That was new in biology.", set: { kids: 400 }, run: () => { act(); fly([0.9, 4.2, 6.6], 4); } },
+    { title: "A test", text: "You have a yellow pea. Is it pure, or does it hide a green version? Cross it with a green one. If any child is green, you know it.", set: { mc: 1, fc: 2, kids: 80 }, run: () => act() },
+    { title: "Two things at once", text: "Colour and shape together. Both parents are yellow and smooth. Among their children are wrinkled green ones, which neither parent is. Sixteen fields, nine to three to three to one.", tab: ["mode", 1], set: { mc: 1, fc: 1, ms: 1, fs: 1, kids: 320 }, run: () => { act(); fly([0, 4.3, 5.9], 4); } },
+    { title: "Your turn", text: "Can you choose parents so that exactly four kinds of children are equally common?", run: () => fly([0, 3.8, 5.7], 3) },
+  ]);
+  Learn.intro({ title: "Where did the green one come from?", line: "Two yellow peas, one green child. A monk counted thousands of them until he understood, and nobody believed him." });
+  Learn.quiz([
+    { q: "Two yellow parents have a green child. What do you know about the parents?", a: ["Both carry a hidden green version", "One of them is not the parent", "The colour mixed like paint"], right: 0, why: "A green child needs two green versions, one from each parent." },
+    { q: "Three children of Yy parents are yellow. What is the chance that the fourth one is green?", a: ["100 percent, it is its turn", "One in four", "Zero"], right: 1, why: "Chance has no memory. Every child is drawn anew." },
+    { q: "What does “recessive” mean?", a: ["Rare", "Harmful", "It does not show if the other version is there"], right: 2, why: "Recessive versions can be very common and quite harmless, such as the one for blood group 0." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, tabs, solid, table, skin, crowd, bag, words, random } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 3.8, 5.7], target: [0, 0.1, 0.1], fov: 42, tall: 74, min: 2.4, max: 13, lift: true, inner: 0x2a2f2a, outer: 0x06080a, radius: 3.8, shadows: true, contact: 0.35, key: 0.95, rim: 0.6 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0.1, 0.1], s);
+  scene.add(table(4.1, 0, false, "oak", { gloss: 0.9 }));
+
+  // ---- Two kinds of peas: smooth, and wrinkled with a few creases
+  const smooth = new THREE.SphereGeometry(1, 40, 28), rough = (() => {
+    const g = new THREE.SphereGeometry(1, 56, 40), p = g.attributes.position, q = V(), R = random(5), dents = Array.from({ length: 15 }, () => [V(R() - 0.5, R() - 0.5, R() - 0.5).normalize(), V(R() - 0.5, R() - 0.5, R() - 0.5).normalize()]);
+    for (let i = 0; i < p.count; i++) { q.fromBufferAttribute(p, i); let r = 0.97; dents.forEach(([a, b]) => { const near = Math.max(0, q.dot(a)), across = q.dot(b) - 0.1; r -= 0.15 * near ** 3 * Math.exp(-((across / 0.13) ** 2)); }); r += 0.03 * Math.sin(q.x * 9 + 1) * Math.sin(q.y * 8) * Math.sin(q.z * 7); q.multiplyScalar(r); p.setXYZ(i, q.x, q.y, q.z); }
+    g.computeVertexNormals(); return g;
+  })();
+  const YELLOW = SceneKit.color(0xf2c02c), GREEN = SceneKit.color(0x6fae2e), peaM = () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.3 });
+  const heapS = crowd(smooth, peaM(), 440), heapR = crowd(rough, peaM(), 440);
+  scene.add(heapS, heapR);
+  const tray = bag(scene), labels = bag(scene), wood = skin("rosewood", 1.6, { gloss: 0.7 });
+  const COLOUR = ["YY", "Yy", "yy"], SHAPE = ["RR", "Rr", "rr"], KINDS = [["yellow, smooth", 0, 0, "#f2c02c"], ["yellow, wrinkled", 0, 1, "#b98e1c"], ["green, smooth", 1, 0, "#6fae2e"], ["green, wrinkled", 1, 1, "#4a7a24"]];
+  let mode = 0, kids = [], counts = [0, 0, 0, 0], born = 0, seed = 1;
+  const gametes = who => { const c = COLOUR[+$(who + "c").value].split(""); if (!mode) return c; const s = SHAPE[+$(who + "s").value].split(""); return [c[0] + s[0], c[0] + s[1], c[1] + s[0], c[1] + s[1]]; };
+  const child = (a, b) => { const pair = i => [a[i], b[i]].sort((x, y) => (x === x.toUpperCase() ? 0 : 1) - (y === y.toUpperCase() ? 0 : 1)).join(""); return mode ? pair(0) + pair(1) : pair(0); };
+  const kindOf = g => (g.includes("Y") ? 0 : 2) + (mode && !g.includes("R") ? 1 : 0);
+  function chances() { const f = gametes("f"), m = gametes("m"), c = [0, 0, 0, 0]; m.forEach(a => f.forEach(b => { c[kindOf(child(a, b))]++; })); return c.map(x => x / (f.length * m.length)); }
+
+  // ---- The tray with one field for each pair of copies
+  const CX = -1.75, CZ = 0.35;
+  function build() {
+    tray.empty(); labels.empty();
+    const f = gametes("f"), m = gametes("m"), n = f.length, SIZE = mode ? 0.62 : 1.05, W = n * SIZE, t = 0.05;
+    tray.add(solid(new THREE.BoxGeometry(W + 0.16, 0.06, W + 0.16), wood, [CX, 0.03, CZ]));
+    for (let i = 0; i <= n; i++) { tray.add(solid(new THREE.BoxGeometry(t, 0.2, W + t), wood, [CX - W / 2 + i * SIZE, 0.12, CZ]), solid(new THREE.BoxGeometry(W + t, 0.2, t), wood, [CX, 0.12, CZ - W / 2 + i * SIZE])); }
+    m.forEach((a, j) => f.forEach((b, i) => {
+      const g = child(a, b), k = kindOf(g), r = SIZE * 0.27, mat = peaM(); mat.color.copy(k > 1 ? GREEN : YELLOW); const o = solid(k % 2 ? rough : smooth, mat, [CX - W / 2 + (i + 0.5) * SIZE, 0.06 + r * 0.97, CZ - W / 2 + (j + 0.5) * SIZE]); o.scale.setScalar(r); o.rotation.set(i * 2.1, j * 1.3, i + j); o.geometry.shared = true; tray.add(o);
+      const l = words(g, mode ? 0.17 : 0.26, "#fff8e8"); l.position.set(o.position.x, 0.16 + 2 * r, o.position.z + SIZE * 0.30); labels.add(l);
+    }));
+    const tag = (text, x, z, c) => { const l = words(text, mode ? 0.21 : 0.32, c); l.position.set(x, 0.3, z); labels.add(l); };
+    f.forEach((b, i) => tag(b, CX - W / 2 + (i + 0.5) * SIZE, CZ - W / 2 - 0.28, "#9cc4ff")); m.forEach((a, j) => tag(a, CX - W / 2 - 0.3, CZ - W / 2 + (j + 0.5) * SIZE, "#ffb0c8"));
+    const big = (text, x, z, c) => { const l = words(text, 0.23, c); l.position.set(x, 0.34, z); labels.add(l); }; big("father gives", CX, CZ - W / 2 - 0.62, "#9cc4ff"); big("mother", CX - W / 2 - 0.66, CZ - W / 2 - 0.05, "#ffb0c8"); big("gives", CX - W / 2 - 0.66, CZ - W / 2 + 0.22, "#ffb0c8");
+    draw();
+  }
+  // ---- The children: drawn one by one, then laid out in heaps of five by five
+  const PEA = 0.095;
+  function draw() {
+    const f = gametes("f"), m = gametes("m"), n = +$("kids").value, R = random(seed * 97 + n); counts = [0, 0, 0, 0]; kids = [];
+    const used = chances().map((c, k) => c > 0 ? k : -1).filter(k => k >= 0), place = {}; used.forEach((k, i) => { place[k] = used.length > 2 ? [i % 2 ? 2.35 : 0.95, i < 2 ? -0.75 : 1.15] : used.length === 2 ? [i ? 2.45 : 0.95, 0.35] : [1.7, 0.35]; });
+    for (let i = 0; i < n; i++) {
+      const k = kindOf(child(m[Math.floor(R() * m.length)], f[Math.floor(R() * f.length)])), c = counts[k]++, side = used.length > 2 ? 6 : 7, layer = Math.floor(c / (side * side)), q = c % (side * side), d = PEA * 1.98, [x, z] = place[k], off = (layer % 2) * 0.5;
+      kids.push({ k, x: x + (q % side - (side - 1) / 2 + off * 0.6) * d, y: PEA + layer * PEA * 1.55, z: z + (Math.floor(q / side) - (side - 1) / 2 + off * 0.6) * d, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(R() * 6, R() * 6, R() * 6)), t: R() });
+    }
+    used.forEach(k => { const l = words(`${counts[k]} ${mode ? KINDS[k][0] : KINDS[k][0].split(",")[0]}`, mode ? 0.17 : 0.24, k > 1 ? "#c8f098" : "#ffe08a"); l.position.set(place[k][0], 0.28, place[k][1] + (used.length > 2 ? 0.82 : 0.95)); labels.add(l); });
+    born = v.calm ? 9 : 0; card();
+  }
+  const pen = $("graph").getContext("2d"), ratio = c => { const min = Math.min(...c.filter(x => x > 0)); return c.filter(x => x > 0).map(x => num(x / min, 0)).join(" : "); };
+  function card() {
+    const c = chances(), n = kids.length, parts = c.map((x, k) => [x, k]).filter(x => x[0] > 0), name = k => mode ? KINDS[k][0] : KINDS[k][0].split(",")[0], looks = ["m", "f"].map(w => +$(w + "c").value < 2);
+    $("kids-out").textContent = n;
+    say("c-title", parts.length === 1 ? `All children are ${name(parts[0][1])}` : looks[0] && looks[1] && c[2] + c[3] > 0 ? "Yellow parents, green children" : `${parts.length} kinds of children`);
+    rows($("c-data"), [["The rule", parts.length === 1 ? "all the same" : ratio(c)]].concat(parts.map(([x, k]) => [name(k).replace(/^./, q => q.toUpperCase()), `${counts[k]} of ${n}, expected ${num(x * n, 0)}`])));
+    say("c-note", parts.length === 1 ? "The hidden version can come back in the next generation." : n <= 12 ? "With so few children, chance can look very different from the rule." : n >= 200 ? "With many children, the numbers come close to the rule." : "Draw again. The numbers change, the rule does not.");
+    const W = 560, H = 190, B = H - 30, top = Math.max(...c.map((x, k) => Math.max(x, counts[k] / n))) * 1.15, w = W / parts.length; pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.textAlign = "center";
+    parts.forEach(([x, k], i) => { const h = counts[k] / n / top * (B - 8), e = x / top * (B - 8); pen.fillStyle = KINDS[k][3]; pen.fillRect(i * w + w * 0.2, B - h, w * 0.6, h); pen.strokeStyle = "#fff"; pen.lineWidth = 3; pen.setLineDash([8, 6]); pen.beginPath(); pen.moveTo(i * w + w * 0.1, B - e); pen.lineTo(i * w + w * 0.9, B - e); pen.stroke(); pen.setLineDash([]); pen.fillStyle = "#a9b6c6"; pen.fillText(name(k), (i + 0.5) * w, H - 8); });
+  }
+  act = () => { seed++; build(); };
+  tabs("mode", i => { mode = i; build(); });
+  ["mc", "fc", "ms", "fs"].forEach(id => $(id).addEventListener("input", build)); on("kids", build); on("again", () => act());
+  build();
+  const IDLE = new THREE.Color();
+  v.run(dt => {
+    born += dt; let a = 0, b = 0;
+    kids.forEach(c => { // they fall into place one after another
+      const t = Math.max(0, Math.min(1, (born - c.t * 1.1) / 0.45)); if (t <= 0) return; const fall = (1 - t * t) * 2.2, m = c.k % 2 ? heapR : heapS, i = c.k % 2 ? b++ : a++;
+      m.put(i, c.x, c.y + fall, c.z, PEA * (0.94 + 0.08 * c.t), c.q); m.tint(i, IDLE.copy(c.k > 1 ? GREEN : YELLOW).multiplyScalar(0.86 + 0.24 * ((c.t * 7) % 1)));
+    });
+    heapS.done(a); heapR.done(b);
+  });
+})();
+</script>
+</body>
+</html>

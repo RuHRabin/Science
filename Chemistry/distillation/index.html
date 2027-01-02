@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Distillation in 3D: Separate Alcohol, Water and Salt by Boiling | Science</title>
+<meta name="description" content="Heat a flask, watch the vapour rise, cool it down and collect the drops. Make sea water drinkable, or find out why alcohol never gets purer than 97 percent.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Chemistry/distillation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Distillation in 3D: Separate Alcohol, Water and Salt by Boiling | Science">
+<meta property="og:description" content="Heat a flask, watch the vapour rise, cool it down and collect the drops. Make sea water drinkable, or find out why alcohol never gets purer than 97 percent.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Chemistry/distillation/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/distillation.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glass flask over a flame, joined by a cooler to a second flask in which clear drops collect.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Distillation in 3D: Separate Alcohol, Water and Salt by Boiling | Science">
+<meta name="twitter:description" content="Heat a flask, watch the vapour rise, cool it down and collect the drops. Make sea water drinkable, or find out why alcohol never gets purer than 97 percent.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/distillation.jpg">
+<meta name="twitter:image:alt" content="A glass flask over a flame, joined by a cooler to a second flask in which clear drops collect.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/distillation/#module","name":"Distillation in 3D: Separate Alcohol, Water and Salt by Boiling","description":"Heat a flask, watch the vapour rise, cool it down and collect the drops. Make sea water drinkable, or find out why alcohol never gets purer than 97 percent.","url":"https://ruhrbin.site/Science/Chemistry/distillation/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/distillation.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Distillation","item":"https://ruhrbin.site/Science/Chemistry/distillation/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="chemistry">
+<section class="stage" id="stage" aria-label="3D view of a distillation apparatus with a burner, a flask, a column, a cooler and a receiving flask">
+  <header class="bar">
+    <a href="../">&larr; Chemistry</a>
+    <h1>Distillation</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="what">In the flask</label>
+    <select id="what"><option value="0">Alcohol and water</option><option value="1">Sea water</option></select>
+    <label for="part">Share of alcohol at the start: <output id="part-out"></output></label>
+    <input id="part" type="range" min="5" max="60" step="1" value="12">
+    <label for="heat">Flame: <output id="heat-out"></output></label>
+    <input id="heat" type="range" min="0" max="500" step="10" value="300">
+    <label for="plates">Steps in the column: <output id="plates-out"></output></label>
+    <input id="plates" type="range" min="1" max="8" step="1" value="1">
+    <label for="fast">Time runs faster: <output id="fast-out"></output></label>
+    <input id="fast" type="range" min="1" max="300" step="1" value="60">
+    <label class="check"><input type="checkbox" id="water" checked> Cooling water is running</label>
+    <div class="row"><button type="button" id="again">Start again</button><button type="button" id="swap">Empty the receiver</button></div>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="190" role="img" aria-label="Temperature in the flask and strength of the drops over the collected amount"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A flame heats a liquid until it boils. The vapour rises, turns the corner and flows through a glass tube with a cold jacket. There it becomes liquid again and drips into a second flask. This is <strong>distillation</strong>, the oldest way to take mixtures apart. It works because different substances boil differently easily.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>The first drops are the strongest:</strong> alcohol boils at 78&nbsp;&deg;C, water at 100&nbsp;&deg;C. So the vapour holds more alcohol than the liquid.</li>
+    <li><strong>The temperature climbs:</strong> the less alcohol is left, the hotter the liquid must be to boil.</li>
+    <li><strong>Salt stays behind:</strong> with sea water, every drop is pure, and the flask gets saltier and saltier.</li>
+  </ul></div>
+  <h2>Why not pure alcohol at once?</h2>
+  <p>In a mixture, both substances go into the vapour all the time. At 78&nbsp;&deg;C not only the alcohol flies off, some water comes along. The vapour over a 12&nbsp;% mixture holds more than half alcohol by volume, but not more. To get further, you would have to distil the drops again, and again.</p>
+  <p>A <strong>column</strong> does just that, all in one go. The vapour meets liquid that runs back down, becomes liquid, boils again, and gets a little stronger on every step. Large columns have a hundred steps.</p>
+  <h2>A wall at 96 percent</h2>
+  <p>However many steps you build, alcohol from water never gets purer than about 95.6&nbsp;% by weight, which is 97&nbsp;% by volume. At this point, the vapour has exactly the same mixture as the liquid, so boiling changes nothing any more. Such a mixture is called an <strong>azeotrope</strong>. To get the last water out, chemists use other tricks, for example tiny sieves for molecules.</p>
+  <h2>From oil to plastic</h2>
+  <p>In a refinery, a column of 50 metres takes crude oil apart: gas at the top, then petrol, then diesel, and sticky tar at the bottom. Perfumes, medicines and the oxygen in hospitals are also won by distillation. For oxygen, the air is first cooled until it is liquid, at almost &minus;200&nbsp;&deg;C.</p>
+  <h2>Water for ships and deserts</h2>
+  <p>Boiling sea water is a safe way to drinking water, but an expensive one. To turn one litre of warm water into vapour takes about seven times as much energy as to heat it from 10 to 90&nbsp;&deg;C. Modern plants use the same heat many times over, or press the water through very fine filters instead. Nature does it for free: the Sun evaporates the sea, and rain is distilled water.</p>
+  <h2>Do not try this at home</h2>
+  <p>Alcohol vapour catches fire easily, and a closed apparatus can burst. In most countries, distilling alcohol at home is forbidden. Home-made spirits can also contain methanol, which makes people blind or kills them. Distilling water with a pot, a lid and some ice is harmless and shows the same idea.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>The strength of the vapour follows measured values for alcohol and water at normal pressure. Each step of the column is assumed to work perfectly, and the liquid that runs back costs no extra heat here.</li>
+    <li>The flask starts with half a litre. Heat losses are left out, so a real flame needs longer.</li>
+    <li>When alcohol and water are mixed, the volume shrinks a little. This is ignored.</li>
+    <li>Wine and beer contain many other substances. They are left out.</li>
+    <li>Sea water boils at about 100.5&nbsp;&deg;C, and hotter as it gets saltier. This is included in a simple form.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>W. L. McCabe, J. C. Smith and P. Harriott, <em>Unit Operations of Chemical Engineering</em>, 7th ed. (2005), chapter on distillation.</li>
+    <li>R. H. Perry and D. W. Green, <em>Perry&rsquo;s Chemical Engineers&rsquo; Handbook</em>, table of vapour&ndash;liquid equilibrium for ethanol and water.</li>
+    <li>P. Atkins and J. de Paula, <em>Physical Chemistry</em>, chapter on simple mixtures (azeotropes).</li>
+    <li>World Health Organization, information note on methanol poisoning outbreaks (2014).</li>
+  </ul>
+  <p><a href="../">Back to Chemistry</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/cinema.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "A mixture", text: "In the flask on the left are water and a little alcohol, as strong as wine. You cannot pick them apart with tweezers. But they boil at different temperatures.", set: { what: 0, part: 12, heat: 0, plates: 1, fast: 60, water: 1 }, run: () => { act("again"); fly([0.2, 1.3, 8.6], 3); } },
+    { title: "Heat", text: "The flame is on. At about 93 degrees it starts to boil. The vapour holds much more alcohol than the liquid, because alcohol flies off more easily.", set: { heat: 400, fast: 120 }, run: () => { act("warm"); fly([-1.2, 0.9, 6.0], 4); } },
+    { title: "And cool", text: "Cold water flows around the inner tube. The vapour touches the cold glass and turns back into a liquid. Drop by drop it runs into the second flask.", run: () => fly([1.6, 1.2, 6.2], 4) },
+    { title: "Weaker and weaker", text: "Look at the curves. The first drops are strong, the later ones weaker, and the temperature climbs. Soon there is only water left. Distillers stop long before that.", set: { fast: 300 }, run: () => fly([0.2, 1.3, 8.6], 4) },
+    { title: "Many steps at once", text: "Now a column with six steps. On every step, the vapour becomes liquid and boils again. The drops are almost pure alcohol now. But never purer than 97 percent.", set: { plates: 6, fast: 120 }, run: () => { act("again"); act("warm"); fly([-0.8, 1.9, 7.0], 4); } },
+    { title: "Drinking water", text: "The same with sea water. The salt cannot fly. It stays behind, and every drop is clean enough to drink. This is exactly how rain is made.", set: { what: 1, plates: 1, fast: 200, heat: 500 }, run: () => { act("again"); act("warm"); fly([0.2, 1.3, 8.6], 4); } },
+    { title: "Your turn", text: "Try to make more than 200 millilitres of 90 percent alcohol from a strong mixture. And what happens if you forget the cooling water?", set: { what: 0, part: 40, heat: 300 }, run: () => act("again") },
+  ]);
+  Learn.intro({ title: "Boil, cool, collect", line: "The oldest trick of chemistry takes mixtures apart. Make drinking water from the sea, and run into a wall at 97 percent." });
+  Learn.quiz([
+    { q: "Why are the first drops the strongest?", a: ["Alcohol flies off more easily than water", "Alcohol is heavier", "The glass is still clean"], right: 0, why: "The vapour holds more alcohol than the liquid. The more has left, the weaker the rest becomes." },
+    { q: "You distil sea water. Where does the salt go?", a: ["Into the drops", "It stays in the flask", "It burns"], right: 1, why: "Salt would need more than 1,400 degrees to boil. At 100 degrees it cannot leave the liquid." },
+    { q: "Why does alcohol from distillation never reach 100 percent?", a: ["The column is too short", "At 97 percent, vapour and liquid have the same mixture", "Water from the air gets in"], right: 1, why: "If the vapour is no stronger than the liquid, boiling changes nothing any more. This is an azeotrope." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { V, num, rows, say, on, clear, gloss, metal, solid, table, crowd, words, random, bag } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0.2, 1.3, 8.6], target: [0, 0.55, 0], fov: 42, tall: 76, min: 2.4, max: 15, lift: true, inner: 0x1e2c33, outer: 0x05080a, radius: 4, shadows: true, contact: 0.3, key: 1.0, rim: 0.9 });
+  const { scene } = v, R = random(8), FLOOR = -1.9;
+  fly = (p, s) => v.fly(p, [0, 0.55, 0], s);
+  scene.add(table(4.2, FLOOR, [["glassware", 1.05, -1.15, -0.35], ["microscope", -1.15, -0.95, 0.7]]));
+  const glass = clear(0xd4e6f0, 0.11), jacket = clear(0x9fd0ee, 0.15), steel = metal(0x8c99a8, 0.35), wood = Workshop.skin("oak", 1);
+  [glass, jacket].forEach(m => { m.userData.flat = true; });
+  const lathe = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), 72), liquidM = hex => { const m = new THREE.MeshPhysicalMaterial({ color: SceneKit.color(hex), transparent: true, opacity: 0.55, roughness: 0.05, clearcoat: 1, depthWrite: false }); m.userData.flat = true; return m; };
+
+  // ---- Left: burner, round flask, column. A ball filled up to a height is cut from a sphere
+  const LX = -1.75, LY = -0.35, BALL = 0.82;
+  const burner = Real.prop("burner", { scale: 4.2, at: [LX, FLOOR, 0], shadow: false });
+  const flame = Cinema.flame({ width: 0.34, height: 0.62, wild: 0.1, blue: 1 });
+  flame.position.set(LX, FLOOR + 0.30, 0);
+  scene.add(burner, flame);
+  const ball = solid(new THREE.SphereGeometry(BALL, 64, 48), glass, [LX, LY, 0]), neck = solid(lathe([[0.2, 0], [0.2, 0.42], [0.24, 0.46]]), glass, [LX, LY + BALL - 0.06, 0]);
+  const potM = liquidM(0xe8b860), pot = new THREE.Mesh(new THREE.BufferGeometry(), potM), got = new THREE.Mesh(new THREE.BufferGeometry(), liquidM(0xbfe4f8));
+  ball.renderOrder = neck.renderOrder = 6; pot.renderOrder = got.renderOrder = 4;
+  pot.position.set(LX, LY, 0);
+  scene.add(ball, neck, pot);
+  const stand = (x, y, reach) => { const g = new THREE.Group(); g.add(solid(new THREE.BoxGeometry(0.9, 0.07, 0.6), gloss(0x2a3038), [0, 0.035, 0]), solid(new THREE.CylinderGeometry(0.035, 0.035, 4.5, 20), steel, [0, 2.25, 0])); y.forEach(h => g.add(SceneKit.rod(V(0, h - FLOOR, 0), V(0, h - FLOOR, reach - 0.2), 0.028, steel), solid(new THREE.TorusGeometry(0.235, 0.03, 12, 48, 5.2).rotateX(Math.PI / 2).rotateY(1.0), steel, [0, h - FLOOR, reach]))); g.position.set(x, FLOOR, -0.85); scene.add(g); };
+  stand(LX, [LY + BALL + 0.2], 0.85);
+  // the column grows with the number of steps; the head, the cooler and the thermometer sit on it
+  const tower = bag(scene), COOL = 2.75, slope = -0.42, cooler = new THREE.Group();
+  scene.add(cooler);
+  const tubeG = (pts, r, parts) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), parts || 60, r, 24), axis = V(Math.cos(slope), Math.sin(slope), 0), turn = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), axis);
+  { // the cooler: inner tube, jacket, two hoses
+    const inner = solid(new THREE.CylinderGeometry(0.1, 0.1, COOL + 0.7, 40, 1, true), glass), outer = solid(lathe([[0.1, -COOL / 2 - 0.12], [0.24, -COOL / 2], [0.24, COOL / 2], [0.1, COOL / 2 + 0.12]]), jacket); inner.renderOrder = 6; outer.renderOrder = 7;
+    cooler.add(inner, outer); cooler.quaternion.copy(turn);
+    [[-COOL / 2 + 0.28, 0], [COOL / 2 - 0.28, 1]].forEach(([y, k]) => { const n = solid(new THREE.CylinderGeometry(0.05, 0.05, 0.26, 20).rotateZ(Math.PI / 2), glass, [k ? -0.32 : 0.32, y, 0]); cooler.add(n); });
+  }
+  const hoses = bag(scene), hoseM = [gloss(0x3a86d8), gloss(0xd86a4a)];
+  const meter = new THREE.Group(), red = solid(new THREE.CylinderGeometry(0.014, 0.014, 1, 12).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 0.08, 0.05) }));
+  meter.add(solid(new THREE.CylinderGeometry(0.045, 0.045, 1.5, 24), glass, [0, 0.55, 0]), solid(new THREE.SphereGeometry(0.06, 20, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 0.06, 0.05) }), [0, -0.22, 0]), red);
+  scene.add(meter);
+  let degree = null, degreeText = "";
+  const receiver = new THREE.Group(), cone = lathe([[0, 0.01], [0.66, 0.01], [0.7, 0.06], [0.68, 0.14], [0.2, 1.02], [0.2, 1.3], [0.25, 1.34]]), rg = solid(cone, glass);
+  rg.renderOrder = 6;
+  receiver.add(rg, got); scene.add(receiver);
+  const signs = bag(scene);
+  let HEADY = 1, TIP = V();
+  function build() {
+    const n = +$("plates").value, tall = n > 1 ? 0.35 + n * 0.14 : 0.0, low = LY + BALL + 0.34; HEADY = low + tall + 0.42;
+    tower.empty();
+    if (n > 1) { const t = solid(new THREE.CylinderGeometry(0.2, 0.2, tall, 48, 1, true).translate(0, tall / 2, 0), glass, [LX, low, 0]); t.renderOrder = 6; tower.add(t); for (let i = 0; i < n; i++) { const p = solid(new THREE.CylinderGeometry(0.185, 0.185, 0.02, 40), liquidM(0xd8eefa), [LX, low + 0.14 + i * (tall - 0.2) / Math.max(1, n - 1), 0]); p.castShadow = false; tower.add(p); } }
+    const bend = solid(tubeG([V(LX, low + tall, 0), V(LX, HEADY - 0.12, 0), V(LX + 0.14, HEADY + 0.08, 0), V(LX + 0.5, HEADY - 0.06, 0)], 0.13), glass); bend.renderOrder = 6;
+    tower.add(bend, solid(new THREE.CylinderGeometry(0.1, 0.13, 0.22, 32), wood, [LX, HEADY + 0.16, 0]));
+    meter.position.set(LX, HEADY + 0.05, 0);
+    const mid = V(LX + 0.42, HEADY - 0.03, 0).addScaledVector(axis, (COOL + 0.7) / 2); cooler.position.copy(mid); TIP = mid.clone().addScaledVector(axis, (COOL + 0.7) / 2);
+    const drip = solid(tubeG([TIP.clone().addScaledVector(axis, -0.08), TIP.clone().addScaledVector(axis, 0.1), V(TIP.x + 0.2, TIP.y - 0.26, 0), V(TIP.x + 0.21, TIP.y - 0.44, 0)], 0.085), glass); drip.renderOrder = 6; tower.add(drip);
+    TIP.set(TIP.x + 0.21, TIP.y - 0.46, 0);
+    const lift = Math.max(0, TIP.y - FLOOR - 1.5); receiver.position.set(TIP.x, FLOOR + lift, 0); // wooden blocks bring it up to the tube
+    if (lift > 0.02) for (let i = 0, k = Math.ceil(lift / 0.3); i < k; i++) tower.add(solid(new THREE.BoxGeometry(1.5 - (i % 2) * 0.12, lift / k - 0.008, 1.3 - (i % 2) * 0.1), wood, [TIP.x, FLOOR + (i + 0.5) * lift / k, 0]));
+    hoses.empty();
+    const up = V(0, 1, 0).applyQuaternion(turn), side = V(1, 0, 0).applyQuaternion(turn), a = mid.clone().addScaledVector(up, COOL / 2 - 0.28).addScaledVector(side, -0.45), b = mid.clone().addScaledVector(up, -COOL / 2 + 0.28).addScaledVector(side, 0.45);
+    // cold water enters at the lower end and leaves at the upper one
+    hoses.add(solid(tubeG([a, a.clone().addScaledVector(side, -0.35), V(a.x - 0.35, FLOOR + 0.6, -0.5), V(a.x - 0.2, FLOOR + 0.06, -1.4), V(a.x + 1.2, FLOOR + 0.06, -2.4)], 0.05), hoseM[0]), solid(tubeG([b, b.clone().addScaledVector(side, 0.3), V(b.x + 0.5, b.y + 0.2, -0.6), V(b.x + 0.75, FLOOR + 0.5, -1.3), V(b.x + 0.9, FLOOR + 0.06, -2.4)], 0.05), hoseM[1]));
+    signs.empty(); [["cold water in", a.x - 0.75, a.y - 0.45], ["warm water out", b.x + 0.55, b.y + 0.42]].forEach(([t, x, y]) => { const l = words(t, 0.21); l.position.set(x, y, 0.1); signs.add(l); });
+  }
+  function fillBall(level) { // liquid up to the height `level` above the lowest point
+    const r = BALL * 0.96, h = Math.max(0.001, Math.min(2 * r * 0.98, level)), pts = []; for (let i = 0; i <= 28; i++) { const y = -r + h * i / 28; pts.push([Math.sqrt(Math.max(0, r * r - y * y)), y]); } pts.push([0, -r + h]); pot.geometry.dispose(); pot.geometry = lathe(pts); pot.top = LY - r + h; pot.wide = pts[28][0];
+  }
+  const capacity = h => { const r = 1; return (Math.PI * h * h * (3 * r - h) / 3) / (4 / 3 * Math.PI); }; // share of a ball below the height h
+  const levelOf = share => { let a = 0, b = 2; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (capacity(m) < share) a = m; else b = m; } return a * BALL * 0.96; };
+  function fillCone(ml) { const h = Math.min(0.98, 0.06 + 0.9 * (1 - Math.cbrt(Math.max(0, 1 - ml / 560)))), rad = y => y < 0.14 ? 0.66 : 0.66 - 0.48 * (y - 0.14) / 0.88, pts = [[0, 0.03]]; for (let i = 0; i <= 12; i++) { const y = 0.03 + (h - 0.03) * i / 12; pts.push([rad(y), y]); } pts.push([0, h]); got.visible = ml > 0.5; got.geometry.dispose(); got.geometry = lathe(pts); got.top = h; }
+
+  // ---- Chemistry: measured vapour over mixtures of alcohol and water at normal pressure (parts of molecules)
+  const X = [0, 0.019, 0.0721, 0.0966, 0.1238, 0.1661, 0.2337, 0.2608, 0.3273, 0.3965, 0.5079, 0.5198, 0.5732, 0.6763, 0.7472, 0.8943, 1], Y = [0, 0.17, 0.3891, 0.4375, 0.4704, 0.5089, 0.5445, 0.558, 0.5826, 0.6122, 0.6564, 0.6599, 0.6841, 0.7385, 0.7815, 0.8943, 1], T = [100, 95.5, 89, 86.7, 85.3, 84.1, 82.7, 82.3, 81.5, 80.7, 79.8, 79.7, 79.3, 78.74, 78.41, 78.15, 78.3];
+  const read = (table, x) => { let i = 1; while (i < X.length - 1 && X[i] < x) i++; const f = (x - X[i - 1]) / (X[i] - X[i - 1]); return table[i - 1] + (table[i] - table[i - 1]) * Math.max(0, Math.min(1, f)); };
+  const MLA = 58.4, MLW = 18.05, byVolume = x => x * MLA / (x * MLA + (1 - x) * MLW), byMole = p => (p / MLA) / (p / MLA + (1 - p) / MLW), HEAT = [38.6e3, 40.7e3];
+  let pots = null, cup = null, temp = 20, seconds = 0, lost = 0, past = [];
+  function reset() { const sea = $("what").value === "1", p = sea ? 0 : $("part").value / 100; pots = { a: 500 * p / MLA, w: 500 * (1 - p) / MLW, salt: sea ? 17.5 : 0 }; cup = { a: 0, w: 0 }; temp = 20; seconds = lost = 0; past = []; }
+  const ml = q => q.a * MLA + q.w * MLW, strength = q => ml(q) > 0.01 ? q.a * MLA / ml(q) : 0, boiling = () => { const n = pots.a + pots.w, x = n > 0 ? pots.a / n : 0; return read(T, x) + (pots.salt ? 0.512 * 2 * pots.salt / 58.44 / Math.max(0.03, pots.w * 0.018) : 0); };
+  function top(x) { let y = x; for (let i = 0; i < +$("plates").value; i++) y = read(Y, y); return y; }
+  let now = { rate: 0, y: 0 };
+  function step(dt) {
+    const watts = +$("heat").value, left = ml(pots), mass = pots.a * 46.07 + pots.w * 18.02; seconds += dt; now = { rate: 0, y: 0 };
+    if (left < 12) { now.dry = true; return; }
+    const b = boiling();
+    if (temp < b - 0.6) { const c = 4.1, rise = watts * dt / (mass * c); if (!watts) temp = Math.max(20, temp - (temp - 20) * Math.min(1, dt / 900)); else if (temp + rise < b) { temp += rise; return; } else { dt -= (b - temp) * mass * c / Math.max(1, watts); temp = b; } if (!watts) return; }
+    if (!watts) { temp = Math.max(20, temp - (temp - 20) * Math.min(1, dt / 900)); return; }
+    temp = b;
+    const x = pots.a / (pots.a + pots.w), y = top(x), moles = Math.min(watts * dt / (y * HEAT[0] + (1 - y) * HEAT[1]), (pots.a + pots.w) * 0.02), a = Math.min(pots.a, moles * y), w = Math.min(pots.w, moles - a);
+    pots.a -= a; pots.w -= w; now = { rate: (a * MLA + w * MLW) / dt, y };
+    if ($("water").checked && ml(cup) < 540) { cup.a += a; cup.w += w; } else lost += a * MLA + w * MLW;
+  }
+  const clock = s => s < 90 ? `${num(s, 0)} s` : s < 5400 ? `${num(s / 60, 0)} minutes` : `${num(s / 3600, 1)} hours`, pen = $("graph").getContext("2d");
+  function card() {
+    const sea = $("what").value === "1", have = ml(cup), s = strength(cup), x = pots.a / (pots.a + pots.w), boils = now.rate > 0;
+    $("part-out").textContent = sea ? "none" : `${$("part").value}%`; $("heat-out").textContent = $("heat").value === "0" ? "off" : `${$("heat").value} watts`; $("plates-out").textContent = $("plates").value === "1" ? "none, a simple flask" : $("plates").value; $("fast-out").textContent = `${$("fast").value}×`;
+    say("c-title", now.dry ? "The flask is almost dry" : boils && !$("water").checked ? "The vapour escapes" : boils ? sea ? "Pure water drips" : now.y && byVolume(now.y) < 0.05 ? "Only water is left" : "It boils" : temp > 30 && $("heat").value !== "0" ? "It is getting warm" : "Ready");
+    rows($("c-data"), [["In the flask", `${num(temp, 1)} °C`], ["Collected", `${num(have, 0)} ml`], sea ? ["Salt in the drops", have > 0.5 ? "none" : "–"] : ["Alcohol in the receiver", have > 0.5 ? `${num(s * 100, 1)}%` : "–"], sea ? ["Salt in the flask", `${num(pots.salt / Math.max(0.01, pots.w * 0.01802), 0)} g per litre`] : ["Alcohol in the drops now", boils ? `${num(byVolume(now.y) * 100, 1)}%` : "–"], ["Time", clock(seconds)]]);
+    say("c-note", now.dry ? "Never let a flask boil dry. It can crack." : boils && !$("water").checked ? "Without cooling, nothing turns back into liquid. With alcohol, this is a fire hazard." : sea ? "The salt cannot fly. It stays behind." : !boils ? $("heat").value === "0" ? "Turn on the flame." : "A mixture has no fixed boiling point. It depends on what is in it." : byVolume(now.y) > 0.962 ? "This is the wall. Distillation alone gets no further." : x < 0.01 ? "Nearly all of the alcohol has left." : "The vapour is stronger than the liquid.");
+    const W = 560, H = 190, L = 44, B = H - 28, xx = q => L + (W - L - 48) * q / 500, yT = t => B - (B - 10) * (t - 75) / 30, yP = p => B - (B - 10) * p; pen.clearRect(0, 0, W, H); pen.font = "18px system-ui, sans-serif"; pen.lineWidth = 2; pen.strokeStyle = "#2c3a4c";
+    [0, 0.5, 1].forEach(p => { pen.beginPath(); pen.moveTo(L, yP(p)); pen.lineTo(W - 48, yP(p)); pen.stroke(); }); pen.textAlign = "right"; pen.fillStyle = "#ff9a86"; [80, 90, 100].forEach(t => pen.fillText(`${t}°`, L - 4, yT(t) + 6)); pen.textAlign = "left"; pen.fillStyle = "#8fd0ff"; if (!sea) [0, 0.5, 1].forEach(p => pen.fillText(`${p * 100}%`, W - 45, yP(p) + (p ? 12 : 0)));
+    [["#ff8a72", p => yT(Math.max(75, p[1]))], ["#7fc8ff", p => yP(p[2])]].forEach(([c, f], k) => { if (k && sea) return; pen.strokeStyle = c; pen.lineWidth = 4; pen.beginPath(); past.forEach(p => pen.lineTo(xx(p[0]), f(p))); pen.stroke(); });
+    pen.fillStyle = "#93a1b3"; pen.textAlign = "center"; [0, 250, 500].forEach(q => pen.fillText(q ? `${q} ml` : "0", xx(q), H - 6));
+  }
+  act = what => { if (what === "again") reset(); else if (what === "warm") temp = Math.max(temp, boiling() - 8); else cup = { a: 0, w: 0 }; card(); };
+  on("what part", () => act("again")); $("what").addEventListener("change", () => act("again")); on("plates", () => { build(); card(); }); on("heat fast water", card); on("again", () => act("again")); on("swap", () => act("swap"));
+  reset(); build(); card();
+
+  // ---- Things that move: bubbles, vapour, drops
+  const bub = crowd(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.1, clearcoat: 1, emissive: new THREE.Color(0.15, 0.15, 0.15) }), 130), BB = Array.from({ length: 130 }, () => [R(), R() * 6.283, Math.sqrt(R()), 0.5 + R()]), mist = Cinema.puffs(190), MI = Array.from({ length: 190 }, () => [R(), R() * 6.283, R(), 0.7 + 0.6 * R()]), drops = crowd(new THREE.SphereGeometry(0.035, 16, 12).scale(1, 1.25, 1), new THREE.MeshPhysicalMaterial({ color: SceneKit.color(0xbfe4f8), roughness: 0.05, clearcoat: 1, emissive: new THREE.Color(0.06, 0.10, 0.13) }), 50), DR = Array.from({ length: 50 }, () => [R(), R()]), pale = new THREE.Color(0.62, 0.70, 0.76);
+  bub.castShadow = drops.castShadow = false; scene.add(bub, mist, drops);
+  let last = performance.now(), tick = 0;
+  v.run((dt, time) => {
+    const t0 = performance.now(), real = Math.min(0.25, (t0 - last) / 1000); last = t0;
+    const go = real * $("fast").value; for (let left = go; left > 0; left -= 4) step(Math.min(4, left));
+    if (now.rate > 0 && (!past.length || ml(cup) + lost > past[past.length - 1][0] + 2)) past.push([ml(cup) + lost, temp, byVolume(now.y)]);
+    if ((tick += real) > 0.12) { tick = 0; card(); fillBall(levelOf(ml(pots) / 500 * 0.56)); fillCone(ml(cup)); }
+    const sea = $("what").value === "1", power = $("heat").value / 500, hot = now.rate > 0, warm = Math.max(0, (temp - 55) / 40), cold = $("water").checked;
+    potM.color.copy(SceneKit.color(sea ? 0x6fb6d8 : 0xd89a48));
+    flame.visible = power > 0; flame.uniforms.power.value = 0.35 + 0.65 * power; flame.scale.set(0.34 + 0.2 * power, 0.16 + 0.26 * power, 1); if (!v.calm) flame.step(dt);
+    const d = `${num(temp, 0)} °C`; if (d !== degreeText) { degreeText = d; if (degree) { scene.remove(degree); degree.material.map.dispose(); degree.material.dispose(); } degree = words(d, 0.26, "#ffc0b0"); scene.add(degree); } degree.position.set(LX - 0.55, HEADY + 0.75, 0); red.scale.y = 0.15 + 1.0 * temp / 110; red.position.y = -0.2;
+    let n = 0; const busy = hot ? 0.35 + 0.65 * power : Math.max(0, warm - 0.55) * 0.35;
+    BB.forEach((b, i) => { if (!v.calm) b[0] = (b[0] + dt * (0.5 + power) * b[3]) % 1; if (i / 130 > busy || !pot.top) return; const y0 = LY - BALL * 0.9, y = y0 + (pot.top - y0) * b[0], w = Math.sqrt(Math.max(0, (BALL * 0.9) ** 2 - (y - LY) ** 2)) * b[2] * 0.9; bub.put(n++, LX + Math.cos(b[1]) * w, y, Math.sin(b[1]) * w, (0.012 + 0.032 * b[0]) * b[3]); });
+    bub.done(n); n = 0;
+    const A = V(LX, HEADY - 0.05, 0), C = V(LX + 0.42, HEADY - 0.03, 0);
+    if (hot) MI.forEach((m, i) => { // vapour: up through the column, over the bend, into the cooler
+      if (!v.calm) m[0] = (m[0] + dt * 0.16 * (0.5 + power) * m[3]) % 1; const u = m[0], low = pot.top || LY; let x, y, s = 0.11, a = 0.20;
+      if (u < 0.5) { const k = u / 0.5; y = low + (A.y - low) * k; const inBall = Math.max(0, 1 - Math.max(0, y - LY - 0.5) / 0.3), w = (0.5 * inBall + 0.05) * (m[2] - 0.5) * 1.6; x = LX + w; s = 0.12 + 0.16 * inBall; }
+      else { const k = (u - 0.5) / 0.5, far = cold ? 0.55 : 1, along = k * (COOL + 0.7) * far; x = C.x + axis.x * along - 0.42 * Math.max(0, 1 - k * 12); y = C.y + axis.y * along; a = 0.24 * (cold ? 1 - k : 1); if (!cold && k > 0.9) { x += 0.3 * (k - 0.9) * 10; y += (k - 0.9) * 6; s = 0.3; } }
+      mist.put(n++, x, y, (m[2] - 0.5) * s * 0.8, s, pale, a, m[1]); });
+    mist.done(n); n = 0;
+    if (hot && cold) DR.forEach((q, i) => { if (!v.calm) q[0] = (q[0] + dt * (0.22 + 0.25 * power)) % 1; if (i > 10 + 34 * power) return; const u = q[0]; if (u < 0.72) { const k = 0.25 + 0.75 * u / 0.72, along = k * (COOL + 0.7); drops.put(n++, C.x + axis.x * along, C.y + axis.y * along - 0.075, (q[1] - 0.5) * 0.06, 0.55); } else { const k = (u - 0.72) / 0.28, y = TIP.y - (TIP.y - receiver.position.y - (got.top || 0.05)) * k * k; drops.put(n++, TIP.x, y, 0, 1); } });
+    drops.done(n);
+  });
+})();
+</script>
+</body>
+</html>

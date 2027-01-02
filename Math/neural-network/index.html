@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neural Networks in 3D: Watch a Machine Learn | Science</title>
+<meta name="description" content="Train a tiny neural network live. Its guess is a landscape that bends until it separates orange from blue dots. Add cells, add noise, and see it fail.">
+<link rel="canonical" href="https://ruhrbin.site/Science/Math/neural-network/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science">
+<meta property="og:title" content="Neural Networks in 3D: Watch a Machine Learn | Science">
+<meta property="og:description" content="Train a tiny neural network live. Its guess is a landscape that bends until it separates orange from blue dots. Add cells, add noise, and see it fail.">
+<meta property="og:url" content="https://ruhrbin.site/Science/Math/neural-network/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://ruhrbin.site/Science/assets/og/neural-network.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing landscape of hills and valleys bends around orange and blue balls.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RuHRabin">
+<meta name="twitter:creator" content="@RuHRabin">
+<meta name="twitter:title" content="Neural Networks in 3D: Watch a Machine Learn | Science">
+<meta name="twitter:description" content="Train a tiny neural network live. Its guess is a landscape that bends until it separates orange from blue dots. Add cells, add noise, and see it fail.">
+<meta name="twitter:image" content="https://ruhrbin.site/Science/assets/og/neural-network.jpg">
+<meta name="twitter:image:alt" content="A glowing landscape of hills and valleys bends around orange and blue balls.">
+<meta name="theme-color" content="#0b1018">
+<link rel="icon" href="../../assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/webp" href="../../assets/favicon.webp" sizes="192x192">
+<script src="../../assets/theme.js"></script>
+<script src="../../assets/site.js" defer></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/module.css">
+<script src="../../assets/embed.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Math/neural-network/#module","name":"Neural Networks in 3D: Watch a Machine Learn","description":"Train a tiny neural network live. Its guess is a landscape that bends until it separates orange from blue dots. Add cells, add noise, and see it fail.","url":"https://ruhrbin.site/Science/Math/neural-network/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/neural-network.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://ruhrbin.site/Science/Math/"},{"@type":"ListItem","position":3,"name":"Neural Networks","item":"https://ruhrbin.site/Science/Math/neural-network/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+</head>
+<body data-subject="math">
+<section class="stage" id="stage" aria-label="3D view of a landscape that shows what a neural network believes, with orange and blue training examples">
+  <header class="bar">
+    <a href="../">&larr; Math</a>
+    <h1>Neural Networks</h1>
+  </header>
+  <details class="panel" id="panel" open>
+    <summary>Controls</summary>
+    <label for="data">Examples</label>
+    <select id="data"><option value="0">Two heaps</option><option value="1" selected>Ring</option><option value="2">Chessboard</option><option value="3">Two spirals</option></select>
+    <label for="cells">Cells in each layer: <output id="cells-out"></output></label>
+    <input id="cells" type="range" min="1" max="12" step="1" value="5">
+    <label for="layers">Layers: <output id="layers-out"></output></label>
+    <input id="layers" type="range" min="1" max="3" step="1" value="1">
+    <label for="rate">Size of the steps: <output id="rate-out"></output></label>
+    <input id="rate" type="range" min="1" max="100" step="1" value="45">
+    <label for="noise">Noise in the examples: <output id="noise-out"></output></label>
+    <input id="noise" type="range" min="0" max="50" step="5" value="10">
+    <div class="row"><button type="button" id="play">Learn</button><button type="button" id="more">500 steps at once</button><button type="button" id="again">Forget everything</button></div>
+    <label class="check"><input type="checkbox" id="tests"> Show new examples it has never seen</label>
+  </details>
+  <aside class="card" id="card">
+    <h2 id="c-title"></h2>
+    <dl id="c-data"></dl>
+    <canvas id="graph" width="560" height="230" role="img" aria-label="The network with its connections, and the error while it learns"></canvas>
+    <p id="c-note"></p>
+  </aside>
+  <p class="hint">Drag to rotate &middot; scroll or pinch to zoom &middot; <a href="#article">Read the article</a></p>
+</section>
+
+<main class="article" id="article">
+  <h2>What you are looking at</h2>
+  <p>A machine gets 160 examples: orange and blue balls, each at its place on the floor. Nobody tells it the rule. The landscape is its guess. Where it is high and orange, it says &ldquo;orange&rdquo;, where it is low and blue, it says &ldquo;blue&rdquo;. At the beginning, the guess is nonsense. Press &ldquo;Learn&rdquo; and watch the landscape bend until it fits.</p>
+  <div class="takeaway"><h2>What to look for</h2><ul>
+    <li><strong>It starts with nonsense:</strong> all connections are random numbers. Learning means changing these numbers a little, thousands of times.</li>
+    <li><strong>One cell can only draw a straight border:</strong> for a ring you need at least three. Try it with one or two.</li>
+    <li><strong>Learning by heart is not understanding:</strong> with much noise and many cells, it bends around every single ball, and then fails with new ones.</li>
+  </ul></div>
+  <h2>What is a neural network?</h2>
+  <p>It is a large formula with many adjustable numbers, called <strong>weights</strong>. It is built of simple parts, loosely modelled on nerve cells. Each <strong>cell</strong> multiplies its inputs by its weights, adds everything up and squeezes the sum into the range from &minus;1 to 1. The results go on to the next layer.</p>
+  <p class="formula">output of a cell = tanh(w<sub>1</sub>&middot;x + w<sub>2</sub>&middot;y + b)</p>
+  <p>A single cell makes one smooth step in the landscape, with a straight edge. The next layer puts such steps together. Three of them already make a hill. With enough cells, any shape can be built. This was proved in 1989.</p>
+  <h2>How does it learn?</h2>
+  <p>The machine compares its guess with the right answers and works out one number: the <strong>error</strong>. Then it asks for each weight: would the error become smaller if I turned this a little up, or a little down? It moves all of them one tiny step in the right direction, and starts again. Imagine standing in the mountains in thick fog and always taking a step downhill. This is called <strong>gradient descent</strong>. The clever way to find the direction for all weights at once, backwards through the layers, became famous in 1986.</p>
+  <p>The size of the steps matters. If they are tiny, it takes forever. If they are huge, it jumps over the valley and never settles. Try the slider.</p>
+  <h2>From here to a chatbot</h2>
+  <p>The network on this page has between 5 and 400 weights. Those that recognise faces or write texts have billions or more, and they learn from a large part of the internet. But the principle is the same: guess, compare, adjust. A language model is trained to guess the next piece of a word.</p>
+  <p>That also explains their weakness. Such a machine has learned what is likely, not what is true. It can be wrong and sound sure. If the examples are unfair, the answers will be, too. So always check what matters.</p>
+  <h2>Learning by heart</h2>
+  <p>Tick &ldquo;Show new examples&rdquo;. They come from the same rule, but the machine has never used them. Only they tell whether it has understood something. If it is good with the old ones and bad with the new ones, it has learned by heart. Experts call this <strong>overfitting</strong>. More examples help, or a smaller network.</p>
+  <h2>Simplifications</h2>
+  <ul>
+    <li>Only two inputs, so that the guess can be drawn as a landscape. Real networks have thousands of inputs.</li>
+    <li>All examples are used in every step. Large networks take small random portions.</li>
+    <li>The steps use the method Adam, which adapts the size of the step for each weight.</li>
+    <li>Real nerve cells work with pulses and are far more complicated. The likeness is only in the name and in the basic idea.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>D. E. Rumelhart, G. E. Hinton and R. J. Williams, &ldquo;Learning representations by back-propagating errors&rdquo;, <em>Nature</em> 323 (1986).</li>
+    <li>G. Cybenko, &ldquo;Approximation by superpositions of a sigmoidal function&rdquo;, <em>Mathematics of Control, Signals and Systems</em> 2 (1989).</li>
+    <li>D. P. Kingma and J. Ba, &ldquo;Adam: A Method for Stochastic Optimization&rdquo;, ICLR (2015).</li>
+    <li>I. Goodfellow, Y. Bengio and A. Courville, <em>Deep Learning</em> (2016), chapters 5, 6 and 8.</li>
+  </ul>
+  <p><a href="../">Back to Math</a> &middot; <a href="../../">All subjects</a></p>
+</main>
+
+<script src="../../assets/vendor/three-r128/three.min.js"></script>
+<script src="../../assets/vendor/three-r128/OrbitControls.js"></script>
+<script src="../../assets/real.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/workshop.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/glossary.js"></script>
+<script src="../../assets/learn.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage"), $ = id => document.getElementById(id);
+  let fly = () => {}, act = () => {};
+  Learn.story([
+    { title: "It knows nothing", text: "Orange balls in the middle, blue ones around them. The landscape is what the machine believes. Right now that is pure nonsense, because its numbers are random.", set: { data: 1, cells: 5, layers: 1, rate: 45, noise: 10, tests: 0 }, run: () => { act("again"); fly([0, 4.6, 6.0], 3); } },
+    { title: "Guess, compare, adjust", text: "It compares its guess with the balls and changes each number a tiny bit. Again and again. Watch the hill grow. Nobody has told it what a ring is.", run: () => { act("learn"); fly([1.6, 3.6, 5.6], 5); } },
+    { title: "One cell is not enough", text: "With a single cell, the landscape has one straight step. However long it learns, it will never catch the ring.", set: { cells: 1 }, run: () => { act("again"); act("learn"); fly([-2.0, 3.6, 5.4], 4); } },
+    { title: "Three make a hill", text: "Three cells, three straight edges, and together they form a triangle around the orange balls. Simple parts, put together, can do more than each of them.", set: { cells: 3 }, run: () => { act("again"); act("learn"); } },
+    { title: "A hard nut", text: "Two spirals, wound into each other. This takes more cells and more layers. And patience.", set: { data: 3, cells: 10, layers: 2, noise: 0, rate: 55 }, run: () => { act("again"); act("learn"); fly([0, 5.2, 5.0], 4); } },
+    { title: "Learned by heart", text: "Now the examples are noisy, and the network is large. It bends around single balls. The pale ones are new, and with them it does much worse.", set: { data: 1, cells: 12, layers: 3, noise: 40, rate: 60, tests: 1 }, run: () => { act("again"); act("learn"); fly([1.2, 4.2, 5.4], 4); } },
+    { title: "Your turn", text: "What is the smallest network that can learn the chessboard?", set: { data: 2, cells: 2, layers: 1, noise: 5, rate: 45, tests: 0 }, run: () => { act("again"); fly([0, 4.6, 6.0], 3); } },
+  ]);
+  Learn.intro({ title: "Watch a machine learn", line: "It starts with nonsense, makes mistakes, and gets a little better each time. This is how every artificial intelligence of today learns." });
+  Learn.quiz([
+    { q: "What changes inside the network while it learns?", a: ["Its program code", "The strength of its connections", "The examples"], right: 1, why: "The formula stays the same. Only its numbers, the weights, are adjusted step by step." },
+    { q: "Why does it test itself with examples it has never seen?", a: ["To save time", "To find out whether it understood the rule or only learned by heart", "Because the old ones are used up"], right: 1, why: "It is like an exam: if you know the questions beforehand, good marks prove nothing." },
+    { q: "What happens if the learning steps are far too large?", a: ["It learns faster and better", "It jumps over the best point and never settles", "Nothing changes"], right: 1, why: "It is like walking downhill with seven-league boots. You always land on the other side of the valley." },
+  ]);
+
+  if (!window.THREE || !window.SceneKit || !window.WebGLRenderingContext) {
+    stage.insertAdjacentHTML("beforeend", '<p class="fallback">This module needs WebGL, which this browser has turned off or does not offer.</p>');
+    return;
+  }
+  if (matchMedia("(max-width: 760px)").matches) $("panel").open = false; // phones: show the scene first
+
+  const { num, rows, say, on, solid, crowd, random, metal } = Workshop;
+  const v = SceneKit.view(stage, { camera: [0, 4.6, 6.0], target: [0, 0.1, 0], fov: 42, tall: 70, min: 2.4, max: 13, lift: true, inner: 0x1c2436, outer: 0x05060c, radius: 3.4, shadows: true, contact: 0.3, key: 0.95, rim: 0.8 });
+  const { scene } = v;
+  fly = (p, s) => v.fly(p, [0, 0.1, 0], s);
+
+  // ---- The network: inputs x and y, up to three layers of cells with tanh, one answer between 0 and 1
+  // (begin) this part is plain arithmetic and can be tested without a picture
+  function network(cells, layers, rnd) {
+    const sizes = [2].concat(Array(layers).fill(cells), 1), gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd()), W = [], B = [];
+    for (let l = 1; l < sizes.length; l++) { const s = Math.sqrt((l === 1 ? 3 : 1) / sizes[l - 1]); W.push(Float64Array.from({ length: sizes[l] * sizes[l - 1] }, () => gauss() * s)); B.push(Float64Array.from({ length: sizes[l] }, () => l < sizes.length - 1 ? gauss() * 0.6 : 0)); }
+    const zero = a => a.map(x => new Float64Array(x.length)), out = sizes.map(n => new Float64Array(n)), back = sizes.map(n => new Float64Array(n)), gW = zero(W), gB = zero(B), mW = zero(W), mB = zero(B), vW = zero(W), vB = zero(B);
+    const net = { sizes, W, B, steps: 0, count: W.reduce((a, w) => a + w.length, 0) + B.reduce((a, b) => a + b.length, 0) };
+    net.guess = (x, y) => {
+      out[0][0] = x; out[0][1] = y;
+      for (let l = 1; l < sizes.length; l++) for (let j = 0, n = sizes[l - 1]; j < sizes[l]; j++) { let s = B[l - 1][j]; for (let i = 0; i < n; i++) s += W[l - 1][j * n + i] * out[l - 1][i]; out[l][j] = l < sizes.length - 1 ? Math.tanh(s) : 1 / (1 + Math.exp(-s)); }
+      return out[sizes.length - 1][0];
+    };
+    net.learn = (points, rate) => {
+      gW.forEach(g => g.fill(0)); gB.forEach(g => g.fill(0)); let error = 0; const L = sizes.length - 1;
+      points.forEach(p => {
+        const a = net.guess(p.x, p.y); error -= p.c ? Math.log(a + 1e-9) : Math.log(1 - a + 1e-9); back[L][0] = a - p.c;
+        for (let l = L; l > 0; l--) { const n = sizes[l - 1]; if (l > 1) back[l - 1].fill(0); for (let j = 0; j < sizes[l]; j++) { const e = back[l][j]; gB[l - 1][j] += e; for (let i = 0; i < n; i++) { gW[l - 1][j * n + i] += e * out[l - 1][i]; if (l > 1) back[l - 1][i] += e * W[l - 1][j * n + i]; } } if (l > 1) for (let i = 0; i < n; i++) back[l - 1][i] *= 1 - out[l - 1][i] ** 2; }
+      });
+      net.steps++; const c1 = 1 - Math.pow(0.9, net.steps), c2 = 1 - Math.pow(0.999, net.steps), N = points.length;
+      [[W, gW, mW, vW], [B, gB, mB, vB]].forEach(([P, G, m, q]) => P.forEach((w, l) => { for (let i = 0; i < w.length; i++) { const g = G[l][i] / N; m[l][i] = 0.9 * m[l][i] + 0.1 * g; q[l][i] = 0.999 * q[l][i] + 0.001 * g * g; w[i] -= rate * (m[l][i] / c1) / (Math.sqrt(q[l][i] / c2) + 1e-8); } }));
+      return error / N;
+    };
+    return net;
+  }
+  function examples(kind, noise, n, rnd) { // the floor reaches from -1 to 1
+    const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd()), list = [], s = noise / 100 * 1.1;
+    for (let i = 0; i < n; i++) {
+      const c = i % 2; let x, y;
+      if (kind === 0) { const a = c ? 0.42 : -0.42; x = a + gauss() * (0.15 + s * 0.6); y = a * 0.8 + gauss() * (0.15 + s * 0.6); }
+      else if (kind === 1) { const r = c ? 0.36 * Math.sqrt(rnd()) : 0.60 + 0.28 * rnd(), t = 2 * Math.PI * rnd(); x = r * Math.cos(t) + gauss() * s * 0.55; y = r * Math.sin(t) + gauss() * s * 0.55; }
+      else if (kind === 2) { const sx = rnd() < 0.5 ? 1 : -1; x = sx * (0.12 + 0.72 * rnd()); y = (c ? sx : -sx) * (0.12 + 0.72 * rnd()); x += gauss() * s * 0.5; y += gauss() * s * 0.5; }
+      else { const t = 0.15 + 0.85 * Math.sqrt(rnd()), a = t * 7.2 + (c ? Math.PI : 0); x = t * 0.88 * Math.cos(a) + gauss() * s * 0.25; y = t * 0.88 * Math.sin(a) + gauss() * s * 0.25; }
+      list.push({ x: Math.max(-0.97, Math.min(0.97, x)), y: Math.max(-0.97, Math.min(0.97, y)), c });
+    }
+    return list;
+  }
+  // (end)
+
+  // ---- The landscape and the balls
+  const WIDE = 2.3, TALL = 1.5, GRID = 72, ORANGE = new THREE.Color(1.0, 0.30, 0.02), BLUE = new THREE.Color(0.02, 0.17, 0.85), MID = new THREE.Color(0.72, 0.74, 0.78);
+  const land = new THREE.PlaneGeometry(2 * WIDE, 2 * WIDE, GRID, GRID).rotateX(-Math.PI / 2), pos = land.attributes.position, tint = new THREE.BufferAttribute(new Float32Array(pos.count * 3), 3), goal = new Float32Array(pos.count).fill(0.5), is = new Float32Array(pos.count).fill(0.5);
+  land.setAttribute("color", tint);
+  const sheet = new THREE.Mesh(land, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.36, clearcoat: 0.7, clearcoatRoughness: 0.25, side: THREE.DoubleSide }));
+  sheet.material.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 gp; void main() { gp = position;"); s.fragmentShader = s.fragmentShader.replace("void main() {", "varying vec3 gp; void main() {").replace("#include <color_fragment>", "#include <color_fragment>\n float h = gp.y / " + TALL.toFixed(2) + "; float e = abs(fract(h * 10.0 - 0.5) - 0.5) / (fwidth(h * 10.0) + 1e-5), edge = abs(h) / (fwidth(h) + 1e-5); diffuseColor.rgb *= mix(0.72, 1.0, smoothstep(0.4, 1.4, e)); diffuseColor.rgb = mix(vec3(1.6), diffuseColor.rgb, smoothstep(0.8, 2.4, edge));"); };
+  sheet.castShadow = sheet.receiveShadow = true;
+  scene.add(sheet, solid(new THREE.BoxGeometry(2 * WIDE + 0.5, 0.1, 2 * WIDE + 0.5), new THREE.MeshPhysicalMaterial({ color: 0x0e1219, roughness: 0.35, clearcoat: 0.7 }), [0, -1.12, 0]));
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => scene.add(solid(new THREE.CylinderGeometry(0.03, 0.03, 2.1, 20), metal(0x8796a8, 0.3), [a * (WIDE + 0.12), -0.05, b * (WIDE + 0.12)])));
+  const ballM = () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.25, clearcoat: 1 }), balls = crowd(new THREE.SphereGeometry(0.062, 22, 16), ballM(), 160), fresh = crowd(new THREE.SphereGeometry(0.045, 18, 12), ballM(), 160);
+  scene.add(balls, fresh);
+
+  let net = null, points = [], tests = [], errors = [], going = false, seed = 3, dirty = true;
+  const rate = () => Math.pow(10, -3.3 + 3.4 * $("rate").value / 100);
+  function reset(keep) {
+    if (!keep) { const k = +$("data").value, n = +$("noise").value; points = examples(k, n, 160, random(11 + k)); tests = examples(k, n, 160, random(77 + k)); }
+    net = network(+$("cells").value, +$("layers").value, random(seed * 13 + 5)); errors = []; dirty = true; paint();
+  }
+  const right = list => list.reduce((a, p) => a + ((net.guess(p.x, p.y) > 0.5) === !!p.c ? 1 : 0), 0) / list.length;
+  function paint() {
+    for (let i = 0; i < pos.count; i++) goal[i] = net.guess(pos.getX(i) / WIDE, pos.getZ(i) / WIDE);
+    dirty = false;
+  }
+  const pen = $("graph").getContext("2d");
+  function card() {
+    const ok = right(points), fresh = right(tests), sharp = rate();
+    $("cells-out").textContent = $("cells").value; $("layers-out").textContent = $("layers").value; $("rate-out").textContent = sharp < 0.004 ? "tiny" : sharp < 0.03 ? "small" : sharp < 0.15 ? "medium" : sharp < 0.5 ? "large" : "huge"; $("noise-out").textContent = $("noise").value === "0" ? "none" : `${$("noise").value}%`; $("play").textContent = going ? "Pause" : "Learn";
+    say("c-title", net.steps === 0 ? "It knows nothing yet" : ok > 0.9 && fresh < ok - 0.12 ? "Learned by heart" : ok > 0.975 ? "It has got it!" : ok > 0.9 ? "Almost" : ok > 0.7 ? "It has an idea" : "It is still guessing");
+    rows($("c-data"), [["Steps", num(net.steps, 0)], ["Right answers", `${num(ok * 100, 0)}%`], ["Right with new examples", `${num(fresh * 100, 0)}%`], ["Numbers it can adjust", net.count]]);
+    say("c-note", net.steps === 0 ? "Press “Learn”." : net.sizes[1] === 1 && +$("data").value > 0 ? "One cell makes one straight edge. That is not enough here." : ok > 0.9 && fresh < ok - 0.12 ? "It knows the examples, but not the rule." : sharp > 0.5 ? "With such huge steps, it jumps around." : "Thick lines are strong connections, red ones say no.");
+    const W = 560, H = 230, top = 138, x = l => 46 + l / (net.sizes.length - 1) * (W - 92), y = (l, j) => top / 2 + 4 + (j - (net.sizes[l] - 1) / 2) * Math.min(38, (top - 6) / Math.max(1, net.sizes[l])); pen.clearRect(0, 0, W, H);
+    net.W.forEach((w, l) => { const n = net.sizes[l]; for (let j = 0; j < net.sizes[l + 1]; j++) for (let i = 0; i < n; i++) { const a = w[j * n + i], s = Math.min(1, Math.abs(a) / 4); pen.strokeStyle = a > 0 ? "#8fd0ff" : "#ff7f6a"; pen.globalAlpha = 0.12 + 0.88 * s; pen.lineWidth = 0.6 + 5 * s; pen.beginPath(); pen.moveTo(x(l), y(l, i)); pen.lineTo(x(l + 1), y(l + 1, j)); pen.stroke(); } });
+    pen.globalAlpha = 1; net.sizes.forEach((n, l) => { for (let j = 0; j < n; j++) { pen.fillStyle = l === 0 ? "#dfe7f2" : l === net.sizes.length - 1 ? "#ffb04a" : "#3c4b60"; pen.strokeStyle = "#dfe7f2"; pen.lineWidth = 2; pen.beginPath(); pen.arc(x(l), y(l, j), net.sizes[l] > 8 ? 5 : 8, 0, 6.3); pen.fill(); pen.stroke(); } });
+    pen.font = "17px system-ui, sans-serif"; pen.fillStyle = "#93a1b3"; pen.textAlign = "left"; pen.fillText("place", 4, top + 10); pen.textAlign = "right"; pen.fillText("colour", W - 4, top + 10);
+    pen.strokeStyle = "#2c3a4c"; pen.lineWidth = 2; pen.beginPath(); pen.moveTo(0, H - 20); pen.lineTo(W, H - 20); pen.stroke(); pen.strokeStyle = "#ffd34f"; pen.lineWidth = 3.5; pen.beginPath(); const most = Math.max(0.8, ...errors.slice(0, 400)); errors.forEach((e, i) => pen.lineTo(i / Math.max(60, errors.length - 1) * W, H - 20 - Math.min(1, e / most) * 62)); pen.stroke(); pen.textAlign = "left"; pen.fillText("error", 4, H - 3); pen.textAlign = "right"; pen.fillText(`${num(net.steps, 0)} steps`, W - 4, H - 3);
+  }
+  function train(n) { let e = 0; for (let i = 0; i < n; i++) e = net.learn(points, rate()); errors.push(e); if (errors.length > 560) errors = errors.filter((q, i) => i % 2); dirty = true; }
+  act = what => { if (what === "again") { seed++; going = false; reset(true); } else if (what === "learn") { if (v.calm) { for (let i = 0; i < 40; i++) train(20); paint(); } else going = true; } card(); };
+  on("data noise", () => { reset(); card(); }); $("data").addEventListener("change", () => { reset(); card(); }); on("cells layers", () => { reset(true); card(); }); on("rate", card); on("tests", card);
+  on("play", () => { if (going) going = false; else act("learn"); card(); }); on("more", () => { for (let i = 0; i < 25; i++) train(20); paint(); card(); }); on("again", () => act("again"));
+  reset(); card();
+  if (!location.search && !v.calm) setTimeout(() => { if (net.steps === 0 && !stage.classList.contains("telling")) act("learn"); }, 2500);
+
+  const c = new THREE.Color(), high = p => (p - 0.5) * 2 * TALL * 0.62;
+  let tick = 0;
+  v.run(dt => {
+    if (going) { const t0 = performance.now(); let n = 0; while (n < 12 && performance.now() - t0 < 7) { net.learn(points, rate()); n++; } train(1); if (net.steps > 12000) { going = false; card(); } }
+    if (dirty) paint();
+    const k = v.calm ? 1 : Math.min(1, dt * 9); let moved = 0;
+    for (let i = 0; i < pos.count; i++) { const d = (goal[i] - is[i]) * k; is[i] += d; moved = Math.max(moved, Math.abs(d)); }
+    if (moved > 1e-4 || tick === 0) { for (let i = 0; i < pos.count; i++) { const p = is[i]; pos.setY(i, high(p)); if (p > 0.5) c.copy(MID).lerp(ORANGE, Math.min(1, (p - 0.5) * 2.1)); else c.copy(MID).lerp(BLUE, Math.min(1, (0.5 - p) * 2.1)); tint.setXYZ(i, c.r, c.g, c.b); } pos.needsUpdate = tint.needsUpdate = true; land.computeVertexNormals(); }
+    const at = p => { const gx = Math.max(0, Math.min(GRID - 1.001, (p.x + 1) / 2 * GRID)), gz = Math.max(0, Math.min(GRID - 1.001, (p.y + 1) / 2 * GRID)), i = Math.floor(gx), j = Math.floor(gz), a = gx - i, b = gz - j, n = GRID + 1, q = j * n + i; return high((is[q] * (1 - a) + is[q + 1] * a) * (1 - b) + (is[q + n] * (1 - a) + is[q + n + 1] * a) * b); };
+    points.forEach((p, i) => { balls.put(i, p.x * WIDE, at(p) + 0.055, p.y * WIDE, 1); balls.tint(i, c.copy(p.c ? ORANGE : BLUE).multiplyScalar(1.15)); }); balls.done(points.length);
+    if ($("tests").checked) { tests.forEach((p, i) => { fresh.put(i, p.x * WIDE, at(p) + 0.04, p.y * WIDE, 1); fresh.tint(i, c.copy(p.c ? ORANGE : BLUE).lerp(MID, 0.55)); }); fresh.done(tests.length); } else fresh.done(0);
+    if ((tick += dt) > 0.2) { tick = 1e-3; if (going) card(); }
+  });
+})();
+</script>
+</body>
+</html>

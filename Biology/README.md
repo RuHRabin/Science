@@ -14,5 +14,7 @@ Interactive 3D biology. Each module is a single `index.html` with the scene at t
 | [Cell Division](cell-division/) | Mitosis and meiosis as one continuous movement you can drag back and forth, with the spindle, crossing over, a shuffle button and a pair that fails to separate. | [Open](https://ruhrbin.site/Science/Biology/cell-division/) |
 | [The Immune System](immune-system/) | Three weeks of an infection with viruses, antibodies and a macrophage, with and without a vaccine, for viruses that change. Plus an antibody to build like a key. | [Open](https://ruhrbin.site/Science/Biology/immune-system/) |
 | [Foxes and Rabbits](foxes-rabbits/) | A meadow with up to 600 rabbits and 200 foxes that walk, eat, have young and starve. Their numbers swing, crash or settle, depending on how fast the grass grows. | [Open](https://ruhrbin.site/Science/Biology/foxes-rabbits/) |
+| [The Eye](eye/) | An eye cut in half with rays from a tree to the retina, a lens that changes its shape and grows stiff with age, and a field of cones that answer to red, green and blue light. | [Open](https://ruhrbin.site/Science/Biology/eye/) |
+| [Heredity](heredity/) | Punnett squares for one or two genes as a wooden tray of peas, next to up to 400 children drawn by chance and sorted into heaps. | [Open](https://ruhrbin.site/Science/Biology/heredity/) |
 
 To add a module, see [CONTRIBUTING.md](../CONTRIBUTING.md).
