@@ -5,11 +5,11 @@
 **Orbit a black hole. Unzip a strand of DNA. Turn a tesseract. Raise a solar storm, melt a crystal, and let the digits of π paint a picture.**
 **Ninety interactive science modules with guided stories, missions, quizzes and classroom activities, and nine pieces of generative number art. Free and open source, nothing to install, and it also works offline.**
 
-[**Open the live site: ruhrbin.site/Science**](https://ruhrbin.site/Science/) · [MIT License](LICENSE) · Built with [three.js](https://threejs.org/) (WebGL) · [Latest changes](https://github.com/RuHRabin/Science/commits/main) · [Follow @RuHRabin on X](https://x.com/RuHRabin)
+[**Open the live site: ruhrbin.site/Science**](https://science.ruhrbin.site/) · [MIT License](LICENSE) · Built with [three.js](https://threejs.org/) (WebGL) · [Latest changes](https://github.com/RuHRabin/Science/commits/main) · [Follow @RuHRabin on X](https://x.com/RuHRabin)
 
-[**Explore the site**](https://ruhrbin.site/Science/) · [**Modules**](#the-3d-modules) · [**Number Art**](#number-art-gallery) · [**For teachers**](#for-teachers-and-students) · [**FAQ**](#faq) · [**Contribute**](CONTRIBUTING.md)
+[**Explore the site**](https://science.ruhrbin.site/) · [**Modules**](#the-3d-modules) · [**Number Art**](#number-art-gallery) · [**For teachers**](#for-teachers-and-students) · [**FAQ**](#faq) · [**Contribute**](CONTRIBUTING.md)
 
-<a href="https://ruhrbin.site/Science/"><img src="assets/preview/banner.webp" width="900" alt="The word Science built from seven objects: a strand of DNA, a magnet, a rocket, an abacus, a molecule, the Earth cut open and a crystal"></a>
+<a href="https://science.ruhrbin.site/"><img src="assets/preview/banner.webp" width="900" alt="The word Science built from seven objects: a strand of DNA, a magnet, a rocket, an abacus, a molecule, the Earth cut open and a crystal"></a>
 
 </div>
 
@@ -34,7 +34,7 @@ The project is created and maintained by **Rakib Ul Hasan Rabin** ([@RuHRabin on
 | **Built with** | HTML, CSS and plain JavaScript, [three.js](https://threejs.org/) r128 for 3D, no build step |
 | **Accuracy** | Every module cites its sources (NASA JPL, NIST, IUPAC, standard textbooks) and labels its simplifications |
 | **Licence** | [MIT](LICENSE) |
-| **Live site** | **https://ruhrbin.site/Science/** |
+| **Live site** | **https://science.ruhrbin.site/** |
 
 ## Contents
 
@@ -59,9 +59,9 @@ The project is created and maintained by **Rakib Ul Hasan Rabin** ([@RuHRabin on
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Physics/electric-fields/"><img src="assets/preview/electric-fields.webp" alt="Field lines arching between a positive and a negative charge above a landscape of voltage"></a>
+<a href="https://science.ruhrbin.site/Physics/electric-fields/"><img src="assets/preview/electric-fields.webp" alt="Field lines arching between a positive and a negative charge above a landscape of voltage"></a>
 
-#### [Electric Fields: charges and voltage](https://ruhrbin.site/Science/Physics/electric-fields/)
+#### [Electric Fields: charges and voltage](https://science.ruhrbin.site/Physics/electric-fields/)
 Drag charges with your finger and watch the **field lines** rearrange. The **voltage** appears as a landscape of hills and valleys.
 
 - Measure field strength and voltage anywhere with a marker (**Coulomb's law**)
@@ -69,9 +69,9 @@ Drag charges with your finger and watch the **field lines** rearrange. The **vol
 - Release a test charge and watch it roll downhill
 </td>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Physics/rainbow/"><img src="assets/preview/rainbow.webp" alt="A double rainbow over fields, calculated from the refraction of light in raindrops"></a>
+<a href="https://science.ruhrbin.site/Physics/rainbow/"><img src="assets/preview/rainbow.webp" alt="A double rainbow over fields, calculated from the refraction of light in raindrops"></a>
 
-#### [Light and Rainbows: refraction](https://ruhrbin.site/Science/Physics/rainbow/)
+#### [Light and Rainbows: refraction](https://science.ruhrbin.site/Physics/rainbow/)
 Split white light with a **prism**, send a ray through a **raindrop**, then lower the Sun and watch the **rainbow** rise.
 
 - Measured refractive indices for water and two kinds of glass
@@ -81,9 +81,9 @@ Split white light with a **prism**, send a ray through a **raindrop**, then lowe
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Physics/black-hole/"><img src="assets/preview/black-hole.webp" alt="Black hole with a glowing disk whose far side is bent up over the shadow by gravity"></a>
+<a href="https://science.ruhrbin.site/Physics/black-hole/"><img src="assets/preview/black-hole.webp" alt="Black hole with a glowing disk whose far side is bent up over the shadow by gravity"></a>
 
-#### [Black Hole: light in curved space](https://ruhrbin.site/Science/Physics/black-hole/)
+#### [Black Hole: light in curved space](https://science.ruhrbin.site/Physics/black-hole/)
 A **ray-traced black hole**. For every pixel the page follows a light ray backwards through curved spacetime (Schwarzschild's solution of Einstein's equations).
 
 - See the **shadow**, the **photon ring** and the far side of the disk arching over the top
@@ -91,9 +91,9 @@ A **ray-traced black hole**. For every pixel the page follows a light ray backwa
 - Compare M87*, Sagittarius A* and Cygnus X-1, and aim a single ray of light
 </td>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Physics/aurora/"><img src="assets/preview/aurora.webp" alt="Green aurora curtains with red tops around the night side of Earth, seen from orbit"></a>
+<a href="https://science.ruhrbin.site/Physics/aurora/"><img src="assets/preview/aurora.webp" alt="Green aurora curtains with red tops around the night side of Earth, seen from orbit"></a>
 
-#### [Aurora: Earth's magnetic field](https://ruhrbin.site/Science/Physics/aurora/)
+#### [Aurora: Earth's magnetic field](https://science.ruhrbin.site/Physics/aurora/)
 Launch a real proton into Earth's dipole field and solve the **Lorentz force** live: it spirals, bounces between **magnetic mirrors** and drifts around the planet.
 
 - Change energy, height, launch angle and charge
@@ -103,9 +103,9 @@ Launch a real proton into Earth's dipole field and solve the **Lorentz force** l
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Physics/solar-system/"><img src="assets/preview/solar-system.webp" alt="3D Solar System simulation showing the Sun and the planets Mercury to Neptune on their elliptical orbits"></a>
+<a href="https://science.ruhrbin.site/Physics/solar-system/"><img src="assets/preview/solar-system.webp" alt="3D Solar System simulation showing the Sun and the planets Mercury to Neptune on their elliptical orbits"></a>
 
-#### [Solar System: Kepler orbits in 3D](https://ruhrbin.site/Science/Physics/solar-system/)
+#### [Solar System: Kepler orbits in 3D](https://science.ruhrbin.site/Physics/solar-system/)
 The eight planets move on their **real elliptical orbits**, calculated each frame by solving **Kepler's equation** from NASA JPL orbital elements. The date shown is roughly where every planet really is on that day.
 
 - Speed up time, pause, jump to any date between 1800 and 2200
@@ -114,9 +114,9 @@ The eight planets move on their **real elliptical orbits**, calculated each fram
 - Article: Kepler's three laws and how the positions are computed
 </td>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Physics/wave-interference/"><img src="assets/preview/wave-interference.webp" alt="3D ripple tank simulation of two-source wave interference with the nodal lines highlighted"></a>
+<a href="https://science.ruhrbin.site/Physics/wave-interference/"><img src="assets/preview/wave-interference.webp" alt="3D ripple tank simulation of two-source wave interference with the nodal lines highlighted"></a>
 
-#### [Wave Interference: a 3D ripple tank](https://ruhrbin.site/Science/Physics/wave-interference/)
+#### [Wave Interference: a 3D ripple tank](https://science.ruhrbin.site/Physics/wave-interference/)
 Two point sources send out circular waves that add up, by **superposition**, into an **interference pattern**: lines where the water rises highest and lines where it stays almost still.
 
 - Change the wavelength, the source separation and the **phase difference**
@@ -126,9 +126,9 @@ Two point sources send out circular waves that add up, by **superposition**, int
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Physics/scale-of-universe/"><img src="assets/preview/scale-of-universe.webp" alt="Four steps of the Scale of the Universe zoom: a proton, a red blood cell, Earth and the Milky Way, each labelled with its size in metres"></a>
+<a href="https://science.ruhrbin.site/Physics/scale-of-universe/"><img src="assets/preview/scale-of-universe.webp" alt="Four steps of the Scale of the Universe zoom: a proton, a red blood cell, Earth and the Milky Way, each labelled with its size in metres"></a>
 
-#### [The Scale of the Universe: 62 powers of ten](https://ruhrbin.site/Science/Physics/scale-of-universe/)
+#### [The Scale of the Universe: 62 powers of ten](https://science.ruhrbin.site/Physics/scale-of-universe/)
 Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable universe** (8.8 × 10²⁶ m), through **27 real objects**: a proton, a gold nucleus, an atom, a water molecule, DNA, a virus, a bacterium, a blood cell, a hair, an ant, a person, a blue whale, Everest, the Moon, Earth, the Sun, the Solar System, the nearest star, a globular cluster, the Milky Way and beyond.
 
 - Every size is cited (CODATA, NASA, IAU, peer-reviewed papers) and listed in a table
@@ -137,9 +137,9 @@ Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable univer
 - Article: why the Planck length is not a pixel of space, and why the biggest distances are **comoving**
 </td>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Physics/double-pendulum/"><img src="assets/preview/double-pendulum.webp" alt="Steel double pendulum with a glowing trail and a fan of near-identical copies"></a>
+<a href="https://science.ruhrbin.site/Physics/double-pendulum/"><img src="assets/preview/double-pendulum.webp" alt="Steel double pendulum with a glowing trail and a fan of near-identical copies"></a>
 
-#### [Double Pendulum: chaos](https://ruhrbin.site/Science/Physics/double-pendulum/)
+#### [Double Pendulum: chaos](https://science.ruhrbin.site/Physics/double-pendulum/)
 **41 pendulums** start within a ten-thousandth of a degree of each other. Seconds later they have nothing in common.
 
 - Watch the gap grow exponentially on a live graph and read off the **Lyapunov exponent**
@@ -153,18 +153,18 @@ Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable univer
 
 <table>
 <tr>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/projectiles/"><img src="assets/cover/projectiles-s.webp" alt="Curved flight paths of balls thrown at different angles over a green field."></a><br><b><a href="https://ruhrbin.site/Science/Physics/projectiles/">Projectiles</a></b><br>Throw a ball on five worlds and find the best angle.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/collisions/"><img src="assets/cover/collisions-s.webp" alt="Five steel balls on strings, the last one flying up after a hit."></a><br><b><a href="https://ruhrbin.site/Science/Physics/collisions/">Collisions</a></b><br>Newton&#x27;s cradle and crashing carts: what never changes?</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/pendulum-waves/"><img src="assets/cover/pendulum-waves-s.webp" alt="A row of glowing balls on strings that swing in the shape of a wave."></a><br><b><a href="https://ruhrbin.site/Science/Physics/pendulum-waves/">Pendulum Waves</a></b><br>Fifteen pendulums, one rule, a dancing wave.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/gyroscope/"><img src="assets/cover/gyroscope-s.webp" alt="A spinning brass gyroscope that leans sideways on a stand without falling."></a><br><b><a href="https://ruhrbin.site/Science/Physics/gyroscope/">Gyroscope</a></b><br>A spinning wheel that refuses to fall.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/floating/"><img src="assets/cover/floating-s.webp" alt="A block of ice floating in a glass tank with most of it below the water."></a><br><b><a href="https://ruhrbin.site/Science/Physics/floating/">Floating and Sinking</a></b><br>Why does a ship float when a nail sinks?</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/projectiles/"><img src="assets/cover/projectiles-s.webp" alt="Curved flight paths of balls thrown at different angles over a green field."></a><br><b><a href="https://science.ruhrbin.site/Physics/projectiles/">Projectiles</a></b><br>Throw a ball on five worlds and find the best angle.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/collisions/"><img src="assets/cover/collisions-s.webp" alt="Five steel balls on strings, the last one flying up after a hit."></a><br><b><a href="https://science.ruhrbin.site/Physics/collisions/">Collisions</a></b><br>Newton&#x27;s cradle and crashing carts: what never changes?</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/pendulum-waves/"><img src="assets/cover/pendulum-waves-s.webp" alt="A row of glowing balls on strings that swing in the shape of a wave."></a><br><b><a href="https://science.ruhrbin.site/Physics/pendulum-waves/">Pendulum Waves</a></b><br>Fifteen pendulums, one rule, a dancing wave.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/gyroscope/"><img src="assets/cover/gyroscope-s.webp" alt="A spinning brass gyroscope that leans sideways on a stand without falling."></a><br><b><a href="https://science.ruhrbin.site/Physics/gyroscope/">Gyroscope</a></b><br>A spinning wheel that refuses to fall.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/floating/"><img src="assets/cover/floating-s.webp" alt="A block of ice floating in a glass tank with most of it below the water."></a><br><b><a href="https://science.ruhrbin.site/Physics/floating/">Floating and Sinking</a></b><br>Why does a ship float when a nail sinks?</td>
 </tr>
 <tr>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/doppler/"><img src="assets/cover/doppler-s.webp" alt="Ripples squeezed in front of a small jet and stretched out behind it."></a><br><b><a href="https://ruhrbin.site/Science/Physics/doppler/">Doppler Effect</a></b><br>Hear the pitch drop, then break the sound barrier.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/lenses/"><img src="assets/cover/lenses-s.webp" alt="Light rays from a candle that pass through a glass lens and meet on the other side."></a><br><b><a href="https://ruhrbin.site/Science/Physics/lenses/">Lenses</a></b><br>Turn a candle upside down with a piece of glass.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/electric-motor/"><img src="assets/cover/electric-motor-s.webp" alt="A copper coil that turns between a red and a blue magnet."></a><br><b><a href="https://ruhrbin.site/Science/Physics/electric-motor/">Electric Motor</a></b><br>One machine: electricity in, motion out, or the other way.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/relativity/"><img src="assets/cover/relativity-s.webp" alt="Two clocks made of mirrors, with a light flash that moves on a zigzag path in one."></a><br><b><a href="https://ruhrbin.site/Science/Physics/relativity/">Special Relativity</a></b><br>Fly at almost the speed of light and come home younger.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/seasons/"><img src="assets/cover/seasons-s.webp" alt="Earth with a tilted axis, half in sunlight, half in the dark."></a><br><b><a href="https://ruhrbin.site/Science/Physics/seasons/">Seasons and the Moon</a></b><br>Why is it warm in summer? Not because the Sun is nearer.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/doppler/"><img src="assets/cover/doppler-s.webp" alt="Ripples squeezed in front of a small jet and stretched out behind it."></a><br><b><a href="https://science.ruhrbin.site/Physics/doppler/">Doppler Effect</a></b><br>Hear the pitch drop, then break the sound barrier.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/lenses/"><img src="assets/cover/lenses-s.webp" alt="Light rays from a candle that pass through a glass lens and meet on the other side."></a><br><b><a href="https://science.ruhrbin.site/Physics/lenses/">Lenses</a></b><br>Turn a candle upside down with a piece of glass.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/electric-motor/"><img src="assets/cover/electric-motor-s.webp" alt="A copper coil that turns between a red and a blue magnet."></a><br><b><a href="https://science.ruhrbin.site/Physics/electric-motor/">Electric Motor</a></b><br>One machine: electricity in, motion out, or the other way.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/relativity/"><img src="assets/cover/relativity-s.webp" alt="Two clocks made of mirrors, with a light flash that moves on a zigzag path in one."></a><br><b><a href="https://science.ruhrbin.site/Physics/relativity/">Special Relativity</a></b><br>Fly at almost the speed of light and come home younger.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/seasons/"><img src="assets/cover/seasons-s.webp" alt="Earth with a tilted axis, half in sunlight, half in the dark."></a><br><b><a href="https://science.ruhrbin.site/Physics/seasons/">Seasons and the Moon</a></b><br>Why is it warm in summer? Not because the Sun is nearer.</td>
 </tr>
 </table>
 
@@ -172,11 +172,11 @@ Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable univer
 
 <table>
 <tr>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/rocket/"><img src="assets/cover/rocket-s.webp" alt="A white rocket rising on a bright flame above the curved Earth."></a><br><b><a href="https://ruhrbin.site/Science/Physics/rocket/">Rocket Launch</a></b><br>Ride a rocket from the launch pad into orbit.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/lightning/"><img src="assets/cover/lightning-s.webp" alt="A branched lightning bolt strikes a tower in a dark landscape in the rain."></a><br><b><a href="https://ruhrbin.site/Science/Physics/lightning/">Lightning</a></b><br>See how a bolt finds its way, and where you are safe.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/tsunami/"><img src="assets/cover/tsunami-s.webp" alt="A cross-section of the sea with a tsunami that grows as it runs up a beach with small houses."></a><br><b><a href="https://ruhrbin.site/Science/Physics/tsunami/">Tsunami</a></b><br>One metre high at sea, a wall of water at the beach.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/earthquakes/"><img src="assets/cover/earthquakes-s.webp" alt="Three buildings of different height sway on shaking ground."></a><br><b><a href="https://ruhrbin.site/Science/Physics/earthquakes/">Earthquakes</a></b><br>Shake a city, then look inside the Earth.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Physics/star-life/"><img src="assets/cover/star-life-s.webp" alt="A huge glowing star with a boiling surface in front of a starry sky."></a><br><b><a href="https://ruhrbin.site/Science/Physics/star-life/">Life of a Star</a></b><br>From a cloud of gas to a black hole, in one minute.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/rocket/"><img src="assets/cover/rocket-s.webp" alt="A white rocket rising on a bright flame above the curved Earth."></a><br><b><a href="https://science.ruhrbin.site/Physics/rocket/">Rocket Launch</a></b><br>Ride a rocket from the launch pad into orbit.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/lightning/"><img src="assets/cover/lightning-s.webp" alt="A branched lightning bolt strikes a tower in a dark landscape in the rain."></a><br><b><a href="https://science.ruhrbin.site/Physics/lightning/">Lightning</a></b><br>See how a bolt finds its way, and where you are safe.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/tsunami/"><img src="assets/cover/tsunami-s.webp" alt="A cross-section of the sea with a tsunami that grows as it runs up a beach with small houses."></a><br><b><a href="https://science.ruhrbin.site/Physics/tsunami/">Tsunami</a></b><br>One metre high at sea, a wall of water at the beach.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/earthquakes/"><img src="assets/cover/earthquakes-s.webp" alt="Three buildings of different height sway on shaking ground."></a><br><b><a href="https://science.ruhrbin.site/Physics/earthquakes/">Earthquakes</a></b><br>Shake a city, then look inside the Earth.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Physics/star-life/"><img src="assets/cover/star-life-s.webp" alt="A huge glowing star with a boiling surface in front of a starry sky."></a><br><b><a href="https://science.ruhrbin.site/Physics/star-life/">Life of a Star</a></b><br>From a cloud of gas to a black hole, in one minute.</td>
 </tr>
 </table>
 
@@ -184,8 +184,8 @@ Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable univer
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://ruhrbin.site/Science/Physics/circuits/"><img src="assets/cover/circuits-s.webp" alt="Three glowing lamps on a workbench, joined by copper wires to a battery."></a><br><b><a href="https://ruhrbin.site/Science/Physics/circuits/">Electric Circuits</a></b><br>Three lamps, one battery, and a fuse that knows when to give up.</td>
-<td width="50%" valign="top"><a href="https://ruhrbin.site/Science/Physics/sound/"><img src="assets/cover/sound-s.webp" alt="A loudspeaker sends bands of crowded air, shown as glowing dots, towards the right."></a><br><b><a href="https://ruhrbin.site/Science/Physics/sound/">Sound</a></b><br>See the air move, then make a string sing.</td>
+<td width="50%" valign="top"><a href="https://science.ruhrbin.site/Physics/circuits/"><img src="assets/cover/circuits-s.webp" alt="Three glowing lamps on a workbench, joined by copper wires to a battery."></a><br><b><a href="https://science.ruhrbin.site/Physics/circuits/">Electric Circuits</a></b><br>Three lamps, one battery, and a fuse that knows when to give up.</td>
+<td width="50%" valign="top"><a href="https://science.ruhrbin.site/Physics/sound/"><img src="assets/cover/sound-s.webp" alt="A loudspeaker sends bands of crowded air, shown as glowing dots, towards the right."></a><br><b><a href="https://science.ruhrbin.site/Physics/sound/">Sound</a></b><br>See the air move, then make a string sing.</td>
 </tr>
 </table>
 
@@ -193,10 +193,10 @@ Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable univer
 
 <table>
 <tr>
-<td width="25%" valign="top"><a href="https://ruhrbin.site/Science/Physics/volcano/"><img src="assets/cover/volcano-s.webp" alt="A volcano at dusk throws out glowing lava, and a red river runs down its side."></a><br><b><a href="https://ruhrbin.site/Science/Physics/volcano/">Volcanoes</a></b><br>Mix your own magma: a glowing river or a giant explosion.</td>
-<td width="25%" valign="top"><a href="https://ruhrbin.site/Science/Physics/roller-coaster/"><img src="assets/cover/roller-coaster-s.webp" alt="A red roller coaster train races through a loop on a track above a green meadow."></a><br><b><a href="https://ruhrbin.site/Science/Physics/roller-coaster/">Roller Coaster</a></b><br>No engine, only height. Will it make the loop?</td>
-<td width="25%" valign="top"><a href="https://ruhrbin.site/Science/Physics/flight/"><img src="assets/cover/flight-s.webp" alt="Lines of coloured smoke flow around a wing in a wind tunnel, faster above it than below."></a><br><b><a href="https://ruhrbin.site/Science/Physics/flight/">How Wings Fly</a></b><br>Seventy tonnes on thin air, until you tilt too far.</td>
-<td width="25%" valign="top"><a href="https://ruhrbin.site/Science/Physics/double-slit/"><img src="assets/cover/double-slit-s.webp" alt="Glowing dots gather into bright stripes on a dark screen behind a wall with two slits."></a><br><b><a href="https://ruhrbin.site/Science/Physics/double-slit/">Quantum Double Slit</a></b><br>One particle, two slits, and it goes through both.</td>
+<td width="25%" valign="top"><a href="https://science.ruhrbin.site/Physics/volcano/"><img src="assets/cover/volcano-s.webp" alt="A volcano at dusk throws out glowing lava, and a red river runs down its side."></a><br><b><a href="https://science.ruhrbin.site/Physics/volcano/">Volcanoes</a></b><br>Mix your own magma: a glowing river or a giant explosion.</td>
+<td width="25%" valign="top"><a href="https://science.ruhrbin.site/Physics/roller-coaster/"><img src="assets/cover/roller-coaster-s.webp" alt="A red roller coaster train races through a loop on a track above a green meadow."></a><br><b><a href="https://science.ruhrbin.site/Physics/roller-coaster/">Roller Coaster</a></b><br>No engine, only height. Will it make the loop?</td>
+<td width="25%" valign="top"><a href="https://science.ruhrbin.site/Physics/flight/"><img src="assets/cover/flight-s.webp" alt="Lines of coloured smoke flow around a wing in a wind tunnel, faster above it than below."></a><br><b><a href="https://science.ruhrbin.site/Physics/flight/">How Wings Fly</a></b><br>Seventy tonnes on thin air, until you tilt too far.</td>
+<td width="25%" valign="top"><a href="https://science.ruhrbin.site/Physics/double-slit/"><img src="assets/cover/double-slit-s.webp" alt="Glowing dots gather into bright stripes on a dark screen behind a wall with two slits."></a><br><b><a href="https://science.ruhrbin.site/Physics/double-slit/">Quantum Double Slit</a></b><br>One particle, two slits, and it goes through both.</td>
 </tr>
 </table>
 
@@ -205,9 +205,9 @@ Zoom from the **Planck length** (1.6 × 10⁻³⁵ m) to the **observable univer
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Chemistry/reactions/"><img src="assets/preview/reactions.webp" alt="Red and blue molecules swapping small yellow atoms in a glass box"></a>
+<a href="https://science.ruhrbin.site/Chemistry/reactions/"><img src="assets/preview/reactions.webp" alt="Red and blue molecules swapping small yellow atoms in a glass box"></a>
 
-#### [Chemical Reactions: collisions and balance](https://ruhrbin.site/Science/Chemistry/reactions/)
+#### [Chemical Reactions: collisions and balance](https://science.ruhrbin.site/Chemistry/reactions/)
 Molecules crash and swap atoms. Speed and **equilibrium** are not programmed in. They come out of the collisions.
 
 - Change temperature, **activation energy** and the energy released
@@ -215,9 +215,9 @@ Molecules crash and swap atoms. Speed and **equilibrium** are not programmed in.
 - Compare the counted share of successful crashes with the **Arrhenius** formula
 </td>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Chemistry/atomic-orbitals/"><img src="assets/preview/atomic-orbitals.webp" alt="Orange and blue lobes of a hydrogen 4f orbital"></a>
+<a href="https://science.ruhrbin.site/Chemistry/atomic-orbitals/"><img src="assets/preview/atomic-orbitals.webp" alt="Orange and blue lobes of a hydrogen 4f orbital"></a>
 
-#### [Atomic Orbitals: s, p, d, f and g](https://ruhrbin.site/Science/Chemistry/atomic-orbitals/)
+#### [Atomic Orbitals: s, p, d, f and g](https://science.ruhrbin.site/Chemistry/atomic-orbitals/)
 The **exact wave functions of hydrogen**, up to the fifth shell, drawn three ways: a cloud, the 90% surface, or thousands of single **measurements**.
 
 - Colour by the sign of the wave, and cut a quarter away to see hidden nodes
@@ -227,20 +227,20 @@ The **exact wave functions of hydrogen**, up to the fifth shell, drawn three way
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Chemistry/periodic-table/"><img src="assets/preview/periodic-table.webp" alt="Elementum 3D: realistic 3D samples of gold, bismuth, sulfur, neon, mercury, osmium, iodine and copper"></a>
+<a href="https://science.ruhrbin.site/Chemistry/periodic-table/"><img src="assets/preview/periodic-table.webp" alt="Elementum 3D: realistic 3D samples of gold, bismuth, sulfur, neon, mercury, osmium, iodine and copper"></a>
 
-#### [Elementum 3D: see what every element looks like](https://ruhrbin.site/Science/Chemistry/periodic-table/)
+#### [Elementum 3D: see what every element looks like](https://science.ruhrbin.site/Chemistry/periodic-table/)
 All **118 chemical elements** with a realistic 3D sample on every card. Open one and see it in five ways, or press *Show me* and watch.
 
 - **Look** (gas tubes, crystals, flame colours), **Heat** (melt and boil it, with its atoms magnified beside it), **Atom**, **Weight** (a balance with bottles of water) and **Uses** (an everyday object, with a label where the element is)
 - The table can show solids, liquids and gases **at any temperature**, or grow into **towers** by density, melting point, atom size and more
 - Table, sphere, helix and rings, search, and a find-the-element game
-- Direct links to any element, such as [`#Fe`](https://ruhrbin.site/Science/Chemistry/periodic-table/#Fe) for iron
+- Direct links to any element, such as [`#Fe`](https://science.ruhrbin.site/Chemistry/periodic-table/#Fe) for iron
 </td>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Chemistry/molecules/"><img src="assets/preview/molecules.webp" alt="3D ball-and-stick model of phosphorus pentachloride showing its trigonal bipyramidal molecular geometry"></a>
+<a href="https://science.ruhrbin.site/Chemistry/molecules/"><img src="assets/preview/molecules.webp" alt="3D ball-and-stick model of phosphorus pentachloride showing its trigonal bipyramidal molecular geometry"></a>
 
-#### [Molecular Shapes: a 3D VSEPR viewer](https://ruhrbin.site/Science/Chemistry/molecules/)
+#### [Molecular Shapes: a 3D VSEPR viewer](https://science.ruhrbin.site/Chemistry/molecules/)
 Eleven molecules, built from **measured bond lengths and angles**: H₂O, NH₃, CH₄, CO₂, BF₃, PCl₅, SF₆, XeF₄, C₂H₄, C₂H₂ and C₆H₆.
 
 - **Ball-and-stick** or **space-filling** (van der Waals radii), with single, double, triple and aromatic bonds
@@ -250,9 +250,9 @@ Eleven molecules, built from **measured bond lengths and angles**: H₂O, NH₃,
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Chemistry/crystal-lattices/"><img src="assets/preview/crystal-lattices.webp" alt="3D rock salt (sodium chloride) crystal lattice with sodium and chloride ions packed as touching spheres"></a>
+<a href="https://science.ruhrbin.site/Chemistry/crystal-lattices/"><img src="assets/preview/crystal-lattices.webp" alt="3D rock salt (sodium chloride) crystal lattice with sodium and chloride ions packed as touching spheres"></a>
 
-#### [Crystal Lattices: unit cells in 3D](https://ruhrbin.site/Science/Chemistry/crystal-lattices/)
+#### [Crystal Lattices: unit cells in 3D](https://science.ruhrbin.site/Chemistry/crystal-lattices/)
 Seven **crystal structures**: simple cubic, body-centred cubic (BCC), face-centred cubic (FCC), hexagonal close-packed (HCP), **rock salt (NaCl)**, **caesium chloride** and **diamond**.
 
 - Grow the lattice from 1 to 64 unit cells, and shrink or grow the atoms until they touch
@@ -261,9 +261,9 @@ Seven **crystal structures**: simple cubic, body-centred cubic (BCC), face-centr
 - Article: unit cells, FCC versus HCP stacking, and the Kepler conjecture
 </td>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Chemistry/states-of-matter/"><img src="assets/preview/states-of-matter.webp" alt="Argon atoms in a glass box, a liquid drop with single atoms evaporating"></a>
+<a href="https://science.ruhrbin.site/Chemistry/states-of-matter/"><img src="assets/preview/states-of-matter.webp" alt="Argon atoms in a glass box, a liquid drop with single atoms evaporating"></a>
 
-#### [States of Matter: melting argon](https://ruhrbin.site/Science/Chemistry/states-of-matter/)
+#### [States of Matter: melting argon](https://science.ruhrbin.site/Chemistry/states-of-matter/)
 A real **molecular dynamics** simulation of 343 argon atoms. Nothing about melting or boiling is programmed in. It just happens.
 
 - Heat a crystal to a liquid and a gas, and cool it back down
@@ -277,18 +277,18 @@ A real **molecular dynamics** simulation of 343 argon atoms. Nothing about melti
 
 <table>
 <tr>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/bonding/"><img src="assets/cover/bonding-s.webp" alt="Two glowing atoms that share a cloud of electrons between them."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/bonding/">Chemical Bonds</a></b><br>Atoms give, share or pool their electrons.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/acids-bases/"><img src="assets/cover/acids-bases-s.webp" alt="A row of glass beakers with liquids from red over violet to green and yellow."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/acids-bases/">Acids and Bases</a></b><br>A rainbow of colours from red cabbage juice.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/battery/"><img src="assets/cover/battery-s.webp" alt="Two glass beakers with metal plates, joined by a wire with a glowing lamp."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/battery/">Battery</a></b><br>Two metals, two solutions and a lamp that glows.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/dissolving/"><img src="assets/cover/dissolving-s.webp" alt="A small cube of salt that loses ions to the water molecules around it."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/dissolving/">Dissolving</a></b><br>Salt disappears in water. Where does it go?</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/gas-laws/"><img src="assets/cover/gas-laws-s.webp" alt="A glass cylinder full of flying molecules under a steel piston."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/gas-laws/">Gas Laws</a></b><br>Squeeze it, heat it, count the hits.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/bonding/"><img src="assets/cover/bonding-s.webp" alt="Two glowing atoms that share a cloud of electrons between them."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/bonding/">Chemical Bonds</a></b><br>Atoms give, share or pool their electrons.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/acids-bases/"><img src="assets/cover/acids-bases-s.webp" alt="A row of glass beakers with liquids from red over violet to green and yellow."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/acids-bases/">Acids and Bases</a></b><br>A rainbow of colours from red cabbage juice.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/battery/"><img src="assets/cover/battery-s.webp" alt="Two glass beakers with metal plates, joined by a wire with a glowing lamp."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/battery/">Battery</a></b><br>Two metals, two solutions and a lamp that glows.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/dissolving/"><img src="assets/cover/dissolving-s.webp" alt="A small cube of salt that loses ions to the water molecules around it."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/dissolving/">Dissolving</a></b><br>Salt disappears in water. Where does it go?</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/gas-laws/"><img src="assets/cover/gas-laws-s.webp" alt="A glass cylinder full of flying molecules under a steel piston."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/gas-laws/">Gas Laws</a></b><br>Squeeze it, heat it, count the hits.</td>
 </tr>
 <tr>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/water-ice/"><img src="assets/cover/water-ice-s.webp" alt="Water molecules in the open six-sided honeycomb pattern of ice."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/water-ice/">Water and Ice</a></b><br>Why does ice float? Look at the holes.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/carbon/"><img src="assets/cover/carbon-s.webp" alt="A football-shaped molecule made of 60 carbon atoms."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/carbon/">The Faces of Carbon</a></b><br>One atom, five worlds: from pencil to diamond.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/polymers/"><img src="assets/cover/polymers-s.webp" alt="A tangle of colourful chain molecules that is pulled apart by two clamps."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/polymers/">Plastics and Rubber</a></b><br>Build a plastic, then pull on it.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/soap/"><img src="assets/cover/soap-s.webp" alt="A soap bubble with bands of pink, green and gold."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/soap/">Soap</a></b><br>A molecule with two minds, and a rainbow bubble.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/radioactivity/"><img src="assets/cover/radioactivity-s.webp" alt="A cube of glowing atoms, some of which have already decayed."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/radioactivity/">Radioactivity</a></b><br>A thousand atoms, pure chance, and a strict law.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/water-ice/"><img src="assets/cover/water-ice-s.webp" alt="Water molecules in the open six-sided honeycomb pattern of ice."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/water-ice/">Water and Ice</a></b><br>Why does ice float? Look at the holes.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/carbon/"><img src="assets/cover/carbon-s.webp" alt="A football-shaped molecule made of 60 carbon atoms."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/carbon/">The Faces of Carbon</a></b><br>One atom, five worlds: from pencil to diamond.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/polymers/"><img src="assets/cover/polymers-s.webp" alt="A tangle of colourful chain molecules that is pulled apart by two clamps."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/polymers/">Plastics and Rubber</a></b><br>Build a plastic, then pull on it.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/soap/"><img src="assets/cover/soap-s.webp" alt="A soap bubble with bands of pink, green and gold."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/soap/">Soap</a></b><br>A molecule with two minds, and a rainbow bubble.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/radioactivity/"><img src="assets/cover/radioactivity-s.webp" alt="A cube of glowing atoms, some of which have already decayed."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/radioactivity/">Radioactivity</a></b><br>A thousand atoms, pure chance, and a strict law.</td>
 </tr>
 </table>
 
@@ -296,10 +296,10 @@ A real **molecular dynamics** simulation of 343 argon atoms. Nothing about melti
 
 <table>
 <tr>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/fire/"><img src="assets/cover/fire-s.webp" alt="A candle flame in a dark room, yellow at the top and blue at the foot."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/fire/">Fire</a></b><br>Inside a candle flame, and how to put a fire out.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/fireworks/"><img src="assets/cover/fireworks-s.webp" alt="Red, green and golden fireworks burst over a dark lake and are mirrored in it."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/fireworks/">Fireworks</a></b><br>Every colour in the night sky is a metal.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/greenhouse/"><img src="assets/cover/greenhouse-s.webp" alt="The Earth with yellow sunlight coming in and red heat rays that are caught by the air."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/greenhouse/">The Greenhouse Effect</a></b><br>How a few molecules keep the Earth warm.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/snowflakes/"><img src="assets/cover/snowflakes-s.webp" alt="A six-armed snow crystal like cut glass, lit blue and violet in the dark."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/snowflakes/">Snowflakes</a></b><br>Grow a snow crystal, arm by arm.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/fire/"><img src="assets/cover/fire-s.webp" alt="A candle flame in a dark room, yellow at the top and blue at the foot."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/fire/">Fire</a></b><br>Inside a candle flame, and how to put a fire out.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/fireworks/"><img src="assets/cover/fireworks-s.webp" alt="Red, green and golden fireworks burst over a dark lake and are mirrored in it."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/fireworks/">Fireworks</a></b><br>Every colour in the night sky is a metal.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/greenhouse/"><img src="assets/cover/greenhouse-s.webp" alt="The Earth with yellow sunlight coming in and red heat rays that are caught by the air."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/greenhouse/">The Greenhouse Effect</a></b><br>How a few molecules keep the Earth warm.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/snowflakes/"><img src="assets/cover/snowflakes-s.webp" alt="A six-armed snow crystal like cut glass, lit blue and violet in the dark."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/snowflakes/">Snowflakes</a></b><br>Grow a snow crystal, arm by arm.</td>
 </tr>
 </table>
 
@@ -307,8 +307,8 @@ A real **molecular dynamics** simulation of 343 argon atoms. Nothing about melti
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/electrolysis/"><img src="assets/cover/electrolysis-s.webp" alt="Two upside-down glass tubes in a beaker fill with bubbles of gas, twice as much on one side."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/electrolysis/">Electrolysis</a></b><br>Split water in two, then dress a key in copper.</td>
-<td width="50%" valign="top"><a href="https://ruhrbin.site/Science/Chemistry/distillation/"><img src="assets/cover/distillation-s.webp" alt="A glass flask over a flame, joined by a cooler to a second flask in which clear drops collect."></a><br><b><a href="https://ruhrbin.site/Science/Chemistry/distillation/">Distillation</a></b><br>Boil it, cool it, and take a mixture apart.</td>
+<td width="50%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/electrolysis/"><img src="assets/cover/electrolysis-s.webp" alt="Two upside-down glass tubes in a beaker fill with bubbles of gas, twice as much on one side."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/electrolysis/">Electrolysis</a></b><br>Split water in two, then dress a key in copper.</td>
+<td width="50%" valign="top"><a href="https://science.ruhrbin.site/Chemistry/distillation/"><img src="assets/cover/distillation-s.webp" alt="A glass flask over a flame, joined by a cooler to a second flask in which clear drops collect."></a><br><b><a href="https://science.ruhrbin.site/Chemistry/distillation/">Distillation</a></b><br>Boil it, cool it, and take a mixture apart.</td>
 </tr>
 </table>
 
@@ -316,38 +316,38 @@ A real **molecular dynamics** simulation of 343 argon atoms. Nothing about melti
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Biology/cell/"><img src="assets/cover/cell-s.webp" alt="A cut-open animal cell with a nucleus and colourful organelles."></a><br><b><a href="https://ruhrbin.site/Science/Biology/cell/">The Cell</a></b><br>The tiny city inside you, and a search game.</td>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Biology/heart/"><img src="assets/cover/heart-s.webp" alt="A beating human heart, cut open so that its four chambers can be seen."></a><br><b><a href="https://ruhrbin.site/Science/Biology/heart/">The Heart</a></b><br>Look inside a beating heart, then learn to save one.</td>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Biology/neuron/"><img src="assets/cover/neuron-s.webp" alt="A glowing nerve cell with many branches and a long, insulated cable."></a><br><b><a href="https://ruhrbin.site/Science/Biology/neuron/">Nerve Cells</a></b><br>Fire a nerve cell and test your own reaction.</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Biology/cell/"><img src="assets/cover/cell-s.webp" alt="A cut-open animal cell with a nucleus and colourful organelles."></a><br><b><a href="https://science.ruhrbin.site/Biology/cell/">The Cell</a></b><br>The tiny city inside you, and a search game.</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Biology/heart/"><img src="assets/cover/heart-s.webp" alt="A beating human heart, cut open so that its four chambers can be seen."></a><br><b><a href="https://science.ruhrbin.site/Biology/heart/">The Heart</a></b><br>Look inside a beating heart, then learn to save one.</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Biology/neuron/"><img src="assets/cover/neuron-s.webp" alt="A glowing nerve cell with many branches and a long, insulated cable."></a><br><b><a href="https://science.ruhrbin.site/Biology/neuron/">Nerve Cells</a></b><br>Fire a nerve cell and test your own reaction.</td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Biology/evolution/"><img src="assets/cover/evolution-s.webp" alt="Beetles of many colours crawl over a forest floor."></a><br><b><a href="https://ruhrbin.site/Science/Biology/evolution/">Evolution</a></b><br>You are the bird. Watch a species change.</td>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Biology/leaf/"><img src="assets/cover/leaf-s.webp" alt="A block cut out of a leaf with green cells, a vein and rays of sunlight."></a><br><b><a href="https://ruhrbin.site/Science/Biology/leaf/">The Leaf</a></b><br>Make sugar out of light, air and water.</td>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Biology/blood-oxygen/"><img src="assets/cover/blood-oxygen-s.webp" alt="Bright red, doughnut-shaped blood cells float through a blood vessel."></a><br><b><a href="https://ruhrbin.site/Science/Biology/blood-oxygen/">Blood and Oxygen</a></b><br>Ride through a blood vessel, from the lungs to a muscle.</td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Biology/cell-division/"><img src="assets/cover/cell-division-s.webp" alt="A glowing cell in the middle of its division: green threads pull coloured chromosomes to both sides."></a><br><b><a href="https://ruhrbin.site/Science/Biology/cell-division/">Cell Division</a></b><br>One cell becomes two, or four that are all different.</td>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Biology/immune-system/"><img src="assets/cover/immune-system-s.webp" alt="Golden Y-shaped antibodies cling to spiky red viruses above a layer of cells, and a large white blood cell eats them."></a><br><b><a href="https://ruhrbin.site/Science/Biology/immune-system/">The Immune System</a></b><br>Follow one infection, from the first virus to the last.</td>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Biology/foxes-rabbits/"><img src="assets/cover/foxes-rabbits-s.webp" alt="Rabbits and foxes on a green meadow with brown patches where the grass has been eaten."></a><br><b><a href="https://ruhrbin.site/Science/Biology/foxes-rabbits/">Foxes and Rabbits</a></b><br>Grass, rabbits, foxes, and nobody in charge.</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Biology/evolution/"><img src="assets/cover/evolution-s.webp" alt="Beetles of many colours crawl over a forest floor."></a><br><b><a href="https://science.ruhrbin.site/Biology/evolution/">Evolution</a></b><br>You are the bird. Watch a species change.</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Biology/leaf/"><img src="assets/cover/leaf-s.webp" alt="A block cut out of a leaf with green cells, a vein and rays of sunlight."></a><br><b><a href="https://science.ruhrbin.site/Biology/leaf/">The Leaf</a></b><br>Make sugar out of light, air and water.</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Biology/blood-oxygen/"><img src="assets/cover/blood-oxygen-s.webp" alt="Bright red, doughnut-shaped blood cells float through a blood vessel."></a><br><b><a href="https://science.ruhrbin.site/Biology/blood-oxygen/">Blood and Oxygen</a></b><br>Ride through a blood vessel, from the lungs to a muscle.</td>
 </tr>
 </table>
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://ruhrbin.site/Science/Biology/eye/"><img src="assets/cover/eye-s.webp" alt="An eye cut in half: rays of light from a small tree run through the pupil and the lens and draw it upside down on the back wall."></a><br><b><a href="https://ruhrbin.site/Science/Biology/eye/">The Eye</a></b><br>Everything you have ever seen came in here, upside down.</td>
-<td width="50%" valign="top"><a href="https://ruhrbin.site/Science/Biology/heredity/"><img src="assets/cover/heredity-s.webp" alt="Yellow and green peas, smooth and wrinkled, sorted into heaps next to a wooden tray with four fields."></a><br><b><a href="https://ruhrbin.site/Science/Biology/heredity/">Heredity</a></b><br>Two yellow peas, one green child. How?</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Biology/cell-division/"><img src="assets/cover/cell-division-s.webp" alt="A glowing cell in the middle of its division: green threads pull coloured chromosomes to both sides."></a><br><b><a href="https://science.ruhrbin.site/Biology/cell-division/">Cell Division</a></b><br>One cell becomes two, or four that are all different.</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Biology/immune-system/"><img src="assets/cover/immune-system-s.webp" alt="Golden Y-shaped antibodies cling to spiky red viruses above a layer of cells, and a large white blood cell eats them."></a><br><b><a href="https://science.ruhrbin.site/Biology/immune-system/">The Immune System</a></b><br>Follow one infection, from the first virus to the last.</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Biology/foxes-rabbits/"><img src="assets/cover/foxes-rabbits-s.webp" alt="Rabbits and foxes on a green meadow with brown patches where the grass has been eaten."></a><br><b><a href="https://science.ruhrbin.site/Biology/foxes-rabbits/">Foxes and Rabbits</a></b><br>Grass, rabbits, foxes, and nobody in charge.</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://science.ruhrbin.site/Biology/eye/"><img src="assets/cover/eye-s.webp" alt="An eye cut in half: rays of light from a small tree run through the pupil and the lens and draw it upside down on the back wall."></a><br><b><a href="https://science.ruhrbin.site/Biology/eye/">The Eye</a></b><br>Everything you have ever seen came in here, upside down.</td>
+<td width="50%" valign="top"><a href="https://science.ruhrbin.site/Biology/heredity/"><img src="assets/cover/heredity-s.webp" alt="Yellow and green peas, smooth and wrinkled, sorted into heaps next to a wooden tray with four fields."></a><br><b><a href="https://science.ruhrbin.site/Biology/heredity/">Heredity</a></b><br>Two yellow peas, one green child. How?</td>
 </tr>
 </table>
 
 <table>
 <tr>
 <td width="60%" valign="top">
-<a href="https://ruhrbin.site/Science/Biology/dna/"><img src="assets/preview/dna.webp" alt="DNA double helix, partly unzipped, with coloured base pairs"></a>
+<a href="https://science.ruhrbin.site/Biology/dna/"><img src="assets/preview/dna.webp" alt="DNA double helix, partly unzipped, with coloured base pairs"></a>
 
-#### [DNA: the genetic code](https://ruhrbin.site/Science/Biology/dna/)
+#### [DNA: the genetic code](https://science.ruhrbin.site/Biology/dna/)
 A B-DNA double helix in the right proportions, with the real start of the human **insulin** and **haemoglobin** genes.
 
 - Type your own sequence, **unzip** it or take out the twist
@@ -362,9 +362,9 @@ A B-DNA double helix in the right proportions, with the real start of the human 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Math/probability/"><img src="assets/preview/probability.webp" alt="Golden balls piling up in a bell shape under a triangle of steel pins"></a>
+<a href="https://science.ruhrbin.site/Math/probability/"><img src="assets/preview/probability.webp" alt="Golden balls piling up in a bell shape under a triangle of steel pins"></a>
 
-#### [Probability: the Galton board](https://ruhrbin.site/Science/Math/probability/)
+#### [Probability: the Galton board](https://science.ruhrbin.site/Math/probability/)
 Every bounce is a coin toss, yet a thousand balls always draw the same **bell curve**.
 
 - Up to 14 rows, any chance from 10% to 90%, one ball or thousands
@@ -372,9 +372,9 @@ Every bounce is a coin toss, yet a thousand balls always draw the same **bell cu
 - Average and standard deviation, measured and predicted
 </td>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Math/calculus/"><img src="assets/preview/calculus.webp" alt="A curve spun around its axis into a vase made of thin discs"></a>
+<a href="https://science.ruhrbin.site/Math/calculus/"><img src="assets/preview/calculus.webp" alt="A curve spun around its axis into a vase made of thin discs"></a>
 
-#### [Calculus: slope, area, volume](https://ruhrbin.site/Science/Math/calculus/)
+#### [Calculus: slope, area, volume](https://science.ruhrbin.site/Math/calculus/)
 The two questions behind calculus: how fast is it changing, and how much is there?
 
 - Bring two points together and see the **derivative** appear
@@ -384,9 +384,9 @@ The two questions behind calculus: how fast is it changing, and how much is ther
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Math/fractals/"><img src="assets/preview/fractals.webp" alt="Spirals deep inside the Mandelbrot set"></a>
+<a href="https://science.ruhrbin.site/Math/fractals/"><img src="assets/preview/fractals.webp" alt="Spirals deep inside the Mandelbrot set"></a>
 
-#### [Fractals: Mandelbrot, Julia and a 3D bulb](https://ruhrbin.site/Science/Math/fractals/)
+#### [Fractals: Mandelbrot, Julia and a 3D bulb](https://science.ruhrbin.site/Math/fractals/)
 Zoom a **quadrillion times** into the Mandelbrot set. The page keeps one point with 36 digits and works out every pixel from it (perturbation).
 
 - Touch a point to see **its path** and find the rhythm of each bulb
@@ -394,9 +394,9 @@ Zoom a **quadrillion times** into the Mandelbrot set. The page keeps one point w
 - Fly around the 3D **Mandelbulb**
 </td>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Math/fourth-dimension/"><img src="assets/preview/fourth-dimension.webp" alt="Curved golden and violet shadow of a 120-cell"></a>
+<a href="https://science.ruhrbin.site/Math/fourth-dimension/"><img src="assets/preview/fourth-dimension.webp" alt="Curved golden and violet shadow of a 120-cell"></a>
 
-#### [The Fourth Dimension: the tesseract and friends](https://ruhrbin.site/Science/Math/fourth-dimension/)
+#### [The Fourth Dimension: the tesseract and friends](https://science.ruhrbin.site/Math/fourth-dimension/)
 All **six regular 4D shapes**, from the 5-cell to the 120-cell, as rotating 3D shadows or as slices through our space.
 
 - Turn a **tesseract** through the 4th direction and follow one of its eight cubes
@@ -406,9 +406,9 @@ All **six regular 4D shapes**, from the 5-cell to the 120-cell, as rotating 3D s
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Math/platonic-solids/"><img src="assets/preview/platonic-solids.webp" alt="3D dodecahedron with its dual icosahedron overlaid, from the Platonic solids module"></a>
+<a href="https://science.ruhrbin.site/Math/platonic-solids/"><img src="assets/preview/platonic-solids.webp" alt="3D dodecahedron with its dual icosahedron overlaid, from the Platonic solids module"></a>
 
-#### [The Five Platonic Solids](https://ruhrbin.site/Science/Math/platonic-solids/)
+#### [The Five Platonic Solids](https://science.ruhrbin.site/Math/platonic-solids/)
 Tetrahedron, cube, octahedron, dodecahedron and icosahedron. The page counts vertices, edges and faces from the 3D model itself and checks **Euler's formula, V − E + F = 2**, live.
 
 - **Explode** the faces, change their opacity, mark the vertices
@@ -416,9 +416,9 @@ Tetrahedron, cube, octahedron, dodecahedron and icosahedron. The page counts ver
 - Article: the angle-sum proof that **there are exactly five**
 </td>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Math/parametric-surfaces/"><img src="assets/preview/parametric-surfaces.webp" alt="3D Möbius strip coloured orange and blue to show that it has only one side, with a normal vector arrow"></a>
+<a href="https://science.ruhrbin.site/Math/parametric-surfaces/"><img src="assets/preview/parametric-surfaces.webp" alt="3D Möbius strip coloured orange and blue to show that it has only one side, with a normal vector arrow"></a>
 
-#### [Surfaces: from the torus to the Klein bottle](https://ruhrbin.site/Science/Math/parametric-surfaces/)
+#### [Surfaces: from the torus to the Klein bottle](https://science.ruhrbin.site/Math/parametric-surfaces/)
 Six famous **parametric surfaces**: sphere, torus, saddle, **Möbius strip**, **Klein bottle** and the helicoid–catenoid morph.
 
 - Colour by **Gaussian curvature** (computed numerically), by side, or by parameter grid
@@ -429,9 +429,9 @@ Six famous **parametric surfaces**: sphere, torus, saddle, **Möbius strip**, **
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://ruhrbin.site/Science/Math/fourier-series/"><img src="assets/preview/fourier-series.webp" alt="A heart traced by a chain of spinning circles, from the Fourier series module"></a>
+<a href="https://science.ruhrbin.site/Math/fourier-series/"><img src="assets/preview/fourier-series.webp" alt="A heart traced by a chain of spinning circles, from the Fourier series module"></a>
 
-#### [Fourier Series: draw anything with circles](https://ruhrbin.site/Science/Math/fourier-series/)
+#### [Fourier Series: draw anything with circles](https://science.ruhrbin.site/Math/fourier-series/)
 Draw any shape and watch a chain of **spinning circles** redraw it. Each circle is one term of a **discrete Fourier transform**.
 
 - Build a **square wave** from odd harmonics, 1 to 100 terms
@@ -450,16 +450,16 @@ Draw any shape and watch a chain of **spinning circles** redraw it. Each circle 
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://ruhrbin.site/Science/Math/map-projections/"><img src="assets/cover/map-projections-s.webp" alt="The globe half unrolled into a flat map of the world, with equal circles that grow towards the poles."></a><br><b><a href="https://ruhrbin.site/Science/Math/map-projections/">Flat Maps</a></b><br>Unroll the Earth and see who gets too large.</td>
-<td width="50%" valign="top"><a href="https://ruhrbin.site/Science/Math/sorting/"><img src="assets/cover/sorting-s.webp" alt="Glowing bars of different heights in rainbow colours, half of them already in order."></a><br><b><a href="https://ruhrbin.site/Science/Math/sorting/">Sorting</a></b><br>Four recipes for order, and one of them is slow.</td>
+<td width="50%" valign="top"><a href="https://science.ruhrbin.site/Math/map-projections/"><img src="assets/cover/map-projections-s.webp" alt="The globe half unrolled into a flat map of the world, with equal circles that grow towards the poles."></a><br><b><a href="https://science.ruhrbin.site/Math/map-projections/">Flat Maps</a></b><br>Unroll the Earth and see who gets too large.</td>
+<td width="50%" valign="top"><a href="https://science.ruhrbin.site/Math/sorting/"><img src="assets/cover/sorting-s.webp" alt="Glowing bars of different heights in rainbow colours, half of them already in order."></a><br><b><a href="https://science.ruhrbin.site/Math/sorting/">Sorting</a></b><br>Four recipes for order, and one of them is slow.</td>
 </tr>
 </table>
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Math/secret-codes/"><img src="assets/cover/secret-codes-s.webp" alt="Two golden rings with the alphabet, one inside the other, turned against each other on a wooden table."></a><br><b><a href="https://ruhrbin.site/Science/Math/secret-codes/">Secret Codes</a></b><br>Turn Caesar's wheel, break his code, meet the public key.</td>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Math/neural-network/"><img src="assets/cover/neural-network-s.webp" alt="A glowing landscape of hills and valleys bends around orange and blue balls."></a><br><b><a href="https://ruhrbin.site/Science/Math/neural-network/">Neural Networks</a></b><br>It starts with nonsense and learns from its mistakes.</td>
-<td width="33%" valign="top"><a href="https://ruhrbin.site/Science/Math/tilings/"><img src="assets/cover/tilings-s.webp" alt="A floor of blue and golden diamond tiles in a star pattern with fivefold symmetry that never repeats."></a><br><b><a href="https://ruhrbin.site/Science/Math/tilings/">Tilings</a></b><br>Three shapes fit, seven do not, and two never repeat.</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Math/secret-codes/"><img src="assets/cover/secret-codes-s.webp" alt="Two golden rings with the alphabet, one inside the other, turned against each other on a wooden table."></a><br><b><a href="https://science.ruhrbin.site/Math/secret-codes/">Secret Codes</a></b><br>Turn Caesar's wheel, break his code, meet the public key.</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Math/neural-network/"><img src="assets/cover/neural-network-s.webp" alt="A glowing landscape of hills and valleys bends around orange and blue balls."></a><br><b><a href="https://science.ruhrbin.site/Math/neural-network/">Neural Networks</a></b><br>It starts with nonsense and learns from its mistakes.</td>
+<td width="33%" valign="top"><a href="https://science.ruhrbin.site/Math/tilings/"><img src="assets/cover/tilings-s.webp" alt="A floor of blue and golden diamond tiles in a star pattern with fivefold symmetry that never repeats."></a><br><b><a href="https://science.ruhrbin.site/Math/tilings/">Tilings</a></b><br>Three shapes fit, seven do not, and two never repeat.</td>
 </tr>
 </table>
 
@@ -467,18 +467,18 @@ Draw any shape and watch a chain of **spinning circles** redraw it. Each circle 
 
 <table>
 <tr>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/pythagoras/"><img src="assets/cover/pythagoras-s.webp" alt="A triangle with three glass squares, one of them filled with blue water."></a><br><b><a href="https://ruhrbin.site/Science/Math/pythagoras/">Pythagoras</a></b><br>Pour one square into two and see the proof.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/trigonometry/"><img src="assets/cover/trigonometry-s.webp" alt="A glowing corkscrew with one wave on the wall behind it and one on the floor."></a><br><b><a href="https://ruhrbin.site/Science/Math/trigonometry/">Sine and Cosine</a></b><br>A corkscrew that casts two waves as shadows.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/vectors/"><img src="assets/cover/vectors-s.webp" alt="Two arrows in space, with a third one that stands upright on the area between them."></a><br><b><a href="https://ruhrbin.site/Science/Math/vectors/">Vectors</a></b><br>Grab two arrows, add them, multiply them.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/matrices/"><img src="assets/cover/matrices-s.webp" alt="A colourful cube inside a grid that is being sheared by a matrix."></a><br><b><a href="https://ruhrbin.site/Science/Math/matrices/">Matrices</a></b><br>Nine numbers that move all of space.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/conic-sections/"><img src="assets/cover/conic-sections-s.webp" alt="A glass cone cut by a tilted plane, with a glowing ellipse along the cut."></a><br><b><a href="https://ruhrbin.site/Science/Math/conic-sections/">Conic Sections</a></b><br>Four famous curves from one cone.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/pythagoras/"><img src="assets/cover/pythagoras-s.webp" alt="A triangle with three glass squares, one of them filled with blue water."></a><br><b><a href="https://science.ruhrbin.site/Math/pythagoras/">Pythagoras</a></b><br>Pour one square into two and see the proof.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/trigonometry/"><img src="assets/cover/trigonometry-s.webp" alt="A glowing corkscrew with one wave on the wall behind it and one on the floor."></a><br><b><a href="https://science.ruhrbin.site/Math/trigonometry/">Sine and Cosine</a></b><br>A corkscrew that casts two waves as shadows.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/vectors/"><img src="assets/cover/vectors-s.webp" alt="Two arrows in space, with a third one that stands upright on the area between them."></a><br><b><a href="https://science.ruhrbin.site/Math/vectors/">Vectors</a></b><br>Grab two arrows, add them, multiply them.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/matrices/"><img src="assets/cover/matrices-s.webp" alt="A colourful cube inside a grid that is being sheared by a matrix."></a><br><b><a href="https://science.ruhrbin.site/Math/matrices/">Matrices</a></b><br>Nine numbers that move all of space.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/conic-sections/"><img src="assets/cover/conic-sections-s.webp" alt="A glass cone cut by a tilted plane, with a glowing ellipse along the cut."></a><br><b><a href="https://science.ruhrbin.site/Math/conic-sections/">Conic Sections</a></b><br>Four famous curves from one cone.</td>
 </tr>
 <tr>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/golden-spiral/"><img src="assets/cover/golden-spiral-s.webp" alt="A sunflower head whose seeds form two sets of spirals."></a><br><b><a href="https://ruhrbin.site/Science/Math/golden-spiral/">The Golden Angle</a></b><br>A sunflower that never learned to count.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/primes/"><img src="assets/cover/primes-s.webp" alt="A square spiral of numbers in which the prime numbers stand out as glowing towers."></a><br><b><a href="https://ruhrbin.site/Science/Math/primes/">Prime Numbers</a></b><br>Let the multiples fall. What remains cannot be split.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/strange-attractors/"><img src="assets/cover/strange-attractors-s.webp" alt="A glowing butterfly-shaped tangle of curves, the Lorenz attractor."></a><br><b><a href="https://ruhrbin.site/Science/Math/strange-attractors/">Strange Attractors</a></b><br>Three equations draw an endless butterfly.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/game-of-life/"><img src="assets/cover/game-of-life-s.webp" alt="A tower of glowing cells that shows how a pattern changed from layer to layer."></a><br><b><a href="https://ruhrbin.site/Science/Math/game-of-life/">Game of Life</a></b><br>Two rules, no player, endless surprises.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/pi/"><img src="assets/cover/pi-s.webp" alt="A circle cut into coloured slices that are laid out almost as a rectangle."></a><br><b><a href="https://ruhrbin.site/Science/Math/pi/">Pi</a></b><br>Roll it, slice it, trap it, or let it rain.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/golden-spiral/"><img src="assets/cover/golden-spiral-s.webp" alt="A sunflower head whose seeds form two sets of spirals."></a><br><b><a href="https://science.ruhrbin.site/Math/golden-spiral/">The Golden Angle</a></b><br>A sunflower that never learned to count.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/primes/"><img src="assets/cover/primes-s.webp" alt="A square spiral of numbers in which the prime numbers stand out as glowing towers."></a><br><b><a href="https://science.ruhrbin.site/Math/primes/">Prime Numbers</a></b><br>Let the multiples fall. What remains cannot be split.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/strange-attractors/"><img src="assets/cover/strange-attractors-s.webp" alt="A glowing butterfly-shaped tangle of curves, the Lorenz attractor."></a><br><b><a href="https://science.ruhrbin.site/Math/strange-attractors/">Strange Attractors</a></b><br>Three equations draw an endless butterfly.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/game-of-life/"><img src="assets/cover/game-of-life-s.webp" alt="A tower of glowing cells that shows how a pattern changed from layer to layer."></a><br><b><a href="https://science.ruhrbin.site/Math/game-of-life/">Game of Life</a></b><br>Two rules, no player, endless surprises.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/pi/"><img src="assets/cover/pi-s.webp" alt="A circle cut into coloured slices that are laid out almost as a rectangle."></a><br><b><a href="https://science.ruhrbin.site/Math/pi/">Pi</a></b><br>Roll it, slice it, trap it, or let it rain.</td>
 </tr>
 </table>
 
@@ -486,19 +486,19 @@ Draw any shape and watch a chain of **spinning circles** redraw it. Each circle 
 
 <table>
 <tr>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/landscapes/"><img src="assets/cover/landscapes-s.webp" alt="Snowy mountains made by a formula stand at a calm sea in evening light."></a><br><b><a href="https://ruhrbin.site/Science/Math/landscapes/">Mountains from Numbers</a></b><br>A mountain range made of dice and one formula.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/flocking/"><img src="assets/cover/flocking-s.webp" alt="A dark cloud of birds twists in the evening sky above a lake."></a><br><b><a href="https://ruhrbin.site/Science/Math/flocking/">Bird Flocks</a></b><br>A thousand birds, three rules, no leader.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/epidemic/"><img src="assets/cover/epidemic-s.webp" alt="A crowd of small figures on a square in evening light, some of them glowing red."></a><br><b><a href="https://ruhrbin.site/Science/Math/epidemic/">Epidemics</a></b><br>See how an illness spreads, and how a crowd protects itself.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/shortest-path/"><img src="assets/cover/shortest-path-s.webp" alt="A golden route glows through the streets of a city at night."></a><br><b><a href="https://ruhrbin.site/Science/Math/shortest-path/">Finding the Way</a></b><br>How your map finds the way home.</td>
-<td width="20%" valign="top"><a href="https://ruhrbin.site/Science/Math/exponential-growth/"><img src="assets/cover/exponential-growth-s.webp" alt="A chessboard with small heaps of rice that double from square to square."></a><br><b><a href="https://ruhrbin.site/Science/Math/exponential-growth/">The Power of Doubling</a></b><br>From one grain of rice to a mountain, and what it does to money.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/landscapes/"><img src="assets/cover/landscapes-s.webp" alt="Snowy mountains made by a formula stand at a calm sea in evening light."></a><br><b><a href="https://science.ruhrbin.site/Math/landscapes/">Mountains from Numbers</a></b><br>A mountain range made of dice and one formula.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/flocking/"><img src="assets/cover/flocking-s.webp" alt="A dark cloud of birds twists in the evening sky above a lake."></a><br><b><a href="https://science.ruhrbin.site/Math/flocking/">Bird Flocks</a></b><br>A thousand birds, three rules, no leader.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/epidemic/"><img src="assets/cover/epidemic-s.webp" alt="A crowd of small figures on a square in evening light, some of them glowing red."></a><br><b><a href="https://science.ruhrbin.site/Math/epidemic/">Epidemics</a></b><br>See how an illness spreads, and how a crowd protects itself.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/shortest-path/"><img src="assets/cover/shortest-path-s.webp" alt="A golden route glows through the streets of a city at night."></a><br><b><a href="https://science.ruhrbin.site/Math/shortest-path/">Finding the Way</a></b><br>How your map finds the way home.</td>
+<td width="20%" valign="top"><a href="https://science.ruhrbin.site/Math/exponential-growth/"><img src="assets/cover/exponential-growth-s.webp" alt="A chessboard with small heaps of rice that double from square to square."></a><br><b><a href="https://science.ruhrbin.site/Math/exponential-growth/">The Power of Doubling</a></b><br>From one grain of rice to a mountain, and what it does to money.</td>
 </tr>
 </table>
 
 ## Number Art gallery
 
-<a href="https://ruhrbin.site/Science/Art/"><img src="assets/preview/number-art.webp" width="720" alt="Three generative artworks: a golden-angle sunflower, threads joining the digits of pi around a circle, and the Lorenz butterfly attractor"></a>
+<a href="https://science.ruhrbin.site/Art/"><img src="assets/preview/number-art.webp" width="720" alt="Three generative artworks: a golden-angle sunflower, threads joining the digits of pi around a circle, and the Lorenz butterfly attractor"></a>
 
-**[Number Art](https://ruhrbin.site/Science/Art/)** is a gallery of nine generative artworks drawn entirely by mathematics. Nothing is random and nothing is hand-drawn: each picture is one rule and one number. Change the number, and the picture changes with it.
+**[Number Art](https://science.ruhrbin.site/Art/)** is a gallery of nine generative artworks drawn entirely by mathematics. Nothing is random and nothing is hand-drawn: each picture is one rule and one number. Change the number, and the picture changes with it.
 
 | Artwork | The mathematics behind it |
 |---|---|
@@ -528,7 +528,7 @@ The digits of π, e, φ and √2 are computed exactly in the browser with BigInt
 - **Learning paths.** Five routes on the home page lead from atoms to life, out into space, through fields and light, through order and chaos, and into the fourth dimension.
 - **Works offline.** Every page you open keeps working without internet. *Save everything* on the home page stores the whole site (about 20 MB), and it can be installed like an app.
 - **Search from anywhere.** Press `/` on any page to find modules, words and activities.
-- **Words that explain themselves.** Tap a dotted word in an article, or open the [glossary](https://ruhrbin.site/Science/Glossary/).
+- **Words that explain themselves.** Tap a dotted word in an article, or open the [glossary](https://science.ruhrbin.site/Glossary/).
 - **Save a picture, start again, share the view.** All in the menu with the three dots.
 - **Links that remember.** Set up a view, press the link button, and share exactly what you see. *Embed* keeps the settings too.
 - **Nothing to install.** Open a link and start exploring. No account, download or plug-in.
@@ -547,104 +547,104 @@ The modules are designed for lessons, homework and self-study, from secondary sc
 
 | Topic in the syllabus | Module to open |
 |---|---|
-| Electric charge, field, voltage, capacitors | [Electric Fields](https://ruhrbin.site/Science/Physics/electric-fields/) |
-| Refraction, dispersion, optics | [Light and Rainbows](https://ruhrbin.site/Science/Physics/rainbow/) |
-| Gravity, relativity, black holes | [Black Hole](https://ruhrbin.site/Science/Physics/black-hole/) |
-| Magnetic fields, Lorentz force, the aurora | [Aurora](https://ruhrbin.site/Science/Physics/aurora/) |
-| Mechanics, energy, chaos | [Double Pendulum](https://ruhrbin.site/Science/Physics/double-pendulum/) |
-| Kepler's laws, orbits, gravitation | [Solar System](https://ruhrbin.site/Science/Physics/solar-system/) |
-| Waves, superposition, interference, double-slit | [Wave Interference](https://ruhrbin.site/Science/Physics/wave-interference/) |
-| Orders of magnitude, standard form, units, the size of things | [The Scale of the Universe](https://ruhrbin.site/Science/Physics/scale-of-universe/) |
-| Projectile motion, gravity, air resistance | [Projectiles](https://ruhrbin.site/Science/Physics/projectiles/) |
-| Momentum, kinetic energy, elastic and inelastic collisions | [Collisions](https://ruhrbin.site/Science/Physics/collisions/) |
-| Periodic motion, the pendulum, frequency and phase | [Pendulum Waves](https://ruhrbin.site/Science/Physics/pendulum-waves/) |
-| Torque, angular momentum, precession | [Gyroscope](https://ruhrbin.site/Science/Physics/gyroscope/) |
-| Density, buoyancy, Archimedes' principle | [Floating and Sinking](https://ruhrbin.site/Science/Physics/floating/) |
-| Sound, the Doppler effect, shock waves | [Doppler Effect](https://ruhrbin.site/Science/Physics/doppler/) |
-| Lenses, images, the eye, glasses | [Lenses](https://ruhrbin.site/Science/Physics/lenses/) |
-| Magnetic force, induction, motors and generators | [Electric Motor](https://ruhrbin.site/Science/Physics/electric-motor/) |
-| Special relativity, time dilation, length contraction | [Special Relativity](https://ruhrbin.site/Science/Physics/relativity/) |
-| Seasons, day length, phases of the Moon, eclipses | [Seasons and the Moon](https://ruhrbin.site/Science/Physics/seasons/) |
-| Rockets, momentum, orbits, gravity | [Rocket Launch](https://ruhrbin.site/Science/Physics/rocket/) |
-| Electricity in nature, speed of sound, safety | [Lightning](https://ruhrbin.site/Science/Physics/lightning/) |
-| Waves, wave speed, natural hazards | [Tsunami](https://ruhrbin.site/Science/Physics/tsunami/) |
-| Resonance, seismic waves, structure of the Earth | [Earthquakes](https://ruhrbin.site/Science/Physics/earthquakes/) |
-| Stars, fusion, the origin of the elements | [Life of a Star](https://ruhrbin.site/Science/Physics/star-life/) |
-| Current, voltage, resistance, series and parallel circuits | [Electric Circuits](https://ruhrbin.site/Science/Physics/circuits/) |
-| Sound waves, pitch, loudness, standing waves, music | [Sound](https://ruhrbin.site/Science/Physics/sound/) |
-| Volcanoes, magma, plate tectonics, natural hazards | [Volcanoes](https://ruhrbin.site/Science/Physics/volcano/) |
-| Energy conservation, friction, circular motion, g-forces | [Roller Coaster](https://ruhrbin.site/Science/Physics/roller-coaster/) |
-| Forces, pressure, lift, aerodynamics | [How Wings Fly](https://ruhrbin.site/Science/Physics/flight/) |
-| Quantum physics, wave-particle duality, interference | [Quantum Double Slit](https://ruhrbin.site/Science/Physics/double-slit/) |
-| Quantum mechanics, orbitals, quantum numbers | [Atomic Orbitals](https://ruhrbin.site/Science/Chemistry/atomic-orbitals/) |
-| Reaction rate, activation energy, equilibrium, catalysts | [Chemical Reactions](https://ruhrbin.site/Science/Chemistry/reactions/) |
-| Kinetic theory, melting, boiling, gases | [States of Matter](https://ruhrbin.site/Science/Chemistry/states-of-matter/) |
-| Periodic table, electron shells, groups and periods | [Elementum 3D](https://ruhrbin.site/Science/Chemistry/periodic-table/) |
-| Molecular geometry, VSEPR, bond angles, polarity | [Molecular Shapes](https://ruhrbin.site/Science/Chemistry/molecules/) |
-| Solid state, unit cells, ionic and metallic crystals | [Crystal Lattices](https://ruhrbin.site/Science/Chemistry/crystal-lattices/) |
-| Ionic, covalent and metallic bonds, electronegativity | [Chemical Bonds](https://ruhrbin.site/Science/Chemistry/bonding/) |
-| Acids, bases, pH, titration | [Acids and Bases](https://ruhrbin.site/Science/Chemistry/acids-bases/) |
-| Redox reactions, galvanic cells, voltage | [Battery](https://ruhrbin.site/Science/Chemistry/battery/) |
-| Solutions, solubility, ions in water | [Dissolving](https://ruhrbin.site/Science/Chemistry/dissolving/) |
-| Ideal gas law, pressure, kinetic theory | [Gas Laws](https://ruhrbin.site/Science/Chemistry/gas-laws/) |
-| Hydrogen bonds, states of water, density anomaly | [Water and Ice](https://ruhrbin.site/Science/Chemistry/water-ice/) |
-| Allotropes, structure and properties | [The Faces of Carbon](https://ruhrbin.site/Science/Chemistry/carbon/) |
-| Polymers, plastics, elasticity | [Plastics and Rubber](https://ruhrbin.site/Science/Chemistry/polymers/) |
-| Surfactants, micelles, thin-film interference | [Soap](https://ruhrbin.site/Science/Chemistry/soap/) |
-| Half-life, radiocarbon dating, chain reactions | [Radioactivity](https://ruhrbin.site/Science/Chemistry/radioactivity/) |
-| Combustion, the fire triangle, fire safety | [Fire](https://ruhrbin.site/Science/Chemistry/fire/) |
-| Flame colours, emission spectra, energy levels | [Fireworks](https://ruhrbin.site/Science/Chemistry/fireworks/) |
-| Greenhouse effect, climate, infrared light, molecular vibrations | [The Greenhouse Effect](https://ruhrbin.site/Science/Chemistry/greenhouse/) |
-| Crystal growth, water vapour, symmetry | [Snowflakes](https://ruhrbin.site/Science/Chemistry/snowflakes/) |
-| Electrolysis, Faraday's law, electroplating, hydrogen | [Electrolysis](https://ruhrbin.site/Science/Chemistry/electrolysis/) |
-| Separating mixtures, boiling, condensation, purity | [Distillation](https://ruhrbin.site/Science/Chemistry/distillation/) |
-| Genes, the genetic code, mutations | [DNA](https://ruhrbin.site/Science/Biology/dna/) |
-| Oxygen transport, haemoglobin, carbon monoxide | [Blood and Oxygen](https://ruhrbin.site/Science/Biology/blood-oxygen/) |
-| Cells, organelles, plant and animal cells | [The Cell](https://ruhrbin.site/Science/Biology/cell/) |
-| The heart, blood flow, first aid | [The Heart](https://ruhrbin.site/Science/Biology/heart/) |
-| Nerve cells, the brain, reaction time | [Nerve Cells](https://ruhrbin.site/Science/Biology/neuron/) |
-| Evolution, natural selection, camouflage | [Evolution](https://ruhrbin.site/Science/Biology/evolution/) |
-| Photosynthesis, plants, limiting factors | [The Leaf](https://ruhrbin.site/Science/Biology/leaf/) |
-| Mitosis, meiosis, chromosomes, inheritance | [Cell Division](https://ruhrbin.site/Science/Biology/cell-division/) |
-| Immune system, antibodies, vaccines, viruses | [The Immune System](https://ruhrbin.site/Science/Biology/immune-system/) |
-| Ecosystems, food chains, populations, carrying capacity | [Foxes and Rabbits](https://ruhrbin.site/Science/Biology/foxes-rabbits/) |
-| The eye, light and lenses, colour vision, senses | [The Eye](https://ruhrbin.site/Science/Biology/eye/) |
-| Genetics, Mendel's rules, dominant and recessive, probability | [Heredity](https://ruhrbin.site/Science/Biology/heredity/) |
-| Probability, binomial and normal distribution | [Probability](https://ruhrbin.site/Science/Math/probability/) |
-| Derivatives, integrals, solids of rotation | [Calculus](https://ruhrbin.site/Science/Math/calculus/) |
-| Complex numbers, iteration, fractals | [Fractals](https://ruhrbin.site/Science/Math/fractals/) |
-| Higher dimensions, projections, sections | [The Fourth Dimension](https://ruhrbin.site/Science/Math/fourth-dimension/) |
-| 3D geometry, polyhedra, Euler's formula | [Platonic Solids](https://ruhrbin.site/Science/Math/platonic-solids/) |
-| Topology, curvature, parametric equations | [Surfaces](https://ruhrbin.site/Science/Math/parametric-surfaces/) |
-| Fourier series, harmonics, sound and signals | [Fourier Series](https://ruhrbin.site/Science/Math/fourier-series/) |
-| Pythagoras' theorem, proof, distance in space | [Pythagoras](https://ruhrbin.site/Science/Math/pythagoras/) |
-| Sine, cosine, tangent, radians | [Sine and Cosine](https://ruhrbin.site/Science/Math/trigonometry/) |
-| Vectors, dot product, cross product | [Vectors](https://ruhrbin.site/Science/Math/vectors/) |
-| Matrices, determinant, eigenvectors | [Matrices](https://ruhrbin.site/Science/Math/matrices/) |
-| Circle, ellipse, parabola, hyperbola | [Conic Sections](https://ruhrbin.site/Science/Math/conic-sections/) |
-| Fibonacci numbers, golden ratio, irrational numbers | [The Golden Angle](https://ruhrbin.site/Science/Math/golden-spiral/) |
-| Prime numbers, factors, the prime number theorem | [Prime Numbers](https://ruhrbin.site/Science/Math/primes/) |
-| Chaos, differential equations, attractors | [Strange Attractors](https://ruhrbin.site/Science/Math/strange-attractors/) |
-| Cellular automata, algorithms, emergence | [Game of Life](https://ruhrbin.site/Science/Math/game-of-life/) |
-| Circles, circumference, area, Monte Carlo method | [Pi](https://ruhrbin.site/Science/Math/pi/) |
-| Fractals, noise, fractal dimension | [Mountains from Numbers](https://ruhrbin.site/Science/Math/landscapes/) |
-| Algorithms, emergence, vectors | [Bird Flocks](https://ruhrbin.site/Science/Math/flocking/) |
-| Exponential growth, SIR model, vaccination | [Epidemics](https://ruhrbin.site/Science/Math/epidemic/) |
-| Graphs, algorithms, computer science | [Finding the Way](https://ruhrbin.site/Science/Math/shortest-path/) |
-| Exponential growth, powers, compound interest | [The Power of Doubling](https://ruhrbin.site/Science/Math/exponential-growth/) |
-| Spheres, map projections, scale, great circles | [Flat Maps](https://ruhrbin.site/Science/Math/map-projections/) |
-| Algorithms, sorting, efficiency, computer science | [Sorting](https://ruhrbin.site/Science/Math/sorting/) |
-| Modular arithmetic, primes, cryptography, frequency | [Secret Codes](https://ruhrbin.site/Science/Math/secret-codes/) |
-| Artificial intelligence, functions, optimisation, data | [Neural Networks](https://ruhrbin.site/Science/Math/neural-network/) |
-| Angles, polygons, symmetry, irrational numbers | [Tilings](https://ruhrbin.site/Science/Math/tilings/) |
-| Irrational numbers, primes, chaos, the golden ratio | [Number Art](https://ruhrbin.site/Science/Art/) |
+| Electric charge, field, voltage, capacitors | [Electric Fields](https://science.ruhrbin.site/Physics/electric-fields/) |
+| Refraction, dispersion, optics | [Light and Rainbows](https://science.ruhrbin.site/Physics/rainbow/) |
+| Gravity, relativity, black holes | [Black Hole](https://science.ruhrbin.site/Physics/black-hole/) |
+| Magnetic fields, Lorentz force, the aurora | [Aurora](https://science.ruhrbin.site/Physics/aurora/) |
+| Mechanics, energy, chaos | [Double Pendulum](https://science.ruhrbin.site/Physics/double-pendulum/) |
+| Kepler's laws, orbits, gravitation | [Solar System](https://science.ruhrbin.site/Physics/solar-system/) |
+| Waves, superposition, interference, double-slit | [Wave Interference](https://science.ruhrbin.site/Physics/wave-interference/) |
+| Orders of magnitude, standard form, units, the size of things | [The Scale of the Universe](https://science.ruhrbin.site/Physics/scale-of-universe/) |
+| Projectile motion, gravity, air resistance | [Projectiles](https://science.ruhrbin.site/Physics/projectiles/) |
+| Momentum, kinetic energy, elastic and inelastic collisions | [Collisions](https://science.ruhrbin.site/Physics/collisions/) |
+| Periodic motion, the pendulum, frequency and phase | [Pendulum Waves](https://science.ruhrbin.site/Physics/pendulum-waves/) |
+| Torque, angular momentum, precession | [Gyroscope](https://science.ruhrbin.site/Physics/gyroscope/) |
+| Density, buoyancy, Archimedes' principle | [Floating and Sinking](https://science.ruhrbin.site/Physics/floating/) |
+| Sound, the Doppler effect, shock waves | [Doppler Effect](https://science.ruhrbin.site/Physics/doppler/) |
+| Lenses, images, the eye, glasses | [Lenses](https://science.ruhrbin.site/Physics/lenses/) |
+| Magnetic force, induction, motors and generators | [Electric Motor](https://science.ruhrbin.site/Physics/electric-motor/) |
+| Special relativity, time dilation, length contraction | [Special Relativity](https://science.ruhrbin.site/Physics/relativity/) |
+| Seasons, day length, phases of the Moon, eclipses | [Seasons and the Moon](https://science.ruhrbin.site/Physics/seasons/) |
+| Rockets, momentum, orbits, gravity | [Rocket Launch](https://science.ruhrbin.site/Physics/rocket/) |
+| Electricity in nature, speed of sound, safety | [Lightning](https://science.ruhrbin.site/Physics/lightning/) |
+| Waves, wave speed, natural hazards | [Tsunami](https://science.ruhrbin.site/Physics/tsunami/) |
+| Resonance, seismic waves, structure of the Earth | [Earthquakes](https://science.ruhrbin.site/Physics/earthquakes/) |
+| Stars, fusion, the origin of the elements | [Life of a Star](https://science.ruhrbin.site/Physics/star-life/) |
+| Current, voltage, resistance, series and parallel circuits | [Electric Circuits](https://science.ruhrbin.site/Physics/circuits/) |
+| Sound waves, pitch, loudness, standing waves, music | [Sound](https://science.ruhrbin.site/Physics/sound/) |
+| Volcanoes, magma, plate tectonics, natural hazards | [Volcanoes](https://science.ruhrbin.site/Physics/volcano/) |
+| Energy conservation, friction, circular motion, g-forces | [Roller Coaster](https://science.ruhrbin.site/Physics/roller-coaster/) |
+| Forces, pressure, lift, aerodynamics | [How Wings Fly](https://science.ruhrbin.site/Physics/flight/) |
+| Quantum physics, wave-particle duality, interference | [Quantum Double Slit](https://science.ruhrbin.site/Physics/double-slit/) |
+| Quantum mechanics, orbitals, quantum numbers | [Atomic Orbitals](https://science.ruhrbin.site/Chemistry/atomic-orbitals/) |
+| Reaction rate, activation energy, equilibrium, catalysts | [Chemical Reactions](https://science.ruhrbin.site/Chemistry/reactions/) |
+| Kinetic theory, melting, boiling, gases | [States of Matter](https://science.ruhrbin.site/Chemistry/states-of-matter/) |
+| Periodic table, electron shells, groups and periods | [Elementum 3D](https://science.ruhrbin.site/Chemistry/periodic-table/) |
+| Molecular geometry, VSEPR, bond angles, polarity | [Molecular Shapes](https://science.ruhrbin.site/Chemistry/molecules/) |
+| Solid state, unit cells, ionic and metallic crystals | [Crystal Lattices](https://science.ruhrbin.site/Chemistry/crystal-lattices/) |
+| Ionic, covalent and metallic bonds, electronegativity | [Chemical Bonds](https://science.ruhrbin.site/Chemistry/bonding/) |
+| Acids, bases, pH, titration | [Acids and Bases](https://science.ruhrbin.site/Chemistry/acids-bases/) |
+| Redox reactions, galvanic cells, voltage | [Battery](https://science.ruhrbin.site/Chemistry/battery/) |
+| Solutions, solubility, ions in water | [Dissolving](https://science.ruhrbin.site/Chemistry/dissolving/) |
+| Ideal gas law, pressure, kinetic theory | [Gas Laws](https://science.ruhrbin.site/Chemistry/gas-laws/) |
+| Hydrogen bonds, states of water, density anomaly | [Water and Ice](https://science.ruhrbin.site/Chemistry/water-ice/) |
+| Allotropes, structure and properties | [The Faces of Carbon](https://science.ruhrbin.site/Chemistry/carbon/) |
+| Polymers, plastics, elasticity | [Plastics and Rubber](https://science.ruhrbin.site/Chemistry/polymers/) |
+| Surfactants, micelles, thin-film interference | [Soap](https://science.ruhrbin.site/Chemistry/soap/) |
+| Half-life, radiocarbon dating, chain reactions | [Radioactivity](https://science.ruhrbin.site/Chemistry/radioactivity/) |
+| Combustion, the fire triangle, fire safety | [Fire](https://science.ruhrbin.site/Chemistry/fire/) |
+| Flame colours, emission spectra, energy levels | [Fireworks](https://science.ruhrbin.site/Chemistry/fireworks/) |
+| Greenhouse effect, climate, infrared light, molecular vibrations | [The Greenhouse Effect](https://science.ruhrbin.site/Chemistry/greenhouse/) |
+| Crystal growth, water vapour, symmetry | [Snowflakes](https://science.ruhrbin.site/Chemistry/snowflakes/) |
+| Electrolysis, Faraday's law, electroplating, hydrogen | [Electrolysis](https://science.ruhrbin.site/Chemistry/electrolysis/) |
+| Separating mixtures, boiling, condensation, purity | [Distillation](https://science.ruhrbin.site/Chemistry/distillation/) |
+| Genes, the genetic code, mutations | [DNA](https://science.ruhrbin.site/Biology/dna/) |
+| Oxygen transport, haemoglobin, carbon monoxide | [Blood and Oxygen](https://science.ruhrbin.site/Biology/blood-oxygen/) |
+| Cells, organelles, plant and animal cells | [The Cell](https://science.ruhrbin.site/Biology/cell/) |
+| The heart, blood flow, first aid | [The Heart](https://science.ruhrbin.site/Biology/heart/) |
+| Nerve cells, the brain, reaction time | [Nerve Cells](https://science.ruhrbin.site/Biology/neuron/) |
+| Evolution, natural selection, camouflage | [Evolution](https://science.ruhrbin.site/Biology/evolution/) |
+| Photosynthesis, plants, limiting factors | [The Leaf](https://science.ruhrbin.site/Biology/leaf/) |
+| Mitosis, meiosis, chromosomes, inheritance | [Cell Division](https://science.ruhrbin.site/Biology/cell-division/) |
+| Immune system, antibodies, vaccines, viruses | [The Immune System](https://science.ruhrbin.site/Biology/immune-system/) |
+| Ecosystems, food chains, populations, carrying capacity | [Foxes and Rabbits](https://science.ruhrbin.site/Biology/foxes-rabbits/) |
+| The eye, light and lenses, colour vision, senses | [The Eye](https://science.ruhrbin.site/Biology/eye/) |
+| Genetics, Mendel's rules, dominant and recessive, probability | [Heredity](https://science.ruhrbin.site/Biology/heredity/) |
+| Probability, binomial and normal distribution | [Probability](https://science.ruhrbin.site/Math/probability/) |
+| Derivatives, integrals, solids of rotation | [Calculus](https://science.ruhrbin.site/Math/calculus/) |
+| Complex numbers, iteration, fractals | [Fractals](https://science.ruhrbin.site/Math/fractals/) |
+| Higher dimensions, projections, sections | [The Fourth Dimension](https://science.ruhrbin.site/Math/fourth-dimension/) |
+| 3D geometry, polyhedra, Euler's formula | [Platonic Solids](https://science.ruhrbin.site/Math/platonic-solids/) |
+| Topology, curvature, parametric equations | [Surfaces](https://science.ruhrbin.site/Math/parametric-surfaces/) |
+| Fourier series, harmonics, sound and signals | [Fourier Series](https://science.ruhrbin.site/Math/fourier-series/) |
+| Pythagoras' theorem, proof, distance in space | [Pythagoras](https://science.ruhrbin.site/Math/pythagoras/) |
+| Sine, cosine, tangent, radians | [Sine and Cosine](https://science.ruhrbin.site/Math/trigonometry/) |
+| Vectors, dot product, cross product | [Vectors](https://science.ruhrbin.site/Math/vectors/) |
+| Matrices, determinant, eigenvectors | [Matrices](https://science.ruhrbin.site/Math/matrices/) |
+| Circle, ellipse, parabola, hyperbola | [Conic Sections](https://science.ruhrbin.site/Math/conic-sections/) |
+| Fibonacci numbers, golden ratio, irrational numbers | [The Golden Angle](https://science.ruhrbin.site/Math/golden-spiral/) |
+| Prime numbers, factors, the prime number theorem | [Prime Numbers](https://science.ruhrbin.site/Math/primes/) |
+| Chaos, differential equations, attractors | [Strange Attractors](https://science.ruhrbin.site/Math/strange-attractors/) |
+| Cellular automata, algorithms, emergence | [Game of Life](https://science.ruhrbin.site/Math/game-of-life/) |
+| Circles, circumference, area, Monte Carlo method | [Pi](https://science.ruhrbin.site/Math/pi/) |
+| Fractals, noise, fractal dimension | [Mountains from Numbers](https://science.ruhrbin.site/Math/landscapes/) |
+| Algorithms, emergence, vectors | [Bird Flocks](https://science.ruhrbin.site/Math/flocking/) |
+| Exponential growth, SIR model, vaccination | [Epidemics](https://science.ruhrbin.site/Math/epidemic/) |
+| Graphs, algorithms, computer science | [Finding the Way](https://science.ruhrbin.site/Math/shortest-path/) |
+| Exponential growth, powers, compound interest | [The Power of Doubling](https://science.ruhrbin.site/Math/exponential-growth/) |
+| Spheres, map projections, scale, great circles | [Flat Maps](https://science.ruhrbin.site/Math/map-projections/) |
+| Algorithms, sorting, efficiency, computer science | [Sorting](https://science.ruhrbin.site/Math/sorting/) |
+| Modular arithmetic, primes, cryptography, frequency | [Secret Codes](https://science.ruhrbin.site/Math/secret-codes/) |
+| Artificial intelligence, functions, optimisation, data | [Neural Networks](https://science.ruhrbin.site/Math/neural-network/) |
+| Angles, polygons, symmetry, irrational numbers | [Tilings](https://science.ruhrbin.site/Math/tilings/) |
+| Irrational numbers, primes, chaos, the golden ratio | [Number Art](https://science.ruhrbin.site/Art/) |
 
-**[Ninety-one ready-made activities](https://ruhrbin.site/Science/Teach/)** open a simulation with the right settings, ask a real question and come with a checked answer. You can print them.
+**[Ninety-one ready-made activities](https://science.ruhrbin.site/Teach/)** open a simulation with the right settings, ask a real question and come with a checked answer. You can print them.
 
 **Project a module in class**, or **embed it** in a learning platform or slide deck:
 
 ```html
-<iframe src="https://ruhrbin.site/Science/Physics/solar-system/"
+<iframe src="https://science.ruhrbin.site/Physics/solar-system/"
         title="Solar System: Kepler orbits in 3D"
         width="100%" height="600" style="border:0" allowfullscreen></iframe>
 ```
@@ -653,7 +653,7 @@ Because the project is MIT-licensed, you may also download it and use it offline
 
 ## Getting started
 
-Use the **[live site](https://ruhrbin.site/Science/)**, or run it on your own computer:
+Use the **[live site](https://science.ruhrbin.site/)**, or run it on your own computer:
 
 ```bash
 git clone https://github.com/RuHRabin/Science.git
@@ -795,7 +795,7 @@ Yes. It is free to use, with no account, ads or tracking, and the source code is
 Ninety modules. Physics: volcanoes, a roller coaster, wings, the quantum double slit, a rocket launch, lightning, tsunamis, earthquakes, the life of a star, throws, collisions, pendulums, gyroscopes, floating, sound, the Doppler effect, electric circuits, lenses, motors, relativity, the seasons, a black hole, light and rainbows, the Solar System, electric fields, the aurora, a double pendulum, a ripple tank and the scale of the universe. Chemistry: fire, fireworks, the greenhouse effect, snowflakes, bonds, acids, batteries, electrolysis, distillation, solutions, gases, ice, carbon, plastics, soap, radioactivity, atomic orbitals, the periodic table (Elementum 3D), molecular shapes, chemical reactions, DNA, states of matter and crystal lattices. Biology: the heart, cells, cell division, the immune system, the eye, heredity, nerve cells, evolution, foxes and rabbits, leaves, DNA and blood. Mathematics: landscapes, bird flocks, epidemics, shortest paths, sorting, neural networks, secret codes, tilings, world maps, doubling, Pythagoras, sine and cosine, vectors, matrices, conic sections, the golden angle, primes, chaos, the Game of Life, pi, fractals, probability, calculus, the fourth dimension, the Platonic solids, surfaces and Fourier series. There is also a Number Art gallery of nine generative artworks, a page with classroom activities and a glossary.
 
 **Do I need to install anything?**
-No. Open [ruhrbin.site/Science](https://ruhrbin.site/Science/) in any modern browser with WebGL.
+No. Open [science.ruhrbin.site](https://science.ruhrbin.site/) in any modern browser with WebGL.
 
 **Does it work without internet?**
 Yes. Pages you have opened once keep working offline, and *Save everything* on the home page stores the whole site on your device.

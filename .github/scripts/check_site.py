@@ -24,8 +24,7 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 ROOT = os.path.abspath(ARGS[0] if ARGS else ".")
 SUBJECTS = ["Physics", "Chemistry", "Biology", "Math", "Art"]
 SKIP_DIRS = {".git", "node_modules", "templates"}
-# The site is served from ruhrbin.site/Science/, so "/Science/x" means "<repo>/x".
-SITE_PREFIX = "/" + os.environ.get("SITE_BASE", "Science").strip("/") + "/"
+# The site is served from the top of science.ruhrbin.site, so "/x" means "<repo>/x".
 EXTERNAL = ("http:", "https:", "mailto:", "tel:", "data:", "blob:", "javascript:", "#", "//")
 
 errors = []
@@ -100,9 +99,7 @@ def check_refs(path, page):
         p = unquote(urlparse(v).path)
         if not p:
             continue
-        if p.startswith(SITE_PREFIX) or p == SITE_PREFIX.rstrip("/"):
-            target = os.path.join(ROOT, p[len(SITE_PREFIX):])
-        elif p.startswith("/"):
+        if p.startswith("/"):
             target = os.path.join(ROOT, p.lstrip("/"))
         else:
             target = os.path.join(base, p)
