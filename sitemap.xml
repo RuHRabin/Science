@@ -1,887 +1,887 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://ruhrbin.site/Science/</loc>
+    <loc>https://science.ruhrbin.site/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/home.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/home.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/</loc>
+    <loc>https://science.ruhrbin.site/Physics/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/physics.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/physics.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/chemistry.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/chemistry.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/</loc>
+    <loc>https://science.ruhrbin.site/Biology/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/biology.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/biology.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/</loc>
+    <loc>https://science.ruhrbin.site/Math/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/math.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/math.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Art/</loc>
+    <loc>https://science.ruhrbin.site/Art/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/number-art.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/number-art.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/solar-system/</loc>
+    <loc>https://science.ruhrbin.site/Physics/solar-system/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/solar-system.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/solar-system.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/wave-interference/</loc>
+    <loc>https://science.ruhrbin.site/Physics/wave-interference/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/wave-interference.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/wave-interference.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/scale-of-universe/</loc>
+    <loc>https://science.ruhrbin.site/Physics/scale-of-universe/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/scale-of-universe.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/scale-of-universe.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/periodic-table/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/periodic-table/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/periodic-table.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/periodic-table.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/molecules/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/molecules/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/molecules.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/molecules.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/crystal-lattices/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/crystal-lattices/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/crystal-lattices.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/crystal-lattices.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/platonic-solids/</loc>
+    <loc>https://science.ruhrbin.site/Math/platonic-solids/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/platonic-solids.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/platonic-solids.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/parametric-surfaces/</loc>
+    <loc>https://science.ruhrbin.site/Math/parametric-surfaces/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/surfaces.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/surfaces.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/fourier-series/</loc>
+    <loc>https://science.ruhrbin.site/Math/fourier-series/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/fourier-series.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/fourier-series.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/black-hole/</loc>
+    <loc>https://science.ruhrbin.site/Physics/black-hole/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/black-hole.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/black-hole.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/aurora/</loc>
+    <loc>https://science.ruhrbin.site/Physics/aurora/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/aurora.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/aurora.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/double-pendulum/</loc>
+    <loc>https://science.ruhrbin.site/Physics/double-pendulum/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/double-pendulum.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/double-pendulum.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/atomic-orbitals/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/atomic-orbitals/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/atomic-orbitals.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/atomic-orbitals.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/dna/</loc>
+    <loc>https://science.ruhrbin.site/Biology/dna/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/dna.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/dna.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/states-of-matter/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/states-of-matter/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/states-of-matter.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/states-of-matter.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/fractals/</loc>
+    <loc>https://science.ruhrbin.site/Math/fractals/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/fractals.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/fractals.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/fourth-dimension/</loc>
+    <loc>https://science.ruhrbin.site/Math/fourth-dimension/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/fourth-dimension.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/fourth-dimension.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Teach/</loc>
+    <loc>https://science.ruhrbin.site/Teach/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/home.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/home.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Glossary/</loc>
+    <loc>https://science.ruhrbin.site/Glossary/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/home.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/home.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/rainbow/</loc>
+    <loc>https://science.ruhrbin.site/Physics/rainbow/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/rainbow.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/rainbow.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/electric-fields/</loc>
+    <loc>https://science.ruhrbin.site/Physics/electric-fields/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/electric-fields.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/electric-fields.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/reactions/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/reactions/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/reactions.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/reactions.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/probability/</loc>
+    <loc>https://science.ruhrbin.site/Math/probability/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/probability.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/probability.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/calculus/</loc>
+    <loc>https://science.ruhrbin.site/Math/calculus/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/calculus.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/calculus.jpg</image:loc>
     </image:image>
   </url>
 
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/projectiles/</loc>
+    <loc>https://science.ruhrbin.site/Physics/projectiles/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/projectiles.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/projectiles.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/collisions/</loc>
+    <loc>https://science.ruhrbin.site/Physics/collisions/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/collisions.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/collisions.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/pendulum-waves/</loc>
+    <loc>https://science.ruhrbin.site/Physics/pendulum-waves/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/pendulum-waves.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/pendulum-waves.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/gyroscope/</loc>
+    <loc>https://science.ruhrbin.site/Physics/gyroscope/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/gyroscope.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/gyroscope.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/floating/</loc>
+    <loc>https://science.ruhrbin.site/Physics/floating/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/floating.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/floating.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/doppler/</loc>
+    <loc>https://science.ruhrbin.site/Physics/doppler/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/doppler.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/doppler.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/lenses/</loc>
+    <loc>https://science.ruhrbin.site/Physics/lenses/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/lenses.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/lenses.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/electric-motor/</loc>
+    <loc>https://science.ruhrbin.site/Physics/electric-motor/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/electric-motor.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/electric-motor.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/relativity/</loc>
+    <loc>https://science.ruhrbin.site/Physics/relativity/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/relativity.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/relativity.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/seasons/</loc>
+    <loc>https://science.ruhrbin.site/Physics/seasons/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/seasons.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/seasons.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/bonding/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/bonding/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/bonding.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/bonding.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/acids-bases/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/acids-bases/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/acids-bases.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/acids-bases.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/battery/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/battery/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/battery.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/battery.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/dissolving/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/dissolving/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/dissolving.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/dissolving.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/gas-laws/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/gas-laws/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/gas-laws.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/gas-laws.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/water-ice/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/water-ice/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/water-ice.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/water-ice.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/carbon/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/carbon/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/carbon.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/carbon.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/polymers/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/polymers/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/polymers.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/polymers.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/soap/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/soap/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/soap.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/soap.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/radioactivity/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/radioactivity/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/radioactivity.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/radioactivity.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/pythagoras/</loc>
+    <loc>https://science.ruhrbin.site/Math/pythagoras/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/pythagoras.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/pythagoras.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/trigonometry/</loc>
+    <loc>https://science.ruhrbin.site/Math/trigonometry/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/trigonometry.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/trigonometry.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/vectors/</loc>
+    <loc>https://science.ruhrbin.site/Math/vectors/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/vectors.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/vectors.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/matrices/</loc>
+    <loc>https://science.ruhrbin.site/Math/matrices/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/matrices.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/matrices.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/conic-sections/</loc>
+    <loc>https://science.ruhrbin.site/Math/conic-sections/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/conic-sections.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/conic-sections.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/golden-spiral/</loc>
+    <loc>https://science.ruhrbin.site/Math/golden-spiral/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/golden-spiral.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/golden-spiral.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/primes/</loc>
+    <loc>https://science.ruhrbin.site/Math/primes/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/primes.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/primes.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/strange-attractors/</loc>
+    <loc>https://science.ruhrbin.site/Math/strange-attractors/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/strange-attractors.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/strange-attractors.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/game-of-life/</loc>
+    <loc>https://science.ruhrbin.site/Math/game-of-life/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/game-of-life.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/game-of-life.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/pi/</loc>
+    <loc>https://science.ruhrbin.site/Math/pi/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/pi.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/pi.jpg</image:loc>
     </image:image>
   </url>
 
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/rocket/</loc>
+    <loc>https://science.ruhrbin.site/Physics/rocket/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/rocket.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/rocket.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/lightning/</loc>
+    <loc>https://science.ruhrbin.site/Physics/lightning/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/lightning.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/lightning.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/tsunami/</loc>
+    <loc>https://science.ruhrbin.site/Physics/tsunami/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/tsunami.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/tsunami.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/earthquakes/</loc>
+    <loc>https://science.ruhrbin.site/Physics/earthquakes/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/earthquakes.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/earthquakes.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/star-life/</loc>
+    <loc>https://science.ruhrbin.site/Physics/star-life/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/star-life.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/star-life.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/fire/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/fire/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/fire.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/fire.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/fireworks/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/fireworks/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/fireworks.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/fireworks.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/greenhouse/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/greenhouse/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/greenhouse.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/greenhouse.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/snowflakes/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/snowflakes/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/snowflakes.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/snowflakes.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/blood-oxygen/</loc>
+    <loc>https://science.ruhrbin.site/Biology/blood-oxygen/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/blood-oxygen.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/blood-oxygen.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/landscapes/</loc>
+    <loc>https://science.ruhrbin.site/Math/landscapes/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/landscapes.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/landscapes.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/flocking/</loc>
+    <loc>https://science.ruhrbin.site/Math/flocking/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/flocking.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/flocking.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/epidemic/</loc>
+    <loc>https://science.ruhrbin.site/Math/epidemic/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/epidemic.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/epidemic.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/shortest-path/</loc>
+    <loc>https://science.ruhrbin.site/Math/shortest-path/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/shortest-path.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/shortest-path.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/exponential-growth/</loc>
+    <loc>https://science.ruhrbin.site/Math/exponential-growth/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/exponential-growth.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/exponential-growth.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/cell/</loc>
+    <loc>https://science.ruhrbin.site/Biology/cell/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/cell.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/cell.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/heart/</loc>
+    <loc>https://science.ruhrbin.site/Biology/heart/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/heart.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/heart.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/neuron/</loc>
+    <loc>https://science.ruhrbin.site/Biology/neuron/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/neuron.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/neuron.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/evolution/</loc>
+    <loc>https://science.ruhrbin.site/Biology/evolution/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/evolution.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/evolution.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/leaf/</loc>
+    <loc>https://science.ruhrbin.site/Biology/leaf/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/leaf.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/leaf.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/circuits/</loc>
+    <loc>https://science.ruhrbin.site/Physics/circuits/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/circuits.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/circuits.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/sound/</loc>
+    <loc>https://science.ruhrbin.site/Physics/sound/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/sound.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/sound.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/electrolysis/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/electrolysis/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/electrolysis.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/electrolysis.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/cell-division/</loc>
+    <loc>https://science.ruhrbin.site/Biology/cell-division/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/cell-division.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/cell-division.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/immune-system/</loc>
+    <loc>https://science.ruhrbin.site/Biology/immune-system/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/immune-system.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/immune-system.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/foxes-rabbits/</loc>
+    <loc>https://science.ruhrbin.site/Biology/foxes-rabbits/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/foxes-rabbits.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/foxes-rabbits.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/map-projections/</loc>
+    <loc>https://science.ruhrbin.site/Math/map-projections/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/map-projections.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/map-projections.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/sorting/</loc>
+    <loc>https://science.ruhrbin.site/Math/sorting/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/sorting.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/sorting.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/volcano/</loc>
+    <loc>https://science.ruhrbin.site/Physics/volcano/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/volcano.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/volcano.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/roller-coaster/</loc>
+    <loc>https://science.ruhrbin.site/Physics/roller-coaster/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/roller-coaster.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/roller-coaster.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/flight/</loc>
+    <loc>https://science.ruhrbin.site/Physics/flight/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/flight.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/flight.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Physics/double-slit/</loc>
+    <loc>https://science.ruhrbin.site/Physics/double-slit/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/double-slit.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/double-slit.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Chemistry/distillation/</loc>
+    <loc>https://science.ruhrbin.site/Chemistry/distillation/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/distillation.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/distillation.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/eye/</loc>
+    <loc>https://science.ruhrbin.site/Biology/eye/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/eye.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/eye.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Biology/heredity/</loc>
+    <loc>https://science.ruhrbin.site/Biology/heredity/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/heredity.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/heredity.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/secret-codes/</loc>
+    <loc>https://science.ruhrbin.site/Math/secret-codes/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/secret-codes.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/secret-codes.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/neural-network/</loc>
+    <loc>https://science.ruhrbin.site/Math/neural-network/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/neural-network.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/neural-network.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ruhrbin.site/Science/Math/tilings/</loc>
+    <loc>https://science.ruhrbin.site/Math/tilings/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ruhrbin.site/Science/assets/og/tilings.jpg</image:loc>
+      <image:loc>https://science.ruhrbin.site/assets/og/tilings.jpg</image:loc>
     </image:image>
   </url>
 </urlset>

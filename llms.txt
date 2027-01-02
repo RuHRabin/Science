@@ -2,120 +2,120 @@
 
 > Science is a free, open-source collection of interactive 3D simulations for physics, chemistry, biology and mathematics that runs in a web browser. Each module is a single web page with a 3D scene the reader can rotate and control, usually with a guided story and a short quiz, followed by a short article that explains the science, lists its sources and states its simplifications. Built with three.js (WebGL). No installation or account needed. Works offline after the first visit. MIT License. Created by Rakib Ul Hasan Rabin; content verified by Arbin.
 
-Live site: https://ruhrbin.site/Science/
+Live site: https://science.ruhrbin.site/
 Source code: https://github.com/RuHRabin/Science
 Author on X: https://x.com/RuHRabin (@RuHRabin)
 
 ## Physics
 
-- [Light and Rainbows](https://ruhrbin.site/Science/Physics/rainbow/): Refraction and dispersion in a prism and in a raindrop, and a calculated double rainbow for any height of the Sun.
-- [Electric Fields](https://ruhrbin.site/Science/Physics/electric-fields/): Drag point charges and see field lines, voltage as a landscape, the field at any point and the path of a test charge. Includes a capacitor.
-- [Black Hole](https://ruhrbin.site/Science/Physics/black-hole/): A ray-traced black hole. Every pixel follows a light path through curved spacetime: shadow, photon ring, lensed disk, Doppler beaming and the real night sky behind.
-- [Aurora](https://ruhrbin.site/Science/Physics/aurora/): A proton in Earth's dipole field, solved with the relativistic Lorentz force: gyration, mirror points, drift and the loss cone. Raise the Kp index to move the auroral oval.
-- [Double Pendulum](https://ruhrbin.site/Science/Physics/double-pendulum/): 41 nearly identical double pendulums drift apart. Live graph of the gap, an estimate of the Lyapunov exponent and an energy check.
-- [Solar System: Kepler orbits in 3D](https://ruhrbin.site/Science/Physics/solar-system/): The eight planets on their real elliptical orbits, positioned by solving Kepler's equation from NASA JPL J2000 orbital elements. Time controls, date jump (1800 to 2200), true or compressed distance scale, and per-planet distance, orbital speed, period and eccentricity.
-- [Wave Interference: a 3D ripple tank](https://ruhrbin.site/Science/Physics/wave-interference/): Two point sources produce circular waves that superpose into an interference pattern. Controls for wavelength, source separation and phase difference, with nodal lines highlighted and counted. Explains path difference and d sin θ = mλ.
-- [The Scale of the Universe: 62 powers of ten](https://ruhrbin.site/Science/Physics/scale-of-universe/): A 3D logarithmic zoom from the Planck length (1.616255 × 10⁻³⁵ m, CODATA 2022) to the observable universe (about 8.8 × 10²⁶ m, comoving). Objects: proton (1.68 fm, twice the CODATA 2022 charge radius), gold-197 nucleus (10.9 fm), hydrogen atom (twice the Bohr radius), water molecule (about 0.28 nm), DNA (2 nm), SARS-CoV-2 (60–140 nm), E. coli (about 2 µm), red blood cell (7–8 µm), human hair (about 70 µm), ant, human, blue whale (about 25 m), Mount Everest (8848.86 m), the Moon (3 475 km), Earth, Sun, 1 AU (149 597 870 700 m), Neptune's orbit (30.07 AU), light-year, Proxima Centauri (4.2465 light-years, Gaia DR3), Omega Centauri (about 150 light-years), Milky Way (about 100 000 light-years), Local Group (about 10 million light-years), Laniakea (about 160 Mpc). States that nothing below about 10⁻¹⁸ m has been probed and that the Planck length is not a pixel of space.
-- [Projectiles](https://ruhrbin.site/Science/Physics/projectiles/): Throws on Earth, the Moon, Mars, Titan and Venus, with or without air drag, compared with a fan of other angles.
-- [Collisions](https://ruhrbin.site/Science/Physics/collisions/): Newton's cradle with 2 to 9 balls, and two carts of any mass, speed and bounce. Momentum and energy are counted before and after.
-- [Pendulum Waves](https://ruhrbin.site/Science/Physics/pendulum-waves/): 3 to 31 pendulums whose lengths make them fall out of step and meet again. Works on Earth, Mars and the Moon.
-- [Gyroscope](https://ruhrbin.site/Science/Physics/gyroscope/): A heavy symmetrical top, solved with its full equations: precession, nodding, friction, and the arrows that explain it.
-- [Floating and Sinking](https://ruhrbin.site/Science/Physics/floating/): Eight materials in five liquids, solid or hollow, with weight and buoyancy as arrows and a real bobbing motion.
-- [Doppler Effect](https://ruhrbin.site/Science/Physics/doppler/): A flying source of sound from standing still to twice the speed of sound, with its wave rings, the Mach cone and the tone that the listener hears.
-- [Lenses](https://ruhrbin.site/Science/Physics/lenses/): A thin lens with its three classic rays, or a grown cluster of rays, and an eye with short or long sight, ageing and glasses.
-- [Electric Motor](https://ruhrbin.site/Science/Physics/electric-motor/): A coil between two magnets, as a motor with a commutator, load and back voltage, or as a generator turned by hand.
-- [Special Relativity](https://ruhrbin.site/Science/Physics/relativity/): Light clocks at up to 99.5% of the speed of light, a rocket that shrinks, and the twins on a trip to four real stars.
-- [Seasons and the Moon](https://ruhrbin.site/Science/Physics/seasons/): Earth through the year at any tilt, with daylight and the height of the Sun for any latitude, and the Moon's phases and eclipses.
-- [Rocket Launch](https://ruhrbin.site/Science/Physics/rocket/): A two-stage rocket flown with real masses and thrust, from the pad through max Q and stage separation into orbit, or back down again.
-- [Lightning](https://ruhrbin.site/Science/Physics/lightning/): Bolts that feel their way down and jump to the first thing in reach, the seconds until the thunder, and five places to wait: which are safe?
-- [Tsunami](https://ruhrbin.site/Science/Physics/tsunami/): A slice of the ocean, calculated with the shallow-water equations: the wave slows down, grows, pulls the sea back and floods the coast.
-- [Earthquakes](https://ruhrbin.site/Science/Physics/earthquakes/): Three buildings on shaking ground with resonance and rubber bearings, and P and S waves traced through the Earth model PREM.
-- [Life of a Star](https://ruhrbin.site/Science/Physics/star-life/): The whole life of a star between 0.1 and 40 solar masses, with its place in the Hertzsprung–Russell diagram, up to supernova, pulsar or black hole.
-- [Electric Circuits](https://ruhrbin.site/Science/Physics/circuits/): A battery and up to three lamps in series or in parallel, with moving charges, voltage drawn as height, a broken lamp, a short circuit and a fuse.
-- [Sound](https://ruhrbin.site/Science/Physics/sound/): A tone travels through air, helium, water, steel or nothing, with its wavelength and the movement of the particles, and a guitar string with frets, tension and overtones to hear.
-- [Volcanoes](https://ruhrbin.site/Science/Physics/volcano/): An erupting volcano that can be cut open. Stickiness and gas decide between lava rivers, fountains, a dome and a column of ash, whose height follows a published rule.
-- [Roller Coaster](https://ruhrbin.site/Science/Physics/roller-coaster/): A track with a first hill, a loop and a second hill, calculated with friction on four worlds. Coloured bands show the energy, the card shows the g-forces, and the front seat is free.
-- [How Wings Fly](https://ruhrbin.site/Science/Physics/flight/): A wing in a wind tunnel with smoke that follows the exact flow around it, four flyers from an albatross to an airliner, thin air up to 12 km, flaps and the stall.
-- [Quantum Double Slit](https://ruhrbin.site/Science/Physics/double-slit/): Photons, electrons or C₆₀ molecules arrive one by one and draw the calculated pattern. Close a slit or watch the way, and the stripes are gone.
+- [Light and Rainbows](https://science.ruhrbin.site/Physics/rainbow/): Refraction and dispersion in a prism and in a raindrop, and a calculated double rainbow for any height of the Sun.
+- [Electric Fields](https://science.ruhrbin.site/Physics/electric-fields/): Drag point charges and see field lines, voltage as a landscape, the field at any point and the path of a test charge. Includes a capacitor.
+- [Black Hole](https://science.ruhrbin.site/Physics/black-hole/): A ray-traced black hole. Every pixel follows a light path through curved spacetime: shadow, photon ring, lensed disk, Doppler beaming and the real night sky behind.
+- [Aurora](https://science.ruhrbin.site/Physics/aurora/): A proton in Earth's dipole field, solved with the relativistic Lorentz force: gyration, mirror points, drift and the loss cone. Raise the Kp index to move the auroral oval.
+- [Double Pendulum](https://science.ruhrbin.site/Physics/double-pendulum/): 41 nearly identical double pendulums drift apart. Live graph of the gap, an estimate of the Lyapunov exponent and an energy check.
+- [Solar System: Kepler orbits in 3D](https://science.ruhrbin.site/Physics/solar-system/): The eight planets on their real elliptical orbits, positioned by solving Kepler's equation from NASA JPL J2000 orbital elements. Time controls, date jump (1800 to 2200), true or compressed distance scale, and per-planet distance, orbital speed, period and eccentricity.
+- [Wave Interference: a 3D ripple tank](https://science.ruhrbin.site/Physics/wave-interference/): Two point sources produce circular waves that superpose into an interference pattern. Controls for wavelength, source separation and phase difference, with nodal lines highlighted and counted. Explains path difference and d sin θ = mλ.
+- [The Scale of the Universe: 62 powers of ten](https://science.ruhrbin.site/Physics/scale-of-universe/): A 3D logarithmic zoom from the Planck length (1.616255 × 10⁻³⁵ m, CODATA 2022) to the observable universe (about 8.8 × 10²⁶ m, comoving). Objects: proton (1.68 fm, twice the CODATA 2022 charge radius), gold-197 nucleus (10.9 fm), hydrogen atom (twice the Bohr radius), water molecule (about 0.28 nm), DNA (2 nm), SARS-CoV-2 (60–140 nm), E. coli (about 2 µm), red blood cell (7–8 µm), human hair (about 70 µm), ant, human, blue whale (about 25 m), Mount Everest (8848.86 m), the Moon (3 475 km), Earth, Sun, 1 AU (149 597 870 700 m), Neptune's orbit (30.07 AU), light-year, Proxima Centauri (4.2465 light-years, Gaia DR3), Omega Centauri (about 150 light-years), Milky Way (about 100 000 light-years), Local Group (about 10 million light-years), Laniakea (about 160 Mpc). States that nothing below about 10⁻¹⁸ m has been probed and that the Planck length is not a pixel of space.
+- [Projectiles](https://science.ruhrbin.site/Physics/projectiles/): Throws on Earth, the Moon, Mars, Titan and Venus, with or without air drag, compared with a fan of other angles.
+- [Collisions](https://science.ruhrbin.site/Physics/collisions/): Newton's cradle with 2 to 9 balls, and two carts of any mass, speed and bounce. Momentum and energy are counted before and after.
+- [Pendulum Waves](https://science.ruhrbin.site/Physics/pendulum-waves/): 3 to 31 pendulums whose lengths make them fall out of step and meet again. Works on Earth, Mars and the Moon.
+- [Gyroscope](https://science.ruhrbin.site/Physics/gyroscope/): A heavy symmetrical top, solved with its full equations: precession, nodding, friction, and the arrows that explain it.
+- [Floating and Sinking](https://science.ruhrbin.site/Physics/floating/): Eight materials in five liquids, solid or hollow, with weight and buoyancy as arrows and a real bobbing motion.
+- [Doppler Effect](https://science.ruhrbin.site/Physics/doppler/): A flying source of sound from standing still to twice the speed of sound, with its wave rings, the Mach cone and the tone that the listener hears.
+- [Lenses](https://science.ruhrbin.site/Physics/lenses/): A thin lens with its three classic rays, or a grown cluster of rays, and an eye with short or long sight, ageing and glasses.
+- [Electric Motor](https://science.ruhrbin.site/Physics/electric-motor/): A coil between two magnets, as a motor with a commutator, load and back voltage, or as a generator turned by hand.
+- [Special Relativity](https://science.ruhrbin.site/Physics/relativity/): Light clocks at up to 99.5% of the speed of light, a rocket that shrinks, and the twins on a trip to four real stars.
+- [Seasons and the Moon](https://science.ruhrbin.site/Physics/seasons/): Earth through the year at any tilt, with daylight and the height of the Sun for any latitude, and the Moon's phases and eclipses.
+- [Rocket Launch](https://science.ruhrbin.site/Physics/rocket/): A two-stage rocket flown with real masses and thrust, from the pad through max Q and stage separation into orbit, or back down again.
+- [Lightning](https://science.ruhrbin.site/Physics/lightning/): Bolts that feel their way down and jump to the first thing in reach, the seconds until the thunder, and five places to wait: which are safe?
+- [Tsunami](https://science.ruhrbin.site/Physics/tsunami/): A slice of the ocean, calculated with the shallow-water equations: the wave slows down, grows, pulls the sea back and floods the coast.
+- [Earthquakes](https://science.ruhrbin.site/Physics/earthquakes/): Three buildings on shaking ground with resonance and rubber bearings, and P and S waves traced through the Earth model PREM.
+- [Life of a Star](https://science.ruhrbin.site/Physics/star-life/): The whole life of a star between 0.1 and 40 solar masses, with its place in the Hertzsprung–Russell diagram, up to supernova, pulsar or black hole.
+- [Electric Circuits](https://science.ruhrbin.site/Physics/circuits/): A battery and up to three lamps in series or in parallel, with moving charges, voltage drawn as height, a broken lamp, a short circuit and a fuse.
+- [Sound](https://science.ruhrbin.site/Physics/sound/): A tone travels through air, helium, water, steel or nothing, with its wavelength and the movement of the particles, and a guitar string with frets, tension and overtones to hear.
+- [Volcanoes](https://science.ruhrbin.site/Physics/volcano/): An erupting volcano that can be cut open. Stickiness and gas decide between lava rivers, fountains, a dome and a column of ash, whose height follows a published rule.
+- [Roller Coaster](https://science.ruhrbin.site/Physics/roller-coaster/): A track with a first hill, a loop and a second hill, calculated with friction on four worlds. Coloured bands show the energy, the card shows the g-forces, and the front seat is free.
+- [How Wings Fly](https://science.ruhrbin.site/Physics/flight/): A wing in a wind tunnel with smoke that follows the exact flow around it, four flyers from an albatross to an airliner, thin air up to 12 km, flaps and the stall.
+- [Quantum Double Slit](https://science.ruhrbin.site/Physics/double-slit/): Photons, electrons or C₆₀ molecules arrive one by one and draw the calculated pattern. Close a slit or watch the way, and the stripes are gone.
 
 ## Chemistry
 
-- [Chemical Reactions](https://ruhrbin.site/Science/Chemistry/reactions/): Colliding molecules swap atoms. Temperature, activation energy, released energy and a catalyst can be changed; rate and equilibrium are compared with theory.
-- [Atomic Orbitals](https://ruhrbin.site/Science/Chemistry/atomic-orbitals/): The exact orbitals of hydrogen for n = 1 to 5 as a cloud, as the 90% surface or as single measurements, with nodes, energies and the radial distribution.
-- [States of Matter](https://ruhrbin.site/Science/Chemistry/states-of-matter/): Molecular dynamics of 343 argon atoms: melting, evaporation and condensation, with live speeds against the Maxwell–Boltzmann curve.
-- [Elementum 3D: interactive 3D periodic table](https://ruhrbin.site/Science/Chemistry/periodic-table/): What all 118 elements look like: a realistic 3D sample of each, shown solid, liquid and gas with its atoms, as a Bohr-style atom, weighed against water, and in an everyday use. State of every element at any temperature, height charts (density, melting point, atom size, electronegativity, abundance), search, a game, a full data table and deep links such as #Fe.
-- [Molecular Shapes: 3D VSEPR viewer](https://ruhrbin.site/Science/Chemistry/molecules/): Eleven molecules (H2O, NH3, CH4, CO2, BF3, PCl5, SF6, XeF4, C2H4, C2H2, C6H6) built from measured bond lengths and angles (NIST CCCBDB). Ball-and-stick or space-filling, lone pairs, molecular shape, bond angle and dipole moment.
-- [Crystal Lattices: unit cells in 3D](https://ruhrbin.site/Science/Chemistry/crystal-lattices/): Simple cubic, BCC, FCC, HCP, rock salt (NaCl), caesium chloride and diamond. Coordination number, atoms per unit cell, packing efficiency (34% to 74%) and lattice constants.
-- [Chemical Bonds](https://ruhrbin.site/Science/Chemistry/bonding/): Seven pairs of atoms from salt to nitrogen as shell diagrams, and a hammer test for a salt crystal and a metal.
-- [Acids and Bases](https://ruhrbin.site/Science/Chemistry/acids-bases/): Fourteen everyday liquids on the pH scale, four indicators, and the exact titration curves of a strong and a weak acid.
-- [Battery](https://ruhrbin.site/Science/Chemistry/battery/): A galvanic cell from any two of six metals, with electrons, ions, a salt bridge and the voltage as it runs down.
-- [Dissolving](https://ruhrbin.site/Science/Chemistry/dissolving/): A salt crystal taken apart by water molecules, and how much of five substances fits into water between 0 and 100 °C.
-- [Gas Laws](https://ruhrbin.site/Science/Chemistry/gas-laws/): Up to 400 flying molecules under a piston. The pressure is counted from their hits and compared with pV = nRT.
-- [Water and Ice](https://ruhrbin.site/Science/Chemistry/water-ice/): Ice Ih built by the ice rules, melted molecule by molecule, with hydrogen bonds and the measured density of water.
-- [The Faces of Carbon](https://ruhrbin.site/Science/Chemistry/carbon/): Diamond, graphite, graphene, nanotubes of any type and C₆₀, all with measured bond lengths.
-- [Plastics and Rubber](https://ruhrbin.site/Science/Chemistry/polymers/): Four plastics built link by link, and a tangle of chains that can be pulled, warmed and cross-linked into rubber.
-- [Soap](https://ruhrbin.site/Science/Chemistry/soap/): Soap molecules gather at the surface and in micelles, lift grease, and form a bubble with physically computed film colours.
-- [Radioactivity](https://ruhrbin.site/Science/Chemistry/radioactivity/): A thousand atoms decay by chance against the exact law for five isotopes, and a chain reaction with size and control rods.
-- [Fire](https://ruhrbin.site/Science/Chemistry/fire/): A candle with its zones, under a glass and in space, and three kinds of fire to put out with water, a lid or CO₂. One of them explodes.
-- [Fireworks](https://ruhrbin.site/Science/Chemistry/fireworks/): Eight metals and mixtures over a lake at night or in a Bunsen flame. The colours are calculated from their spectral lines.
-- [The Greenhouse Effect](https://ruhrbin.site/Science/Chemistry/greenhouse/): Sunlight in, heat out, and what greenhouse gases do to it, with the long-term temperature for any amount of CO₂. Then one molecule in infrared light.
-- [Snowflakes](https://ruhrbin.site/Science/Chemistry/snowflakes/): A crystal that grows from vapour on a six-sided grid. Temperature and moisture decide between stars, plates, needles and columns.
-- [Electrolysis](https://ruhrbin.site/Science/Chemistry/electrolysis/): Water is split into hydrogen and oxygen, counted with Faraday's law, and an iron key is plated with copper. Too little voltage does nothing, too much current ruins the coat.
-- [Distillation](https://ruhrbin.site/Science/Chemistry/distillation/): A flask, a column of up to eight steps, a cooler and a receiver. Alcohol and water follow measured vapour data, and sea water leaves its salt behind.
+- [Chemical Reactions](https://science.ruhrbin.site/Chemistry/reactions/): Colliding molecules swap atoms. Temperature, activation energy, released energy and a catalyst can be changed; rate and equilibrium are compared with theory.
+- [Atomic Orbitals](https://science.ruhrbin.site/Chemistry/atomic-orbitals/): The exact orbitals of hydrogen for n = 1 to 5 as a cloud, as the 90% surface or as single measurements, with nodes, energies and the radial distribution.
+- [States of Matter](https://science.ruhrbin.site/Chemistry/states-of-matter/): Molecular dynamics of 343 argon atoms: melting, evaporation and condensation, with live speeds against the Maxwell–Boltzmann curve.
+- [Elementum 3D: interactive 3D periodic table](https://science.ruhrbin.site/Chemistry/periodic-table/): What all 118 elements look like: a realistic 3D sample of each, shown solid, liquid and gas with its atoms, as a Bohr-style atom, weighed against water, and in an everyday use. State of every element at any temperature, height charts (density, melting point, atom size, electronegativity, abundance), search, a game, a full data table and deep links such as #Fe.
+- [Molecular Shapes: 3D VSEPR viewer](https://science.ruhrbin.site/Chemistry/molecules/): Eleven molecules (H2O, NH3, CH4, CO2, BF3, PCl5, SF6, XeF4, C2H4, C2H2, C6H6) built from measured bond lengths and angles (NIST CCCBDB). Ball-and-stick or space-filling, lone pairs, molecular shape, bond angle and dipole moment.
+- [Crystal Lattices: unit cells in 3D](https://science.ruhrbin.site/Chemistry/crystal-lattices/): Simple cubic, BCC, FCC, HCP, rock salt (NaCl), caesium chloride and diamond. Coordination number, atoms per unit cell, packing efficiency (34% to 74%) and lattice constants.
+- [Chemical Bonds](https://science.ruhrbin.site/Chemistry/bonding/): Seven pairs of atoms from salt to nitrogen as shell diagrams, and a hammer test for a salt crystal and a metal.
+- [Acids and Bases](https://science.ruhrbin.site/Chemistry/acids-bases/): Fourteen everyday liquids on the pH scale, four indicators, and the exact titration curves of a strong and a weak acid.
+- [Battery](https://science.ruhrbin.site/Chemistry/battery/): A galvanic cell from any two of six metals, with electrons, ions, a salt bridge and the voltage as it runs down.
+- [Dissolving](https://science.ruhrbin.site/Chemistry/dissolving/): A salt crystal taken apart by water molecules, and how much of five substances fits into water between 0 and 100 °C.
+- [Gas Laws](https://science.ruhrbin.site/Chemistry/gas-laws/): Up to 400 flying molecules under a piston. The pressure is counted from their hits and compared with pV = nRT.
+- [Water and Ice](https://science.ruhrbin.site/Chemistry/water-ice/): Ice Ih built by the ice rules, melted molecule by molecule, with hydrogen bonds and the measured density of water.
+- [The Faces of Carbon](https://science.ruhrbin.site/Chemistry/carbon/): Diamond, graphite, graphene, nanotubes of any type and C₆₀, all with measured bond lengths.
+- [Plastics and Rubber](https://science.ruhrbin.site/Chemistry/polymers/): Four plastics built link by link, and a tangle of chains that can be pulled, warmed and cross-linked into rubber.
+- [Soap](https://science.ruhrbin.site/Chemistry/soap/): Soap molecules gather at the surface and in micelles, lift grease, and form a bubble with physically computed film colours.
+- [Radioactivity](https://science.ruhrbin.site/Chemistry/radioactivity/): A thousand atoms decay by chance against the exact law for five isotopes, and a chain reaction with size and control rods.
+- [Fire](https://science.ruhrbin.site/Chemistry/fire/): A candle with its zones, under a glass and in space, and three kinds of fire to put out with water, a lid or CO₂. One of them explodes.
+- [Fireworks](https://science.ruhrbin.site/Chemistry/fireworks/): Eight metals and mixtures over a lake at night or in a Bunsen flame. The colours are calculated from their spectral lines.
+- [The Greenhouse Effect](https://science.ruhrbin.site/Chemistry/greenhouse/): Sunlight in, heat out, and what greenhouse gases do to it, with the long-term temperature for any amount of CO₂. Then one molecule in infrared light.
+- [Snowflakes](https://science.ruhrbin.site/Chemistry/snowflakes/): A crystal that grows from vapour on a six-sided grid. Temperature and moisture decide between stars, plates, needles and columns.
+- [Electrolysis](https://science.ruhrbin.site/Chemistry/electrolysis/): Water is split into hydrogen and oxygen, counted with Faraday's law, and an iron key is plated with copper. Too little voltage does nothing, too much current ruins the coat.
+- [Distillation](https://science.ruhrbin.site/Chemistry/distillation/): A flask, a column of up to eight steps, a cooler and a receiver. Alcohol and water follow measured vapour data, and sea water leaves its salt behind.
 
 ## Biology
 
-- [The Cell](https://ruhrbin.site/Science/Biology/cell/): An animal and a plant cell, cut open, with twelve parts to click, traffic along the microtubules and a search game.
-- [The Heart](https://ruhrbin.site/Science/Biology/heart/): A beating heart to open, with chambers, valves, blood flow and ECG at any pulse, and a rhythm game for chest compressions.
-- [Nerve Cells](https://ruhrbin.site/Science/Biology/neuron/): A nerve cell that fires or stays silent after the equations of Hodgkin and Huxley, with and without myelin, and a test of your reaction time.
-- [Evolution](https://ruhrbin.site/Science/Biology/evolution/): Sixty beetles on moss, sand, soil, snow or leaves. You or a bird eat those that stand out, the others have children, and the colours shift.
-- [The Leaf](https://ruhrbin.site/Science/Biology/leaf/): A block cut out of a leaf with its cells, vein and pores. Light, water, carbon dioxide and temperature decide how much sugar it makes.
-- [DNA](https://ruhrbin.site/Science/Biology/dna/): A B-DNA double helix. Type a sequence, unzip it and read it codon by codon. Includes the start of the human insulin and beta-haemoglobin genes and the sickle-cell change.
-- [Blood and Oxygen](https://ruhrbin.site/Science/Biology/blood-oxygen/): Red blood cells load and unload oxygen in the lungs, in a muscle, on a mountain and with carbon monoxide in the air. Plus one haemoglobin with its four seats.
-- [Cell Division](https://ruhrbin.site/Science/Biology/cell-division/): Mitosis and meiosis as one continuous movement you can drag back and forth, with the spindle, crossing over, a shuffle button and a pair that fails to separate.
-- [The Immune System](https://ruhrbin.site/Science/Biology/immune-system/): Three weeks of an infection with viruses, antibodies and a macrophage, with and without a vaccine, for viruses that change. Plus an antibody to build like a key.
-- [Foxes and Rabbits](https://ruhrbin.site/Science/Biology/foxes-rabbits/): A meadow with up to 600 rabbits and 200 foxes that walk, eat, have young and starve. Their numbers swing, crash or settle, depending on how fast the grass grows.
-- [The Eye](https://ruhrbin.site/Science/Biology/eye/): An eye cut in half with rays from a tree to the retina, a lens that changes its shape and grows stiff with age, and a field of cones that answer to red, green and blue light.
-- [Heredity](https://ruhrbin.site/Science/Biology/heredity/): Punnett squares for one or two genes as a wooden tray of peas, next to up to 400 children drawn by chance and sorted into heaps.
+- [The Cell](https://science.ruhrbin.site/Biology/cell/): An animal and a plant cell, cut open, with twelve parts to click, traffic along the microtubules and a search game.
+- [The Heart](https://science.ruhrbin.site/Biology/heart/): A beating heart to open, with chambers, valves, blood flow and ECG at any pulse, and a rhythm game for chest compressions.
+- [Nerve Cells](https://science.ruhrbin.site/Biology/neuron/): A nerve cell that fires or stays silent after the equations of Hodgkin and Huxley, with and without myelin, and a test of your reaction time.
+- [Evolution](https://science.ruhrbin.site/Biology/evolution/): Sixty beetles on moss, sand, soil, snow or leaves. You or a bird eat those that stand out, the others have children, and the colours shift.
+- [The Leaf](https://science.ruhrbin.site/Biology/leaf/): A block cut out of a leaf with its cells, vein and pores. Light, water, carbon dioxide and temperature decide how much sugar it makes.
+- [DNA](https://science.ruhrbin.site/Biology/dna/): A B-DNA double helix. Type a sequence, unzip it and read it codon by codon. Includes the start of the human insulin and beta-haemoglobin genes and the sickle-cell change.
+- [Blood and Oxygen](https://science.ruhrbin.site/Biology/blood-oxygen/): Red blood cells load and unload oxygen in the lungs, in a muscle, on a mountain and with carbon monoxide in the air. Plus one haemoglobin with its four seats.
+- [Cell Division](https://science.ruhrbin.site/Biology/cell-division/): Mitosis and meiosis as one continuous movement you can drag back and forth, with the spindle, crossing over, a shuffle button and a pair that fails to separate.
+- [The Immune System](https://science.ruhrbin.site/Biology/immune-system/): Three weeks of an infection with viruses, antibodies and a macrophage, with and without a vaccine, for viruses that change. Plus an antibody to build like a key.
+- [Foxes and Rabbits](https://science.ruhrbin.site/Biology/foxes-rabbits/): A meadow with up to 600 rabbits and 200 foxes that walk, eat, have young and starve. Their numbers swing, crash or settle, depending on how fast the grass grows.
+- [The Eye](https://science.ruhrbin.site/Biology/eye/): An eye cut in half with rays from a tree to the retina, a lens that changes its shape and grows stiff with age, and a field of cones that answer to red, green and blue light.
+- [Heredity](https://science.ruhrbin.site/Biology/heredity/): Punnett squares for one or two genes as a wooden tray of peas, next to up to 400 children drawn by chance and sorted into heaps.
 
 ## Mathematics
 
-- [Probability](https://ruhrbin.site/Science/Math/probability/): A 3D Galton board with up to 14 rows and any chance per pin, compared with the binomial distribution.
-- [Calculus](https://ruhrbin.site/Science/Math/calculus/): Slope of a curve, area under it and the solid it makes when it spins, each approached step by step and compared with the exact value.
-- [Fractals](https://ruhrbin.site/Science/Math/fractals/): The Mandelbrot set down to a zoom of 10¹⁵, the path of any point, Julia sets and the 3D Mandelbulb.
-- [The Fourth Dimension](https://ruhrbin.site/Science/Math/fourth-dimension/): The six regular convex 4D polytopes as rotating shadows (perspective or curved) and as slices, with counts checked by Euler's formula in 4D.
-- [The Five Platonic Solids](https://ruhrbin.site/Science/Math/platonic-solids/): Tetrahedron, cube, octahedron, dodecahedron and icosahedron, with vertex, edge and face counts computed from the model to verify Euler's formula V − E + F = 2, exploded faces, dual solids and the proof that there are exactly five.
-- [Surfaces: from the torus to the Klein bottle](https://ruhrbin.site/Science/Math/parametric-surfaces/): Sphere, torus, saddle, Möbius strip, Klein bottle and the helicoid–catenoid morph, coloured by Gaussian curvature or by side, with a normal vector walked around to show orientability.
-- [Fourier Series: draw anything with circles](https://ruhrbin.site/Science/Math/fourier-series/): Draw any shape and watch a chain of spinning circles (a discrete Fourier transform) redraw it, build a square wave from odd harmonics, see the Gibbs overshoot settle near 9%, and hear the harmonics as tones.
-- [Pythagoras](https://ruhrbin.site/Science/Math/pythagoras/): The theorem as pouring water, as a puzzle proof for any right triangle, and as the diagonal of a box.
-- [Sine and Cosine](https://ruhrbin.site/Science/Math/trigonometry/): The unit circle unrolled into a helix. Its two shadows are the sine and the cosine wave.
-- [Vectors](https://ruhrbin.site/Science/Math/vectors/): Two arrows to drag in space, with their sum, their dot product as a shadow and their cross product as an area.
-- [Matrices](https://ruhrbin.site/Science/Math/matrices/): Turn, stretch, shear, mirror or flatten a cube with any 3 × 3 matrix, with its determinant and eigenvectors.
-- [Conic Sections](https://ruhrbin.site/Science/Math/conic-sections/): A blade cuts a double cone at any tilt and height. The curve, its eccentricity and its focal points are shown.
-- [The Golden Angle](https://ruhrbin.site/Science/Math/golden-spiral/): Seeds, scales or leaves placed at any angle to a thousandth of a degree, with the Fibonacci spirals coloured.
-- [Prime Numbers](https://ruhrbin.site/Science/Math/primes/): The sieve up to 120, the Ulam spiral up to 10,201 numbers, the count of primes up to a million, and a prime tester.
-- [Strange Attractors](https://ruhrbin.site/Science/Math/strange-attractors/): Lorenz, Rössler, Thomas, Aizawa and Halvorsen, with two close starts drifting apart or a cloud of 300 points.
-- [Game of Life](https://ruhrbin.site/Science/Math/game-of-life/): Conway's game and three related rules, with the past stacked into a tower, seven starting patterns and free drawing.
-- [Pi](https://ruhrbin.site/Science/Math/pi/): A rolling wheel, a circle cut into slices, the polygons of Archimedes and a rain of random drops, all leading to π.
-- [Mountains from Numbers](https://ruhrbin.site/Science/Math/landscapes/): Terrain from up to nine layers of gradient noise, with any roughness, sea level and time of day, and a coastline to measure with rulers of any length.
-- [Bird Flocks](https://ruhrbin.site/Science/Math/flocking/): 1,000 starlings at dusk that follow three rules and watch a few neighbours. Change the rules, send in a falcon or fly along.
-- [Epidemics](https://ruhrbin.site/Science/Math/epidemic/): 800 people on a square, one of them ill. Change the R number, vaccination and contacts, and compare the crowd with the SIR model.
-- [Finding the Way](https://ruhrbin.site/Science/Math/shortest-path/): Dijkstra, A* and a greedy search in a city at night with a river, a motorway and rush hour. Choose any start and goal.
-- [The Power of Doubling](https://ruhrbin.site/Science/Math/exponential-growth/): Rice that doubles on a chessboard, next to things of the same scale, and savings or debts with interest on interest.
-- [Flat Maps](https://ruhrbin.site/Science/Math/map-projections/): The globe unrolls into five flat maps. Equal circles show the distortion, a movable circle the true size of Greenland or Africa, and four flights compare the shortest way with a fixed direction.
-- [Sorting](https://ruhrbin.site/Science/Math/sorting/): Bubble, insertion, merge and quick sort on up to 120 bars, one at a time or in a race, with every comparison counted and compared with the theory.
-- [Secret Codes](https://ruhrbin.site/Science/Math/secret-codes/): A cipher wheel for your own message, three intercepted letters to break by letter frequency, and RSA with small primes as jumps around a clock.
-- [Neural Networks](https://ruhrbin.site/Science/Math/neural-network/): A network of up to three layers learns to tell orange from blue examples while you watch. New examples show whether it understood the rule or learned by heart.
-- [Tilings](https://ruhrbin.site/Science/Math/tilings/): Regular polygons around a point, any four-sided tile, and the Penrose pattern divided up to six times, with its ratio of tiles against the golden ratio.
+- [Probability](https://science.ruhrbin.site/Math/probability/): A 3D Galton board with up to 14 rows and any chance per pin, compared with the binomial distribution.
+- [Calculus](https://science.ruhrbin.site/Math/calculus/): Slope of a curve, area under it and the solid it makes when it spins, each approached step by step and compared with the exact value.
+- [Fractals](https://science.ruhrbin.site/Math/fractals/): The Mandelbrot set down to a zoom of 10¹⁵, the path of any point, Julia sets and the 3D Mandelbulb.
+- [The Fourth Dimension](https://science.ruhrbin.site/Math/fourth-dimension/): The six regular convex 4D polytopes as rotating shadows (perspective or curved) and as slices, with counts checked by Euler's formula in 4D.
+- [The Five Platonic Solids](https://science.ruhrbin.site/Math/platonic-solids/): Tetrahedron, cube, octahedron, dodecahedron and icosahedron, with vertex, edge and face counts computed from the model to verify Euler's formula V − E + F = 2, exploded faces, dual solids and the proof that there are exactly five.
+- [Surfaces: from the torus to the Klein bottle](https://science.ruhrbin.site/Math/parametric-surfaces/): Sphere, torus, saddle, Möbius strip, Klein bottle and the helicoid–catenoid morph, coloured by Gaussian curvature or by side, with a normal vector walked around to show orientability.
+- [Fourier Series: draw anything with circles](https://science.ruhrbin.site/Math/fourier-series/): Draw any shape and watch a chain of spinning circles (a discrete Fourier transform) redraw it, build a square wave from odd harmonics, see the Gibbs overshoot settle near 9%, and hear the harmonics as tones.
+- [Pythagoras](https://science.ruhrbin.site/Math/pythagoras/): The theorem as pouring water, as a puzzle proof for any right triangle, and as the diagonal of a box.
+- [Sine and Cosine](https://science.ruhrbin.site/Math/trigonometry/): The unit circle unrolled into a helix. Its two shadows are the sine and the cosine wave.
+- [Vectors](https://science.ruhrbin.site/Math/vectors/): Two arrows to drag in space, with their sum, their dot product as a shadow and their cross product as an area.
+- [Matrices](https://science.ruhrbin.site/Math/matrices/): Turn, stretch, shear, mirror or flatten a cube with any 3 × 3 matrix, with its determinant and eigenvectors.
+- [Conic Sections](https://science.ruhrbin.site/Math/conic-sections/): A blade cuts a double cone at any tilt and height. The curve, its eccentricity and its focal points are shown.
+- [The Golden Angle](https://science.ruhrbin.site/Math/golden-spiral/): Seeds, scales or leaves placed at any angle to a thousandth of a degree, with the Fibonacci spirals coloured.
+- [Prime Numbers](https://science.ruhrbin.site/Math/primes/): The sieve up to 120, the Ulam spiral up to 10,201 numbers, the count of primes up to a million, and a prime tester.
+- [Strange Attractors](https://science.ruhrbin.site/Math/strange-attractors/): Lorenz, Rössler, Thomas, Aizawa and Halvorsen, with two close starts drifting apart or a cloud of 300 points.
+- [Game of Life](https://science.ruhrbin.site/Math/game-of-life/): Conway's game and three related rules, with the past stacked into a tower, seven starting patterns and free drawing.
+- [Pi](https://science.ruhrbin.site/Math/pi/): A rolling wheel, a circle cut into slices, the polygons of Archimedes and a rain of random drops, all leading to π.
+- [Mountains from Numbers](https://science.ruhrbin.site/Math/landscapes/): Terrain from up to nine layers of gradient noise, with any roughness, sea level and time of day, and a coastline to measure with rulers of any length.
+- [Bird Flocks](https://science.ruhrbin.site/Math/flocking/): 1,000 starlings at dusk that follow three rules and watch a few neighbours. Change the rules, send in a falcon or fly along.
+- [Epidemics](https://science.ruhrbin.site/Math/epidemic/): 800 people on a square, one of them ill. Change the R number, vaccination and contacts, and compare the crowd with the SIR model.
+- [Finding the Way](https://science.ruhrbin.site/Math/shortest-path/): Dijkstra, A* and a greedy search in a city at night with a river, a motorway and rush hour. Choose any start and goal.
+- [The Power of Doubling](https://science.ruhrbin.site/Math/exponential-growth/): Rice that doubles on a chessboard, next to things of the same scale, and savings or debts with interest on interest.
+- [Flat Maps](https://science.ruhrbin.site/Math/map-projections/): The globe unrolls into five flat maps. Equal circles show the distortion, a movable circle the true size of Greenland or Africa, and four flights compare the shortest way with a fixed direction.
+- [Sorting](https://science.ruhrbin.site/Math/sorting/): Bubble, insertion, merge and quick sort on up to 120 bars, one at a time or in a race, with every comparison counted and compared with the theory.
+- [Secret Codes](https://science.ruhrbin.site/Math/secret-codes/): A cipher wheel for your own message, three intercepted letters to break by letter frequency, and RSA with small primes as jumps around a clock.
+- [Neural Networks](https://science.ruhrbin.site/Math/neural-network/): A network of up to three layers learns to tell orange from blue examples while you watch. New examples show whether it understood the rule or learned by heart.
+- [Tilings](https://science.ruhrbin.site/Math/tilings/): Regular polygons around a point, any four-sided tile, and the Penrose pattern divided up to six times, with its ratio of tiles against the golden ratio.
 
 ## For teachers and readers
 
-- [Classroom activities](https://ruhrbin.site/Science/Teach/): Ninety-one short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
-- [Glossary](https://ruhrbin.site/Science/Glossary/): About 160 scientific words in one or two plain sentences.
+- [Classroom activities](https://science.ruhrbin.site/Teach/): Ninety-one short activities with a link that opens the simulation with the right settings, steps, a question and a checked answer.
+- [Glossary](https://science.ruhrbin.site/Glossary/): About 160 scientific words in one or two plain sentences.
 
 ## Number Art
 
-- [Number Art gallery](https://ruhrbin.site/Science/Art/): Nine generative artworks drawn by mathematics: a golden-angle sunflower (137.508° = 360°/φ²), threads joining the digits of π, e, φ or √2, the Lorenz attractor (σ = 10, ρ = 28, β = 8/3), a walk through the digits of π, Collatz coral, a harmonograph, Ulam's prime spiral, an Apollonian gasket and a Penrose tiling. Digits are computed exactly in the browser with BigInt arithmetic.
+- [Number Art gallery](https://science.ruhrbin.site/Art/): Nine generative artworks drawn by mathematics: a golden-angle sunflower (137.508° = 360°/φ²), threads joining the digits of π, e, φ or √2, the Lorenz attractor (σ = 10, ρ = 28, β = 8/3), a walk through the digits of π, Collatz coral, a harmonograph, Ulam's prime spiral, an Apollonian gasket and a Penrose tiling. Digits are computed exactly in the browser with BigInt arithmetic.
 
 ## Optional
 
