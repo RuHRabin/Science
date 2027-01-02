@@ -1,0 +1,52 @@
+/* The Biology page: a piece of living tissue. Every lesson is a cell, and the title is one too (drawn by biology.js). */
+* { box-sizing: border-box; }
+body { margin: 0; color: #fff; background: #5c0b3f; font: 500 1.1rem/1.4 Piazzolla, Georgia, serif; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+h1, h2 { margin: 0; font-family: "Young Serif", Georgia, serif; font-weight: 400; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* Plain list, without JavaScript */
+header { padding: 2rem; }
+header p { max-width: 26rem; margin: .6rem 0 0; }
+header a { text-decoration: none; }
+h1 { font-size: clamp(3rem, 9vw, 7rem); line-height: 1; letter-spacing: -.03em; }
+#cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; padding: 2rem; }
+#cells a { display: block; text-decoration: none; }
+#cells img { display: block; width: 100%; height: auto; border-radius: 48% 52% 44% 56% / 55% 47% 53% 45%; }
+#cells strong { display: block; font: 400 1.5rem/1.1 "Young Serif", Georgia, serif; }
+#tissue { display: none; }
+
+/* Living tissue */
+.alive .dish { position: relative; height: max(100svh, 46rem); overflow: hidden; }
+.alive #tissue { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.alive #cells { display: block; padding: 0; }
+.alive #cells li, .alive header { position: absolute; z-index: 1; left: 0; top: 0; width: var(--w); padding: 0; text-align: center; pointer-events: none; will-change: transform; }
+.alive #cells a, .alive header a { pointer-events: auto; }
+.alive #cells a { display: block; }
+.alive #cells img { display: none; }
+.alive #cells strong { font-size: clamp(1.15rem, calc(var(--w) / 7.5), 2.1rem); text-shadow: 0 1px 2px rgba(40, 0, 24, .9), 0 0 18px rgba(40, 0, 24, .85); text-wrap: balance; }
+.alive #cells span:not(.mark) { display: block; max-height: 0; overflow: hidden; margin: 0 auto; max-width: 19rem; font-size: .98rem; line-height: 1.3; opacity: 0; text-shadow: 0 1px 2px #28001a, 0 0 12px #28001a; transition: opacity .25s, max-height .35s; }
+.alive #cells .near span:not(.mark) { max-height: 12rem; margin-top: .4rem; opacity: 1; }
+.alive #cells .mark { display: inline-block; margin-top: .3rem; font-size: .95rem; font-weight: 700; color: #ffe08a; text-shadow: 0 1px 2px #28001a; }
+.alive #cells li[data-new]:not(.seen) strong::before { content: "new"; display: block; width: fit-content; margin: 0 auto .35rem; padding: 0 .6rem .05rem; font: 700 .85rem/1.5 Piazzolla, Georgia, serif; color: #5c0b3f; background: #ffd1ec; border-radius: 99px; text-shadow: none; }
+.alive header { color: #4a0531; }
+.alive header h1 { font-size: clamp(2.5rem, calc(var(--w) / 3.7), 7.5rem); }
+.alive header p { max-width: 19rem; margin: .5rem auto 0; font-size: 1.05rem; line-height: 1.28; }
+.alive header a { display: inline-block; margin-bottom: .3rem; font-weight: 700; }
+aside { display: grid; grid-template-columns: 1fr auto; gap: 1rem 3rem; align-items: end; padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 4rem); color: #4a0531; background: #ffc9e6; }
+aside h2 { font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.1; }
+aside p { margin: 0; }
+aside p a { display: inline-block; margin: .2rem .9rem .2rem 0; font-size: 1.25rem; text-underline-offset: .2em; }
+aside nav { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; align-items: flex-end; font-weight: 700; font-size: 1.15rem; }
+aside nav a { padding: .2rem 0; text-decoration: none; }
+aside nav a:hover { text-decoration: underline; }
+aside nav button { margin-top: .5rem; padding: .35rem 1.2rem; color: #ffc9e6; background: #4a0531; border: 0; border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+aside .small { grid-column: 1 / -1; font-size: 1rem; }
+@media (max-width: 44rem) {
+  .alive .dish { height: 118rem; }
+  aside { grid-template-columns: 1fr; }
+  aside nav { grid-column: 1; grid-row: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; }
+  aside nav button { margin: 0; }
+}

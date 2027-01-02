@@ -1,5 +1,5 @@
 /* Colour themes and the parts every page shares: theme menu, buttons and module cards.
-   Load it before style.css (contents, subject and gallery pages) or module.css (module pages).
+   Load it before the style sheet of the page itself, or before module.css and looks.css (lessons).
    "Auto" (no data-theme attribute) follows the system light/dark setting. */
 
 /* Spectral by Production Type, SIL Open Font License (assets/fonts/LICENSE). Kept here so that no page has to call another website. */
@@ -107,7 +107,7 @@
 .theme-menu button:hover { border-color: var(--rule); }
 .theme-menu button[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
 
-/* Module cards: contents, subject pages and "Up next" */
+/* Module cards: "Up next" */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
 .mcard {
   position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; text-decoration: none; color: var(--ink);

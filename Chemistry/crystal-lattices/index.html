@@ -32,6 +32,8 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="stylesheet" href="../../assets/ui.css">
 <link rel="stylesheet" href="../../assets/module.css">
+<link rel="stylesheet" href="../../assets/type.css">
+<link rel="stylesheet" href="../../assets/looks.css">
 <style>
   .stage {
     --bg: #0b1018; --panel: rgba(14, 20, 30, 0.86); --ink: #e6ebf1; --mute: #93a1b3;
@@ -80,7 +82,7 @@
 <script src="../../assets/embed.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://ruhrbin.site/Science/Chemistry/crystal-lattices/#module","name":"Crystal Lattices in 3D: Unit Cells & Packing","description":"Explore seven crystal structures in 3D, from simple cubic to diamond. Grow the lattice, see each atom's neighbours and compare packing efficiency.","url":"https://ruhrbin.site/Science/Chemistry/crystal-lattices/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive simulation","isPartOf":{"@type":"WebSite","name":"Science","url":"https://ruhrbin.site/Science/"},"author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"image":"https://ruhrbin.site/Science/assets/og/crystal-lattices.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Science","item":"https://ruhrbin.site/Science/"},{"@type":"ListItem","position":2,"name":"Chemistry","item":"https://ruhrbin.site/Science/Chemistry/"},{"@type":"ListItem","position":3,"name":"Crystal Lattices","item":"https://ruhrbin.site/Science/Chemistry/crystal-lattices/"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
 </head>
-<body data-subject="chemistry">
+<body data-subject="chemistry" data-look="crystal-lattices" data-opening="slab" data-pages="centre">
 <section class="stage" id="stage" aria-label="3D model of the selected crystal structure">
   <header class="bar">
     <a href="../">&larr; Chemistry</a>
@@ -166,6 +168,7 @@
     { title: "Diamond", text: "Diamond fills only 34 percent of its space. Yet it is the hardest natural material, because every atom is held by four strong bonds.", set: { lattice: 6, size: 0.4, coord: 1 } },
     { title: "Your turn", text: "Choose a structure, grow it, and pull the atom size up until the atoms touch.", set: { lattice: 4, size: 0.35 } },
   ]);
+  Learn.intro({ title: "The order inside a stone", line: "Salt, iron, diamond: fly through seven ways to stack atoms, and count the neighbours." });
   Learn.quiz([
     { q: "How many nearest neighbours has an atom in a face-centred cubic crystal such as copper?", a: ["6", "8", "12"], right: 2, why: "Six in its own layer, three above and three below. More than 12 equal balls cannot touch one ball." },
     { q: "Diamond is very hard but fills only 34% of its space. Why is it so hard?", a: ["Its atoms are packed tightly", "Each atom is held by four strong covalent bonds", "Carbon atoms are very heavy"], right: 1, why: "Hardness comes from strong, directed bonds, not from tight packing." },

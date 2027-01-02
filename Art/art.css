@@ -1,0 +1,72 @@
+/* The gallery: one long room. On a wide screen, scrolling walks along the wall (art.js); on a phone the works hang below each other.
+   The colours of the pictures follow the theme menu. */
+* { box-sizing: border-box; }
+body { --wall: #1c4f5a; --plate: #fbfaf5; --print: #1b2326; margin: 0; color: #f4efe2; background: var(--wall); font: 400 1.05rem/1.5 "Bodoni Moda", Didot, Georgia, serif; }
+a { color: inherit; }
+button, select, input { font: inherit; }
+:focus-visible { outline: 2px solid #ffcf70; outline-offset: 3px; }
+h1, h3, p, figure { margin: 0; }
+.room { position: relative; background: url("../assets/surface/plaster.webp") 0 0 / 520px; background-color: var(--wall); background-blend-mode: soft-light; }
+body:not(.hall) .room { overflow-x: clip; }
+.entrance { max-width: 34rem; padding: 1.4rem; }
+.entrance nav { display: flex; justify-content: space-between; margin-bottom: 2.4rem; }
+.entrance nav a, .entrance nav button { padding: 0 0 .1rem; color: inherit; text-decoration: none; background: none; border: 0; border-bottom: 1px solid; cursor: pointer; }
+h1 { font-size: min(23vw, 15vh, 10.5rem); font-weight: 400; line-height: .8; letter-spacing: -.05em; }
+.entrance p { margin-top: 1rem; }
+.entrance .first { margin-top: 2rem; font-size: 1.7rem; font-style: italic; line-height: 1.2; }
+.entrance .theme-picker { width: fit-content; margin-top: .8rem; }
+.entrance .theme-menu { left: 0; right: auto; }
+.work { position: relative; padding: 3rem 1.2rem; }
+.work::before { content: ""; position: absolute; z-index: 0; left: -20%; top: -14%; width: 110%; height: 120%; background: radial-gradient(closest-side at 50% 42%, rgba(255, 236, 190, .36), transparent); pointer-events: none; }
+.frame { position: relative; width: min(100%, var(--size, 30rem)); background: var(--paper); box-shadow: 0 30px 34px -14px rgba(0, 0, 0, .6), 0 4px 8px rgba(0, 0, 0, .35); }
+.frame canvas { display: block; width: 100%; aspect-ratio: 1; cursor: crosshair; }
+.label { position: relative; width: min(100%, 19rem); margin-top: 1.6rem; padding: 1rem 1.1rem 1.1rem; color: var(--print); background: var(--plate); box-shadow: 0 3px 5px rgba(0, 0, 0, .35); font-size: .93rem; line-height: 1.42; }
+.label h3 { font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+.label p { margin-top: .5rem; }
+.label .num { font-style: italic; }
+.label .maths { padding-top: .5rem; border-top: 1px solid #b9b6aa; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; margin-top: .8rem; font-size: .9rem; }
+.controls label { display: flex; align-items: center; gap: .4rem; }
+.controls input[type=range] { width: 6.5rem; height: 1.6rem; accent-color: var(--print); }
+.controls select, .b { min-height: 1.9rem; padding: .1rem .6rem; color: inherit; background: none; border: 1px solid currentColor; }
+.b { cursor: pointer; }
+.b:hover { color: var(--plate); background: var(--print); }
+
+/* Nine frames */
+.sunflower .frame { border-radius: 50%; overflow: hidden; border: 16px solid #c99a3a; border-color: #f0cf7c #b17f22 #7f5711 #dcae4b; }
+.chords .frame { border: 5px solid #111; }
+.chords .frame { padding: 9%; }
+.lorenz .frame { padding: 5%; border: 26px solid; border-image: linear-gradient(135deg, #fbe7a5, #a8741a 22%, #f7dc8c 38%, #8f5f10 55%, #f3d684 72%, #7a4f0b) 1; outline: 3px solid #5f3f0a; outline-offset: -20px; }
+.walk .frame { border: 0; transform: rotate(-.5deg); box-shadow: 0 22px 26px -10px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.walk .frame::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -14px; width: 84px; height: 26px; margin-left: -42px; background: rgba(240, 226, 170, .82); transform: rotate(2deg); }
+.collatz .frame { border: 30px solid #6b3f20; border-image: url("../assets/surface/rosewood.webp") 120 / 30px round; box-shadow: 0 30px 34px -14px rgba(0, 0, 0, .6), inset 0 0 14px rgba(0, 0, 0, .55); }
+.harmonograph .frame { padding: 15% 15% 24%; background: #fbfaf5; border: 11px solid #fff; border-color: #fff #dcd9cf #c9c5b8 #f1eee6; }
+.ulam .frame { border: 0; outline: 12px solid #2a2f33; outline-offset: 14px; background: none; }
+body:not(.hall) .ulam .frame { outline-offset: 2px; outline-width: 9px; }
+.gasket .frame { border-radius: 50%; overflow: hidden; border: 9px double #e6e9ec; }
+.penrose .frame { clip-path: polygon(50% 0, 79.4% 9.5%, 97.6% 34.5%, 97.6% 65.5%, 79.4% 90.5%, 50% 100%, 20.6% 90.5%, 2.4% 65.5%, 2.4% 34.5%, 20.6% 9.5%); }
+.floor { height: 3.4rem; background: url("../assets/surface/oak.webp") 0 0 / 300px; border-top: 12px solid #f1ede1; }
+.sources { max-width: 46rem; padding: 3.5rem 1.4rem 1rem; line-height: 1.5; }
+.sources h2 { margin: 0 0 .8rem; font-size: 2rem; font-weight: 400; }
+.sources ul { margin: 0; padding-left: 1.1rem; }
+.sources li { margin: .35rem 0; }
+footer { padding: 1rem 1.4rem 2rem; }
+
+/* The room as one long wall */
+.hall .room { height: var(--length); }
+.hall .walk-view { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.hall .along { display: flex; align-items: flex-start; width: max-content; height: 100%; padding: 0 9vw 0 2vw; will-change: transform; }
+.hall .entrance, .hall .label { font-size: min(1rem, 1.92vh); }
+.hall .entrance { flex: none; width: 33em; padding-top: 1.5em; }
+.hall .entrance nav { margin-bottom: 1.6em; }
+.hall .entrance .first { margin-top: 1.1em; font-size: 1.65em; }
+.hall h1 { font-size: 14.5vh; }
+.hall .work { display: flex; align-items: flex-end; gap: 1.9rem; flex: none; margin: var(--top, 11vh) 0 0 var(--gap, 9vw); padding: 0; }
+.hall .frame { width: var(--size); }
+.hall .label { width: 19.5em; margin: 0; padding: 1em 1.1em; }
+.hall .label h3 { font-size: 1.5em; }
+.hall .controls { font-size: .96em; }
+.hall .floor { position: absolute; left: -10%; right: -10%; bottom: 0; height: 12vh; border-top: 14px solid #f1ede1; background-position: var(--step, 0) 0; background-size: 420px; box-shadow: inset 0 40px 40px -20px rgba(0, 0, 0, .55); pointer-events: none; }
+.hall .sunflower { --size: 60vh; --top: 10vh; } .hall .chords { --size: 46vh; --top: 22vh; --gap: 7vw; } .hall .lorenz { --size: 64vh; --top: 6vh; }
+.hall .walk { --size: 40vh; --top: 15vh; --gap: 6vw; }
+.hall .collatz { --size: 66vh; --top: 8vh; } .hall .harmonograph { --size: 56vh; --top: 14vh; --gap: 7vw; } .hall .ulam { --size: 50vh; --top: 18vh; --gap: 10vw; } .hall .gasket { --size: 68vh; --top: 6vh; --gap: 8vw; } .hall .penrose { --size: 62vh; --top: 12vh; }

@@ -3,16 +3,47 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/Science/assets/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/webp" href="/Science/assets/favicon.webp" sizes="192x192">
-<script src="/Science/assets/theme.js"></script>
-<script src="/Science/assets/site.js" defer></script>
-<link rel="manifest" href="/Science/manifest.webmanifest">
-<link rel="stylesheet" href="/Science/assets/ui.css">
-<link rel="stylesheet" href="/Science/style.css"><title>Page not found | Science</title></head>
+<link rel="stylesheet" href="/Science/assets/type.css"><title>Page not found | Science</title>
+<style>
+/* This page can appear at any address, so everything it needs is written here. */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; overflow: hidden; color: #fff; background: #0a0820; font: 400 clamp(1.1rem, 2vw, 1.5rem)/1.4 "Familjen Grotesk", system-ui, sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+main { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; padding: clamp(1.2rem, 5vw, 5rem); pointer-events: none; }
+h1 { margin: 0; font: 400 clamp(3.4rem, 15vw, 15rem)/.86 "Dela Gothic One", Impact, sans-serif; letter-spacing: -.03em; }
+h1 span { display: inline-block; animation: float 7s ease-in-out infinite alternate; }
+p { max-width: 32rem; margin: 1.5rem 0 0; }
+a { pointer-events: auto; display: inline-block; padding: .7rem 1.5rem; font-weight: 700; color: #0a0820; text-decoration: none; background: #ff9be0; border-radius: 99px; }
+a:hover, a:focus-visible { background: #fff; }
+.who { position: absolute; right: 9vw; top: 7vh; width: clamp(8rem, 24vw, 21rem); animation: drift 26s linear infinite; }
+@keyframes float { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-.16em) rotate(3deg); } }
+@keyframes drift { 0% { transform: translate(0, 0) rotate(-14deg); } 50% { transform: translate(-16vw, 9vh) rotate(160deg); } 100% { transform: translate(0, 0) rotate(346deg); } }
+@media (prefers-reduced-motion: reduce) { h1 span, .who { animation: none; } }
+</style></head>
 <body>
-<header class="topbar"><div class="theme-picker" data-theme-picker></div></header>
-<main class="page">
-<h1>Lost in space</h1>
-<p class="lede">This page does not exist, or it has moved. Every module is listed in the contents.</p>
-<p><a href="/Science/">Go to the contents</a></p>
-<footer>Part of <a href="/Science/">Science</a>.</footer>
-</main></body></html>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg class="who" viewBox="0 0 240 260" aria-hidden="true"><g stroke="#0a0820" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M120 150C60 120 10 190 30 250" fill="none" stroke="#ff9be0" stroke-width="6"/><rect x="66" y="96" width="108" height="86" rx="20" fill="#8f8bb8"/><path d="M84 176l-20 62q-2 12 10 14h18q8 0 10-9l12-52M156 176l20 62q2 12-10 14h-18q-8 0-10-9l-12-52" fill="#fff"/><path d="M80 116l-44 16q-14 6-10 20t18 8l46-18M160 116l44-26q14-8 20 6t-6 22l-50 30" fill="#fff"/><rect x="76" y="100" width="88" height="88" rx="24" fill="#fff"/><rect x="96" y="136" width="48" height="30" rx="6" fill="#2f5bff"/><circle cx="108" cy="151" r="5" fill="#ffd400" stroke-width="3"/><path d="M122 146h14M122 156h14" stroke="#fff" stroke-width="4"/><circle cx="120" cy="62" r="52" fill="#fff"/><path d="M82 62c0-24 16-34 38-34s38 10 38 34-16 32-38 32-38-8-38-32z" fill="#ff7a1a"/><path d="M96 54c4-10 12-14 22-14" fill="none" stroke="#fff" stroke-width="7"/></g></svg>
+<main>
+<h1><span>Lost</span> <span style="animation-delay:-2s">in</span> <span style="animation-delay:-4s">space</span></h1>
+<p>This page does not exist, or it has moved. All ninety lessons are still where they belong.</p>
+<p><a href="/Science/">Take me home</a></p>
+</main>
+<script>
+(function () {
+  var c = document.getElementById("sky"), x = c.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, stars = [];
+  for (var i = 0; i < 420; i++) stars.push([Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random()]);
+  function draw() {
+    var w = c.width = innerWidth, h = c.height = innerHeight;
+    stars.forEach(function (s, i) {
+      if (!calm) { s[2] -= 0.0007; if (s[2] < 0.03) s[2] = 1; }
+      var k = 0.5 / s[2];
+      x.fillStyle = ["#fff", "#ff9be0", "#9db4ff", "#ffe08a"][i % 4];
+      x.globalAlpha = Math.min(1, 1.1 - s[2]);
+      x.beginPath(); x.arc(w / 2 + s[0] * w * k, h / 2 + s[1] * h * k, Math.min(3.4, 0.5 * k + 0.4), 0, 7); x.fill();
+    });
+    if (!calm) requestAnimationFrame(draw);
+  }
+  draw(); if (calm) addEventListener("resize", draw);
+})();
+</script>
+</body></html>

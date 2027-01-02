@@ -1,0 +1,63 @@
+/* The teachers' page: a blackboard, and worksheets on a pinboard. Every subject has its own paper. */
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d2430; background: #c8975c; background-image: radial-gradient(#b17f45 1.4px, transparent 1.6px), radial-gradient(#dcb07a 1.2px, transparent 1.5px), radial-gradient(#9d6c35 .9px, transparent 1.2px); background-size: 13px 17px, 19px 11px, 29px 23px; background-position: 0 0, 7px 5px, 3px 9px; font: 400 1rem/1.5 Literata, Georgia, serif; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #ffd84a; outline-offset: 3px; }
+h1, h2, p, ol { margin: 0; }
+.board { position: relative; padding: 1rem clamp(1rem, 4vw, 4rem) 3.4rem; color: #f5f4ea; background: #2b3434 radial-gradient(60rem 22rem at 30% 40%, rgba(255, 255, 255, .09), transparent 70%); border-bottom: 18px solid #8a5526; box-shadow: 0 10px 18px rgba(60, 30, 0, .45); font-family: "Gochi Hand", "Comic Sans MS", cursive; }
+.board nav { display: flex; gap: 1.6rem; font-size: 1.35rem; }
+.board nav a { text-decoration: none; }
+.board nav a:hover, .board nav button:hover { color: #ffe27a; }
+.board nav button { margin-left: auto; padding: 0; background: none; border: 0; }
+h1 { margin: 1.2rem 0 .3rem; font-size: clamp(3.8rem, 12vw, 10rem); font-weight: 400; line-height: .9; color: #fff; text-shadow: 0 0 1px rgba(255, 255, 255, .7), 1px 1px 0 rgba(255, 255, 255, .25); transform: rotate(-1.2deg); transform-origin: 0 50%; }
+.lede { max-width: 46rem; font-size: clamp(1.35rem, 2.4vw, 1.8rem); line-height: 1.25; color: #ffe27a; }
+.rota { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; margin-top: 1.5rem; font-size: 1.65rem; }
+.rota button { min-height: 2.7rem; padding: .1rem .5rem; background: none; border: 3px solid transparent; border-radius: 48% 52% 50% 50% / 60% 45% 55% 40%; }
+.rota button:hover { color: #9fe0ff; }
+.rota button[aria-pressed="true"] { border-color: #ff9ab8; }
+.rota #answers { margin-left: auto; color: #b8f0a8; }
+.rota #answers[aria-pressed="true"] { border-color: #b8f0a8; }
+.rota #print { color: #9fe0ff; }
+.chalk { position: absolute; right: 8%; bottom: -8px; width: 84px; height: 15px; background: #fff; border-radius: 4px; box-shadow: -110px 1px 0 -1px #ffb3c9, 0 3px 4px rgba(0, 0, 0, .4); }
+main { padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 4rem); }
+.activities { columns: 21.5rem; column-gap: 2.4rem; }
+.activity { position: relative; break-inside: avoid; margin: 0 0 2.6rem; padding: 2rem 1.5rem 1.3rem; background: #fffdf6; box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 14px 16px -8px rgba(70, 38, 0, .55); transform: rotate(var(--r)); scroll-margin-top: 2rem; }
+.activity::before { content: ""; position: absolute; left: 50%; top: .55rem; width: 19px; height: 19px; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffb4a8, #e0321e 45%, #93190a); box-shadow: 3px 6px 5px rgba(40, 20, 0, .45); }
+.activity[data-subject="Physics"] { background-image: linear-gradient(#cfe3f2 1px, transparent 1px), linear-gradient(90deg, #cfe3f2 1px, transparent 1px); background-size: 19px 19px; }
+.activity[data-subject="Chemistry"] { background: #fdf3c4; border-radius: 2px 2px 34px 2px; }
+.activity[data-subject="Chemistry"]::before { left: 1.6rem; background: radial-gradient(circle at 35% 30%, #a8f0d4, #0f9a6c 45%, #07543a); }
+.activity[data-subject="Biology"] { background: #e9f3d8; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 95% 100%, 90% calc(100% - 9px), 85% 100%, 80% calc(100% - 9px), 75% 100%, 70% calc(100% - 9px), 65% 100%, 60% calc(100% - 9px), 55% 100%, 50% calc(100% - 9px), 45% 100%, 40% calc(100% - 9px), 35% 100%, 30% calc(100% - 9px), 25% 100%, 20% calc(100% - 9px), 15% 100%, 10% calc(100% - 9px), 5% 100%, 0 calc(100% - 9px)); padding-bottom: 2rem; }
+.activity[data-subject="Biology"]::before { top: 0; width: 88px; height: 26px; margin-left: -44px; border-radius: 0; background: rgba(255, 214, 120, .75); box-shadow: none; transform: rotate(-3deg); }
+.activity[data-subject="Math"] { padding-left: 3.3rem; background: #fffdf6 linear-gradient(90deg, transparent 2.5rem, #ff8f9c 2.5rem calc(2.5rem + 1.5px), transparent calc(2.5rem + 1.5px)); }
+.activity[data-subject="Math"]::before { left: 1.15rem; top: 1.2rem; width: 15px; height: 15px; margin: 0; background: #b17f45; box-shadow: inset 2px 2px 3px rgba(50, 25, 0, .6), 0 7rem 0 #b17f45, 0 14rem 0 #b17f45; }
+.activity:target { outline: 5px solid #ffd84a; }
+.activity-meta { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: .88rem; }
+.activity h2 { margin: .3rem 0; font: 400 1.95rem/1.02 "Gochi Hand", "Comic Sans MS", cursive; text-wrap: balance; }
+.activity-goal { font-size: .97rem; line-height: 1.42; }
+.activity ol { margin: .8rem 0 1rem; padding-left: 1.25rem; }
+.activity li { margin: .35rem 0; }
+.activity li::marker { font-weight: 700; }
+.go { display: inline-block; padding: .45rem .9rem; font-weight: 700; font-size: .95rem; color: #fff; text-decoration: none; background: #1d2430; }
+.go:hover { background: #d4200c; }
+.activity-url { display: none; }
+.activity details { margin-top: .9rem; }
+.activity summary { width: fit-content; cursor: pointer; font-weight: 700; }
+.activity details p { margin-top: .4rem; font: 400 1.25rem/1.25 "Gochi Hand", "Comic Sans MS", cursive; color: #c01f0c; }
+.how { max-width: 52rem; margin: 2rem auto 0; padding: 2rem clamp(1.2rem, 4vw, 3rem) 2.4rem; color: #10233a; background: #a9dcff; box-shadow: 0 14px 16px -8px rgba(70, 38, 0, .55); transform: rotate(-.6deg); }
+.how h2 { font: 400 clamp(2.4rem, 5vw, 3.6rem)/1 "Gochi Hand", "Comic Sans MS", cursive; }
+.how ul { margin: 1rem 0 0; padding-left: 1.2rem; }
+.how li { margin: .7rem 0; }
+footer { padding: 1.2rem clamp(1rem, 4vw, 4rem) 2rem; }
+@media (max-width: 40rem) { .rota #answers { margin-left: 0; } .activity { transform: none; } }
+@media print {
+  body { color: #000; background: none; }
+  .board { padding: 0; color: #000; background: none; border: 0; box-shadow: none; }
+  .board h1 { font-size: 2rem; color: #000; text-shadow: none; } .lede { font-size: 1rem; color: #000; } .chalk, footer { display: none; }
+  main { padding: 1rem 0 0; }
+  .activities { columns: auto; }
+  .activity { padding: 1rem !important; transform: none; background: none !important; border: 1px solid #999; box-shadow: none; clip-path: none !important; }
+  .activity::before { display: none; }
+  .activity-url { display: block; font-size: .9rem; }
+  .activity details:not([open]) { display: none; }
+}

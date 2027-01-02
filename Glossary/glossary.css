@@ -1,0 +1,44 @@
+/* The glossary: a dictionary with guide words, a thumb index and a highlighter. */
+* { box-sizing: border-box; }
+html { scroll-padding-top: 5rem; }
+body { --pen: #d4ff2a; margin: 0; padding-right: 3.1rem; color: #0c0c0c; background: #fff; font: 400 1.08rem/1.36 Newsreader, Georgia, serif; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #0c0c0c; outline-offset: 2px; }
+h1, h2, p, dl, dd { margin: 0; }
+header { margin-right: -3.1rem; padding: 1rem 5.4rem 1.6rem clamp(1rem, 3vw, 2.6rem); background: var(--pen); }
+header nav { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; font-weight: 700; }
+header nav a { text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
+header nav button { margin-left: auto; padding: 0; font-weight: 700; background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; }
+h1 { margin: 1.4rem 0 .6rem; font: 400 clamp(3.1rem, 13.6vw, 15rem)/1.05 "Stint Ultra Expanded", Rockwell, serif; letter-spacing: -.05em; }
+.lede { max-width: 36rem; font-size: 1.35rem; line-height: 1.3; }
+.guide { position: sticky; z-index: 5; top: 0; display: grid; grid-template-columns: 1fr minmax(9rem, 20rem) 1fr; align-items: baseline; gap: 1rem; padding: .7rem clamp(1rem, 3vw, 2.6rem); background: #fff; border-bottom: 2px solid; }
+.guide b { overflow: hidden; font-size: 1.3rem; text-overflow: ellipsis; white-space: nowrap; }
+.guide b:last-child { text-align: right; }
+.guide input { min-width: 0; padding: .2rem .7rem; font: inherit; font-size: 1.15rem; text-align: center; color: inherit; background: var(--pen); border: 0; border-radius: 0; }
+.guide input::placeholder { color: #3c4a00; opacity: 1; }
+.book { padding: 1.4rem clamp(1rem, 3vw, 2.6rem) 4rem; }
+.letter { columns: 3 19rem; column-gap: 2.2rem; column-rule: 1px solid #0c0c0c; padding: 1.3rem 0 1.6rem; border-bottom: 2px solid; }
+.letter h2 { float: left; margin: .04em .24em .02em 0; font: 400 7.6rem/.78 "Stint Ultra Expanded", Rockwell, serif; letter-spacing: -.06em; }
+.letter div { break-inside: avoid-column; margin: 0 0 .62rem; padding-left: 1rem; text-indent: -1rem; }
+.letter dt, .letter dd { display: inline; }
+.letter dt { font-weight: 700; font-size: 1.16rem; background: linear-gradient(var(--pen), var(--pen)) 0 60% / 0 78% no-repeat; transition: background-size .35s; }
+.letter div:hover dt, .letter .here dt, .letter .hit dt { background-size: 100% 78%; }
+.letter .here { background: #f4ffc4; }
+.letter dd a { font-style: italic; white-space: nowrap; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.letter dd a::before { content: "→ "; font-style: normal; }
+.none { padding: 0 clamp(1rem, 3vw, 2.6rem) 3rem; font-size: 1.5rem; }
+.thumbs { position: fixed; z-index: 6; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; width: 3.1rem; }
+.thumbs a { flex: 1; display: grid; place-items: center; color: #fff; font-weight: 700; text-decoration: none; background: #0c0c0c; border-radius: 1.1rem 0 0 1.1rem; margin-left: .7rem; transition: margin .2s; }
+.thumbs a:hover, .thumbs a[aria-current] { margin-left: 0; color: #0c0c0c; background: var(--pen); }
+.thumbs a + a { border-top: 1px solid #fff; }
+footer { padding: 1rem clamp(1rem, 3vw, 2.6rem) 2rem; }
+@media (max-width: 44rem) {
+  body { padding-right: 2rem; }
+  header { margin-right: -2rem; padding-right: 3rem; }
+  .thumbs { width: 2rem; } .thumbs a { margin-left: .2rem; font-size: .88rem; border-radius: .6rem 0 0 .6rem; }
+  .guide { grid-template-columns: 1fr; } .guide b { display: none; }
+  .letter h2 { font-size: 6rem; }
+}
+@media print { .thumbs, .guide { display: none; } body { padding: 0; } }
