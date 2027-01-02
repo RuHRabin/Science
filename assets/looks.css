@@ -42,8 +42,9 @@ body[data-opening="centre"] .opening h2 { font-size: min(var(--word), calc(var(-
 body[data-opening="centre"] .opening h2::before { content: ""; display: block; width: 1px; height: 11vh; margin: 0 auto .22em; background: var(--lb); }
 body[data-opening="centre"] .opening-row { justify-content: center; }
 
+/* The solid cards are not quite opaque on purpose: Chromium can blank part of a WebGL canvas that lies under a fully opaque box. */
 /* column: a solid column on the right */
-body[data-opening="column"] .opening { left: auto; right: 0; width: clamp(20rem, 37vw, 36rem); --word: calc((clamp(20rem, 37vw, 36rem) - 2 * var(--pad)) / var(--lw)); justify-content: flex-end; color: #0b0e14; background: var(--lb); }
+body[data-opening="column"] .opening { left: auto; right: 0; width: clamp(20rem, 37vw, 36rem); --word: calc((clamp(20rem, 37vw, 36rem) - 2 * var(--pad)) / var(--lw)); justify-content: flex-end; color: #0b0e14; background: var(--lb); background: color-mix(in srgb, var(--lb) 98.5%, transparent); }
 body[data-opening="column"] .opening h2 { font-size: min(var(--word), 20vh, 11rem, calc((92svh - 18rem) / var(--n) * 1.05)); line-height: 1; }
 body[data-opening="column"] .opening p { color: #0b0e14; }
 body[data-opening="column"] .opening .tool { color: #0b0e14; background: none; border: 2px solid #0b0e14; }
@@ -51,7 +52,7 @@ body[data-opening="column"] .opening .tool.main { color: var(--lb); background: 
 
 /* band: a strip across the picture */
 body[data-opening="band"] .opening { justify-content: center; padding-left: 0; padding-right: 0; background: none; }
-body[data-opening="band"] .opening h2 { width: 100%; padding: .22em var(--pad) .2em; font-size: min(var(--line), 24vh); text-align: center; white-space: nowrap; color: #0b0e14; background: var(--lb); }
+body[data-opening="band"] .opening h2 { width: 100%; padding: .22em var(--pad) .2em; font-size: min(var(--line), 24vh); text-align: center; white-space: nowrap; color: #0b0e14; background: var(--lb); background: color-mix(in srgb, var(--lb) 98.5%, transparent); }
 body[data-opening="band"] .opening p { align-self: center; max-width: 42rem; margin: 0; padding: 1rem 1.4rem; text-align: center; color: #fff; background: rgba(6, 9, 14, .82); }
 body[data-opening="band"] .opening-row { align-self: center; margin-top: 1rem; justify-content: center; }
 
@@ -100,7 +101,7 @@ body[data-opening="split"] .opening p { order: 1; margin: auto 0 1rem; }
 body[data-opening="split"] .opening-row { order: 2; margin-bottom: auto; }
 
 /* label: a museum label beside the object */
-body[data-opening="label"] .opening { inset: auto clamp(.8rem, 5vw, 5rem) clamp(1.2rem, 8vh, 5rem) auto; width: min(27rem, calc(100vw - 1.6rem)); --word: calc((min(27rem, 100vw - 1.6rem) - 4rem) / var(--lw)); padding: 1.5rem 1.7rem 1.7rem; color: #17191d; background: #fbfaf4; border-top: .9rem solid var(--lb); box-shadow: 0 22px 40px rgba(0, 0, 0, .55); }
+body[data-opening="label"] .opening { inset: auto clamp(.8rem, 5vw, 5rem) clamp(1.2rem, 8vh, 5rem) auto; width: min(27rem, calc(100vw - 1.6rem)); --word: calc((min(27rem, 100vw - 1.6rem) - 4rem) / var(--lw)); padding: 1.5rem 1.7rem 1.7rem; color: #17191d; background: rgba(251, 250, 244, .985); border-top: .9rem solid var(--lb); box-shadow: 0 22px 40px rgba(0, 0, 0, .55); }
 body[data-opening="label"] .opening h2 { font-size: min(var(--word), 3.5rem); line-height: 1; text-wrap: balance; }
 body[data-opening="label"] .opening p { color: #3a3d44; margin: .8rem 0 1.1rem; font-size: 1.03rem; }
 body[data-opening="label"] .opening .tool { color: #17191d; background: none; border: 1.5px solid #17191d; }
@@ -112,14 +113,14 @@ body[data-opening="ground"] .opening h2 { order: 3; margin: .2em 0 0; padding-bo
 body[data-opening="ground"] .opening p { margin-bottom: .9rem; }
 
 /* slab: a slanted block from the left */
-body[data-opening="slab"] .opening { right: auto; width: min(62vw, 58rem); --word: calc((min(62vw, 58rem) * .74 - var(--pad)) / var(--lw)); justify-content: center; padding-right: 24%; color: #0b0e14; background: var(--lb); clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%); }
+body[data-opening="slab"] .opening { right: auto; width: min(62vw, 58rem); --word: calc((min(62vw, 58rem) * .74 - var(--pad)) / var(--lw)); justify-content: center; padding-right: 24%; color: #0b0e14; background: var(--lb); background: color-mix(in srgb, var(--lb) 98.5%, transparent); clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%); }
 body[data-opening="slab"] .opening h2 { font-size: min(var(--word), 15vh, 8rem, calc((92svh - 18rem) / var(--n) * 1.02)); line-height: .98; }
 body[data-opening="slab"] .opening p { max-width: 24rem; color: #0b0e14; }
 body[data-opening="slab"] .opening .tool { color: #0b0e14; background: none; border: 2px solid #0b0e14; }
 body[data-opening="slab"] .opening .tool.main { color: var(--lb); background: #0b0e14; }
 
 /* bubble: everything inside one disc */
-body[data-opening="bubble"] .opening { --d0: min(40rem, 82svh, 94vw); inset: auto auto -3rem -3rem; width: var(--d0); height: var(--d0); --word: calc(var(--d0) * .66 / var(--lw)); justify-content: center; align-items: flex-start; padding: 0 calc(var(--d0) * .13) 1rem calc(var(--d0) * .19); color: #0b0e14; background: var(--lb); border-radius: 50%; }
+body[data-opening="bubble"] .opening { --d0: min(40rem, 82svh, 94vw); inset: auto auto -3rem -3rem; width: var(--d0); height: var(--d0); --word: calc(var(--d0) * .66 / var(--lw)); justify-content: center; align-items: flex-start; padding: 0 calc(var(--d0) * .13) 1rem calc(var(--d0) * .19); color: #0b0e14; background: var(--lb); background: color-mix(in srgb, var(--lb) 98.5%, transparent); border-radius: 50%; }
 body[data-opening="bubble"] .opening h2 { font-size: min(var(--word), calc(var(--d0) * .155)); line-height: .96; text-wrap: balance; }
 body[data-opening="bubble"] .opening p { margin: .7rem 0 1rem; font-size: clamp(.95rem, calc(var(--d0) * .03), 1.15rem); color: #0b0e14; }
 body[data-opening="bubble"] .opening .tool { color: #0b0e14; background: none; border: 2px solid #0b0e14; }
